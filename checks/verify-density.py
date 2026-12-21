@@ -27,6 +27,9 @@ def check(m,h,loss,R,a,b,c,d,e,pair=False,near=False):
                 G[r]-=coef*(-1)**z
                 for l in range(z+1):
                     G[r+l]+=coef*comb(z,l)*(-1)**l
+    if pair:
+        assert G[0]>Q(1,2) and 2*e<d
+        assert 4*(1+b*b/4)/(R*25**2)<Q('.00184' if near else '.00215')
     def moment(j):return sum(x*Q(2**(i+j+1),i+j+1) for i,x in enumerate(G))
     assert moment(0)==2*sum(x/(i+1) for i,x in g.items())**2
     I=sum((-loss*R)**j/factorial(j)*(moment(j)-(R*h)**2*moment(j+2)/2) for j in range(32))
@@ -72,6 +75,6 @@ for m,z,R,a,b,c in [(2,'1.049','1.29','.820','.493','0'),(3,'2','1','1.173','.25
     for p,C,d,s,n in [(B,Q(1,3),'.1728',6*m+4,m),(b,Q(1,3),'.1728',4,0),(Q('.5')+2*b*c,Q('.6'),'.065',Q('2.4'),0),(2*c,1,'.039',Q('1.5'),0)]:
         t+=p*Q(d)/(Q(d)+s)*(C-(Q('.708')+n)/s)
     print('multiplicity corrected',float(t))
-    assert t>Q('.00005')
+    assert t>Q('.00005' if m==2 else '.0013')
 assert check(1,0,'.2283','4.80','1.076','.113','.515','.392','.050',True)[0]>Q('.00215')
 assert check(1,0,'.253','4.21','1.064','.074','.435','.438','.062',True,True)[0]>Q('.00184')

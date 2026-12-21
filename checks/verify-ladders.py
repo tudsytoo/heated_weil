@@ -24,7 +24,8 @@ def check(omit,loss,R,a,b,c,d,e):
     costs={1:b/3, 2:Q(3,5)*(2*b*c+Q(1,2)),3:2*c}
     margin=R*(B*I-A*moment(0))/G[0]-B/3-sum(val for k,val in costs.items() if k not in omit)
     print(omit,loss,'lower margin x 10^8 floored:',margin*10**8//1)
-    assert margin>Q(1,10000)
+    thresholds={(1,):391,(2,):181,(3,):255,(2,3):45,(1,2,3):79}
+    assert margin>Q(thresholds[tuple(omit)],100000)
 check([1],'.187','4.11','.607','.533','.203','.386','.049')
 check([2],'.225','3.51','.584','.465','.226','.389','.050')
 check([3],'.274','2.928','.557','.146','.519','.392','.050')
