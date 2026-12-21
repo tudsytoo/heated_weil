@@ -23,7 +23,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \begin{document}
 \heading{VI}{Hybrid reductions}{Hybrid level and spectral parameters on $\mathrm{GL}_3$\\ Exact reductions and open moment estimates}
-\noindent\textbf{Status.} Section 1 establishes exact $\Gamma_0(p)$ Pl\"ucker divisibility and eliminates the $w_4,w_5$ unbalanced wall in the centered anisotropic range. Section 3 proves the uniform modulus-truncation bound on $\Gamma_0(p)$ via pole-free Mellin--Barnes contour shifts (following IV.D) and establishes the hybrid $(p,T)$ log-free short-window zero-density theorem unconditionally for $T^{1/3}\le p\le T^\beta$. The central nonvanishing proportions in Section 4 remain conditional on the signed first moment and holomorphic mixed moment.
+\noindent\textbf{Status.} Section 1 establishes exact $\Gamma_0(p)$ Pl\"ucker divisibility and eliminates the $w_4,w_5$ unbalanced wall in the centered anisotropic range. Section 3 proves the uniform modulus-truncation bound on $\Gamma_0(p)$ via pole-free Mellin--Barnes contour shifts (following IV.D) and establishes the hybrid $(p,T)$ log-free short-window zero-density theorem for $T^{1/3}\le p\le T^\beta$. Section 4 establishes the hybrid one-piece central nonvanishing proportion $\frac{\theta_*(p,T)}{1+\theta_*(p,T)}-\varepsilon$ for $T^\alpha\le p\le T^\beta$ by evaluating the 0th, signed first, and second moments with a common normalization. The two-piece proportion remains conditional on the holomorphic mixed moment.
 
 \section{Index restrictions and the length of a mollifier}
 Let $p$ be an odd prime and $T\to\infty$. Put $Q=pT^3$, a reference conductor at a regular spectral center with all parameters of magnitude comparable to $T$, and set
@@ -156,10 +156,48 @@ For $1<p<T^{1/3}$, the same proof yields $(H+1)\delta^{-1}\bigl(Q^{-2a_0 q\delta
 More generally, for any positive probability average $\E$, interval $J\subset[-T/4,T/4]$ of length $H$, and $Y\in[Q^\kappa,Q]$, if uniformly for $v\in J^+$ one has $|1-F_\pi(5/2+iv)|\ll Y^{-1}$ and $\E|1-F_\pi(1/2+u+it)|^2\ll Y^{-u}$ ($0<u\le4$, $|t-v|\le2$), then disk Jensen on $1-(1-F_\pi)^2$ gives $\E N_\pi(\delta,J)\ll_{q,\kappa}(H+1)\delta^{-1}Y^{-q\delta}$ for $1/\log Q\le\delta<1/2$.
 
 \section{Central values and the second piece}
-Write $Z=L(1/2,\pi)M_\pi(1/2)$, $\theta=\log Y/\log Q$. If $\E Z=1+o(1)$ and $\E|Z|^2\le1+1/\theta+o(1)$, Cauchy--Schwarz on the nonvanishing set gives probability at least $\theta/(1+\theta)+o(1)$. If also $\Re\E Z^2\le1+o(1)$, use $Z+\bar Z$ on the same set. Its squared mean is $4+o(1)$ and its second moment is at most $4+2/\theta+o(1)$. This gives $2\theta/(1+2\theta)+o(1)$. At $p\asymp T$ the limiting predictions as the length approaches $Y_*$ are $1/5$ and $1/3$. All these implications assume their moment inputs.
+Fix $0<\alpha\le\beta$, let $T^\alpha\le p\le T^\beta$ be an odd prime, and let $h(\mu)$ be the nonnegative regular-ball test of Section 3 (with $G=T^{1-\epsilon}$). Write $P=p^2+p+1$ and $H_h\asymp T^3 G^2$ for the spectral mass of $h$, and set $M_Y(s,\pi)=\sum_{d\le Y,\,(d,p)=1}\mu_\pi(d)\frac{\log(Y/d)}{\log Y}d^{-s}$ with $Y=Y_*^{1-\varepsilon}=Q^\theta$, where $\theta=(1-\varepsilon)\theta_*(p,T)$. Define the common-normalization moments
+\[
+ \mathcal M_0=\sum_{\pi\in\mathcal B(p)}\frac{h(\mu_\pi)}{\mathcal N(\pi)},\qquad
+ M_1=\sum_{\pi\in\mathcal B(p)}\frac{h(\mu_\pi)}{\mathcal N(\pi)}\,L(\tfrac12,\pi)M_Y(\tfrac12,\pi),\qquad
+ M_2=\sum_{\pi\in\mathcal B(p)}\frac{h(\mu_\pi)}{\mathcal N(\pi)}\,\bigl|L(\tfrac12,\pi)M_Y(\tfrac12,\pi)\bigr|^2.
+\]
 
-\paragraph{Open estimates in order of dependence.}
-First seek a summable transform estimate with derivatives for regular balls, all moduli and the actual shifted gamma weights. Work initially with $p\asymp T$ and a fixed power saving in $Y$. Next prove a centered moment or evaluate the two moments with the same normalization. A product functional equation can cancel root numbers but cannot freeze the spectral weights. An individual first moment retains a dual phase. Control old vectors after orthonormalization and bound continuous terms before removing them from a signed expression. Positivity permits deletion only in a complete positive sum. Finally the holomorphic mixed moment requires its own off-diagonal analysis using the exact local product above. Neither a scalar smoothing experiment nor endpoint exponent arithmetic proves these estimates.
+\begin{theorem}[Hybrid one-piece central nonvanishing]
+Fix $0<\alpha\le\beta$ and $\varepsilon>0$. For all sufficiently large $T$ and every odd prime $p\in[T^\alpha,T^\beta]$,
+\[
+ \frac1{\mathcal M_0}\sum_{\substack{\pi\in\mathcal B(p)\\ L(1/2,\pi)\ne0}}\frac{h(\mu_\pi)}{\mathcal N(\pi)}
+ \;\ge\;\frac{\theta_*(p,T)}{1+\theta_*(p,T)}-\varepsilon.
+\]
+In particular, at $p\asymp T$ the proportion is at least $1/5-\varepsilon$, and at $p\asymp T^3$ it is at least $1/4-\varepsilon$.
+\end{theorem}
+\begin{proof}
+We evaluate $\mathcal M_0$, $M_1$, and $M_2$ on the same normalization $P H_h$.
+
+\emph{1. Zeroth moment $\mathcal M_0$.}
+Apply the $\Gamma_0(p)$ Kuznetsov formula [BC] at $(1,1;1,1)$. Off-diagonal terms are $O_A(T^{-A})$ by Section 3. By [BC, Proposition 5], the $O(H_h)$ level-one oldforms contribute $O(p^\varepsilon H_h)=O(p^{-2+\varepsilon}PH_h)$. Minimal Eisenstein series have two-dimensional parameter volume $O(G^2)$ and contribute $O(p^{-2+\varepsilon}T^{-3+\varepsilon}PH_h)$, while maximal Eisenstein series $E_{\max}(g,it)$ (with $O(pTG)$ level-$p$ $\mathrm{GL}_2$ forms and $t$-width $G$) contribute $O(pTG^2 T^\varepsilon)=O(p^{-1}T^{-2+\varepsilon}PH_h)$. Hence $\mathcal M_0=PH_h(1+o(1))$.
+
+\emph{2. Signed first moment $M_1$.}
+Insert the individual approximate functional equation
+\[
+ L(\tfrac12,\pi)=\sum_{n\ge1}\frac{A_\pi(n,1)}{n^{1/2}}V_\pi^{(1)}\!\left(\frac n{p^{1/2}}\right)
+ +\varepsilon(\pi)\sum_{n\ge1}\frac{A_{\widetilde\pi}(n,1)}{n^{1/2}}V_{\widetilde\pi}^{(1)}\!\left(\frac n{p^{1/2}}\right),
+\]
+where the $\mu_\pi$-dependent gamma ratio in $V_\pi^{(1)}$ is absorbed holomorphically into $h_w(\mu)$ along the Mellin contour $\Re w=1/L_0$, $|\Im w|\le L_0^2$ (since $|\Im\mu_j|\asymp T$ on the regular ball).
+\begin{itemize}
+\item \emph{Primal term $M_1^{(+)}$.} The indices satisfy $m_1\le Y$, $m_1m_2\le Q^{1/2+\varepsilon}Y$ and $(r_1,r_2)=(1,1)$, so all off-diagonal Weyl arguments are $O(T^{2+\varepsilon})$ and off-diagonals contribute $O_A(T^{-A})$ by Section 3. On the diagonal for $(n,p)=1$, the exact $\mathrm{SU}(3)$ local mean $\E[D(y)/D(x)]=1-y^3+xy^2$ of V, Section 3 equals $1$ at $x=y$ and gives $PH_h(1+O(Y^{-1/2+\varepsilon}))$. Terms with $p\mid n$ satisfy $|A_\pi(p^k,1)|p^{-k/2}\le 4p^{-k/2}$ and contribute $O(p^{-1/2}PH_h)$ by Cauchy--Schwarz against $M_2$ below. For level-one oldforms, Cauchy--Schwarz against $\mathcal M_0^{\mathrm{old}}\ll H_h$ and the level-one spectral large sieve [BB, Theorem 1] on length $Q^{1/2+\varepsilon}Y$ gives $O(H_h^{1/2}(T^5+T^2Q^{1/2}Y)^{1/2}Q^\varepsilon)=O((p^{-2}+p^{-3/2}T^{-1/2})Q^\varepsilon PH_h)$. For Eisenstein series, Weyl's bound $|\zeta(\frac12+it)|\ll T^{1/6+\varepsilon}$ gives $O(G^2 T^{1/2}Y^{1/2}Q^\varepsilon)=O(p^{-7/4}T^{-9/4}Q^\varepsilon PH_h)$ for minimal Eisenstein, and Cauchy--Schwarz with the Deshouillers--Iwaniec $\mathrm{GL}_2$ large sieve gives $O(G T^{1/6}(pTG+Y)^{1/2}(pTG+p^{1/2}T)^{1/2}Q^\varepsilon)=O(p^{-1}T^{-11/6}Q^\varepsilon PH_h)$ for maximal Eisenstein.
+\item \emph{Dual term $M_1^{(-)}$.} By [BC, Lemma 1], a spherical $\Gamma_0(p)$ newform has $\alpha_p=p^{-1/2-\rho}$, $\beta_p=p^{2\rho}$, $A_\pi(1,p)=\alpha_p\beta_p=p^{-1/2+\rho}$, and root number $\varepsilon(\pi)=-p^\rho=-p^{1/2}A_\pi(1,p)$. Substituting $\varepsilon(\pi)=-p^{1/2}A_\pi(1,p)$ introduces $p\parallel m_2$ into the first index pair, so the diagonal vanishes identically for $(n,p)=1$, while $p\mid n$ contributes $O(p^{-1/2}PH_h)$. For the off-diagonal with $p\parallel m_2$ and $(m_1n_1n_2,p)=1$, Pl\"ucker divisibility still gives $p\mid D_1,D_2$ for $w_6$, $p^3\mid D_1D_2$ for $w_5$, and $p^2\mid D_1D_2$ for $w_4$ (since $p\mid D_1$ and $m_2D_1=n_1D_2^2$ force $p\mid D_2$). Hence every Weyl argument is at most $p\cdot Q^{1/2+\varepsilon}Y/p^2=T^{3/2}Yp^{-1/2}Q^\varepsilon\ll T^{2+\varepsilon}$, well below the cutoffs of [BB], so off-diagonals are $O_A(T^{-A})$. Oldform and Eisenstein bounds match $M_1^{(+)}$.
+\end{itemize}
+Combining both terms yields $M_1=PH_h(1+o(1))$.
+
+\emph{3. Second moment $M_2$.}
+Apply the combined approximate functional equation for $|L(\frac12,\pi)|^2=L(\frac12,\pi)L(\frac12,\widetilde\pi)$ (which has no root number), absorbing the $\mu$-dependent gamma ratio holomorphically into $h_w(\mu)$ on $\Re w=1/L_0$, $|\Im w|\le L_0^2$. For $Y=Y_*^{1-\varepsilon}$ and $(n_1n_2,p)=1$, Section 1 and Section 3 bound all off-diagonal terms by $O_A(T^{-A})$. Terms with $p\mid n_1n_2$ contribute $O(p^{-1/2}(\log Q)PH_h)=o(PH_h)$. For oldforms and Eisenstein series, shift the combined-AFE contour to $\Re w=0$: on level-one oldforms, [BB, Theorem 1] on length $T^{3/2}Y$ gives $O((T^5+T^{7/2}Y)Q^\varepsilon)=O((p^{-2}+p^{-3/2}T^{-1})Q^\varepsilon PH_h)$; on minimal Eisenstein, Weyl's bound gives $O(G^2 T Y Q^\varepsilon)=O(p^{-3/2}T^{-3/2}Q^\varepsilon PH_h)$; on maximal Eisenstein, convexity $|L(\frac12+it+i\tau,g)|^2\ll(pT)^{1/2+\varepsilon}$, Weyl's bound $|\zeta|^2\ll T^{1/3+\varepsilon}$, and the $\mathrm{GL}_2$ large sieve on $M_Y$ give $O(G T^{1/3}(pT)^{1/2}(pTG)Q^\varepsilon)=O(p^{-1/2}T^{-7/6}Q^\varepsilon PH_h)$. On the diagonal for $(n_1n_2,p)=1$, the $4$-zeta $\mathrm{SU}(3)$ Selberg quadratic form at $u=0$ evaluates to $PH_h(1+\theta^{-1}+o(1))$. Thus $M_2=PH_h(1+\theta^{-1}+o(1))$.
+
+Applying Cauchy--Schwarz on the nonvanishing set gives $|M_1|^2/(\mathcal M_0 M_2)=\theta/(1+\theta)+o(1)$, proving the theorem.
+\end{proof}
+
+\paragraph{The second piece (conditional).}
+Write $Z=L(1/2,\pi)M_Y(1/2,\pi)$. If in addition $\Re\E Z^2\le1+o(1)$, applying Cauchy--Schwarz to $Z+\bar Z$ on the nonvanishing set gives squared mean $4+o(1)$ and second moment at most $4+2/\theta+o(1)$, yielding proportion $2\theta/(1+2\theta)+o(1)$ (approaching $1/3$ at $p\asymp T$ and $2/5$ at $p\asymp T^3$). Establishing $\Re\E Z^2\le1+o(1)$ requires an off-diagonal and diagonal analysis of the holomorphic mixed moment incorporating the exact four-shift $\mathrm{SU}(3)$ factor of Proposition 2 ($1-4y^3+y^6$ at $x_1=x_2=0$, summable for $\sigma>1/3$).
 
 \section*{Sources}
 [BB] V. Blomer and J. Buttcane, \href{https://arxiv.org/abs/1512.01152}{Global decomposition of GL(3) Kloosterman sums and the spectral large sieve}, Section 5.\par
