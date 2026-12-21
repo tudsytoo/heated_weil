@@ -1,0 +1,342 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\definecolor{ink}{RGB}{22,67,88}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\pagestyle{myheadings}
+\newcommand{\heading}[3]{\markright{\small Heated Weil forms \quad / \quad #1 \qquad #2}
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 21 DECEMBER 2026}\par
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries #3\par}\vspace{4pt}
+\noindent{\small Andrew R. Sinton \quad / \quad Revised research draft for independent review}\par\medskip\hrule\medskip}
+\setlength{\emergencystretch}{2em}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\heading{IV.B}{Signed spectra}{Signed Hermite spectra and recovery\\ of divisor multiplicities}
+\noindent\textbf{Abstract.} We determine the exponential rates of both Hermite edges for conjugation-invariant signed divisors. A determinant of evaluation vectors gives the missing normalization for recovering multiplicities from eigenvalue products. A Hermite matrix pencil recovers unknown locations and signed orders simultaneously across a spectral gap. We give perturbation bounds and a finite test before rounding. We apply the construction to standard and contragredient Maass functions, then distinguish asymmetry of the infinite place from global self-duality.
+
+\section{The exact matrix element}
+Use the level-one Maass normalization of III, with real $t_f$. Write the centered zeros as $z=x+i\gamma$ and put $w=\gamma-ix$. Let $\mathcal Z$ be the distinct $w$ with multiplicities $m_w$. Conjugation preserves this weighted list. For $F$ the unitary angular Fourier transform of the physical test, the explicit formula gives
+\begin{align}
+ Q_f(F)&=2\pi\sum_{w\in\mathcal Z}m_w F(w)\overline{F(\bar w)}\notag\\
+ &=\int_\R p_f(r)|F(r)|^2\,dr
+ -2\sum_{p,a\ge1}\frac{(\alpha_p^a+\beta_p^a)\log p}{p^{a/2}}
+ \int_\R |F(r)|^2\cos(ar\log p)\,dr .\tag{1}
+\end{align}
+Here $p_f(r)=-2\log\pi+\sum_\pm\Re\psi((1/2+\epsilon_f+i(r\pm t_f))/2)$ and $\alpha_p\beta_p=1$, $\alpha_p+\beta_p=\lambda_f(p)$. We use polynomial times Gaussian tests, for which the contour argument of Paper IV.A applies directly to $F(r)\overline{F(\bar r)}$. The zero sum converges absolutely by the unit interval count $O(\log(3+|t_f|+|\gamma|))$, and the prime integral decays as a Gaussian in $a\log p$ times a polynomial.
+
+Write $h_j$ for the real normalized Hermite functions with ground state $\pi^{-1/4}e^{-r^2/2}$, and set
+\[
+ h_{j,s,u}(r)=s^{1/4}h_j(\sqrt s(r-u)),\qquad
+ H_{n,s,u}=Q_f\big|_{\mathrm{span}\{h_{j,s,u}:0\le j<n\}} .
+\]
+The matrix in this orthonormal basis is unitarily equivalent at $u=0$ to the physical oscillator compression with $v=s$. Nonzero $u$ is a unitary modulation of the test space.
+
+\begin{theorem}[Dilation as a positive average]
+Put $D(t,u)=\Theta(t/4,u)-\Theta(t,u)$ with $\Theta(t,u)=\sum m_w e^{-t(w-u)^2}$. Then for $t>0$,
+\[
+ \boxed{\quad 2\sqrt{\pi t}\,D(t,u)=
+ \int_{t/4}^t Q_f(h_{1,s,u})\,\frac{\sqrt t}{2s^{3/2}}\,ds .\quad} \tag{2}
+\]
+The measure is a probability. For any measurable $n(s)\ge2$, real $A$ and $p\ge1$,
+\[
+ (A-2\sqrt{\pi t}\,D(t,u))_+^p
+ \le\int_{t/4}^t \Tr[(AI-H_{n(s),s,u})_+^p]\,
+                 \frac{\sqrt t}{2s^{3/2}}\,ds .
+ \tag{3}
+\]
+\end{theorem}
+\begin{proof}
+The analytic square of $h_{1,s,u}$ is $2s^{3/2}(r-u)^2 e^{-s(r-u)^2}/\sqrt\pi$. Thus (1) gives $Q_f(h_{1,s,u})=-4\sqrt\pi\,s^{3/2}\partial_s\Theta(s,u)$. Integrate and use convexity and the spectral theorem. For $p=2k$ one may replace the integrand in (3) by the full centered Schatten moment.
+\end{proof}
+
+In particular a negative dilation value forces an actual negative eigenvalue somewhere in the scale interval. At fixed $u$, Paper IV.A's finite test therefore gives an eigenvalue at most $-2\sqrt{\pi j}\,KW e^{j\delta^2/4}$ at some $s\in[j/4,j]$, $j\ll W/\delta^2$, if $|x|\ge\delta$, $|\gamma-u|\le\delta/2$, and $W=\log(3+|t_f|+|u|)$. This implication uses Paper IV.A's constants. It gives no monotonicity in the scale $s$.
+
+
+\paragraph{General signed data.}
+For the remainder of the spectral argument allow any locally finite conjugation-stable set $\mathcal Z$ in $|\Im w|\le B_0$ with nonzero real weights $m_w=m_{\bar w}$. Assume the sum of absolute weights in unit real-part intervals is $O(\log(3+|\Re w|))$. Use the first line of (1) as the definition of the form. Integer weights cover zeros, poles with negative order, and differences. Combine orders at a coincident node and remove zero weights first. The heat identities still hold with signed weights, but a positivity implication for ordinary zeros need not survive subtraction.
+\section{The exponential spectrum for one form}
+Fix $C>0$ and $u\in\R$. Let $R\to\infty$, $n/R\to C$ with $n$ integral, and $s=R^2/(2n)$. For $x>0$ define
+\[
+ B_C(x,y)=\inf_{a>0}
+ \left\{Ca+\frac{x^2\coth(a/2)-y^2\tanh(a/2)}{2C}\right\}. \tag{4}
+\]
+Take one representative $w=\gamma-ix$ with $x>0$ from each nonreal conjugate pair. List the strictly positive values $B_C(x,\gamma-u)$ in decreasing order $b_1\ge\cdots\ge b_d>0$, retaining ties among distinct pairs, and append zeros. This is a finite positive list by taking $a=1$ and using $x\le B_0$.
+
+\begin{theorem}[Two signed eigenvalues per visible pair]
+Let $\lambda_j^\pm$ denote the $j$th largest eigenvalue of $(\pm H_{n,s,u})_+$. For each fixed $j$,
+\[
+ \lim_{R\to\infty} R^{-1}\log(1+\lambda_j^\pm)=b_j . \tag{5}
+\]
+In particular, for every fixed positive threshold exponent not equal to a listed value, the eventual counts above that exponential threshold at the two edges coincide. For any $1\le p\le\infty$, even depending on $R$, the same limit as for $j=1$ holds for the Schatten $p$-norm of either part or of the whole matrix.
+\end{theorem}
+
+\begin{lemma}[Evaluation in a growing Hermite space]
+For nonreal $w=\gamma-ix$, $x>0$, and any fixed integer $q\ge0$,
+\[
+ \lim_{R\to\infty}R^{-1}\log
+ \sum_{j<n-q}|h_{j,s,u}(w)|^2=B_C(x,\gamma-u).
+\]
+The same formula holds at $\bar w$. At a real point the upper exponential rate is at most zero.
+\end{lemma}
+\begin{proof}
+Set $y=\gamma-u$, $d_j=|h_{j,s,u}(w)|^2$. The Hermite generating identity (Mehler's formula, continued in its two arguments) gives
+\[
+ Z_R(a)=\sum_{j\ge0}e^{-aj}d_j=
+ \frac{\sqrt{s}}{\sqrt{\pi(1-e^{-2a})}}
+ \exp\{s[x^2\coth(a/2)-y^2\tanh(a/2)]\}.
+\]
+Write $\ell(a)=\lim R^{-1}\log Z_R(a)$, the second term in (4). Bounding the partial sum by $e^{an}Z_R(a)$ proves the upper bound, including the real case by $a\downarrow0$.
+
+For $x>0$, $-\ell'(a)$ decreases strictly from infinity to zero. Under probabilities $e^{-aj}d_j/Z_R(a)$, $j/R$ has mean tending to $-\ell'(a)$ and variance $O_a(1/R)$ by differentiating the exact formula. Choose $a$ so $-\ell'(a)=C-\varepsilon$ for $0<\varepsilon<C/2$. The interval $[(C-2\varepsilon)R,n-q)$ has probability tending to one. Undoing the tilt gives a lower rate of at least $\ell(a)+a(C-2\varepsilon)$. Letting $\varepsilon\downarrow0$ reaches the unique minimizer in (4).
+\end{proof}
+
+\begin{proof}[Proof of Theorem 2]
+First discard $|\gamma-u|>B$ for a sufficiently large fixed $B$. A single evaluation pair costs at most $4\pi |m_w|\sum_{j<n}|h_{j,s,u}(w)|^2$ in operator norm. The bound $e^n Z_R(1)$ makes the discarded norm $O_f(e^{-R})$ once $B$ is sufficiently large, since its exponent divided by $R$ is at most a constant minus a positive multiple of $(\gamma-u)^2$ uniformly for large $R$. Sum using the local count. The remaining nodes form a finite conjugation-stable set $S$.
+
+For the upper bound at index $j$, remove the first $j-1$ positive-rate pairs, or all of them if fewer. Each removed pair has positive and negative indices at most one by the form $4\pi m_w\Re(F(w)\overline{F(\bar w)})$. The remainder has norm at most $\exp((b_j+o(1))R)$ by the lemma. Min--max gives the asserted upper bound on both edges.
+
+For the lower bound let $q=|S|$ and $K_w=\sum_{l<n-q}|h_{l,s,u}(w)|^2$. Let $G_w$ be the unit evaluation maximizer in that smaller space, phased to give $G_w(w)=\sqrt{K_w}$. Define
+\[
+ F_w(r)=G_w(r)\prod_{\substack{v\in S\\v\ne w}}\frac{r-v}{w-v}.
+\]
+These functions lie in the full space, vanish at every other retained node and have norms bounded independently of $R$. Indeed multiplication by $r-u$ has adjacent Hermite coefficients $\sqrt{l/(2s)}$ and $\sqrt{(l+1)/(2s)}$, uniformly bounded through index $n$. The finitely many interpolation denominators are fixed. This is where fixing the form matters.
+
+For $j\le d$ take the span of $F_w\pm\mathrm{sgn}(m_w) F_{\bar w}$ over the first $j$ pairs. For coefficients $c_w$ the retained form equals
+$\pm4\pi\sum |m_w| K_w|c_w|^2$, since $K_w=K_{\bar w}$. The squared norm is at most a fixed multiple of $\sum |c_w|^2$, and interpolation gives independence. Min--max and the tail estimate prove the lower bounds. Finally the Schatten norm is between the largest singular value and $n^{1/p}$ times that value.
+\end{proof}
+
+
+\section{Recovering the coefficients from the two edges}
+Choose an index $k$ with $b_k>b_{k+1}$. Take the first $k$ pairs, writing $w_i$ for the representative below the real axis. Let $E_k$ be the $2k$ by $n$ evaluation matrix on these nodes and their conjugates, in pair order, so a row has entries $h_{j,s,u}(w)$, $0\le j<n$. Write $\Gamma_k=E_kE_k^*$.
+
+\begin{theorem}[Multiplicity products]
+Set $P_0=1$ and
+\[
+ P_k(R)=\frac{\prod_{i=1}^k\lambda_i^+\lambda_i^-}
+ {(2\pi)^{2k}\det\Gamma_k}.
+\]
+Then for every $0<\eta<b_k-b_{k+1}$,
+\[
+ P_k(R)=\prod_{i=1}^k |m_{w_i}|^2
+ \left(1+O_\eta(e^{-\eta R})\right). \tag{6}
+\]
+When the positive rates are simple, $\sqrt{P_k/P_{k-1}}\to |m_{w_k}|$. Ties give a product for a complete cluster.
+\end{theorem}
+\begin{proof}
+The leading form is $H^{(k)}=2\pi E_k^* J E_k$, with $J$ block diagonal with blocks $\left(\begin{smallmatrix}0&m_w\\m_w&0\end{smallmatrix}\right)$. The rows have full rank for $n\ge2k$ by Gaussian times polynomial interpolation. The nonzero eigenvalues are those of $2\pi\Gamma_k^{1/2}J\Gamma_k^{1/2}$, with inertia $(k,k)$. Taking the absolute determinant proves the identity exactly for this leading form. Its least nonzero absolute eigenvalue is $\exp((b_k+o(1))R)$ by the preceding theorem applied to the finite divisor. The discarded form has norm at most $\exp((b_{k+1}+o(1))R)$ by the same proof. Weyl's perturbation inequality bounds every relative error by $\exp(-(b_k-b_{k+1}+o(1))R)$. There are only $2k$ factors.
+\end{proof}
+
+\paragraph{Identifiability from exact spectral data.}
+For $x>0$ the minimizing $a$ in (4) is real analytic in $u$, since $\ell''>0$. The rate curve is real analytic, strictly decreasing in $|u-\gamma|$ and has its unique maximum at $\gamma$. Its maximum is strictly increasing in $x$ by differentiation at the minimizer. Thus two distinct pairs give distinct analytic functions. On a compact center interval only finitely many can be nonnegative by the $a=1$ bound. Crossings and zero thresholds are isolated there. Varying $u$ over open intervals, the ordered rates separate locally except at these points. Each positive analytic branch determines its unique continuation, hence its center and displacement. Each pair is visible near its own center since $B_C(x,0)>0$. Thus the exact limiting rate curves followed by (6), with the recovered locations treated as exact, determine all off-axis absolute orders. This is an iterated limit. Small errors in the nodes can cause large errors in the Gram determinant at finite $R$. There is no assertion of stable numerical analytic continuation.
+
+\paragraph{Signs with matrix access.}
+If the form itself is available, let $v=E_k^*\Gamma_k^{-1}e$ for $e$ equal to one on both members of the $i$th pair and zero elsewhere. Then
+$v^*Hv/(4\pi)=m_{w_i}+O_\eta(e^{-\eta R})$.
+Indeed $v$ is the minimum norm interpolant. The Lagrange construction above divided by $\sqrt{K_w}$ bounds its squared norm by $\exp((-b_i+o(1))R)$. Multiply by the discarded norm. The determinant alone loses the signs. At zero rate neither exponential separation argument applies.
+
+\section{One finite matrix with unknown nodes}
+This construction uses the full real symmetric matrix. It is a matrix pencil method in a Hermite basis. The new issue here is the exponentially different sizes of the signed contributions. The eigenvalue list of the input alone is insufficient for this algorithm.
+
+Let $P$ delete the last coordinate and let $J$ be the first $n-1$ rows of the Hermite multiplication matrix, with diagonal $u$ and off-diagonal $\sqrt{j/(2s)}$ between coordinates $j-1,j$. For the evaluation column $v(w)=(h_{j,s,u}(w))_{j<n}$ the recurrence says $Jv(w)=wPv(w)$. Form
+\[
+ A=P H P^\top,\qquad D=\tfrac12(JHP^\top+PHJ^\top).
+\]
+Use the observed matrix in these formulas. Let $U$ contain the $r=2k$ orthonormal eigenvectors of $A$ of largest absolute eigenvalue. Write $A_o=U^\top A U$, $D_o=U^\top D U$, $p(w)=U^\top Pv(w)$ and $F(w)=2\pi p(w)p(w)^\top$. Transposes in the pencil are bilinear, even for complex nodes. Solve
+\[
+ D_o t=\widehat w A_o t,\qquad
+ \widehat M=\frac{(A_ot)(A_ot)^\top}{t^\top A_ot},\qquad
+ \widehat m=\frac{\langle F(\widehat w),\widehat M\rangle_F}
+ {\|F(\widehat w)\|_F^2},
+\]
+using the complex Frobenius inner product linear in the second slot. Retain the lower half-plane and take real parts of the weight estimates.
+
+\begin{theorem}[Simultaneous recovery across a gap]
+Fix $k$ with $b_k>b_{k+1}$ and suppose the additive symmetric observation error has norm $\le e^{(\nu+o(1))R}$ where $\nu<b_k$. Put $d=\max(\nu,b_{k+1})$. For each $0<\eta<b_k-d$ the algorithm, given $k$ but no locations, recovers the selected nodes and signed weights with maximum error $O_\eta(e^{-\eta R})$ after matching. Internal rate ties are allowed. Integer orders can eventually be rounded exactly. For a finite divisor consisting only of these pairs, noiseless recovery is exact for $n\ge2k+1$.
+\end{theorem}
+\begin{proof}
+Number the selected nodes individually, including conjugates. Before projection their matrices are sums of $2\pi m_i(Pv_i)(Pv_i)^\top$ and $2\pi m_i w_i(Pv_i)(Pv_i)^\top$, since the two Hermite coefficients in (1) are real on the real axis and conjugate nodes have equal weights. The discarded part and noise perturb each matrix by at most $e^{(d+o(1))R}$ since $\|J\|=O(1)$. Denote $a_i=\|Pv_i\|=e^{(b(i)/2+o(1))R}$, where $b(i)$ is the pair rate. The matrix of columns $Pv_i/a_i$ has least singular value $\ge e^{-o(R)}$ by the Lagrange interpolants in the proof of (5), using one fewer coordinate. Indeed multiplying each unit-value interpolant by $a_i$ gives dual rows of subexponential norm.
+
+The exact selected $A$ therefore has least nonzero singular value $\ge e^{(b_k-o(1))R}$ by factoring through the normalized columns and their transpose. Its component outside $U$ has norm $\le 2e^{(d+o(1))R}$ by rank approximation. Applying its pseudoinverse shows that projection loses at most $e^{(d-b_k+o(1))R}$ in operator norm on its range. Thus $X=[p(w_i)/a_i]_i$ is invertible with $\|X^{-1}\|\le e^{o(R)}$.
+
+Compress the exact selected terms using the observed $U$. This gives \[ A_*=X L X^\top,\qquad D_*=X L W X^\top, \] with $L=\mathrm{diag}(2\pi m_i a_i^2)$, $W=\mathrm{diag}(w_i)$. Conjugating the pencil by $X^{-1}$ on the left and $X^{-\top}$ on the right and dividing rows by $L$ gives $zI-W$ plus an error $e^{(d-b_k+o(1))R}$ on bounded sets. On disjoint circles of radius $e^{-\eta R}$ around each node this perturbation preserves invertibility throughout linear interpolation, so the determinant has exactly one simple root inside each. The exact case follows from interpolation alone.
+
+To control the weights, on fixed disjoint circles set $K=zA_*-D_*$ and $\Delta K=z\Delta A-\Delta D$, where deltas denote observed minus selected. Both $K^{-1}A_*$ and $A_*K^{-1}$ have subexponential norms by cancellation of $L$. Also $\|K^{-1}\|\le e^{(-b_k+o(1))R}$. The resolvent identity thus gives
+\[
+ \|A_o(zA_o-D_o)^{-1}A_o-A_*K^{-1}A_*\|
+ \le e^{(d+o(1))R}.
+\]
+Indeed expand the two outer differences and use the inverse difference $-K^{-1}\Delta K(K+\Delta K)^{-1}$, with the two bounded outer products. Integration gives this same error between the residues $\widehat M$ and $m_i F(w_i)$ by the simple-root formula for a symmetric pencil. In particular no factor involving the largest rate is lost.
+
+Finally $\|F(w_i)\|_F=e^{(b(i)+o(1))R}$. On distances $O(1/R)$ from $w_i$ the Mehler upper bound at its fixed minimizing parameter has the same exponential upper rate. Cauchy's estimate bounds the derivative there by $e^{(b(i)+o(1))R}$. Use a slightly larger admissible $\eta$ for the node estimate to absorb subexponential losses. Substitution proves the result.
+\end{proof}
+
+\paragraph{A finite check before rounding.}
+Assume an independent upper bound $\epsilon$ for both compressed errors in operator norm, including omitted nodes. On a circle of radius $r_0$ around a simple observed root containing no other observed root put $B=zA_o-D_o$, $e=(1+|z|)\epsilon$. Require $e\|B^{-1}\|<1$ everywhere on it and $A_*$ invertible (sufficiently $\epsilon<\sigma_{\min}(A_o)$). Homotopy then certifies one selected root in this disk. With $l=\|A_o B^{-1}\|$, $q=\|B^{-1}A_o\|$, $g=\|B^{-1}\|$, the Frobenius residue error is bounded by
+\[
+ E=r_0\sqrt{2k}\max_{\rm circle}
+ \left(\epsilon(l+q)+\epsilon^2g+
+ \frac{(l+\epsilon g)e(q+\epsilon g)}{1-eg}\right).
+\]
+Expand the outer differences first with inverse $B^{-1}$ and use the Neumann series for the remaining inverse change. Let $a=\|F(\widehat w)\|_F$, $p_0=r_0\sup_{\rm disk}\|F'\|_F$. If $p_0<a$, then
+\[
+ |\widehat m-m|\le
+ \frac{E+p_0(\|\widehat M\|_F+E)/(a-p_0)}{a}.
+\]
+This follows by bounding $|m|$ first from the true residue. Round only if the bound is below $1/2$. A sampled circle without an interpolation bound is not a certificate. Neither a tail bound nor the model order follows automatically from a measured gap.
+
+\paragraph{Noise and crowding experiment.}
+At $C=2,u=0$, use the three pairs of the numerical section, retaining only two, and add a seeded symmetric Gaussian perturbation rescaled to $10^{-12}\|H\|$. Maximum errors over the two complex estimates are
+\[
+\begin{array}{r|rr}
+ n&|\Delta w|&|\Delta m|\\\hline
+ 40&0.00110&0.0699\\
+ 72&0.0000413&0.00510\\
+ 104&0.00000203&0.000374
+\end{array}
+\]
+With two pairs at $0.5-0.32i$ and $0.5+d-0.32i$, weights $3,-2$, $n=48$ and relative noise $10^{-9}$, weight errors at $d=10^{-2},10^{-3},10^{-4}$ were $0.000113,0.0762,2.06$. These are empirical errors from \texttt{pencil.py}. The last case fails. Fixed relative noise can also overwhelm a weaker pair as $R$ increases, since its absolute exponent can then be $b_1$.
+
+\section{Degree three and the contragredient}
+For a level-one spherical degree-three cusp form $\pi$ let
+$L_\infty(s)=\prod_j\Gamma_{\R}(s+\mu_j)$ with $\Gamma_\R(v)=\pi^{-v/2}\Gamma(v/2)$ and $\sum\mu_j=0$. Take $c_\pi(p^a)$ to be the sum of the $a$th powers of the parameters of the specified standard Euler product. With the plus Fourier transform the archimedean multiplier and forward/backward shift coefficients are
+\[
+ p_\pi(t)=-3\log\pi+\sum_j\Re\psi((1/2+\mu_j+it)/2),
+ \qquad \frac{\log p}{p^{a/2}}(c_\pi(p^a),\overline{c_\pi(p^a)}).
+\]
+These follow from the two vertical contours as in IV.A, reflecting to the contragredient on the left. The functional equation and unitarity give $m_\pi(w)=m_\pi(\bar w)$, $m_{\widetilde\pi}(w)=m_\pi(-w)$. The signed form
+$\Delta=Q_\pi-Q_{\widetilde\pi}$ has weights $m_\pi(w)-m_\pi(-w)$. Consequently (5) and (6) apply to precisely the unbalanced pairs. Coincident contributions cancel algebraically. For a pair at height $\gamma\ne0$, centering at $\gamma$ suppresses the opposite height since $B_C(x,0)>B_C(x,2\gamma)$. Other pairs may still dominate.
+
+At $u=0$ frequency reflection is diagonal with entries $(-1)^j$ and takes $\Delta$ to $-\Delta$. Thus every finite compression has exactly symmetric spectrum. Real physical tests give zero difference. Central cancellation for a real odd test survives even without self-duality, since its bilateral transform satisfies $\overline{F_g(\bar z)}=F_g(z)$ and $F_g(-z)=-F_g(z)$. The full form is Hermitian and has real diagonal values.
+
+\begin{proposition}[Archimedean difference]
+If $\mu_j=i\nu_j$ with $\nu_j$ real, then
+\[
+ p_\pi(t)-p_\pi(-t)=2\nu_1\nu_2\nu_3 t^{-3}+O_\pi(|t|^{-5}).
+\]
+Its integral on the positive half-line is
+$-4\sum_j\Im\log\Gamma(1/4+i\nu_j/2)$ with the branch real at positive real arguments.
+\end{proposition}
+\begin{proof}
+Stirling including the term $-1/(12z^2)$ gives
+$g(v)=\Re\psi(1/4+iv/2)=\log(|v|/2)-1/(24v^2)+O(v^{-4})$ with differentiable expansion. Sum $g(t+\nu_j)-g(t-\nu_j)$. The linear terms vanish, and $\sum\nu_j^3=3\nu_1\nu_2\nu_3$. For the integral use primitive $2\Im\log\Gamma(1/4+iv/2)$ and pair the endpoints at height $X$. Their combined upper contribution is $2g(X)\sum\nu_j+O_\pi(X^{-2})$.
+\end{proof}
+This coefficient tests archimedean self-duality only. On GRH the inequality $-(Q_\pi+Q_{\widetilde\pi})\preceq\Delta\preceq Q_\pi+Q_{\widetilde\pi}$ follows by adding the two positive forms. For a meromorphic extension one must combine orders before (5). For instance the completed shifted zeta factors of a Saito--Kurokawa product in centered coordinates are at $z$ and $1+z$. Their outer poles are at $z=\pm1$. One cannot use a pole pair at $\pm1/2$.
+
+\paragraph{Unrestricted norms.}
+Kronecker phase removal applies to complex prime coefficients by conjugating the physical shifts by modulations. The sharp absolute first-moment lower bound used for degree two is not assumed for degree three. Indeed a second moment alone need not supply it. For squares and higher powers write $R_p$ for the maximum parameter modulus. Unitarity gives $R_p\le |c_\pi(p)|+2$ since the moduli are either one or $R_p,1,R_p^{-1}$. Thus for $R_p\le p^\theta$, $\theta<1/2$, the absolute weights for $a\ge2$ are bounded by
+$3(|c_\pi(p)|+2)^2(\log p)p^{-1-(a-2)(1/2-\theta)}$.
+With the prime second-moment upper bound, powers above two are summable and squares up to $e^D$ cost $O_\pi(1+D)$.
+
+\section{Constrained spectra and the shifted zeta example}
+For $\pi$ as above let $T_\pi$ be the prime translation operator compressed to an interval of length $D$ as in IV.A, and let $T_{\rm diff}=T_\pi-T_{\widetilde\pi}$. Use either the ordinary weights or their difference, respectively. Order the positive displacements of distinct surviving nodes by the thresholds
+\[
+ \alpha_j=\sup(\{0\}\cup\{a>0:\#\{w=-ix+\gamma:x\ge a,\ m_w\ne0\}\ge j\}).
+\]
+The same notation applies to the signed weights of the difference.
+\begin{proposition}
+For either translation operator, both constrained $j$th edges of IV.A, Chapter IVa, have logarithmic rate $\alpha_j$ if $\liminf DB(D)>j\pi$ and $\log\log(3+B(D))=o(D)$. The statement also holds for the positive and negative eigenvalues after normalization by an energy comparable to $\int\log(2+|t|)|\widehat g(t)|^2dt$. Under GRH for $\pi$ and fixed $B>0$ the ordinary upper and lower limits of Chapter IV, equation (4), hold with $p_\pi,m_\pi$ in place of the degree-two data. For $s=\pm1$ the difference satisfies
+\[
+ \lim_{D\to\infty}\frac1D\sup_{\|g\|=1,\ \|g'\|\le B}
+ s\langle T_{\rm diff}g,g\rangle
+ =\sup_{\mu\in\mathcal P_B}\int (s[m_\pi(-t)-m_\pi(t)])_+\,d\mu(t),
+\]
+where tests are in $H_0^1(I_D)$ and $m_\pi(t)$ here is the line multiplicity.
+\end{proposition}
+\begin{proof}
+The sampling upper bound of IVa (3) uses the unit-bin count with absolute weights. Kill the fewer than $j$ nodes above a trial exponent by imposing evaluations on a $j$-plane. The smooth archimedean symbols grow at most logarithmically. For the reverse inequality use the rescaled Dirichlet modes and interpolating measures of IVa, Section 3, on the union of retained nodes. Multiply the phase at each reflected target by its weight sign. This makes its contribution have the prescribed sign. The high-node absolute sum and derivative Gram estimates are unchanged. Min--max with the stated form denominator gives the compact version. Under GRH use the wave packets of Chapter IV, Section 5. For the difference drop unfavorable atoms in the upper bound, applying the same tail estimate to absolute multiplicities. In the lower bound move any unfavorable frequency to a nearby nonresonant point after creating strict budget slack. The bounded gamma difference disappears on division by $D$.
+\end{proof}
+
+\begin{corollary}[Outer poles of a shifted product]
+Consider the signed divisor of
+$\Lambda_\zeta(z)\Lambda_\zeta(1+z)\Lambda_f(1/2+z)$,
+where $\Lambda_\zeta(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)$ and $f$ is a cuspidal degree-two form with the usual strip and reflection. This is the shifted product arising in the Saito--Kurokawa factorization with these completions. The negative Hermite edge at $u=0$ has rate $B_C(1,0)$. For the signed divisor form on $I_D$ the maximum negative part over unit tests with derivative budget $B(D)\ge\pi/D$ and $\log\log(3+B(D))=o(D)$ has logarithmic rate one, without GRH.
+\end{corollary}
+\begin{proof}
+The outer poles at $z=\pm1$ are simple and all other nodes have $|\Re z|<1$. Combine orders at zero. The rate is strictly increasing in positive displacement at fixed ordinate and maximal at zero ordinate. Local finiteness and the large-ordinate bound isolate the leading pair. For the interval use (3) of IVa with strip bound one, applying its unit-piece proof to the zero sum. For the prescribed budgets the energy is at most $\log(2+B(D))=e^{o(D)}$ up to a constant, giving the upper rate. The rigid normalized cosine at the threshold has transform
+\[
+ F_D(z)=\sqrt{2/D}\,(2\pi/D)\cosh(zD/2)/(z^2+\pi^2/D^2).
+\]
+The outer pair contributes $-2F_D(1)^2$, negative of order $e^D/D^3$. After scaling by $D^3e^{-D}$ each other fixed term tends to zero. Outside the unit disk they are dominated by a constant times $|z|^{-4}$, summable by the local count. This proves the lower rate.
+\end{proof}
+\section{A prime-only Hilbert--Schmidt criterion}
+Return to level-one degree two. Write $b=\sup_z x$. At $u=0$ let $P$ be the physical Hermite projection of III and
+\[
+ V_{C,R}=\sum_{p\le \exp(2(1+\eta)R)}
+ \frac{\lambda_f(p)\log p}{\sqrt p}\,P(\tau_{\log p}+\tau_{-\log p})P ,
+\]
+with any fixed $\eta>0$. Use $n$ equal to the next even integer above or equal to $CR$.
+
+\begin{corollary}
+For a single form one has
+\[
+ \boxed{\quad b=\lim_{\substack{C\to\infty\\ C\in\mathbb N}}
+ \lim_{R\to\infty}\frac{\log(1+\Tr V_{C,R}^2)}{4R}.\quad} \tag{7}
+\]
+Thus GRH for this form is equivalent to subexponential second moment in $R$ for an unbounded sequence of fixed $C$'s. For each such $C$ even an unbounded subsequence of radii suffices, with the subsequence allowed to depend on $C$.
+\end{corollary}
+\begin{proof}
+For sufficiently large $C=C(\eta)$ or larger, Paper III's deterministic Mehler tail bound removes shifts beyond $2(1+\eta)R$ at exponentially small cost. It uses only $n/R$ and the absolute local parameter bound, independently of the family. The gamma compression costs $O_{f,C}(1)$ since $|p_f(r)|\ll_f 1+r^2$ and the oscillator gives $\int r^2|F|^2\le 2n/s$ on unit vectors. Powers $a\ge3$ cost $O(1)$ by Kim--Sarnak. Squares cost $O_f(R+1)$ by $|\alpha_p^2+\beta_p^2|\le\lambda_f(p)^2+2$ and the Rankin--Selberg upper bound $\sum_{p\le X}\lambda_f(p)^2\log p\ll_f X$ as in IV.A. Hence $H$ differs from $-V_{C,R}$ up to unitary equivalence by $O_{f,C,\eta}(1+R)$ in norm. Polynomial errors do not affect the positive exponential rate. The inner limit in (7) equals $b_1(C,0)/2$ by Theorem 2.
+
+For each fixed pair $B_C(x,\gamma)\to2x$. Indeed $\coth(a/2)\ge2/a$ gives a lower bound $2x-\gamma^2/(2C)$ by arithmetic--geometric mean. Taking $a=x/C$ gives an upper bound $2x+O(C^{-2})$ uniformly in $\gamma$ and $0<x\le1/2$, by dropping the negative term. Take the supremum for the upper bound and one fixed pair at a time for the lower bound. If all nodes are real in the $w$ coordinate the list is empty and the rate is zero.
+\end{proof}
+
+\paragraph{Where an individual proof would have to improve.}
+Put $A_p=P(\tau_{\log p}+\tau_{-\log p})P$ and $c_p=\lambda_f(p)\log p/\sqrt p$ on the finite range of (6). Then
+\[
+ \Tr V_{C,R}^2=\sum_p c_p^2\Tr A_p^2+
+ 2\sum_{p<q}c_pc_q\Tr(A_p A_q).
+\]
+The diagonal is $O_{f,C,\eta}((1+R)^3)$ by $\|A_p\|\le2$ and partial summation. The off-diagonal is bounded below by minus this diagonal, so only an \emph{upper} bound is missing. More precisely,
+\[
+ \lim_{R\to\infty}R^{-1}\log\left(1+
+ \left(2\sum_{p<q}c_pc_q\Tr(A_pA_q)\right)_+\right)=2b_1(C,0).
+\]
+This isolates a signed two-prime sum with all weights explicit. A bound $O_{\varepsilon,f,C}(e^{\varepsilon R})$ for every $\varepsilon>0$ along the subsequences in (7) would suffice. Absolute summation by Cauchy--Schwarz and Rankin--Selberg instead gives $O_{f,C,\eta}((1+R)^3e^{2(1+\eta)R})$. For comparison, the zero strip alone already gives an upper rate $2+O(C^{-2})$. The diagonal estimate by itself yields no new strip. The order of limits avoids requiring uniform separation of infinitely many zeros.
+
+\section*{A numerical check of the two signs}
+To test the constants independently of any claimed Maass zero, take a synthetic functional consisting of the single conjugate pair $w=0.8-0.25i$, $\bar w$, each of weight one. This is just a two-node example of the left side of (1). It has no assumed Euler product. Set $C=2$, $u=0$, $n=2R$ and $s=R/4$. Minimizing (4) gives the common predicted rate $0.49024377$. The columns below are $R^{-1}\log(1+\lambda_1^\pm)$.
+\[
+\begin{array}{r|cc}
+ R & \text{positive edge} & \text{negative edge}\\\hline
+ 20&0.521774&0.527635\\
+ 50&0.504662&0.503385\\
+ 100&0.497485&0.496782\\
+ 200&0.493817&0.493560\\
+ 400&0.492081&0.491851
+\end{array}
+\]
+For reproduction, put $z=\sqrt s\,w$, $v_0=(s/\pi)^{1/4}e^{-z^2/2}$ and $v_1=\sqrt2 z v_0$. Generate the remaining entries through index $n-1$ from
+\[
+ v_{j+1}=\sqrt{2/(j+1)}\,zv_j-\sqrt{j/(j+1)}\,v_{j-1}.
+\]
+Take a thin real QR factorization $[\Re v,\Im v]=UB$. The two nonzero eigenvalues are those of $4\pi B\,\mathrm{diag}(1,-1)B^\top$. This avoids diagonalizing a large rank-two matrix. As a separate check at $t=7$, numerical quadrature of the first excited matrix element in (2) and direct evaluation of its left side both give $5.5323638307$. The calculation checks normalization and signs only.
+
+
+\paragraph{A multi-pair check.}
+With $C=2$, $u=0$, nodes $0.5-0.38i,1.3-0.235i,0.25-0.12i$ and their conjugates of weights $3,-2,1$, the first two recovered absolute orders using the full matrix are
+\[
+\begin{array}{c|cc}
+ R&\sqrt{P_1}&\sqrt{P_2/P_1}\\\hline
+ 8&3.011195&1.946271\\
+ 16&3.004475&1.998553\\
+ 24&3.000401&2.000130\\
+ 40&3.000004&2.000026
+\end{array}
+\]
+The script \texttt{checks.py} includes the lower-rate pair in the matrix but excludes it from the first two Gram determinants. The tests concern synthetic data only.
+
+\section*{Sources}
+For comparison with Prony and matrix pencil algorithms see N. Derevianko, G. Plonka and R. Razavi, \href{https://doi.org/10.1007/s11075-022-01432-6}{ESPRIT versus ESPIRA for reconstruction of short cosine sums}, Numerical Algorithms 92 (2023), 437--470.\par For the spinor normalization see \href{https://msp.org/pjm/2025/335-1/pjm-v335-n1-p08-s.pdf}{Weighted low-lying zeros of $L$-functions attached to Siegel modular forms}. The shifted example above is formulated for the displayed meromorphic product. 
+For the explicit formula and sampling convention see IV.A. For the unramified standard and dual conventions see D. Goldfeld, \emph{Automorphic Forms and L-Functions for the Group GL(n,R)}. The Hermite argument uses Mehler summation and finite-dimensional min--max. For the prime tail use the oscillator estimate in III or the following direct bound. On the range of the first $n$ modes, diagonal Mehler and a Gaussian tail integral bound the compressed shift of length $l\ge 2(1+\eta)R$ by $O_a(\exp(n[a-\tanh(a)(l/(2R))^2]))$ for small fixed $a>0$, since one test argument is outside $[-l/2,l/2]$. Choose $(1+\eta)^2\tanh(a)>a$ and then $C$ large enough that this defeats the absolute scalar weights $O((1+l)e^l)$ per unit bin.
+\end{document}

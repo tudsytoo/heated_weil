@@ -1,0 +1,241 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\definecolor{ink}{RGB}{22,67,88}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\pagestyle{myheadings}
+\newcommand{\heading}[3]{\markright{\small Heated Weil forms \quad / \quad #1 \qquad #2}
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 21 DECEMBER 2026}\par
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries #3\par}\vspace{4pt}
+\noindent{\small Research manuscript for independent review}\par\medskip\hrule\medskip}
+\begin{document}
+\heading{IVd}{Translated disks and zero density}{Finite detection of displaced zeros\\ and a short-window Maass density bound}
+\noindent\textbf{Research status.}
+This note gives a quantitative replacement for the asymptotic onset in IVc, after modifying the quotient and translating its center. It also gives a separate family argument using a truncated reciprocal and the spectral large sieve. It does not deduce the density estimate by extrapolating IVc's short coefficient blocks. All arguments are submitted for independent checking. No priority claim or fixed-form zero exclusion is intended.
+
+\section{Results and conventions}
+Let $f$ be a level-one Hecke--Maass cusp form of either parity with spectral parameter $t_f$. Put $\Xi(s)=\Lambda(1/2+s,f)$ and $U=\Xi'/\Xi$. Write $z=x+i\gamma$ for the centered zeros of the completed function, counted with multiplicity. Thus $|x|\le1/2$. We use $\delta$ for a displacement, not an absolute real part.
+
+\begin{theorem}[One-sided finite test]
+Fix $0\le\eta<\delta<1/2$, put $\Delta=\delta-\eta$, and choose a real height $\tau$. Put
+\[
+ W=1+10\Re U(1+i\tau),\quad N=\lceil128W/\Delta\rceil,\quad
+ V_\tau(s)=2U(2s+1/2+i\tau)-U(s+i\tau).
+\]
+Form the Taylor coefficients $D_n=[v^{n-1}]V_\tau(1-v)$ for $2\le n\le N$.
+If there is a node with $x\ge\delta$ and $|\gamma-\tau|\le\sqrt{\Delta/2}$, then
+\[
+ \Re D_n<-W(1-\eta)^{-n}\quad\text{for at least one such }n.
+ \tag{1}
+\]
+Conversely any such violation forces a zero with $x>\eta$ and $|\gamma-\tau|<1-\eta$. There is no separation hypothesis. The bound $W\ll\log(3+|t_f|+|\tau|)$ is uniform.
+\end{theorem}
+
+Thus a grid of spacing $\sqrt{2\Delta}$ suffices to cover a height interval, including the endpoints by extending the grid one step. For $\eta=0$ the threshold is constant in $n$. The coefficient order grows only logarithmically with height at fixed slack. This is an upper bound for a search, not an estimate for its computational cost.
+
+\begin{theorem}[Harmonic family estimate]
+Let $M=T^\vartheta$, $0<\vartheta\le1$, and average over both parities in $T\le t_f\le T+M$ with weights $\omega_f=1/L(1,\mathrm{sym}^2 f)$. For $1\le H\le T$ let $N_f(\delta,H)$ count all nodes with $x\ge\delta$ and $|\gamma|\le H$. For fixed $0<\delta<1/2$ and every $\epsilon>0$,
+\[
+ \frac1{TM}\sum_f\omega_f N_f(\delta,H)
+ \ll_{\epsilon,\delta,\vartheta}(H+1)T^{-E(\vartheta,\delta)+\epsilon},
+ \qquad
+ E=\max\left\{\frac{(1+\vartheta)\delta}{1-\delta},
+                       2\delta(\vartheta+2\delta)\right\}.
+ \tag{2}
+\]
+The same estimate holds for a translated ordinate interval of length $H$ inside $[-T,T]$. It holds also for the normalized double Gaussian of Paper III when $\vartheta<1$.
+\end{theorem}
+
+The hard-window formula uses the scale $TM$ directly. The second exponent wins for $\vartheta+2\delta>1$. For instance at $\vartheta=1$ and $\delta=1/4$ the saving is $T^{-3/4+\epsilon}$ per unit of ordinate length. The implied constant is not uniform as $\delta\downarrow0$.
+
+\section{A translated regularized quotient}
+In IVc the quotient was $\Xi(2s)/\Xi(s)$. Translating the ordinate without adjustment would leave zeros of the numerator in the region of interest. Here we use
+\[
+ \mathcal R_\tau(s)=\frac{\Xi(2s+1/2+i\tau)}{\Xi(s+i\tau)}.
+\]
+Its numerator has no zero for $\Re s>0$. The extra half-unit is important. This is a new auxiliary quotient, not the Laplace transform of the original odd step. Write
+\[
+ a_z=(1+i\tau-z)^{-1},\qquad
+ b_z=2/(5/2+i\tau-z).
+\]
+By the paired Hadamard product and the functional equation, the real part of $U(1+i\tau)$ is the absolutely convergent sum of $\Re a_z$. In fact the constant in the symmetric log derivative vanishes by parity. Hence
+\[
+ \sum_z|a_z|^2\le W/5,\qquad |b_z|\le1,\qquad
+ \sum_z|b_z|^2\le4W/5 .
+\]
+The uniform size of $W$ follows from Stirling and absolute convergence of the prime series at real part $3/2$ in ordinary coordinates. Logarithmic differentiation of $\mathcal R_\tau$ gives $V_\tau$ and, for $n\ge2$,
+\[
+ D_n=\sum_z(b_z^n-a_z^n).
+ \tag{3}
+\]
+Only absolutely convergent power sums are used.
+
+\paragraph{Disk map.}
+In the half-plane coordinate $s=(1-w)/(1+w)$ the shifted denominator zero maps to
+\[
+ w=\frac{1-x-i(\gamma-\tau)}{1+x+i(\gamma-\tau)} .
+\]
+When $\tau=\gamma$, $-\log|w|=\log((1+x)/(1-x))$, independent of the ordinate. The ordinary Taylor version (3) is a positive binomial average of disk coefficients. Indeed if
+\[
+ C_j=[w^j]\frac{V_\tau((1-w)/(1+w))-V_\tau(1)}{2w},
+ \quad\text{then}\quad
+ D_n=2^{2-n}\sum_{j=0}^{n-2}\binom{n-2}{j}C_j .
+\]
+Expand each simple fraction, using $2a_z-1$ and $2b_z-1$ as its geometric ratios. In particular (1) forces a negative real disk coefficient by the same deadline.
+
+\section{Proof of the finite test}
+Let $R=\max_z|a_z|$, attained since the ordinates are locally finite. Under the hypothesis
+\[
+ R^{-2}\le (1-\delta)^2+\Delta/2\le(1-\delta+\Delta/2)^2,\qquad
+ \frac{1}{R(1-\eta)}\le1-\Delta/2.
+\]
+Write $u_z=a_z/R$ and choose one maximal term $u_*=e^{i\phi}$. For $2\le n\le N$ use weights $p_n=(1-n/(N+1))(1+\cos n\phi)$. Define
+$F(u)=\sum_{n=2}^N p_n\Re(u^n)$.
+The Fej\'er inequality $\sum_{n=1}^N (1-n/(N+1))\Re(v^n)\ge-1/2$ holds on the closed unit disk by harmonic extension. Apply it to $u,e^{i\phi}u,e^{-i\phi}u$ with weights $1,1/2,1/2$, then remove $n=1$. It gives $F(u)\ge-3$ and $F(u_*)\ge N/4-3$, since one argument is one. For $|u|\le1/2$ a geometric sum gives $|F(u)|\le4|u|^2$. Thus
+\[
+ \sum_z F(u_z)\ge N/4-3-12W.
+\]
+If (1) failed for every $n$, (3) would give the upper bound
+\[
+ \sum_{n=2}^N p_n R^{-n}\Re\sum_z a_z^n
+ \le 2W\sum_{n\ge2}5(1-\Delta/2)^n
+ \le 20W/\Delta.
+\]
+The lower bound exceeds this since $W\ge1$, $\Delta<1/2$ and $N\ge128W/\Delta$. This proves detection without bounds on how close distinct zeros may be. For the converse, if all $|a_z|\le(1-\eta)^{-1}$, the crude bound on $b_z$ alone would not suffice. Instead use
+\[
+ |D_n|\le (W/5)(1-\eta)^{2-n}+
+ \sum_z|b_z|^n .
+\]
+The last sum is at most $4W/5$, excluding (1). Hence $|1+i\tau-z|<1-\eta$ for some node, as claimed.
+
+\paragraph{Finite arithmetic evaluation.}
+The theorem remains true with any certified upper bound for $W$ used throughout, including in $N$. One may use the explicit archimedean log derivative at $1+i\tau$ and the absolute majorant $2\sum_{m\ge2}(\log m)m^{-3/2+7/64}$ for the Euler part. In $D_n$ the nonarchimedean part is
+\[
+ \sum_{m=p^a}(\alpha_p^a+\beta_p^a)(\log p)m^{-i\tau}
+ \frac{(\log m)^{n-1}}{(n-1)!}
+ \left(m^{-3/2}-2^n m^{-3}\right).
+\]
+Here $\alpha_p+\beta_p=\lambda_f(p)$, $\alpha_p\beta_p=1$. Uniformly up to $N$ truncation at $m\le e^{12N}$ costs $O(e^{-N})$. Apply Kim--Sarnak and $u^{n-1}/(n-1)!\le 8^{n-1}e^{u/8}$, giving $12(3/8-7/64)-\log8>1$. Any finite numerical certification must include the tail and rounding error. The length bound is polynomial in conductor for fixed $\Delta$, with a large exponent.
+
+\section{A different disk for the family estimate}
+We prove (2). Write $P=TM=T^p$, $p=1+\vartheta$ and denote summation against $\omega_f/P$ by $\mathbb E$. No exact normalization is needed. We use Jutila--Motohashi, Lemma 7, in the form
+\[
+ \mathbb E\left|\sum_{j\le J}d_j\lambda_f(j)\right|^2
+ \ll_\epsilon T^\epsilon(1+J/P)\sum_{j\le J}|d_j|^2
+ \tag{4}
+\]
+for polynomial $J$, by dyadic decomposition. The harmonic weights differ from the cited normalization by a fixed factor. Both parities occur.
+
+Let $\mu_f$ denote the Dirichlet coefficients of $1/L(s,f)$, and $M_Y(s)=\sum_{a\le Y}\mu_f(a)a^{-s}$, with $1\le Y\le P$. The unramified Hecke identities give
+\[
+ \mu_f(rq^2)=\mu(r)\mu(q)^2\lambda_f(r)
+ \quad\text{for squarefree coprime }r,q,
+\]
+and zero on non-cubefree integers. Choose a fixed smooth cutoff $V$ on the positive axis, one up to 1 and zero from 2 onwards. Its Mellin transform has a single simple pole at zero of residue one and rapid vertical decay on bounded strips away from the pole by integration by parts. For $X\ge Y$ write
+\begin{align*}
+ L(s,f)M_Y(s)-1 &= A_f(s)+B_f(s),\\
+ A_f(s)&=\sum_{a\le Y,n\ge1}\mu_f(a)\lambda_f(n)(an)^{-s}V(an/X)-1 .
+\end{align*}
+Every coefficient for $1<an\le Y$ cancels in the convolution. Mellin inversion and shifting to $\Re(s+w)=1/2$ give for $\Re s>1/2$
+\[
+ B_f(s)=-\frac1{2\pi i}\int_{\Re w=1/2-\Re s}
+ \widetilde V(w) X^w L(s+w,f)M_Y(s+w)\,dw.
+ \tag{5}
+\]
+There are no poles of the cuspidal $L$-function. We write $s$ in ordinary, uncentered coordinates from now on.
+
+\begin{lemma}[Short and long pieces]
+For $s=1/2+u+it$, $u$ in a fixed compact subinterval of $(0,2]$, $|t|\le T+3$ and polynomial $X\ge P$,
+\begin{align}
+ \E|A_f(s)|^2 &\ll T^\epsilon
+ \left(Y^{-2u}+\frac{1+X^{(1-2u)_+}}P\right),\tag{6}\\
+ \E|B_f(s)| &\ll T^\epsilon X^{-u},\tag{7}\\
+ \E|B_f(s)|^2 &\ll T^\epsilon X^{-2u}(1+YT/P).\tag{8}
+\end{align}
+The constants may depend on the compact interval, polynomial ranges and $\epsilon$.
+\end{lemma}
+\begin{proof}
+For $A_f$ group the surviving products $an$ into dyadic intervals $(Z,2Z]$ starting at $Y$. In $\lambda_f(r)\lambda_f(n)$ write the common divisor as $k$, so $r=kr'$, $n=kn'$, $j=r'n'$ and $an=(qk)^2j$. For a fixed $j$ and $l=qk$ there are at most $\tau(l)\tau(j)$ choices. Thus the absolute coefficient of $\lambda_f(j)$ from this block is
+\[
+ \ll T^\epsilon Z^{-u}j^{-1/2}
+ \sum_{Z<l^2j\le2Z}l^{-1}\ll T^\epsilon Z^{-u}j^{-1/2}.
+\]
+Apply (4) with $J=2Z$ and sum the resulting $L^2$ norms. This gives (6), absorbing logarithms into $T^\epsilon$.
+
+On the middle line the same grouping for $M_Y$ alone gives coefficients bounded by $O(T^\epsilon j^{-1/2})$, with $j\le Y$. Hence its second moment is $O(T^\epsilon)$. The approximate functional equation and (4) give, uniformly for $|v|\le 2T+5$,
+\[
+ \E|L(1/2+iv,f)|^2\ll T^\epsilon,\qquad
+ \E|L(1/2+iv,f)M_Y(1/2+iv)|^2
+ \ll T^\epsilon(1+YT/P).
+ \tag{9}
+\]
+Here are details concerning uniformity and coefficients. Use the two central sums from the approximate functional equation with auxiliary function $e^{w^2}$ and the archimedean ratio for
+$\prod_\pm\Gamma_{\R}(s+\epsilon_f\pm it_f)$, $\Gamma_{\R}(s)=\pi^{-s/2}\Gamma(s/2)$.
+Both sums truncate at $T^{1+\kappa}$ with error $O_A(T^{-A})$ for arbitrarily small fixed $\kappa>0$, by shifting the weight integral far right and using Kim--Sarnak. Polynomial growth of $M_Y$ is harmless. Move each truncated weight integral to $\Re w=\kappa$. By Stirling the absolute weight including $1/w$ is bounded by $O_\kappa(T^\kappa e^{-(\Im w)^2/2})$ uniformly in $f,v$ after enlarging the constant. Indeed shifts on the two gamma factors cost at most polynomial powers of $1+|\Im w|$ times $e^{O(|\Im w|)}$ and $(1+|v\pm t_f|)^{\kappa/2}$ each. This includes $v$ near $\pm t_f$. The dual root factor has modulus one. After taking the weight outside the spectral norm by this bound, Minkowski reduces matters to (4) at each integration height. The ordinary and dual sums have coefficients bounded by $n^{-1/2}$ independently of $f$ apart from $\lambda_f(n)$. For the product use the grouping above without dyadic restriction, costing at most $\sum_{l\le (YT^{1+\kappa})^{1/2}}1/l$ and divisor factors. The resulting length is at most $YT^{1+\kappa}$. Choosing $\kappa$ sufficiently small gives (9). Finally apply Cauchy--Schwarz to the two separate second moments for (7), and use the product estimate for (8), in (5). The tail $|\Im w|>T$ is negligible by rapid Mellin decay and polynomial growth. Powers denoted by $\epsilon$ can be taken arbitrarily small at each preceding use.
+\end{proof}
+
+\section{A finite coefficient trigger and optimization}
+Fix $0<\kappa<\delta/4$. Cover the height interval by a grid of $O_\kappa(H+1)$ centers $\tau$, close enough that every target zero lies in a disk about $s_0=3/2+i\tau$ of radius $r=1-\delta+\kappa$. Use outer radius $R=1-\delta+2\kappa<1$. On the outer circle $u\ge d=\delta-2\kappa$. Write $a_n,b_n$ for the Taylor coefficients of $A_f,B_f$ about $s_0$. The Mellin formula is only needed to bound $B_f$, which is entire by definition.
+
+If there is a zero inside the smaller closed disk, $A_f+B_f=-1$ there. In particular
+\[
+ \sum_{n\ge0}r^n|a_n|\ge\tfrac12\quad\text{or}\quad
+ \sum_{n\ge0}r^n|b_n|\ge\tfrac12 .
+ \tag{10}
+\]
+One may replace infinity by $C_{\delta,\kappa}\log T$ and $1/2$ by $1/3$: the outer-circle suprema are polynomial in $T$ by the polynomial length and the functional equation with convexity, so the tails are bounded by a fixed power of $T$ times $(r/R)^{C_{\delta,\kappa}\log T}/(1-r/R)$. This trigger requires no lower bound on $L'$ at a zero. It also applies to multiple zeros.
+
+By Cauchy's integral formula, the $L^q$ norm in the family of either coefficient sum in (10) is bounded by $1/(1-r/R)$ times the supremum of the corresponding $L^q$ norms on the outer circle for $q=1,2$. Apply (6) with $q=2$ and choose either (7) or (8) for the second sum. Markov bounds the mass of forms with a zero in this disk by
+\[
+ \ll T^\epsilon\left[Y^{-2d}+\frac{X^{1-2d}}P+
+ \min\left\{X^{-d},X^{-2d}(1+YT/P)\right\}\right].
+ \tag{11}
+\]
+The extra $1/P$ is absorbed since $d<1/2$. Each disk contains $O(\log T)$ zeros counted with multiplicity by the standard local zero count, uniformly in this height range. Sum over the grid. The two useful choices are
+\[
+\begin{array}{c|c|c|c}
+ \text{tail moment}&Y&X&\text{saving exponent}\\\hline
+ 1&T^p&T^{p/(1-d)}&pd/(1-d)\\
+ 2&T^{\vartheta+2d}&T^{p+2d}&2d(\vartheta+2d).
+\end{array}
+\]
+Both respect $Y\le P\le X$. In the second row the three relevant powers of $T$ in (11) agree. Take the better bound and choose $\kappa$ sufficiently small depending on the final $\epsilon$. Absorb the local logarithm. This proves (2).
+
+For the Gaussian version split the central range $|t_f-T|\le M\log T$ into intervals of length $M$, using (4) with comparable central parameter throughout. The remote tail is negligible by the Gaussian and the polynomial spectral mass and zero count. The total Gaussian mass is comparable to $TM$ by the diagonal normalization of Paper III. The argument covers its polynomially modified window as well.
+
+\section{Linking the two tests}
+Fix $0<\eta<\delta<1/2$. Let $\mathcal A_f$ be the event that (1) occurs for some $|\tau|\le H$ and some $2\le n\le N(f,\tau)$. For $1\le H\le T-1$,
+\[
+ \{N_f(\delta,H)>0\}\ \subseteq\ \mathcal A_f\
+ \subseteq\ \{N_f(\eta,H+1)>0\}.
+\]
+For the left inclusion take the exact ordinate, or use the grid with a small endpoint extension. The right inclusion holds even for a continuum of centers and follows from the converse. Consequently the harmonic mass of $\mathcal A_f$ is
+\[
+ \ll_{\eta,\vartheta,\epsilon}(H+1)T^{-E(\vartheta,\eta)+\epsilon}.
+\]
+No union loss over coefficient indices or centers is needed. Letting $\eta$ approach $\delta$ through fixed values trades an arbitrarily small exponent loss for a larger finite deadline. The logic matters: the family count was proved with the mollified function, then used to control the prime detector. The earlier coefficient mean square in IVc alone did not prove (2).
+
+\paragraph{A worked scale.}
+Take $\vartheta=3/4$, $\delta=1/4$. The two exponents in (2) are $7/12$ and $5/8$. At $H=T^{1/2}$ the normalized zero count is $O_\epsilon(T^{-1/8+\epsilon})$. In the dyadic case $\vartheta=1$ the same choices give $O_\epsilon(T^{-1/4+\epsilon})$. In general (2) tends to zero for $H\le T^\alpha$ with fixed $0\le\alpha\le1$ and $\alpha<E$. The result is asymptotic and gives no exception-free conclusion for a preassigned form.
+
+\paragraph{Relation to the literature.}
+Liu--Streipel, Theorem 1.3 in the cited preprint, give a harmonic bound of shape $HT^{-c\delta}\log T$ with small positive constants for even forms, including displacements down to $2/\log T$ and a restricted height range. Their small-displacement regime is not covered by (2). Blomer--Thorner, Theorem 1.4, give the shape $H^2 Q^{-B\delta}(\log Q)^5$ for $B<1$ in their level-one conductor family with $m=2$. For orientation $Q\asymp T^2$ in a dyadic spectral shell. Our displayed exponents compare favorably at fixed displacement in that comparison, subject to verification of this draft. The comparison is not a claim of priority or a survey of all density estimates. The proof here is a version of the classical zero-detection method with a short spectral large sieve. It does not use a new higher-rank identity.
+
+\section*{Sources and verification points}
+\small
+M. Jutila and Y. Motohashi, \href{https://arxiv.org/abs/math/0505399}{\emph{Uniform Bound for Hecke L-Functions}}, Lemma 7, equation (3.7). This is the main external estimate.\\
+H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS, 2004, Chapter 5 (functional equation, approximate functional equation and local zero count). Kim--Sarnak is used only for elementary absolute majorants here.\\
+S.-C. Liu and J. Streipel, \href{https://bpb-us-w2.wpmucdn.com/faculty.umaine.edu/dist/1/19/files/2023/10/GL2MaassForms-preprint.pdf}{\emph{The twisted second moment of L-functions associated to Hecke--Maass forms}}, Theorem 1.3. V. Blomer and J. Thorner, \href{https://arxiv.org/abs/2410.17158}{\emph{Zeros of automorphic L-functions in families near the critical line}}, Theorem 1.4.\\
+Companions III and IVc (normalization and paired-product motivation). The two Springer monographs on regularized products and explicit formulas are not inputs to this proof. The chief points for independent review are the product estimate (9), the small coefficients after Hecke regrouping, and the two different moment choices in (11).
+\end{document}

@@ -1,0 +1,400 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\definecolor{ink}{RGB}{22,67,88}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\pagestyle{myheadings}
+\newcommand{\heading}[3]{\markright{\small Heated Weil forms \quad / \quad #1 \qquad #2}
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 21 DECEMBER 2026}\par
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries #3\par}\vspace{4pt}
+\noindent{\small Andrew R. Sinton \quad / \quad Revised research draft for independent review}\par\medskip\hrule\medskip}
+\setlength{\emergencystretch}{2em}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\heading{IV.C}{Prime and reciprocal sums}{Short prime variance and a local\\ reciprocal transform for Maass zeros}
+\noindent\textbf{Abstract.} Short reciprocal sums in every sufficiently large power band determine the rightmost zero displacement. We quantify the loss at power-scale resolution. The same short-sum criterion holds for Liouville-twisted Hecke coefficients. We also study close prime pairs and a Gaussian reciprocal transform. The latter also records the order of the locally dominant pole. An exact convolution reduces a Gaussian variant of the prime test to a short differentiated factor times a long reciprocal polynomial. These identities isolate the arithmetic estimates still needed for a zero restriction.
+\section{A positive kernel with a compact cutoff}
+Fix a level-one Hecke--Maass cusp form $f$ of real spectral parameter. Write $z=x+i\gamma$ for the zeros of $\Lambda(1/2+z,f)$, counted with multiplicity, and $b=\sup x\in[0,1/2]$. Throughout, $T$ is a heat parameter for this fixed form. Put
+\[
+ l_p=\log p,\quad c_p=\lambda_f(p)l_p/\sqrt p,\quad
+ a_p=c_p e^{-l_p^2/(4T)},\quad K(v)=(1-|v|)_+ .
+\]
+For $0<h\le1$ define
+\[
+ E(T,h)=\sum_{p,q}a_pa_q K((l_p-l_q)/h)=D(T)+S(T,h),
+ \qquad D(T)=\sum_p a_p^2 ,
+\]
+where $S$ uses ordered distinct primes. All prime sums converge absolutely for fixed $T$. Exactly,
+\[
+ E(T,h)=\frac1h\int_\R\left|\sum_{v<l_p\le v+h}a_p\right|^2dv
+ =\int_\R 2\left|\sum_p a_p\cos(ul_p)\right|^2\,d\nu_h(u), \tag{1}
+\]
+where $d\nu_h(u)=\frac h{2\pi}(\sin(hu/2)/(hu/2))^2du$. The first equality follows by overlap length. The second follows by Fourier transformation of the tent, since $l_p+l_q\ge2\log2>h$. In particular $S\ge-D$.
+
+\paragraph{How this comes from IV.B.}
+In physical coordinates let $N$ be the Hermite number operator of scale $s$ (eigenvalues $0,1,\ldots$), $0<r<1$, and $\tau_l g(y)=g(y+l)$. Replace the hard projection by weights $r^{N/2}$ on both sides of a translation. Put $d=s(1-r)/(1+r)$ and $T=s(1+r)/(1-r)$. Then
+\begin{align*}
+ &(1-r^2)\Tr(r^N\tau_l r^N\tau_m)\\
+ &\hspace{15mm}=\exp\left(-\frac{(l+m)^2}{8d}-\frac{(l-m)^2}{8T}\right).
+\end{align*}
+Indeed the Mehler kernel is
+\[
+ \frac{\exp(-(y+z)^2/(4T)-(y-z)^2/(4d))}
+ {\sqrt{\pi s(1-r^2)}} .
+\]
+Multiply the kernels at $(y,z)$ and $(z+l,y+m)$ and integrate in $y+z,y-z$ with Jacobian $1/2$. For the sum of the two directions on each shift the resulting trace, normalized by $(1-r^2)/2$, is
+\[
+ e^{-(l^2+m^2)/(4T)}
+ \left[e^{-\alpha(l-m)^2}+e^{-\alpha(l+m)^2}\right],
+ \qquad \alpha=(d^{-1}-T^{-1})/8 .
+\]
+Thus geometric averaging gives a positive Gaussian kernel, with all signs in the coefficients. To obtain (1) one can take $r=0$, $s=T$ and average modulations of the ground state against $\nu_h$. The rank-one compression has scalar $2\sum a_p\cos(ul_p)$, so (1) is half its averaged squared Hilbert--Schmidt norm. This changes the test in IV.B. Its equivalence at the level of zero detection is proved below.
+
+\section{One limit and a quantitative dichotomy}
+\begin{theorem}
+Let $h=h(T)$ and $\log(1/h)/T\to\kappa\ge0$. Then
+\[
+ (2b^2-\kappa)_+
+ \le\liminf_{T\to\infty}\frac{\log(1+S(T,h)_+)}T
+ \le\limsup_{T\to\infty}\frac{\log(1+S(T,h)_+)}T
+ \le\min\{2b^2,(1/2-\kappa)_+\}. \tag{2}
+\]
+For $0\le\kappa<1/2$ the sum of absolute values of the distinct-prime terms has exact logarithmic rate $1/2-\kappa$. In particular
+\[
+ \boxed{\quad 2b^2=\lim_{T\to\infty}
+ \frac{\log(1+S(T,e^{-\sqrt T})_+)}T .\quad} \tag{3}
+\]
+On GRH one has the more precise estimate
+\[
+ S(T,h)=-D(T)+O_f\big(\sqrt T\log^2(3/h)\big),\qquad D(T)\sim T. \tag{4}
+\]
+Thus at $h=e^{-T^{1/5}}$ GRH is equivalent to $S(T,h)=-T+o(T)$, while any off-line zero forces eventual exponential positive growth.
+\end{theorem}
+
+\begin{proof}
+The prime estimates of IV.A give $\sum_{p\le X}\lambda_f(p)^2\log p\sim X$ and $\sum_{X/e<p\le X}|\lambda_f(p)|\log p\gg_f X$. The second follows from second and fourth moments by interpolation. Partial summation gives $D(T)\sim\int_0^\infty v e^{-v^2/(2T)}dv=T$ (one may first restrict to $\epsilon\sqrt T<v<\sqrt T/\epsilon$ and bound the two tails by the upper prime estimate).
+
+For each $p$ contributing to a distinct pair, $hp\gg1$ and there are $O(hp)$ possible integers $q$. Using $2|a_pa_q|\le a_p^2+a_q^2$ and summing in unit logarithmic intervals bounds the absolute sum by
+\[
+ \ll_f h\sum_{j\ge0}(1+j)e^{j-j^2/(2T)}
+ \ll_f h(1+T)^2e^{T/2}.
+\]
+Conversely split $[T-1,T]$ into $O(1/h)$ intervals of length at most $h/2$. On this block $\sum |a_p|\gg_f e^{T/4}$ by the first absolute moment. Cauchy--Schwarz within the partition gives a lower bound $\gg_f h e^{T/2}$ including diagonal terms. Subtract $D(T)$ to conclude when $\kappa<1/2$.
+
+Put $A_T(u)=\sum a_p\cos(ul_p)$ and $\Theta(T,u)=\sum_z e^{T(z-iu)^2}$. The Gaussian explicit formula of IV.A gives
+\[
+ A_T(u)=-\sqrt{\pi T}\,\Theta(T,u)+G_T(u)-P_T(u), \tag{5}
+\]
+where $G_T$ is the gamma integral of IV.A multiplied by $\sqrt{\pi T}$ and $P_T$ contains the cosine sum over powers of exponent at least two. Stirling gives $G_T\ll_f\log(3+|u|)$ for $T\ge1$. In each unit logarithmic interval $[j,j+1)$ the sum of absolute power weights before Gaussian damping is $O_f(1)$, by Rankin--Selberg for squares and Kim--Sarnak for higher powers. Hence $P_T=O_f(\sqrt T)$ and $\int |P_T|^2d\nu_h\ll_f\sqrt T$, since only equal or adjacent intervals can interact under the tent kernel.
+
+The local zero count gives, for $T\ge1$,
+\[
+ |\Theta(T,u)|^2\ll_f e^{2b^2T}\log(3+|u|)\sum_z e^{-T(\gamma-u)^2}.
+\]
+This follows by bounding one copy of the Gaussian sum by the local count summed against unit Gaussian tails. Integrating each unit interval $[j,j+1]$ in $u$, the last sum costs $O_f(T^{-1/2}\log(3+|j|))$ there, by integrating nearby Gaussians and summing the distant tails. Since the density of $\nu_h$ is $O(h/(1+h^2u^2))$, we obtain
+\[
+ E(T,h)\ll_f \sqrt T e^{2b^2T}\log^2(3/h). \tag{6}
+\]
+This proves (4) and the remaining upper bound.
+
+For the lower bound, choose a zero with $x>0$. On a compact interval $I$ containing its ordinate in the interior, the local growth theorem of IV.A gives $\int_I|\Theta(T,u)|du\ge\exp((x^2-o(1))T)$. Briefly, the finitely many relevant exponents $x_j^2-(\gamma_j-u)^2$ become affine after adding $u^2$. Merge coincident pairs and choose a subinterval away from ties arbitrarily close to the maximum. The leading cosine has modulus at least $1/2$ on a fixed fraction there. Remote ordinates have exponentially small tails. For fixed $h$ or variable $h$, avoid the zeros of the sinc density as follows. Along any sequence take a subsequence with $h\to h_0\in[0,1]$. The limiting density divided by $h$ has at most isolated zeros, so the same subinterval can be chosen with density $\gg_I h$ for large $T$ (the constant may depend on the chosen subinterval). By (5), Cauchy--Schwarz and (1), the lower rate is at least $2x^2-\kappa$ when positive. Subtracting the polynomial diagonal preserves it. Taking $x$ up to $b$ proves (2).
+\end{proof}
+
+\paragraph{A finite version.}
+One may truncate all sums in (2)--(4) at $\log p,\log q\le AT$ for any fixed $A>2$. For the absolute pair tail use the preceding unit interval bound starting at $AT-2$, since the two logs differ by at most one. The exponent $A-A^2/2$ is negative. The diagonal tail is also exponentially small.
+
+\section{Where an off-line zero would appear}
+Let $E_\chi,S_\chi$ mean the same sums with $a_p$ replaced by $a_p\chi(l_p/T)$ for a fixed real $\chi\in C_c^\infty((0,\infty))$.
+\begin{theorem}[Localization in prime size]
+For $\log(1/h)=o(T)$ one has
+\[
+ \limsup_{T\to\infty} T^{-1}\log E_\chi(T,h)
+ \le \max_{v\in\mathrm{supp}\chi}\{2bv-v^2/2\}. \tag{7}
+\]
+If $b>0$ and $\chi=1$ on a neighborhood of $2b$, then
+$S_\chi(T,h)=\exp((2b^2+o(1))T)$. In fact for such a cutoff the difference of the full and restricted energies is exponentially smaller than the full energy.
+\end{theorem}
+\begin{proof}
+For any fixed $\lambda>0$ transfer the cutoff to the heat sum at time $\lambda T$ by multiplying its frequencies $l$ by
+\[
+ m_T(l)=\chi(|l|/T)\exp\{(\lambda^{-1}-1)l^2/(4T)\}.
+\]
+This is smooth and even. Fourier inversion expresses the new cosine sum as a convolution in $u$ of $A_{\lambda T}$ against $\widehat m_T(\xi)/(2\pi)$ in the nonunitary angular convention. For the translated sum $A_{\lambda T}(u-\xi)$ the proof of (6) gives an $L^2(\nu_h)$ bound
+\[
+ \ll_{f,\lambda} T^{1/4}e^{b^2\lambda T}
+ \big(\log(3/h)+\log(3+|\xi|)\big).
+\]
+Indeed the local counts and gamma bound acquire the extra logarithm, while the prime-power estimate is unchanged by phases. By two integrations by parts the weighted $L^1$ norm of $\widehat m_T$ with weight $1+\log(3+|\xi|)$ costs a polynomial in $T$ times
+$\exp(T\max_{\mathrm{supp}\chi}(\lambda^{-1}-1)v^2/4)$.
+Minkowski therefore gives the upper rate
+\[
+ 2b^2\lambda+\max_{v\in\mathrm{supp}\chi}(\lambda^{-1}-1)v^2/2 .
+\]
+Use a finite smooth partition on the support and choose $\lambda=v_0/(2b)$ about each patch center $v_0$ when $b>0$. Shrinking the fixed patch widths after taking the limsup proves (7) by continuity. For $b=0$ let $\lambda\to\infty$.
+
+For the second assertion split $1-\chi$ into a compact smooth middle portion, a small initial portion and a far tail. On the initial portion $l_p\le\epsilon T$ absolute summation gives energy at most $\exp((\epsilon+o(1))T)$ by the prime second moment. For the tail $l_p>AT$, $A>2$ sufficiently large, use the absolute bound after Theorem 1. The middle portion is supported away from $2b$, so (7) gives a strict gap since $2bv-v^2/2=2b^2-(v-2b)^2/2$. Apply the triangle inequality to the square roots of the energies in (1), taking $\epsilon<2b^2$. Removing the diagonal costs $O_f(T)$.
+\end{proof}
+
+Thus, for any small fixed $\delta>0$ with $\delta<2b$, both primes can be confined smoothly to
+$\exp((2b-\delta)T)<p,q<\exp((2b+\delta)T)$.
+The choice $h=e^{-\sqrt T}$ forces $|p-q|\le 2p e^{-\sqrt T}$ for large $T$. The lower bound does not require that a zero attain $b$. The cutoff in this conclusion depends on the unknown $b$, whereas (3) does not.
+
+\section{Power widths and the shifted-convolution obstruction}
+Take $h=e^{-\kappa T}$, $0<\kappa<1/2$. Write $s_\kappa$ for the limsup in (2). The proof there gives the quantitative implication
+\[
+ s_\kappa\le 1/2-\kappa-\delta
+ \quad\Longrightarrow\quad b\le\sqrt{1/4-\delta/2}. \tag{8}
+\]
+Conversely if $b<1/2$, every sufficiently small fixed $\kappa>0$ gives a strict saving relative to the absolute sum, by $s_\kappa\le2b^2$. Thus a power saving at even one admissible power width is equivalent to some fixed zero-free strip inside the critical strip. At the finite cutoff $AT$ the shifts satisfy $|p-q|\le 2p^{1-\kappa/A}$, since $p\le e^{AT}$. Within $p$ of size $e^T$ the shift range is of order $p^{1-\kappa}$.
+
+\paragraph{An unconditional density bound.}
+Let $A_0\ge2$ be any fixed exponent in
+$N_f(1-y,H)\ll_f H^{A_0 y}$, counting ordinary zeros to the right of or on $1-y$ up to absolute height $H\ge2$, $0<y\le1/2$. Such an exponent follows from Lemke Oliver--Thorner, Theorem 1.5 with the trivial $\mathrm{GL}_1$ factor. Put $d_0=1/2-b$. Then
+\[
+ s_\kappa\le\max\left(0,\max_{d_0\le y\le1/2}
+ \left[2(1/2-y)^2-\kappa(1-A_0 y)_+\right]\right). \tag{9}
+\]
+Indeed use the Cauchy bound on the theta sum from (6), retaining the individual factors $e^{2x^2T}$ in the second copy by weighted Cauchy--Schwarz. Integration bounds each node up to polynomial factors in $T$ by
+\[
+ e^{2x^2T}\frac{h\log(3+|\gamma|)}{1+h^2\gamma^2}.
+\]
+This follows from $1+h^2\gamma^2\le2(1+h^2u^2)(1+(u-\gamma)^2)$ and Gaussian integration. Partition $y=1/2-|x|$ in fixed short intervals. For a bin ending at $y_1$ count its nodes up to $H$ by the smaller of $O_f(H\log(3H))$ and $O_f(H^{A_0 y_1})$, using symmetry. Sum first to $1/h$ and then dyadically above it. The resulting height factor has rate at most $-\kappa(1-A_0 y_1)_+$. Shrink the bin length after taking limits. The gamma and prime-power terms have zero upper exponential rate, proving (9).
+
+If $d_0=0$, the test value $y=0$ in (9) already gives $1/2-\kappa$. For sufficiently small $\kappa$ it is the maximum, by convexity on each of the two pieces. In this case (2) forces equality with the absolute exponent. Density alone in this form allows arbitrarily sparse zeros approaching the boundary.
+
+\paragraph{Direct shift calculation.}
+Writing $q=p+j$, $j>0$, gives the exact sum
+\[
+ S=2\sum_{j\ge1}\sum_{p,\ p+j\ \mathrm{prime}}
+ \frac{\lambda_f(p)\lambda_f(p+j)\log p\log(p+j)}{\sqrt{p(p+j)}}
+ e^{-(l_p^2+l_{p+j}^2)/(4T)}
+ K\left(\frac{\log(1+j/p)}h\right).
+\]
+The spectral shifted-convolution theorem of Blomer--Harcos concerns smooth sums of Hecke coefficients over integers. Replacing the two prime indicators by smooth weights changes the arithmetic. Even granting square-root cancellation per shift for the prime-restricted numerator on $p\asymp X$ with smooth bounded weights, summing the resulting estimates absolutely over $O(1+hX)$ shifts costs, up to $X^{o(1)}$,
+\[
+ (1+hX)X^{-1/2}\exp(-(\log X)^2/(2T))
+\]
+for $\log X=O(T)$. Around $\log X=T/2$ this allows rate $1/8-\kappa$ for small $\kappa$. In particular at subexponential width that argument would reach $b\le1/4$ if the hypothetical estimate held uniformly over the needed blocks, with the tail handled as above. It would still leave a gap to GRH. The hypothetical estimate is not used in any theorem.
+
+\paragraph{A necessary large shift if $b>1/4$.}
+One can reverse the last calculation without any conjecture. Let $h=e^{-\sqrt T}$. Denote by $B_{X,j}$ the inner prime sum without the factor two, restricted to $X\le p<2X$ and multiplied by $X\exp((\log X)^2/(2T))$. For dyadic $X\le e^{3T}$ these are sums with the logarithmic weights retained and the denominator and heat factor normalized to bounded size. For each $0<\sigma<2b$ and all sufficiently large $T$, some such block and shift have
+\[
+ |B_{X,j}|>X^\sigma .
+\]
+Indeed otherwise the triangle inequality over $O(hX)$ admissible shifts and $O(T)$ blocks would bound the absolute value of the signed total by
+$O(T)\exp(\sigma^2 T/2)$, maximizing $\sigma\log X-(\log X)^2/(2T)$. The remaining tail is negligible, contradicting (3). The witnessing $X$ tends to infinity since $hX\gg1$. In particular if $b>1/4$ then some normalized prime shifts exceed the square-root scale by a fixed power. This is a conditional lower bound on a shifted sum, not an upper estimate for zeros.
+
+\paragraph{A precise alternative target.}
+For every fixed $\varepsilon>0$ and $h=e^{-\sqrt T}$ it would suffice to prove the upper bound $e^{\varepsilon T}$ for the signed distinct-prime sum on each of a fixed finite smooth partition of the log range $[\varepsilon T,3T]$, using the cutoff on both prime variables in each individual square. Indeed combine the square roots in (1), include the initial segment by absolute values and discard the far tail. Then (3) gives $2b^2\le\varepsilon$ (allow arbitrarily small slack at the endpoints). Conversely (7) gives this bound on each fixed patch under GRH. This pinpoints the need for cancellation across shifts. No bound in this note establishes (8) with positive $\delta$ for a preassigned form.
+
+
+\section{The reciprocal transform on a bounded height interval}
+Write $\mu_f(n)$ for the Dirichlet coefficients of $1/L(s,f)$ and define
+\[
+ R_T(u)=\sum_{n\ge1}\frac{\mu_f(n)}{\sqrt n}
+       e^{-(\log n)^2/(4T)}e^{-iu\log n},\qquad
+ B_I=\max\left(0,\sup_{z=x+i\gamma,\ x>0}
+              (x^2-\mathrm{dist}(\gamma,I)^2)\right).
+\]
+The supremum over an empty list is interpreted as $-\infty$.
+\begin{theorem}[Local reciprocal growth]
+For each compact interval $I$ of positive length,
+\[
+ \lim_{T\to\infty}T^{-1}\log\left(1+\int_I |R_T(u)|^2du\right)=2B_I .
+ \tag{10}
+\]
+The maximum of $|R_T|^2$ gives the same limit. If one positive-displacement zero $\rho=1/2+x+i\gamma$ of order $m$ is uniquely dominant on a compact subinterval with exponent uniformly positive, then, writing $q=x+i(\gamma-u)$,
+\[
+ R_T(u)=2\sqrt{\pi T}\,e^{Tq^2}
+ \frac{m(2Tq)^{m-1}}{L^{(m)}(\rho,f)}\big(1+O(T^{-1})\big). \tag{11}
+\]
+Dominance compares distinct locations only.
+\end{theorem}
+\begin{proof}
+Gaussian inversion on $\Re w=1$ gives
+\[
+ R_T(u)=\frac{2\sqrt{\pi T}}{2\pi i}
+ \int_{(1)}\frac{e^{Tw^2}}{L(1/2+iu+w,f)}\,dw .
+\]
+For a fixed interval choose two fixed absolute heights outside $I$ by more than two, avoiding all zero ordinates. Move only the intervening segment to $\Re w=\epsilon$, with $0<\epsilon<1/2$ avoiding the finitely many relevant displacements. The unchanged tails cost exponentially little by absolute convergence. The connecting segments do also by compactness and the height gap. The new vertical integral is $O_{\epsilon,I,f}(e^{T\epsilon^2})$ after the normalization. There is no bound on inverse derivatives at infinitely many zeros in this argument.
+
+The residue at $w=q$ is $e^{Tq^2}$ times a polynomial in $T$ of degree $m-1$ with leading coefficient $m(2q)^{m-1}/L^{(m)}(\rho,f)$, by the local Taylor expansion. This proves (11) upon taking $\epsilon$ sufficiently small. For (10) take the upper bound over all residues and send $\epsilon$ down to zero. When $B_I>0$, choose a closed subinterval near a maximum with a single strictly dominant exponent arbitrarily close to $B_I$. Adding $u^2$ reduces comparisons to finitely many distinct affine functions, so such an interval exists, even when the maximum is at an endpoint. Apply (11) there. When $B_I=0$ the lower bound is automatic.
+\end{proof}
+
+In particular at a point of strict positive dominance,
+\[
+ m=\tfrac12+\lim_{T\to\infty}
+ \frac{\log|R_T(u)|-T\Re(q^2)}{\log T}.
+\]
+This recovers the order on exposed branches. Nodes below the upper envelope may be invisible. In contrast, the determinant result of IV.B resolves separate spectral levels. The reciprocal criterion requires only bounded intervals one at a time. Specifically, GRH is equivalent to subexponential energy on each $[-j,j]$, $j=1,2,\ldots$, even along separate unbounded sequences of times.
+
+\section{Retaining the shift average in the inverse decomposition}
+Put $h=e^{-\sqrt T}$ and $d\omega_h=h e^{-h^2u^2}du/\sqrt\pi$. This measure changes the tent kernel into a Gaussian. Denote by $A(u)$ the fully weighted complex prime-power sum, so
+\[
+ A(u)=\sum_{d,m\ge1}\frac{\mu_f(d)\lambda_f(m)\log m}{\sqrt{dm}}\,
+ e^{-(\log(dm))^2/(4T)}e^{-iu\log(dm)} . \tag{12}
+\]
+The identity is coefficientwise $-L'/L=(1/L)(-L')$. The real part is the sum with cosines including powers. The explicit formula and the local lower bound used for (2) give
+\[
+ \lim_{T\to\infty} T^{-1}\log(1+\|\Re A\|_{L^2(\omega_h)}^2)=2b^2 .
+\]
+Indeed the Gaussian density is bounded above by a constant times $h/(1+h^2u^2)$ and below by a constant times $h$ on each fixed compact for large $T$. The gamma term has polynomial norm.
+
+\begin{proposition}[Long differentiated factor]
+For fixed $\epsilon>0$, multiply (12) by $\phi(\log m/T)$ inside the sum, where $\phi$ is smooth, zero below $\epsilon$ and one above $2\epsilon$. The resulting complex sum has $L^2(\omega_h)$ norm $O_{B,\epsilon,f,\phi}(e^{-BT})$ for every fixed $B>0$.
+\end{proposition}
+\begin{proof}
+Polynomial coefficient bounds give total absolute mass $\le e^{O_f(T)}$ by summing over unit logarithmic intervals. Terms with $d>e^{AT}$ cost $O(e^{-(B+1)T})$ for $A$ sufficiently large. For a fixed remaining $d$, take the Mellin transform in $m$ of the product of the cutoff and Gaussian. On the line $\Re w=-K$ this transform is bounded by
+\[
+ O_{K,N,\epsilon,\phi,A}\left(T^{O_N(1)} e^{-K\epsilon T}
+ (1+|\Im w|)^{-N}\right)
+\]
+by integration by parts in $\log m$. Move to this line against $-L'(1/2+iu+w,f)$, entire with polynomial growth on fixed vertical strips. For $|u|\le e^{2\sqrt T}$ this costs $e^{o(T)}$ at fixed $K$ after choosing $N$ sufficiently large. Take $K$ large after $A$ to absorb the sum over $d$. The complementary Gaussian probability defeats the absolute sum.
+\end{proof}
+
+\begin{corollary}[Reduction to complex shifts of a single inverse sum]
+Let $w_m=1-\phi(\log m/T)$ and $l_m=\log m$. Then up to the preceding norm error,
+\[
+ A(u)=\sum_{m\le e^{2\epsilon T}}
+ \frac{\lambda_f(m)\log m}{\sqrt m}\,w_m
+ e^{-l_m^2/(4T)}e^{-iu l_m}
+ R_T\left(u-i\frac{l_m}{2T}\right). \tag{13}
+\]
+If $b>0$, the maximum of the $L^2(\omega_h)$ norms of these shifted reciprocal sums is at least $\exp((b^2-\epsilon-o(1))T)$ for every sufficiently small fixed $\epsilon$.
+\end{corollary}
+\begin{proof}
+Expand the Gaussian square in (12). The cross term is $d^{-l_m/(2T)}$, giving exactly the negative imaginary shift. By Rankin--Selberg and Cauchy--Schwarz the sum of absolute outer coefficients is $\le e^{(\epsilon+o(1))T}$. Use the triangle inequality and the real-part rate.
+\end{proof}
+A subexponential upper bound for the maximum in (13) at arbitrarily small fixed $\epsilon$ would suffice for GRH. The difficulty is obtaining such a bound arithmetically. Direct contour movement encounters the very poles in (11). Neither the decomposition nor the family bound in IV.D provides this estimate for one form.
+
+\section{Localizing reciprocal variance in every power band}
+Here the Gaussian in $\log n$ is removed from the observable. Fix a nonnegative smooth function $\psi$ supported in $[-1,1]$ of integral one, put $\psi_h(t)=h^{-1}\psi(t/h)$ and set
+\[
+ S_h(v)=\sum_n\frac{\mu_f(n)}{\sqrt n}\psi_h(v-\log n),
+ \qquad V_h(y)=h\int_y^{y+1}|S_h(v)|^2\,dv .
+\]
+Each inner sum at $v$ uses only $e^{v-h}\le n\le e^{v+h}$. Write
+$b_\infty=\lim_{M\to\infty}\sup(\{0\}\cup\{x:|\gamma|>M\})$.
+For fixed $\delta>0$, $\alpha\ge0$ let
+\[
+ h=\exp(-\sqrt Y-\alpha Y),\qquad
+ W(Y)=\max_{Y\le y\le(1+\delta)Y}
+       \frac{\log(1+V_h(y))}{y},\qquad a=\frac{\alpha}{1+\delta}.
+\]
+The same $h$ is used throughout each band.
+
+\begin{theorem}[Short reciprocal sums]
+For every such $\delta,\alpha$,
+\[
+ (2b-a)_+\le\liminf_{Y\to\infty}W(Y)
+ \le\limsup_{Y\to\infty}W(Y)\le\max(2b_\infty,2b-a). \tag{14}
+\]
+In particular at $\alpha=0$ the limit is exactly $2b$. For a fixed power loss the bounds agree whenever $2b-a\ge 2b_\infty$. No assumption on simplicity or separation at large height is made.
+\end{theorem}
+
+\begin{proof}
+Write $\Psi(z)=\int\psi(t)e^{-zt}dt$. The bilateral Laplace transform of $S_h$ on $\Re z=1$ is
+\[
+ F_h(z)=\Psi(hz)/L(1/2+z,f).
+\]
+On bounded real strips the numerator is $O_N((1+h|\Im z|)^{-N})$ for $h\le1$.
+
+\emph{Vertical bound.} For any $c>b_\infty$ avoiding all zero displacements, on $\Re z=c$ we have $1/L(1/2+z,f)\ll_{c,\epsilon}(1+|\Im z|)^\epsilon$ for every $\epsilon>0$. Here and below we use fixed-form polynomial growth for $L$ on fixed strips, from its functional equation and absolute convergence. For detail take $c<1$, choose $b_\infty<c_0<c_1<c$, and center disks at $z=2+it$ for sufficiently large $|t|$. The disk of radius $2-c_0$ is zero-free, so choose the logarithm of $L$ matching the Euler series at the center. Its real part is $O(\log |t|)$ from above. Borel--Carathéodory on radius $2-c_1$ bounds the logarithm in modulus by $O(\log |t|)$. On radius $1/2$ it is bounded by absolute convergence. The three-circles theorem at radius $2-c$ gives $O((\log |t|)^\theta)$ with fixed $\theta<1$, proving the claim uniformly also to the right up to $\Re z=1$. Compact portions of the chosen line are harmless. Only $c<1$ is needed.
+
+Move the inverse transform to $c$, crossing finitely many poles. At $v\ge1$ their total is $O_c((1+v)^{O_c(1)}e^{bv})$ uniformly in $h$ since derivatives of $\Psi(hz)$ at fixed points are bounded. For the remaining function $S^{(c)}$, Plancherel gives
+\[
+ h\int_{\R}|e^{-cv}S^{(c)}(v)|^2dv
+ =\frac h{2\pi}\int_\R|F_h(c+it)|^2dt
+ \ll_{c,\epsilon} h^{-2\epsilon}.
+\]
+Consequently $V_h(y)\ll h(1+y)^{O_c(1)}e^{2by}+e^{2c(y+1)}h^{-2\epsilon}$. First send $\epsilon$ to zero in the resulting rate and then $c$ down to $b_\infty$. This proves the upper bound.
+
+\emph{A local witness.} Suppose $b>0$. Fix $1<\lambda<1+\delta$, $Z=\lambda Y$. Select a zero $q=x+i\gamma$ in centered coordinates with $x>0$ arbitrarily close to $b$. We construct a function $g_Z$ satisfying
+\[
+ |g_Z(v)|\ll (1+|v-Z|/Z)^N e^{-(v-Z)^2/(4Z)},\qquad
+ \left|\int_{\R} S_h(v)e^{-qv}g_Z(v)\,dv\right|\gg_q 1 . \tag{15}
+\]
+All constants may depend on this fixed zero. Choose heights $t_-<\gamma-3$, $t_+>\gamma+3$ avoiding zeros and a vertical line $0<c'<x$ avoiding them. In the rectangle between $c'$ and 1 at these heights take a polynomial $P(z)$ vanishing to full order at every other pole of $1/L(1/2+z,f)$ and to order exactly $m-1$ at $q$ of order $m$. Define $g_Z$ by
+\[
+ g_Z(v)=P(q-\partial_v)\exp(-(v-Z)^2/(4Z)).
+\]
+Integration by parts shows the integral in (15) equals
+\[
+ \frac{\sqrt{4\pi Z}}{2\pi i}
+ \int_{(1)} F_h(z)P(z)\exp\{Z[(z-q)+(z-q)^2]\}\,dz .
+\]
+Inversion and interchange hold for each fixed $h>0$. Shift only inside the rectangle. At the new line $c'-x+(c'-x)^2<0$, and the connecting segments and unchanged tails are exponentially small by the height gaps and absolute convergence on the original line. This is uniform in $h$, since the Gaussian absorbs the fixed polynomial. The only residue is a nonzero constant times $\sqrt Z\,\Psi(hq)$, with $\Psi(hq)\to1$. Differentiating the Gaussian proves the first bound. This finite cancellation avoids any uniform estimates for inverse derivatives at high zeros.
+
+\emph{Removing the tails.} We give details since the unit-interval upper bound above would lose a power of $h$ in this step. Take $U=(1+\delta)Y$. For $v$ outside $[Y,U]$ replace $g_Z$ by a smooth cutoff times $g_Z$ which equals $g_Z$ outside and vanishes on $[Y+1,U-1]$, with derivatives of each fixed order bounded for the cutoff. On the line $c''=b+\epsilon_0<1$ no residues occur in inversion of $S_h$. Its multiplier is bounded by a polynomial in height independently of $h$. For $x$ sufficiently close to $b$ and $\epsilon_0$ small, the function
+\[
+ e^{(c''-q)v}g_Z(v)\,\mathrm{cutoff}(v)
+\]
+and each of its first six derivatives have $L^1$ norm $O(e^{-\kappa Y})$ for some $\kappa>0$. Indeed on the support $|v-Z|\ge dY$ with $d=\tfrac12\min(\lambda-1,1+\delta-\lambda)>0$. Choose $c''-x$ so small that $(c''-x)v\le (v-Z)^2/(8Z)$ there, using $v=Z+(v-Z)$. The remaining Gaussian absorbs polynomial factors. Fourier inversion and integration by parts now bound the cutoff contribution by $O(e^{-\kappa Y})$ using the vertical bound with exponent one. This argument works even at exponentially small $h$.
+
+For precision localize further to $[Z-\tau Y,Z+\tau Y]\subset[Y,U]$ for any fixed sufficiently small $\tau>0$ by the identical cutoff argument with $d=\tau/2$, choosing $x$ and $\epsilon_0$ anew. The surviving smooth interior factor is bounded by one. Cover by $O(Y)$ unit intervals and apply Cauchy--Schwarz on each. Equation (15) implies
+\[
+ 1\ll Y^{O(1)}h^{-1/2}
+ \max_{|y-Z|\le\tau Y+1}\exp\{(W(Y)/2-x)y\}.
+\]
+Hence $\liminf W(Y)\ge 2x-\alpha/(\lambda-\tau)$. Take $x$ arbitrarily close to $b$, then $\tau\downarrow0$ and $\lambda\uparrow1+\delta$. Nonnegativity handles all remaining cases.
+\end{proof}
+
+\paragraph{The actual off-diagonal target.}
+In $V_h(y)$ the equal-index terms are bounded by
+\[ \|\psi\|_2^2\sum_{n\le e^{y+2}}|\mu_f(n)|^2/n\ll_f 1+y .\]
+Indeed write $n=ab^2$ with $a,b$ squarefree and coprime for nonzero coefficients. The absolute coefficient is $|\lambda_f(a)|$. Sum over $b$ with weight $b^{-2}$ and use Rankin--Selberg for $a$. Thus (14) is unchanged upon replacing $V_h$ by the positive part of
+\[
+ h\sum_{n\ne m}\frac{\mu_f(n)\overline{\mu_f(m)}}{\sqrt{nm}}
+ \int_y^{y+1}\psi_h(v-\log n)\psi_h(v-\log m)\,dv .
+\]
+Only $|\log(n/m)|\le2h$ occurs. At $\alpha=0$ a uniform bound $O(e^{\epsilon y})$ for every $\epsilon>0$ on even one unbounded sequence of bands with fixed $\delta>0$ implies GRH for $f$. A power bound $e^{\kappa y+o(y)}$ there gives $b\le\kappa/2$. At positive $\alpha$ the same argument costs an extra $a/2$. These implications require a new arithmetic estimate. In particular the upper half of (14) uses the unknown zero locations and cannot furnish it.
+
+\paragraph{Connection to finite inversion.}
+Given an exposed off-axis node recovered as in IV.B, the centered parameter is $q=i w$ and the rounded order specifies the local factor $(z-q)^{m-1}$ in (15). For the ordinary zero divisor there is no need to cancel other poles by finding them numerically if one has isolated the relevant rectangle analytically. Otherwise the polynomial in (15) is existential. Matrix recovery alone supplies no estimate for the off-diagonal sum.
+\section{An equivalent target with Hecke coefficients}
+Let $\ell(n)=(-1)^{\Omega(n)}$ with $\Omega$ counting prime factors with repetition. Replace $\mu_f(n)$ everywhere in $S_h$ and $V_h$ by
+\[
+ c_f(n)=\ell(n)\lambda_f(n).
+\]
+Then (14), including the off-diagonal version, holds with exactly the same $b,b_\infty$. This removes all explicit squarefree conditions from the shifted correlation problem.
+
+\begin{proof}
+Writing $t=p^{-s}$, the Euler factor of the new series is $(1+\lambda_f(p)t+t^2)^{-1}$. Hence in the region of absolute convergence,
+\[
+ \sum_n c_f(n)n^{-s}=\frac{G_f(s)}{L(s,f)},\qquad
+ G_f(s)=\prod_p\big(1+(2-\lambda_f(p)^2)p^{-2s}+p^{-4s}\big)^{-1}.
+\]
+The denominator of each factor is $(1-\alpha_p^2 p^{-2s})(1-\beta_p^2p^{-2s})$, nonzero for $\Re s>1/2$ by the local unitarity bound. Rankin--Selberg and partial summation give $\sum_p(1+|\lambda_f(p)|^2)p^{-1-2c}<\infty$ for every $c>0$. Thus $G_f$ and its inverse are holomorphic and bounded on $\Re s\ge1/2+c$. In the proof of (14) simply multiply $F_h(z)$ by $G_f(1/2+z)$. Every pole and its order are preserved, the vertical bounds persist and the surviving residue in (15) is multiplied by a fixed nonzero value. The diagonal is $O_f(1+y)$ by Rankin--Selberg.
+\end{proof}
+
+\paragraph{Arithmetic size and loss of signs.}
+For either coefficient sequence, Cauchy--Schwarz at each $v$ costs at most $O(1+he^y)$ terms. Integrating the resulting diagonal gives
+\[
+ V_h(y)\ll_{f,\psi}(1+y)(1+he^y).
+\]
+Thus the upper limit in (14) is also at most $(1-a)_+$. When $a\ge1$ the statistic has zero rate regardless of the divisor. For $0\le a<1$ this elementary bound only recovers $b\le1/2$. An exponential saving $\epsilon$ in the band rate over $1-a$ would exclude $x>(1-\epsilon)/2$.
+
+More explicitly, pair the ordered terms at shifts $r$ and $-r$ for the new coefficients. The quantity to bound from above is
+\[
+ 2\Re\sum_{1\le r\ll he^y}\sum_{n\asymp e^y}
+ \ell(n(n+r))\,\lambda_f(n)\overline{\lambda_f(n+r)}
+ \frac{K_{y,h}(n,n+r)}{\sqrt{n(n+r)}},
+\]
+where $K_{y,h}(n,m)=h\int_y^{y+1}\psi_h(v-\log n)\psi_h(v-\log m)\,dv$ is bounded uniformly. Cancellation may be sought jointly in $n$ and $r$. Replacing this by a sum of absolute values loses the sign structure. A theorem for untwisted smooth shifted Hecke sums cannot simply absorb the discontinuous arithmetic factor $\ell(n(n+r))$. No cancellation estimate beyond the displayed elementary bound is claimed here.
+\section*{References and dependencies}
+\small
+The explicit formula and local growth argument are from IV.A, with the Rankin--Selberg prime inputs of IV.A. The oscillator normalization follows III and IV.B. The proof of (2) is independent of the growing-matrix theorem in IV.B.\\[4pt]
+R. J. Lemke Oliver and J. Thorner, \href{https://arxiv.org/abs/1505.03122}{\emph{Effective log-free zero density estimates for automorphic $L$-functions and the Sato--Tate conjecture}}, Theorem 1.5. Only (9) uses this input.\\[4pt]
+V. Blomer and G. Harcos, \href{https://arxiv.org/abs/math/0703246}{\emph{The spectral decomposition of shifted convolution sums}}, Theorem 1 and the discussion of averaging over shifts. Cited for comparison only.
+\end{document}

@@ -1,0 +1,5 @@
+[1] 187/1000 lower margin x 10^8 floored: 391266
+[2] 9/40 lower margin x 10^8 floored: 181556
+[3] 137/500 lower margin x 10^8 floored: 255539
+[2, 3] 209/500 lower margin x 10^8 floored: 45347
+[1, 2, 3] 243/500 lower margin x 10^8 floored: 79580

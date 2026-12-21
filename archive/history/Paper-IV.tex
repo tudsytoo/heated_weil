@@ -1,0 +1,227 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.91in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\definecolor{ink}{RGB}{22,67,88}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\pagestyle{myheadings}
+\newcommand{\heading}[3]{\markright{\small Heated Weil forms \quad / \quad #1 \qquad #2}
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 21 DECEMBER 2026}\par
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries #3\par}\vspace{4pt}
+\noindent{\small Research manuscript for independent review}\par\medskip\hrule\medskip}
+\begin{document}
+\heading{IV}{Individual forms}{Frequency constraints, prime translations\\ and the rightmost Maass zero}
+
+\noindent\textbf{Abstract.}
+For a fixed level-one Hecke--Maass cusp form, unrestricted stopped prime translations have norm of order $e^{D/2}$ on intervals of length $D$. A fixed positive bound on the derivative of a unit test function changes the growth exponent of both signed Rayleigh edges to the rightmost displacement of a zero from the critical line. A two-packet argument proves the lower bound without a zero-density estimate. Under GRH we compute the limiting upper edge and the linear coefficient of the opposite edge. We also construct a compact gamma-weighted operator with the same zero exponent and an exact crossing criterion. These results characterize a zero restriction. They do not establish one.
+
+\section{The operator and its two edges}
+Fix $f$ of level one and real spectral parameter $t_f$, with parity $\epsilon_f$. Set $I_D=(-D/2,D/2)$ and extend functions by zero. With $P_D$ denoting interval restriction and $\tau_u g(y)=g(y+u)$, put
+\[
+ T_D=P_D\sum_{p^a<e^D}
+ \frac{(\alpha_p^a+\beta_p^a)\log p}{p^{a/2}}
+ (\tau_{a\log p}+\tau_{-a\log p})P_D .
+\]
+The Satake parameters have sum $\lambda_f(p)$ and product one. Write $\rho=1/2+z$, $z=x+i\gamma$, for distinct zeros of the completed function with multiplicities $m_z$, and put $b=\sup_z x\in[0,1/2]$. For $BD>\pi$ define
+\[
+ \Lambda_\pm(D,B)=
+ \sup_{\substack{g\in H_0^1(I_D),\ \norm{g}_2=1\\ \norm{g'}_2\le B}}
+ \ \pm\langle T_D g,g\rangle .
+\]
+Complex tests are allowed. These are constrained extrema, generally different from eigenvalues of $T_D$. Write $r_+=\max(r,0)$.
+
+\begin{theorem}[Fixed derivative budget]
+For either sign and every fixed $B>0$,
+\[
+ \lim_{D\to\infty}\frac{\log(1+(\Lambda_\pm(D,B))_+)}D=b.
+ \tag{1}
+\]
+The same holds if $\liminf B(D)>0$ and $\log\log(3+B(D))=o(D)$. In contrast, $\norm{T_D}\asymp_f e^{D/2}$ without the constraint.
+\end{theorem}
+
+The budget bounds a second frequency moment. It is compatible with exact spatial support. It does not require a compact Fourier support. In particular $B=D^A$ and $B=e^{AD}$ for fixed $A>0$ give the same exponent.
+
+\section{Why signs disappear in the unrestricted norm}
+For real $c_p$ and a finite set of primes write $V(c)$ for the stopped prime-only sum with these coefficients. Multiplication by $e^{ity}$ is unitary on the interval and conjugates each forward shift by $e^{it\log p}$. Unique factorization and Kronecker's theorem give a sequence of modulations along which all phases approach $\operatorname{sgn}c_p$ simultaneously, omitting zeros. The conjugates tend in norm to $V(|c|)$. Hence
+\[
+ \norm{V(c)}=\norm{V(|c|)}.
+\]
+Choosing the opposite phases shows that both signed edges equal that norm, since nonnegative translation coefficients permit replacing a test by its modulus.
+
+Put $X=e^D$. The Rankin--Selberg prime number theorem gives $\sum_{p\le X}\lambda_f(p)^2\log p\sim X$ and $\sum_{p\le X}\lambda_f(p)^4\log p\ll_f X$. For the first statement prime powers in the self-convolution cost $o(X)$ by Kim--Sarnak. For the second use $\lambda_f(p)^2=1+\lambda_{\mathrm{sym}^2 f}(p)$ and positivity of the logarithmic derivative coefficients of the self-convolution of the cuspidal symmetric square. The latter lift is cuspidal since a level-one form is non-dihedral. Thus on $[Xe^{-2},Xe^{-1}]$, interpolation between the first and fourth absolute moments gives $\sum|\lambda_f(p)|\log p\gg_f X$. Two normalized constant end blocks of width three have overlap bounded below after each of these shifts. Their sum gives a lower bound $\gg_f\sqrt X$ for the positive coefficient operator. Partial summation and Cauchy--Schwarz give the matching upper bound. Squares have total mass $O_f(\log X)$ by the second moment, and powers $a\ge3$ cost $O(1)$ by Kim--Sarnak. This proves the unrestricted assertion for both signs.
+
+\paragraph{First passage.}
+For a prime-only rational path from $1$ to $n$, the counts $u_p,v_p$ of forward and backward uses satisfy $u_p-v_p=\nu_p(n)$. Thus every nonzero product has sign $\prod_{p\mid n}\operatorname{sgn}(\lambda_f(p))^{\nu_p(n)}$, even with a first-passage constraint. The argument does not extend to arbitrary prime powers. Nor does an operator norm alone specify the growth of an individual endpoint coefficient.
+
+\section{Explicit formula and a uniform sampling bound}
+Use $F_g(z)=\int g(y)e^{zy}\,dy$ and the unitary transform $\widehat g(t)=F_g(it)/\sqrt{2\pi}$. In this convention the explicit formula is
+\begin{align*}
+ Q(g)&=\sum_z m_z F_g(z)\overline{F_g(-\bar z)}
+ =\int p_f(t)|\widehat g(t)|^2dt-\langle T_Dg,g\rangle,\\
+ p_f(t)&=-2\log\pi+\sum_{\pm}\Re\psi((1/2+\epsilon_f+i(t\pm t_f))/2).
+\end{align*}
+This follows by applying the linear formula to the autocorrelation, first for smooth compactly supported tests. We use $p_f(t)=2\log(2+|t|)+O_f(1)$ and the local count $\sum_{|\gamma-u|\le1}m_z\ll_f\log(2+|u|)$ from the standard completed $L$-function zero count. Define
+\[
+ E(g)=\int\log(2+|t|)|\widehat g(t)|^2\,dt .
+\]
+
+\begin{lemma}[Sampling with logarithmic energy]
+For $D\ge1$,
+\[
+ \sum_z m_z|F_g(z)|^2\ll_f (1+D)e^{bD} E(g).
+ \tag{2}
+\]
+\end{lemma}
+\begin{proof}
+Choose a smooth bounded-overlap partition of unity $\chi_j(y)=\chi(y-j)$ with support in $[j-1,j+1]$. Only $O(1+D)$ terms meet the interval. Put $g_j=\chi_jg$. After translating each piece to zero, the factor $e^{zj}$ costs at most $e^{b(D/2+1)}$. On the translated support multiply by a fixed smooth cutoff equal to one there times $e^{xy}$. The Fourier kernels decay rapidly uniformly for $|x|\le1/2$. Cauchy--Schwarz in the convolution gives
+\[
+ |F_{g_j}(z)|^2\ll e^{bD}\int(1+|\gamma-t|)^{-4}|\widehat{g_j}(t)|^2dt .
+\]
+Summing over zeros uses the local count. Cauchy--Schwarz over the pieces now proves (2) once $\sum_j E(g_j)\ll E(g)$.
+
+For this last assertion Plancherel gives
+\[
+ E(g)\asymp\norm{g}_2^2+
+ \int_0^1\norm{\tau_hg-g}_2^2\,\frac{dh}{h}.
+\]
+Indeed the additional multiplier is $2\int_0^{|t|}(1-\cos u)\,du/u$, which is $2\log |t|+O(1)$ for $|t|\ge1$. The partition has $\sum_j|\chi_j(y)|^2\ll1$ and $\sum_j|\chi_j(y+h)-\chi_j(y)|^2\ll h^2$. Expand each difference and integrate.
+\end{proof}
+
+Symmetry of the zeros bounds $|Q|$ by (2). The formula extends by completion in $E$ from smooth tests on the interval, in particular to $H_0^1$. Jensen gives $E(g)\le\log(2+B)$ for admissible unit tests. Thus
+\[
+ |\langle T_Dg,g\rangle|\ll_f(1+D)e^{bD}\log(2+B).
+ \tag{3}
+\]
+This proves the upper half of (1), including the stated moving budgets.
+
+\section{Two packets isolate one off-line zero}
+Assume $b>0$, choose any zero $z_*$ with $x_*>0$, and fix $B_0>0$ strictly below the eventual budgets. Choose a real smooth compactly supported unit packet $h$ with $\norm{h'}_2<B_0$ and $F_h(z_*)F_h(-z_*)\ne0$. A sufficiently broad normalized dilation gives strict derivative slack. A small real smooth perturbation avoids the two proper kernels, followed by normalization. Take $\operatorname{supp} h\subset[-w,w]$. Define the real function
+\[
+ S(u)=\sum_z c_z e^{uz},\qquad c_z=m_z F_h(z)F_h(-z).
+\]
+The coefficients are absolutely summable by rapid decay on the strip. They satisfy $c_{-z}=c_z$, $c_{\bar z}=\bar c_z$. For $2w<u<D-2w$, set
+\[
+ g_\pm(y)=2^{-1/2}\big(h(y-u/2)\pm h(y+u/2)\big).
+\]
+The disjoint supports give exactly the original norm and derivative budget. Direct expansion yields $Q(g_\pm)=Q(h)\pm S(u)$. The gamma energy is bounded independently of $u$ by Jensen. Hence either edge is at least $|S(u)|-O_{f,h}(1)$.
+
+\begin{lemma}[Isolation on every sufficiently long interval]
+For every $0<r<x_*$ and all sufficiently large real $D$,
+\[
+ \sup_{2w<u<D-2w}|S(u)|\ge e^{rD}.
+\]
+\end{lemma}
+\begin{proof}
+Let $\sigma$ be uniform probability on $[-1,1]$ with transform $M(z)=\sinh(z)/z$. It is nonzero at $z_*$. Choose $0<\varepsilon<1/4$ sufficiently small that
+\[
+ (1-2\varepsilon)x_*+\varepsilon\log|M(z_*)|>r.
+\]
+Set $N=\lfloor\varepsilon D\rfloor$ and $u_0=(1-2\varepsilon)D$. Uniformly on the zero strip $|M(z)|\le C/(1+|\gamma|)$. Choose a fixed $H>|\gamma_*|$ so large that
+\[
+ (1-2\varepsilon)/2+\varepsilon\log(C/(1+H))<0.
+\]
+For every distinct zero $z_j\ne z_*$ with $|\gamma_j|\le H$ choose $s_j\in(0,1)$ with $e^{s_j z_*}\ne e^{s_j z_j}$. Convolve the finitely many complex measures $\delta_{s_j}-e^{s_j z_j}\delta_0$ to get $\nu$, with transform $V$. Its support and total variation are fixed independently of $D$. Then
+\[
+ \int S(u_0+t)\,d(\sigma^{*N}*\nu)(t)
+ =c_{z_*} V(z_*) e^{u_0z_*}M(z_*)^N+O(e^{-cD})
+\]
+for some $c>0$. Indeed the remaining low zeros vanish, $V$ is bounded on the strip, and the high tail is bounded by $\sum|c_z|$ times the uniform decaying factor. The leading modulus grows at a rate strictly above $r$. The measure has variation at most $\norm{\nu}_{\rm TV}$ and translated support inside $(2w,D-2w)$ eventually. Taking absolute values proves the result.
+\end{proof}
+
+Taking $r\uparrow x_*$ and then the supremum over zeros completes Theorem 1. No rightmost zero need exist. The complex filter is used only to certify the existence of a separation. The two physical probes are real. The proof allows a window proportional to $D$ with arbitrarily small fixed relative width. It makes no claim about a fixed-width window.
+
+\section{The two edges under GRH}
+Let $\mathcal P_B$ be probability measures on $\R$ with second moment at most $B^2$. When GRH holds put $m(t)=m_{it}$ at a zero ordinate and zero elsewhere. Define
+\[
+ G_f(B)=\sup_{\mu\in\mathcal P_B}\int p_f\,d\mu,\qquad
+ J_f(B)=\sup_{\mu\in\mathcal P_B}\int m\,d\mu .
+\]
+These are scalar moment problems. Equivalently one takes upper concave envelopes in the variable $t^2$ allowing unused budget. Each supremum can be approximated by mixtures of at most two frequencies. Indeed truncate a measure by moving its tails to zero, approximate on compact sets by finite measures retaining the finitely many atoms of $m$ there, and optimize on the finite set with one budget inequality. Mixing first with a small mass at zero permits strict slack since $B>0$.
+
+\begin{theorem}[Conditional edge limits]
+Under GRH, for every fixed $B>0$,
+\[
+ \lim_{D\to\infty}\Lambda_+(D,B)=G_f(B),\qquad
+ \lim_{D\to\infty}D^{-1}\Lambda_-(D,B)=J_f(B).
+ \tag{4}
+\]
+In particular $0<J_f(B)<\infty$, and $\Lambda_+(D,B)\le C_f+2\log(2+B)$ for all admissible $D,B$.
+\end{theorem}
+\begin{proof}
+Now $Q(g)=\sum_\gamma m(\gamma)|F_g(i\gamma)|^2\ge0$, where the sum is over distinct ordinates. The gamma integral is bounded above by $G_f(B)$ and in absolute value by $O_f(1+\log(2+B))$.
+
+For sharpness use finite frequency mixtures with strict slack. For the positive edge perturb the frequencies slightly off the discrete zero set. For distinct $t_j$ with masses $a_j$ take
+\[
+ g_D(y)=D^{-1/2}\phi(y/D)\sum_j\sqrt{a_j}\,e^{-it_j y},
+ \qquad \phi\in C_c^\infty(-1/2,1/2),\quad\norm{\phi}_2=1.
+\]
+Normalize by its norm, which tends to one. The squared derivative norm tends to $\sum a_jt_j^2$ by oscillation. The Fourier densities converge weakly to the mixture by scaling and separation, with uniformly bounded second moment, so gamma energies converge. Rapid decay gives $|F_{g_D}(i\gamma)|\ll_N\sqrt D\sum_j(1+D|\gamma-t_j|)^{-N}$ before normalization. Thus away from resonances the total zero contribution tends to zero by the local count. This proves the positive limit.
+
+Now allow resonant packets. Then $Q(g_D)/D$ tends to $|\int\phi|^2\sum a_jm(t_j)$. Smooth normalized approximations to the constant one on the unit interval make the first factor tend to one. This proves the required lower bound.
+
+For the upper bound take any admissible sequence with $D\to\infty$. Pass to a subsequence on which the probability densities $|\widehat g_D|^2$ converge weakly to $\mu\in\mathcal P_B$ by tightness. At each fixed ordinate $\gamma$,
+\[
+ \limsup_D |F_{g_D}(i\gamma)|^2/D\le\mu(\{\gamma\}).
+\]
+Indeed the pairing is with the unit interval wave $D^{-1/2}1_{I_D}e^{-i\gamma y}$. Its Fourier mass outside any fixed neighborhood of $\gamma$ tends to zero. Apply Cauchy--Schwarz inside and outside a closed neighborhood, then shrink it. The finite-ordinate estimate follows by summation.
+
+Finally integration by parts gives $|\gamma F_g(i\gamma)|=|F_{g'}(i\gamma)|$. For the tail we need only the local zero count, not logarithmic energy of $g'$. The unit-piece convolution bound in Lemma 2, summed with weights $m(\gamma)/\gamma^2$ over $|\gamma|>H\ge2$, gives
+\[
+ D^{-1}\sum_{|\gamma|>H}m(\gamma)|F_g(i\gamma)|^2
+ \ll_f B^2\log(2+H)/H^2.
+\]
+Indeed each unit bin has weighted mass at most $O_f(\log(2+H)/H^2)$ and the decaying convolution kernel has bounded sum over bins. Bounded overlap controls the sum of local squared norms of $g'$. Letting $H$ grow proves the upper bound. Finiteness follows from the local count. Positivity follows by placing some mass at any zero and the rest at zero frequency.
+\end{proof}
+
+Thus a bounded upper edge at any single fixed positive budget is equivalent to GRH for $f$. The lower edge can grow linearly even on GRH. To reach a positive Rayleigh value $\kappa e^{D/2}$ under GRH requires $B\ge\exp(\kappa e^{D/2}/2-O_f(1))-2$. This is a necessary cost, not an assertion of attainability at that budget.
+
+\section{Actual eigenvalues after gamma weighting}
+Choose $C>0$ with $p_f+C\ge1$. Let $A_D$ be the positive operator from closing the form $\int(p_f+C)|\widehat g|^2$ on smooth tests compactly supported in $I_D$. Its form norm is equivalent to $E^{1/2}$. Define
+\[
+ K_D=A_D^{-1/2}T_D A_D^{-1/2},\qquad
+ B_D=A_D^{-1/2}(T_D+CI) A_D^{-1/2}.
+\]
+Both are compact self-adjoint. Indeed the energy ball has uniformly small Fourier tails and bounded spatial support for fixed $D$, hence is precompact in $L^2$ by the translation criterion. The $CI$ correction is essential for the physical crossing.
+
+\begin{theorem}[Crossing and growth]
+The negative index of the closed Weil form on $I_D$ equals the number of eigenvalues of $B_D$ strictly above one, counted with multiplicity. Write $\kappa_D=\sup\operatorname{spec} B_D$. Then
+\[
+ \lim_{D\to\infty}D^{-1}\log(1+\kappa_D)=b.
+\]
+Under GRH $\kappa_D\le1$ and $\kappa_D\to1$. For $K_D$ the same exponent and the same conditional limit hold.
+\end{theorem}
+\begin{proof}
+The change $u=A_D^{1/2}g$ maps the form domain bijectively onto $L^2(I_D)$ and $Q(g)=\langle(I-B_D)u,u\rangle$. This proves the index assertion and conditional upper bound. Formula (2) bounds both norms by $O_f((1+D)e^{bD})$. When $b>0$ the positive two-packet tests have uniformly bounded denominator $\langle A_Dg,g\rangle$ and exponentially large numerator at every rate below $b$. Under GRH a single expanding nonresonant packet from Section 5 has $Q=o(1)$, so the corrected quotient tends to one. For $K_D$ its ratio tends to $p_f(t)/(p_f(t)+C)$ at fixed nonresonant $t$. Let $|t|\to\infty$ afterwards and use $K_D\le B_D$.
+\end{proof}
+
+\section{A single prime statistic suffices}
+There is a choice of packet independent of the target and even of $f$. Take $h(y)=\sqrt{3/2}(1-|y|)_+$, so $\norm{h}_2=1$, $\norm{h'}_2=\sqrt3$. Write $K(s)=\int h(y)h(y+s)\,dy$, a piecewise cubic supported on $[-2,2]$, and
+\[
+ P_h(u)=\sum_p\frac{\lambda_f(p)\log p}{\sqrt p}\,K(u-\log p).
+\]
+Then for every $0<\theta<1$,
+\[
+ \lim_{D\to\infty}\frac1D\log\left(1+
+ \max_{(1-\theta)D\le u\le D-3}|P_h(u)|\right)=b.
+\]
+Indeed $F_h(z)=\sqrt{3/2}\,2(\cosh z-1)/z^2$ has no off-axis zeros and decays quadratically on the strip. Section 4 works by $H^1$ approximation, choosing $3\varepsilon<\theta$. For $u>2$ the off-diagonal entry of the full translation form between the packets is the displayed prime sum plus the powers. Squares cost $O_f(1)$ on $|2\log p-u|\le2$ by the second prime moment on a fixed-ratio interval, and higher powers cost $O(1)$. The gamma cross term is uniformly bounded by absolute integration. Thus $P_h(u)=-S(u)+O_f(1)$, proving the claim. Under GRH it is uniformly bounded. Conversely even subexponential maxima on an unbounded sequence of such windows imply GRH. This test loses the sign information of a one-sided prime inequality but needs no zero-density theorem.
+
+\paragraph{What remains arithmetic.}
+The constrained criterion reduces GRH to a subexponential bound on one signed prime-translation edge at one fixed positive derivative budget, even along an unbounded sequence of lengths. Paper III controls a different limit in which the form varies with conductor. Its exceptional sets and diameter range give no such fixed-form subsequence. The next target is a direct prime-side bound for the two-packet correlations, with no input about the zeros. Neither unrestricted norm estimates nor the first-passage sign identity supply this cancellation.
+
+\section*{Sources and conventions}
+\small
+H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS, 2004 (explicit formula and zero counts). L. Alpoge and S. J. Miller, \href{https://arxiv.org/abs/1301.5702}{\emph{Low-lying zeroes of Maass form $L$-functions}} (Maass explicit formula).\\
+T. Gillespie and G. Ji, \href{https://arxiv.org/abs/0910.3660}{\emph{A prime number theorem for Rankin--Selberg $L$-functions over number fields}}. Y. Motohashi, \href{https://arxiv.org/abs/1209.4140}{\emph{On sums of Hecke--Maass eigenvalues squared over primes in short intervals}}.\\
+S. Gelbart and H. Jacquet, \emph{A relation between automorphic representations of $\mathrm{GL}(2)$ and $\mathrm{GL}(3)$}, Ann. Sci. ENS 11 (1978). H. Kim and P. Sarnak, Appendix 2 to H. Kim, JAMS 16 (2003). For the Bohr lift see O. F. Brevig, \href{https://arxiv.org/abs/1306.0403}{arXiv:1306.0403}.
+\end{document}

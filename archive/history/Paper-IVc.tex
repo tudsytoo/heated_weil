@@ -1,0 +1,301 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\definecolor{ink}{RGB}{22,67,88}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\pagestyle{myheadings}
+\newcommand{\heading}[3]{\markright{\small Heated Weil forms \quad / \quad #1 \qquad #2}
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 21 DECEMBER 2026}\par
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries #3\par}\vspace{4pt}
+\noindent{\small Research manuscript for independent review}\par\medskip\hrule\medskip}
+\begin{document}
+\heading{IVc}{Products, moments and conductor cost}{A dyadic quotient of completed functions\\ and one-sided Weil tests}
+\noindent\textbf{Abstract.}
+For a fixed self-dual level-one Maass form, an odd step function produces a logarithmic derivative of a quotient of completed functions at two scales. Mapping a half-plane to a disk gives a one-sided coefficient criterion for any prescribed zero boundary. If the boundary fails, negative coefficients grow exponentially in every sufficiently late block of a fixed length. We convert the criterion to finite prime-power sums. For the odd sine of Paper IVb we use Hermite polynomials to improve the simultaneous harmonic estimates. The finite sums themselves are controlled in harmonic mean on growing blocks. Finally we quantify two losses in a proposed transfer by Dirichlet twists. These are characterizations and family estimates. The fixed-form cancellation needed for a new zero-free strip remains open.
+
+\section{The odd step and the regularized product}
+Let $\Xi(s)=\Lambda(1/2+s,f)$ for a fixed level-one Hecke--Maass cusp form with real spectral parameter. Thus $\Xi$ is entire of order one, real on the real axis and even or odd. Its zeros $z$ have multiplicities $m_z$, and $b=\sup\Re z\le1/2$. Write $m_0$ for the central multiplicity, possibly zero. Pairing opposite zeros in the Hadamard product gives
+\[
+ \Xi(s)=c_f s^{m_0}\prod_{\{z,-z\},\ z\ne0}(1-s^2/z^2)^{m_z},
+ \qquad U(s)=\Xi'(s)/\Xi(s).
+\]
+The paired product converges locally normally by $\sum_{z\ne0}m_z/|z|^2<\infty$ and parity removes the residual linear exponential. We use this elementary regularization, motivated by Jorgenson--Lang. No higher-rank identity is assumed.
+
+For a compactly supported real step $g$ set $F_g(z)=\int g(y)e^{zy}dy$ and $Q(g)=\sum_z m_zF_g(z)F_g(-z)$. This agrees with the Weil formula by smoothing, since the transforms are $O_g((1+|\Im z|)^{-1})$ on the strip and the gamma multiplier grows logarithmically. Put
+\[
+ R(d)=Q(1_{[0,d]}),\quad h_d=1_{[0,d/2]}-1_{[-d/2,0]},
+ \quad H(d)=Q(h_d)=4R(d/2)-R(d).
+\]
+The last equality is the parallelogram identity and translation invariance. These tests are unnormalized, with $\norm{h_d}_2^2=d$. The step is a companion to the smooth odd sine, with a different prime kernel.
+
+\begin{theorem}[Dyadic transform]
+For $\Re s>1/2$,
+\[
+ \mathcal H(s)=\int_0^\infty e^{-sd}H(d)\,dd
+ =\frac2{s^2}\left(2U(2s)-U(s)\right)
+ =\frac2{s^2}\frac{d}{ds}\log\frac{\Xi(2s)}{\Xi(s)} .
+ \tag{1}
+\]
+For $0\le\eta<1/2$, $\mathcal H$ is holomorphic in $\Re s>\eta$ if and only if $b\le\eta$.
+\end{theorem}
+\begin{proof}
+Each noncentral node contributes $2(\cosh(zd)-1)/z^2$ to $R$, counting multiplicity separately, and the central contribution is $m_0d^2$. Termwise integration gives $2U(s)/s^2$ by the paired product. Dilation proves (1) and cancels the central term. At $s=z\ne0$ the residue is $2(m_{2z}-m_z)/z^2$ with absent multiplicities zero. If a node lies beyond $\eta$, double it as long as the next point is a node. This stops since the real part is bounded, and the terminal node gives a pole. The converse is immediate.
+\end{proof}
+
+\paragraph{Eventual sign without a real-zero proviso.}
+GRH implies $H(d)\ge0$ by squares. Conversely if $H$ is eventually nonnegative but $b>0$, the Laplace abscissa of convergence is $b$. Indeed (1) has poles arbitrarily close in real part to $b$ by the doubling argument, and the zero sum gives $O_f(e^{bd}+1)$ after cancellation of the central term. Landau's theorem for nonnegative Laplace transforms forces a singularity at $b$ itself. At this real point the only possible pole has residue $-2m_b/b^2<0$, contradicting the lower bound on the transform along $s\downarrow b$ from eventual nonnegativity. A compact initial interval contributes an entire function. This sign argument explains the choice of an odd step.
+
+\section{A discrete criterion from one expansion point}
+For fixed $0\le\eta<1/2$ put
+\[
+ s(w)=\eta+(1-\eta)\frac{1-w}{1+w},\qquad
+ \frac{\mathcal H(s(w))}{1+w}=\sum_{n\ge0}c_n(\eta)w^n.
+ \tag{2}
+\]
+The expansion point $s(0)=1$ is fixed for every boundary. Near zero these coefficients are the integrals of $H(d)e^{-d}(-1)^n L_n(2(1-\eta)d)$ by the ordinary Laguerre generating function. Define $\rho$ as the minimum of $1$ and the distances to zero of all genuine poles inside the disk, using $1$ when there are none. The inverse map is $w(z)=(1-z)/(1+z-2\eta)$.
+
+\begin{theorem}[Bounded-gap alternative]
+If $b\le\eta$, then $c_n(\eta)=O_{f,\eta}(1)$. If $b>\eta$, then $0<\rho<1$ and there exist $J\ge1$ and $C_1,C_2>0$ such that for every sufficiently large $n$,
+\[
+ C_1\rho^{-n}\ \le\ \max_{0\le j<J}(-c_{n+j}(\eta))_+
+ \ \le\ C_2\rho^{-n}.
+ \tag{3}
+\]
+Neither the gap nor the lower constant is claimed effective without zero information.
+\end{theorem}
+\begin{proof}
+For $b\le\eta$ use
+\[
+ H(d)=\sum_{z\ne0}\frac{m_z}{z^2}
+ [8\cosh(zd/2)-2\cosh(zd)-6].
+\]
+Each exponential with exponent $u=0,\pm z/2,\pm z$ contributes the coefficients of
+\[
+ \frac1{(1+w)(s(w)-u)}
+ =\frac1{1-u-(1+u-2\eta)w}.
+\]
+They are bounded by $1/|1-u|\le2$ since $\Re u\le\eta$. Absolute summation proves the bound.
+
+Otherwise the nearest poles are a nonempty finite set $w_j=\rho e^{i\theta_j}$, simple by (1). Subtracting principal parts and using a slightly larger circle inside the unit disk gives
+\[
+ c_n=\rho^{-n}\left(\sum_j a_j e^{-in\theta_j}+O(q^n)\right),
+ \qquad 0<q<1,\quad a_j=-\operatorname{Res}_{w_j}
+ [\mathcal H(s(w))/(1+w)]/w_j .
+\]
+The sum is real. If a positive real pole is nearest, its corresponding $z$ is real, $\eta<z\le1/2$. There cannot be a zero at $2z$, since continuing the chain to a terminal zero would give a nearer positive real pole. The residue in $s$ is negative. Since $s'(w)<0$ there, $a_j<0$. Hence the constant frequency, if present, is negative.
+
+For completeness let $G$ be the closure of the integer powers of the vector $(e^{-i\theta_j})_j$ on the finite torus. The character sum on $G$ has nonpositive Haar mean and is nonzero by orthogonality of its distinct characters. It is therefore strictly negative on a nonempty open set, uniformly below $-\delta$ on a smaller open set. The forward orbit from every point is dense in $G$ by compact group recurrence. Finitely many backward translates cover $G$ by compactness. This gives a hit within $J$ steps uniformly, proving (3). The upper bound follows from the expansion.
+\end{proof}
+
+\section{Finite prime-power inequalities}
+Let $\alpha_p+\beta_p=\lambda_f(p)$, $\alpha_p\beta_p=1$. For $m=p^a$ put $b_m=(\alpha_p^a+\beta_p^a)\log p/\sqrt m$, and zero otherwise. Define the real, finite number
+\[
+ B_n(\eta)=[w^n]\,2(1+w)
+ \sum_{2\le m\le e^{20n}} b_m
+ \left(m^{-s(w)}-2m^{-2s(w)}\right).
+ \tag{4}
+\]
+Each coefficient is obtained by finite differentiation, equivalently by ordinary power series multiplication to degree $n$. The cutoff is deliberately conservative.
+
+\begin{corollary}[One-sided arithmetic test]
+For any fixed $0\le\eta<1/2$,
+\[
+ b\le\eta\quad\Longleftrightarrow\quad
+ B_n(\eta)\ge -O_{f,\eta}(1)\quad(n\to\infty).
+ \tag{5}
+\]
+Equivalently the negative part is subexponential. It even suffices that the constant lower bound with a common constant hold on a sequence of consecutive blocks with lengths and starting indices both tending to infinity.
+\end{corollary}
+\begin{proof}
+Set $p_\eta(w)=(1-(1-2\eta)w)^2$. The coefficients of
+\[
+ p_\eta(w)\frac{\mathcal H(s(w))}{1+w}
+ =2(1+w)(2U(2s(w))-U(s(w)))
+\]
+are a three-term finite difference of the $c_n$. Under $b\le\eta$ they remain bounded. Otherwise the nearest poles persist, since $p_\eta$ is zero-free inside the disk. The constant frequency, if present, retains its negative sign since $p_\eta$ is strictly positive on $[0,1)$. Thus the proof of (3) applies to the new coefficients as well, possibly with a different block length.
+
+On $|w|=1/8$ we have $\Re s\ge7/9$. The Euler contribution to $U(s)$ is $-\sum b_m m^{-s}$. Kim--Sarnak bounds $|b_m|\le 2(\log m)m^{-1/2+7/64}$. Cauchy's formula bounds the tail in (4) by
+\[
+ O\left(8^n(1+n)\exp[-20n(7/9-1/2-7/64)]\right)=O(e^{-n}).
+\]
+The remaining part of $U$ is a constant plus two half-digamma terms of real part of argument at least $1/4$ when $\Re s\ge0$. Stirling bounds the gamma contribution after multiplication by $2(1+w)$ by
+$O_f(|1+w|\log(2+|1+w|^{-1}))$. It is bounded in the disk and extends continuously even at $w=-1$ with value zero. Its Taylor coefficients tend to zero by the Riemann--Lebesgue lemma. Thus $B_n$ differs from the new coefficients by $o_f(1)$. This proves (5) and the negative exponential excursions in the alternative case.
+\end{proof}
+
+\paragraph{Only first powers are needed for a weaker threshold.}
+Replace the sum in (4) by primes only and denote the result by $B_n^{(1)}$. For $\Re s(w)>0$ each individual factor $(1+w)(m^{-s(w)}-2m^{-2s(w)})$ is bounded by six, so its coefficients are uniformly bounded. Powers at least three cost $O(1)$ by Kim--Sarnak. Squares cost $O_f(n+1)$ by $|\alpha_p^2+\beta_p^2|\le\lambda_f(p)^2+2$ and the fixed-form Rankin--Selberg second prime moment by partial summation. Hence $b\le\eta$ is also equivalent to $B_n^{(1)}(\eta)\ge-O_f(n+1)$, with the same long-block option.
+
+\paragraph{A finer diagnostic on GRH.}
+At $\eta=0$ the undifferenced coefficients in (2) form an absolutely convergent sum of unit-modulus exponentials in $n$ under GRH, by the coefficient formula in Theorem 2. The same holds after multiplication by $p_0$. Thus $B_n(0)$ is such a sequence plus $o(1)$. For $\gamma>0$, put $z=i\gamma$ and $\zeta=(1-z)/(1+z)$. Directly from the expansion of $H$,
+\[
+ \lim_{N\to\infty}\frac1N\sum_{n=1}^N B_n(0)\zeta^n
+ =\frac{(1-\zeta)^2}{1-z}\,\frac{2(m_{2z}-m_z)}{z^2}.
+\]
+Indeed the terms with exponent $z$ in $H$ come from the nodes $\pm z$ and $\pm2z$, and averaging kills every other frequency. The displayed identity detects differences of multiplicities. They determine $m_z$ by summing down the chain $z,z/2,z/4,\ldots$ since there are no noncentral zeros sufficiently near the origin. This is an infinite-data statement and the central multiplicity is deliberately discarded.
+
+\paragraph{What the product does and does not prove.}
+The change of scale cancels the central zero and prevents a real off-axis zero from hiding behind the desired sign. The bounded-gap conclusion concerns coefficient index, not the physical dilation variable. A fixed pole at high ordinate can map extremely close to the unit circle. Equation (5) is a reformulation of the missing arithmetic estimate, not a proof of it.
+
+\section{One-sided moments for the odd sine}
+Return to the unit sine $g_d(y)=\sqrt{2/d}\sin(2\pi y/d)1_{|y|\le d/2}$ of Paper IVb. Denote its Weil value by $Q_f(d)$. Use the harmonic probability of Paper III, both parities, proportional to
+\[
+ \frac{(t_f^2+1/4)(e^{-(t_f-T)^2/M^2}+e^{-(t_f+T)^2/M^2})}
+ {T^2 L(1,\mathrm{sym}^2 f)},\qquad M=T^\vartheta,\quad 0<\vartheta<1.
+\]
+Set $L=2\log(T/2\pi)$, $D=cL$, $0<c<1/(2h)$ with $h\ge1$ a fixed integer. Use $k(v)=(1-v)\cos(2\pi v)+\sin(2\pi v)/(2\pi)$ on $[0,1]$ and zero for $v>1$. Put
+\[
+ I=\int_0^1 vk(v)^2dv=\tfrac1{24}+\tfrac1{32\pi^2},
+ \quad J=\int_0^1 v^3k'(v)^2dv=\tfrac{\pi^2}{30}+\tfrac3{32\pi^2},
+ \quad R=J/I-1.
+\]
+Let $H_j$ be the probabilists' monic Hermite polynomials ($H_0=1,H_1=x,H_{j+1}=xH_j-jH_{j-1}$). Choose $2\sqrt h<x<1/(2c\sqrt I)$ and set
+\begin{align*}
+ v_j&=H_j(x)^2/j!,\quad K=\sum_{j=0}^h v_j,\qquad
+ U_0(y)=\sum_{j=0}^h v_j y^{2j},\\
+ V_0(y)&=\sum_{j=1}^h(j^2+jR)v_j y^{2j-2}.
+\end{align*}
+
+\begin{theorem}[One-sided simultaneous bound]
+The limsup harmonic mass of some $0<d\le D$ with $Q_f(d)\le0$ is at most
+\[
+ \mathcal E_h(x)=
+ \frac{(1+K)/2+\int_0^1\sqrt{U_0(y)V_0(y)}\,dy}{K^2}.
+ \tag{6}
+\]
+For the endpoint $d=D$ alone the bound is $1/K$.
+\end{theorem}
+\begin{proof}
+Paper IVb, Section 5, gives positivity for $d<\log 2$ off a negligible set and, uniformly for $\log 2\le d\le D$,
+\[
+ Q_f(d)=L-2S_f(d)+o_{\Pr}(L),\qquad
+ S_f(d)=\sum_p\lambda_f(p)\frac{\log p}{\sqrt p}k(\log p/d).
+\]
+The zero integral of $k$ controls the deterministic squares. Thus failure implies $S_f(d)\ge x\sqrt I D$ except on a set of mass tending to zero. The strict upper bound on $x$ provides the required slack.
+
+Write $y=d/D$, $X=S_f(d)/(d\sqrt I)$ and $Y=S_f'(d)/\sqrt I-X$. Define
+\[
+ W(y)=\sum_{j=0}^h\frac{H_j(x)}{j!}y^j H_j(X).
+\]
+Below the first prime set $S_f=0$, so $W(0)=1$ by continuity. At a violation $yX\ge x$. All roots of $H_j$, $j\le h$, have modulus at most $2\sqrt h$, by the row sum bound on the symmetric recurrence matrix with off-diagonal entries $\sqrt j$. The roots occur in opposite pairs with one possible zero. In the product for $y^jH_j(X)$ every paired factor $(yX)^2-y^2r^2$ is at least $x^2-r^2$ and any unpaired factor is at least $x$. Therefore $W(y)\ge K$. This inference uses the upper excursion of $S_f$ alone.
+
+We next justify the two moment estimates, for fixed $0<y\le1$,
+\[
+ \E W(y)^2\le U_0(y)+o(1),\qquad
+ \E W'(y)^2\le V_0(y)+o(1).
+ \tag{7}
+\]
+Indeed $y\,dX/dy=Y$ and
+\[
+ W'(y)=\sum_{j=1}^h \frac{H_j(x)}{j!} j y^{j-1}
+ [H_j(X)+H_{j-1}(X)Y].
+\]
+Both squares are nonnegative polynomials evaluated on the full spectrum. Their Hecke expansions involve indices at most $\exp(2hD)\le T^{2-\xi}$ for some fixed $\xi>0$, with polynomial coefficient mass. Paper III, Lemma 3, transfers upper bounds to the independent semicircle diagonal, with negligible additive error after dropping the nonnegative continuous part. On that diagonal $(X,S_f'/\sqrt I)$ tends in moments through order $2h$ to a centered Gaussian pair with variances $1,J/I$ and covariance one. Indeed partial summation gives the limiting covariance
+$-I^{-1}\int_0^1v^2 k(v)k'(v)\,dv=1$.
+The maximum normalized summand coefficient is $O(1/d)$ and squared sums stay bounded. Expanding mixed moments, singletons vanish and every multiplicity above two contributes $o(1)$ by this maximum bound. Thus the limits of $X,Y$ are independent Gaussian variables of variances $1,R$. Hermite orthogonality proves (7). For all $y$ the same moments are bounded uniformly by the bounded squared sums for $d\ge\log2$ and the deterministic continuation below. The cutoff is continuously differentiable since $k(1)=k'(1)=0$.
+
+For $F=W^2$, $2\max F\le F(0)+F(1)+\int_0^1|F'|$. Take expectations, bound $\E|WW'|$ by Cauchy--Schwarz and use (7) and the uniform domination. Markov gives (6). At the endpoint use just $\E W(1)^2$. Among degree-$h$ polynomials taking value one at $x$, the normalized endpoint polynomial minimizes the Gaussian second moment by Cauchy--Schwarz in the orthogonal Hermite basis. We claim no optimality for the moving maximum.
+\end{proof}
+
+\paragraph{Numerical comparison.}
+Take $x=h/\sqrt I$, valid throughout the open ranges. The entries are conservative asymptotic upper bounds on probabilities, expressed as fractions. IVb uses its absolute even moment. For $h=1$ keep the earlier simultaneous bound.
+\[
+ \begin{array}{c|c|c|c|c}
+ h&c&\text{IVb, all }d&\text{(6), all }d&\text{endpoint only}\\\hline
+ 2&<1/4&7.07\,10^{-4}&3.89\,10^{-4}&2.52\,10^{-4}\\
+ 3&<1/6&3.48\,10^{-6}&1.051\,10^{-6}&7.53\,10^{-7}\\
+ 4&<1/8&1.22\,10^{-8}&1.988\,10^{-9}&1.514\,10^{-9}\\
+ 5&<1/10&4.30\,10^{-11}&2.884\,10^{-12}&2.287\,10^{-12}
+ \end{array}
+\]
+To reproduce the new columns use the displayed recurrence and a right sum with 20,000 equal intervals. Both polynomials have nonnegative coefficients, so this is an upper sum. The exceptional proportions say nothing directly about the mass of forms violating GRH.
+
+\section{Testing the same discrete coefficients in the family}
+The arithmetic test (4) itself admits a family theorem. It uses the spectral average of Section 4, with $B_{n,f}$ indicating the dependence on the form. The cutoff in (4) is part of the definition here.
+\begin{theorem}[Long coefficient blocks in harmonic mean]
+Fix $0<c_0<1/40$, let $N=\lfloor c_0L\rfloor$, and take any integers $M=M(T)\to\infty$ with $M\le N$.
+For each fixed $0<\eta<1/2$,
+\[
+ \E_\mu\sum_{n=M}^{N}|B_{n,f}(\eta)|^2=o(1).
+ \tag{8}
+\]
+At $\eta=0$ we have
+\[
+ \E_\mu\sum_{n=1}^{N}|B_{n,f}(0)|^2\ll N^2 .
+ \tag{9}
+\]
+Thus for any fixed $\epsilon>0$, with harmonic probability tending to one all $n$ in $[N/2,N]$ satisfy $|B_{n,f}(0)|\le N^{1+\epsilon}$. For $\eta>0$ the maximum absolute coefficient on the entire range $[M,N]$ tends to zero in probability.
+\end{theorem}
+\begin{proof}
+Let $a_n(m)$ be the coefficient in (4) multiplying $b_m$, set to zero when $m>e^{20n}$. Since $\Re s(w)>\eta$ in the disk, Parseval on circles of radius tending to one gives
+\[
+ \sum_{n\ge1}|a_n(m)|^2\le144m^{-2\eta}.
+\]
+Removing any initial coefficients to enforce the cutoff only decreases this sum. Write $r_M(m)$ for the $\ell^2$ norm of this sequence from $M$ onwards. It tends to zero for each fixed $m$.
+
+For first powers use the second moment transfer of Paper III, since $e^{40N}\le T^{2-\xi}$ for some $\xi>0$. After summing over $n$ the bound is
+\[
+ (1+o(1))\sum_{p\le e^{20N}}\frac{(\log p)^2}{p}r_M(p)^2+o(1).
+\]
+The errors are uniform since each coefficient mass is polynomial in $T$ and the trace has arbitrary power saving. For $\eta>0$ dominated convergence applies, and at zero the bound is $O(N^2)$ by partial summation. For the centered squares $\lambda_f(p^2)$ replace $r_M(p)$ by $r_M(p^2)$ and the denominator by $p^2$, using the same index range. For the deterministic squares use the triangle inequality in $\ell^2$ to obtain a norm at most
+$\sum_{p\le e^{10N}}(\log p)r_M(p^2)/p$.
+It tends to zero for $\eta>0$ and is $O(N)$ at zero. Higher powers are absolutely summable even at $\eta=0$ by Kim--Sarnak and the uniform norm bound. Combining the four parts proves the claims by Markov.
+\end{proof}
+
+\paragraph{How close this gets to an individual statement.}
+For fixed $f$, if $b<\eta$, the coefficient formula of Theorem 2 has ratios strictly inside the unit circle for each node. Dominated convergence gives $B_n(\eta)\to0$. If $b>\eta$, (3) gives negative growth in every sufficiently late block. The family theorem observes exactly the arithmetic coefficients between these alternatives, but only up to $c_0L$. Neither the start of the pole-dominated regime nor the gap in (3) is uniform in $f$. The statement is not a zero-density theorem.
+\section{Can conductor amplification preserve the tested form?}
+\subsection*{An exact transfer and its price}
+Fix $D$, set $X=e^D$ and take a prime $q\equiv1\bmod 8\prod_{3\le p\le X}p$. The even quadratic character $\chi$ modulo $q$ satisfies $\chi(p)=1$ for every $p\le X$ by reciprocity. The twist of the level-one form has unchanged infinite factor and conductor $q^2$, since at $q$ the two unramified inducing characters both acquire conductor exponent one. Thus for every support interval of diameter at most $D$,
+\[
+ Q_{f\otimes\chi}(g)=Q_f(g)+2\log q\,\norm g_2^2.
+ \tag{10}
+\]
+The finite prime sums agree exactly. Nevertheless $\log q\ge(1+o(1))X$ for this congruence construction, by the prime number theorem. The cost exceeds the entire prime operator norm $O_f(\sqrt X)$ of Paper IV. Even proving positivity of every such twist in this support range returns only $Q_f(g)\ge-2\log q\,\norm g_2^2$. For these particular moduli that inequality already follows for large $D$ from the trivial lower bound on the gamma symbol and the prime norm.
+
+The congruence is sufficient, not necessary. For prime quadratic characters splitting at every $p\le X$, under Dirichlet GRH the least-nonresidue theorem of Lamzouri--Li--Soundararajan gives $\log q>\sqrt X$. A least quadratic nonresidue is prime, so this applies to the splitting requirement. This conditional observation does not cover preservation by accidental cancellation or more general families.
+
+\subsection*{Why simply subtracting the conductor fails}
+Let $\sum_j a_j Q_\pi(g_j)$ be a finite real linear combination of tests on a common representation. Its conductor coefficient is $\sum_j a_j\norm{g_j}_2^2$. The spectral weight on the line is $W(t)=\sum_j a_j|F_{g_j}(it)|^2$. By Plancherel,
+\[
+ (2\pi)^{-1}\int W(t)\,dt=\sum_j a_j\norm{g_j}_2^2.
+\]
+If the conductor cancels and $W\ge0$ everywhere, continuity forces $W=0$. For compact supports the entire continuation $\sum a_j F_{g_j}(z)\overline{F_{g_j}(-\bar z)}$ then vanishes identically. The same argument includes polarized finite combinations after diagonalizing the Hermitian coefficient matrix. Thus this form of subtraction cannot retain a nontrivial everywhere nonnegative spectral weight. This does not preclude relations among distinct automorphic spectra.
+
+\subsection*{A quantitative obstruction to conditioning}
+Let $q$ be a prime, take uniform characters modulo $q$, including the principal character, and take a set $\mathcal P$ of $N$ distinct primes at most $X$ with $X^h<q$. Let $E$ be the event that $\chi(p)=1$ on $\mathcal P$. For $1\le h\le N$,
+\[
+ \Pr(E)\le \binom{N}{h}^{-1}.
+ \tag{11}
+\]
+Indeed the products of $h$ distinct primes give distinct integers below $q$. Sum their characters and take the second moment. Orthogonality gives $\binom Nh$, whereas on $E$ the squared modulus is $\binom{N}{h}^{2}$ (the square of the binomial coefficient). The same argument holds among even characters when $2X^h<q$, since equality up to sign then forces equality.
+
+More directly, for $S_\chi=\sum_{\mathcal P}u_p\chi(p)$,
+\[
+ |S_1|\le\Pr(E)^{-1/(2h)}
+ \big(\E |S_\chi|^{2h}\big)^{1/(2h)},\qquad
+ \big(\E |S_\chi|^{2h}\big)^{1/(2h)}\ge\norm u_2 .
+\]
+Thus the right side of this particular conditioning bound is at least $\binom{N}{h}^{1/(2h)}\norm u_2$. On a shell $X/e^2<p<X/e$ take $u_p=\lambda_f(p)(\log p)p^{-1/2}k(\log p/D)$ and all shell primes. The second-moment prime theorem for fixed $f$ and the cubic zero of $k$ give $\norm u_2\asymp_f D^{-5/2}$, since the squared unweighted prime coefficients sum to order $D$ there. Also $N\asymp X/D$. For fixed $h$ the bound therefore costs at least a constant times $e^{D/2}D^{-3}$. The same exponential obstruction holds when $\log h=o(D)$, by $\binom Nh\ge(N/h)^h$. This lower bound concerns the size of a proposed upper bound, not the size of the signed sum. It explains why aligning the primes and applying a global moment wastes the cancellation sought.
+
+\section{The remaining question}
+Corollary 3 gives a finite-prime objective at every proposed boundary through (4)--(5). In contrast to the physical diameter test, a proof along arbitrarily long consecutive coefficient blocks suffices. Neither the paired product nor the family inequality establishes such a bound. The remaining fixed-form target is to control the signed first-power sums on just one sequence of growing coefficient blocks. Twists with a common positive spectral weight encounter the conductor obstruction above.
+
+\section*{Prior work and inputs}
+\small
+J. Jorgenson and S. Lang, \href{https://doi.org/10.1007/BFb0074039}{\emph{Explicit Formulas for Regularized Products and Series}}, LNM 1593 (1994).\\
+M. Suzuki, \href{https://doi.org/10.1112/jlms.12785}{\emph{Aspects of the screw function corresponding to the Riemann zeta-function}}, JLMS 108 (2023), especially Section 3.4 and Theorem 11.1, and \href{https://arxiv.org/abs/2209.12832}{\emph{Screw functions of Dirichlet series in the extended Selberg class}}, Theorem 1.1. Single scalar eventual-sign criteria and shifted zero boundaries have prior art. The latter theorem assumes no noncentral real zeros. Our odd difference handles their sign directly.\\
+J. C. Lagarias, \href{https://doi.org/10.5802/aif.2311}{\emph{Li coefficients for automorphic $L$-functions}}, Ann. Inst. Fourier 57 (2007). The disk mapping and Laguerre connection are classical in this setting. The particular dyadic quotient and bounded-gap formulation are given here without claiming priority.\\
+Y. Lamzouri, X. Li and K. Soundararajan, \href{https://arxiv.org/abs/1309.3595}{\emph{Conditional bounds for the least quadratic non-residue and related problems}}, Corollary 1.1.\\
+Companion drafts, Paper III (Kuznetsov lemma and positive moment transfer), Paper IV (prime norm, explicit formula and Rankin--Selberg inputs), Paper IVb (Section 5). This manuscript is for independent verification.
+\end{document}

@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\definecolor{ink}{RGB}{22,67,88}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\pagestyle{myheadings}
+\newcommand{\heading}[3]{\markright{\small Heated Weil forms \quad / \quad #1 \qquad #2}
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 21 DECEMBER 2026}\par
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries #3\par}\vspace{4pt}
+\noindent{\small Andrew R. Sinton \quad / \quad Revised research draft for independent review}\par\medskip\hrule\medskip}
+\setlength{\emergencystretch}{2em}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\heading{V}{Non-self-dual forms}{Prime phases and odd archimedean moments for non-self-dual forms}
+\noindent\textbf{Abstract.} We distinguish modulation of prime translations from the symmetry of the gamma factor. Odd moments of tempered shifts determine exactly when the archimedean symbol is even. A local calculation for $\mathrm{SU}(3)$ detects a cubic term relevant to mollified first moments. For the signed Hermite spectrum we use IV.B, and for the centered density method we use IV.D.
+
+\section{The two signed edges}
+On an interval of length $D$, extend by zero, translate by $l$, and restrict back to obtain $S_l$. Set
+\[
+ V(c)=\sum_{p<e^D}(c_p S_{\log p}+\overline{c_p}S_{-\log p}).
+\]
+\begin{theorem}
+For arbitrary complex coefficients both $\sup_{\|g\|=1}\langle \pm V(c)g,g\rangle$ equal $\|V(|c|)\|$. Moreover
+\[
+ 2\sum_{p<e^D}|c_p|(1-\log p/D)\le\|V(c)\|\le 2\sum_{p<e^D}|c_p|.
+\]
+\end{theorem}
+\begin{proof}
+Conjugation by multiplication by $e^{itx}$ rotates each coefficient by $e^{it\log p}$ up to the sign convention for translation. Unique factorization rules out any nontrivial integer relation among the logarithms. Kronecker approximation gives both $V(|c|)$ and $-V(|c|)$ in the norm closure of the unitary orbit, since the sum is finite. Extremal Rayleigh quotients are norm continuous. Test the positive coefficients on the normalized constant and use the triangle inequality.
+\end{proof}
+Prime powers rotate by powers of the same phases. They cannot in general be straightened independently. A fixed derivative budget also changes under modulation.
+
+\begin{proposition}
+Suppose a fixed unramified degree-three system has $\sum_{p\le X}|\lambda(p)|^2\log p\ll X$ and $|\alpha_i(p)|\le p^{2/5}$ for each local parameter. With $c_p=\lambda(p)\log p/\sqrt p$, the prime part has norm $O(e^{D/2})$ and the sum of higher-power translations has norm $O((1+D)^2 e^{2D/5})$. If additionally $\sum_{p\le X}|\lambda(p)|\log p\gg X$, both signed edges of the full translation sum have order $e^{D/2}$.
+\end{proposition}
+\begin{proof}
+For primes, Cauchy--Schwarz and the Chebyshev estimate on dyadic intervals give the upper bound. For $r\ge2$ sum $3(\log p)p^{-r/10}$ up to $e^{D/r}$, splitting into unit logarithmic intervals. Each costs $O(\max(1,e^{D(1/r-1/10)}))$ and $r\le D/\log 2$. For the lower bound use the normalized indicator of the two end intervals of length two. For $D>6$ its autocorrelation at $D-3\le l\le D-1$ is at least $1/4$. More generally, take end intervals of fixed length $K$ and $D-3K/2\le l\le D-K/2$. The first-moment lower bound at the upper endpoint and the corresponding upper bound at the lower endpoint give the required mass for sufficiently large fixed $K$. Apply modulation to the primes and bound the perturbation by its norm.
+\end{proof}
+
+\section{What an odd symbol detects}
+For real shifts $\nu_j$ with $\sum\nu_j=0$ and a common gamma parity put
+\[
+ h(t)=\Re\psi(a+it/2),\quad a>0,\qquad
+ D_\nu(t)=\sum_{j=1}^N(h(t+\nu_j)-h(t-\nu_j)),\quad P_k=\sum_j\nu_j^k .
+\]
+The spherical case has $a=1/4$. With the opposite convention for spectral shifts all differences change sign.
+\begin{theorem}
+If $k$ is the first odd index with $P_k\ne0$, then $k\le N$ and
+\[
+ D_\nu(t)=\frac{2P_k}{kt^k}+O_{\nu,a}(|t|^{-k-2}).
+\]
+Otherwise the multiset is invariant under negation and $D_\nu=0$. In degree three the leading term is $2\nu_1\nu_2\nu_3/t^3$. One has
+\[
+ \int_0^\infty D_\nu(t)\,dt
+   =-4\sum_j\Im\log\Gamma(a+i\nu_j/2)
+\]
+with continuous logarithm real on the positive axis.
+\end{theorem}
+\begin{proof}
+Newton identities show that vanishing of all odd powers through $N$ forces every odd elementary coefficient to vanish. The characteristic polynomial then has definite parity. Stirling's expansion of $h$ is $\log(|t|/2)$ plus even inverse powers to arbitrary order. In the differences of shifted logarithms the first surviving term is the displayed one. A shifted inverse power of order $2j$ contributes first at order $2j+k$ or later. In rank three $P_3=3\nu_1\nu_2\nu_3$. For the integral, integrate the translates up to $R$ and subtract. The upper endpoint terms sum to $2\log(R/2)\sum\nu_j+o(1)$. At zero use evenness and the primitive $2\Im\log\Gamma(a+it/2)$.
+\end{proof}
+
+Every odd order $k\ge3$ occurs in rank $k$. Start with $x\prod_{j=1}^{(k-1)/2}(x^2-j^2)$ and perturb the constant coefficient slightly. The simple real roots stay real and Newton identities give the assertion. Adding zero shifts raises the rank. These are possible local data. They need not be realized by a global cusp form. Evenness at infinity alone gives no global self-duality criterion.
+
+In particular $D_\nu$ is bounded and integrable. A centered even heat weight integrates it to zero for every heat time, so no odd moment can be recovered from that scalar trace. A translated Gaussian does detect it. For fixed $v>0$,
+\[
+ \sqrt{v/\pi}\int_\R D_\nu(t)e^{-v(t-u)^2}dt
+ =2P_k/(ku^k)+O_{\nu,a,v}(u^{-k-2})\qquad(u\to+\infty).
+\]
+Split at $|t-u|=u/2$, use boundedness outside, and expand to first order inside, where the linear term integrates to zero. For the full signed divisor one must also combine coincident nodes before applying IV.B. A reflected pair at ordinate zero cancels in the difference with the dual. If both Weil forms are positive then their difference is bounded above and below by plus and minus their sum, directly by addition.
+
+\section{A cubic correction for the reciprocal}
+Use Haar probability on $\mathrm{SU}(3)$, $a_1=\mathrm{tr}\,U$, $b_1=\overline{a_1}$ and $D(y)=\det(1-yU)=1-a_1y+b_1y^2-y^3$. For $|x|<1$,
+\begin{align*}
+ \E D(y)/D(x)&=1-y^3+xy^2,\\
+ \E D(y)^2/D(x)&=1-4y^3+y^6+x(3y^2-2y^5)+x^2y^4 .
+\end{align*}
+Here expectation applies to the whole ratio. Indeed $D(x)^{-1}$ generates the symmetric powers of the standard module. Extract from the numerator the coefficients of their dual characters. Use $a_1^2=\chi_{\mathrm{Sym}^2}+b_1$, its conjugate and $a_1b_1=1+\chi_{\mathrm{Ad}}$. This proves both formulas by character orthogonality. Setting $x=y$ gives one in both cases. At independent shifts the cubic correction generally survives. For $x=p^{-s}$ and $y=p^{-s-z}$ with $\Re s,\Re(s+z)>1/3$ these corrections are absolutely summable over primes on compact subregions. The product of the local expectations therefore defines a holomorphic factor there, possibly with zeros. This supplies a correction to the local first-moment calculation in the hybrid program. It does not evaluate a spectral average.
+
+More generally in the standard $\mathrm{SU}(N)$ representation for $N\ge3$ neither symmetric nor alternating squares have a trivial summand. A dual pairing does. In the orthogonal and symplectic standard representations a symmetric or alternating invariant respectively survives. These facts explain the different quadratic terms in ratios calculations. Inferring a symmetry type for a family would require separate global information. IV.D gives an unrestricted-height obstruction to the proposed uncentered error term.
+\end{document}

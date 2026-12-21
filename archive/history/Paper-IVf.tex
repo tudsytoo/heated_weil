@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\definecolor{ink}{RGB}{22,67,88}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\pagestyle{myheadings}
+\newcommand{\heading}[3]{\markright{\small Heated Weil forms \quad / \quad #1 \qquad #2}
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 21 DECEMBER 2026}\par
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries #3\par}\vspace{4pt}
+\noindent{\small Research manuscript for independent review}\par\medskip\hrule\medskip}
+\begin{document}
+\heading{IVf}{The two Hermite edges}{The signed spectrum of heated Weil forms\\ and the dilation test}
+
+\noindent\textbf{Research draft.} We connect III and IVe in two ways. A positive integral of first excited Hermite matrix elements equals the balanced heat difference. For the growing matrices of III we also compute the individual exponential eigenvalue rates, including their signs. Each visible reflected pair contributes one eigenvalue at each edge, regardless of its multiplicity. A separate family estimate reaches times proportional to the logarithmic conductor for the first excited state. The distinction between a family and a fixed form remains essential.
+
+\section{The exact matrix element}
+Use the level-one Maass normalization of III, with real $t_f$. Write the centered zeros as $z=x+i\gamma$ and put $w=\gamma-ix$. Let $\mathcal Z$ be the distinct $w$ with multiplicities $m_w$. Conjugation preserves this weighted list. For $F$ the unitary angular Fourier transform of the physical test, the explicit formula of III and IV gives
+\begin{align}
+ Q_f(F)&=2\pi\sum_{w\in\mathcal Z}m_w F(w)\overline{F(\bar w)}\notag\\
+ &=\int_\R p_f(r)|F(r)|^2\,dr
+ -2\sum_{p,a\ge1}\frac{(\alpha_p^a+\beta_p^a)\log p}{p^{a/2}}
+ \int_\R |F(r)|^2\cos(ar\log p)\,dr .\tag{1}
+\end{align}
+Here $p_f(r)=-2\log\pi+\sum_\pm\Re\psi((1/2+\epsilon_f+i(r\pm t_f))/2)$ and $\alpha_p\beta_p=1$, $\alpha_p+\beta_p=\lambda_f(p)$. We use polynomial times Gaussian tests, for which the contour argument of IVe applies directly to $F(r)\overline{F(\bar r)}$. The zero sum converges absolutely by the unit interval count $O(\log(3+|t_f|+|\gamma|))$, and the prime integral decays as a Gaussian in $a\log p$ times a polynomial.
+
+Write $h_j$ for the real normalized Hermite functions with ground state $\pi^{-1/4}e^{-r^2/2}$, and set
+\[
+ h_{j,s,u}(r)=s^{1/4}h_j(\sqrt s(r-u)),\qquad
+ H_{n,s,u}=Q_f\big|_{\mathrm{span}\{h_{j,s,u}:0\le j<n\}} .
+\]
+The matrix in this orthonormal basis is unitarily equivalent at $u=0$ to III's physical compression with $v=s$. Nonzero $u$ is a unitary modulation of the test space.
+
+\begin{theorem}[Dilation as a positive average]
+Put $D(t,u)=\Theta(t/4,u)-\Theta(t,u)$ with $\Theta(t,u)=\sum m_w e^{-t(w-u)^2}$. Then for $t>0$,
+\[
+ \boxed{\quad 2\sqrt{\pi t}\,D(t,u)=
+ \int_{t/4}^t Q_f(h_{1,s,u})\,\frac{\sqrt t}{2s^{3/2}}\,ds .\quad} \tag{2}
+\]
+The measure is a probability. For any measurable $n(s)\ge2$, real $A$ and $p\ge1$,
+\[
+ (A-2\sqrt{\pi t}\,D(t,u))_+^p
+ \le\int_{t/4}^t \Tr[(AI-H_{n(s),s,u})_+^p]\,
+                 \frac{\sqrt t}{2s^{3/2}}\,ds .
+ \tag{3}
+\]
+\end{theorem}
+\begin{proof}
+The analytic square of $h_{1,s,u}$ is $2s^{3/2}(r-u)^2 e^{-s(r-u)^2}/\sqrt\pi$. Thus (1) gives $Q_f(h_{1,s,u})=-4\sqrt\pi\,s^{3/2}\partial_s\Theta(s,u)$. Integrate and use convexity and the spectral theorem. For $p=2k$ one may replace the integrand in (3) by the full centered Schatten moment.
+\end{proof}
+
+In particular a negative dilation value forces an actual negative eigenvalue somewhere in the scale interval. At fixed $u$, IVe's finite test therefore gives an eigenvalue at most $-2\sqrt{\pi j}\,KW e^{j\delta^2/4}$ at some $s\in[j/4,j]$, $j\ll W/\delta^2$, if $|x|\ge\delta$, $|\gamma-u|\le\delta/2$, and $W=\log(3+|t_f|+|u|)$. This implication uses IVe's constants. It gives no monotonicity in the scale $s$.
+
+\section{The exponential spectrum for one form}
+Fix $C>0$ and $u\in\R$. Let $R\to\infty$, $n/R\to C$ with $n$ integral, and $s=R^2/(2n)$. For $x>0$ define
+\[
+ B_C(x,y)=\inf_{a>0}
+ \left\{Ca+\frac{x^2\coth(a/2)-y^2\tanh(a/2)}{2C}\right\}. \tag{4}
+\]
+Take one representative $w=\gamma-ix$ with $x>0$ from each nonreal conjugate pair. List the strictly positive values $B_C(x,\gamma-u)$ in decreasing order $b_1\ge\cdots\ge b_d>0$, retaining ties among distinct pairs, and append zeros. This is a finite positive list by taking $a=1$ and using $x\le1/2$.
+
+\begin{theorem}[Two signed eigenvalues per visible pair]
+Let $\lambda_j^\pm$ denote the $j$th largest eigenvalue of $(\pm H_{n,s,u})_+$. For each fixed $j$,
+\[
+ \lim_{R\to\infty} R^{-1}\log(1+\lambda_j^\pm)=b_j . \tag{5}
+\]
+In particular, for every fixed positive threshold exponent not equal to a listed value, the eventual counts above that exponential threshold at the two edges coincide. For any $1\le p\le\infty$, even depending on $R$, the same limit as for $j=1$ holds for the Schatten $p$-norm of either part or of the whole matrix.
+\end{theorem}
+
+\begin{lemma}[Evaluation in a growing Hermite space]
+For nonreal $w=\gamma-ix$, $x>0$, and any fixed integer $q\ge0$,
+\[
+ \lim_{R\to\infty}R^{-1}\log
+ \sum_{j<n-q}|h_{j,s,u}(w)|^2=B_C(x,\gamma-u).
+\]
+The same formula holds at $\bar w$. At a real point the upper exponential rate is at most zero.
+\end{lemma}
+\begin{proof}
+Set $y=\gamma-u$, $d_j=|h_{j,s,u}(w)|^2$. The Hermite generating identity (Mehler's formula, continued in its two arguments) gives
+\[
+ Z_R(a)=\sum_{j\ge0}e^{-aj}d_j=
+ \frac{\sqrt{s}}{\sqrt{\pi(1-e^{-2a})}}
+ \exp\{s[x^2\coth(a/2)-y^2\tanh(a/2)]\}.
+\]
+Write $\ell(a)=\lim R^{-1}\log Z_R(a)$, the second term in (4). Bounding the partial sum by $e^{an}Z_R(a)$ proves the upper bound, including the real case by $a\downarrow0$.
+
+For $x>0$, $-\ell'(a)$ decreases strictly from infinity to zero. Under probabilities $e^{-aj}d_j/Z_R(a)$, $j/R$ has mean tending to $-\ell'(a)$ and variance $O_a(1/R)$ by differentiating the exact formula. Choose $a$ so $-\ell'(a)=C-\varepsilon$ for $0<\varepsilon<C/2$. The interval $[(C-2\varepsilon)R,n-q)$ has probability tending to one. Undoing the tilt gives a lower rate of at least $\ell(a)+a(C-2\varepsilon)$. Letting $\varepsilon\downarrow0$ reaches the unique minimizer in (4).
+\end{proof}
+
+\begin{proof}[Proof of Theorem 2]
+First discard $|\gamma-u|>B$ for a sufficiently large fixed $B$. A single evaluation pair costs at most $4\pi m_w\sum_{j<n}|h_{j,s,u}(w)|^2$ in operator norm. The bound $e^n Z_R(1)$ makes the discarded norm $O_f(e^{-R})$ once $B$ is sufficiently large, since its exponent divided by $R$ is at most a constant minus a positive multiple of $(\gamma-u)^2$ uniformly for large $R$. Sum using the local count. The remaining nodes form a finite conjugation-stable set $S$.
+
+For the upper bound at index $j$, remove the first $j-1$ positive-rate pairs, or all of them if fewer. Each removed pair has positive and negative indices at most one by the form $4\pi m_w\Re(F(w)\overline{F(\bar w)})$. The remainder has norm at most $\exp((b_j+o(1))R)$ by the lemma. Min--max gives the asserted upper bound on both edges.
+
+For the lower bound let $q=|S|$ and $K_w=\sum_{l<n-q}|h_{l,s,u}(w)|^2$. Let $G_w$ be the unit evaluation maximizer in that smaller space, phased to give $G_w(w)=\sqrt{K_w}$. Define
+\[
+ F_w(r)=G_w(r)\prod_{\substack{v\in S\\v\ne w}}\frac{r-v}{w-v}.
+\]
+These functions lie in the full space, vanish at every other retained node and have norms bounded independently of $R$. Indeed multiplication by $r-u$ has adjacent Hermite coefficients $\sqrt{l/(2s)}$ and $\sqrt{(l+1)/(2s)}$, uniformly bounded through index $n$. The finitely many interpolation denominators are fixed. This is where fixing the form matters.
+
+For $j\le d$ take the span of $F_w\pm F_{\bar w}$ over the first $j$ pairs. For coefficients $c_w$ the retained form equals
+$\pm4\pi\sum m_w K_w|c_w|^2$, since $K_w=K_{\bar w}$. The squared norm is at most a fixed multiple of $\sum |c_w|^2$, and interpolation gives independence. Min--max and the tail estimate prove the lower bounds. Finally the Schatten norm is between the largest singular value and $n^{1/p}$ times that value.
+\end{proof}
+
+\section{A prime-only Hilbert--Schmidt criterion}
+Write $b=\sup_z x$. At $u=0$ let $P$ be the physical Hermite projection of III and
+\[
+ V_{C,R}=\sum_{p\le \exp(2(1+\eta)R)}
+ \frac{\lambda_f(p)\log p}{\sqrt p}\,P(\tau_{\log p}+\tau_{-\log p})P ,
+\]
+with any fixed $\eta>0$. Use $n$ equal to the next even integer above or equal to $CR$.
+
+\begin{corollary}
+For a single form one has
+\[
+ \boxed{\quad b=\lim_{\substack{C\to\infty\\ C\in\mathbb N}}
+ \lim_{R\to\infty}\frac{\log(1+\Tr V_{C,R}^2)}{4R}.\quad} \tag{6}
+\]
+Thus GRH for this form is equivalent to subexponential second moment in $R$ for an unbounded sequence of fixed $C$'s. For each such $C$ even an unbounded subsequence of radii suffices, with the subsequence allowed to depend on $C$.
+\end{corollary}
+\begin{proof}
+For sufficiently large $C=C(\eta)$ or larger, III's deterministic Mehler tail bound removes shifts beyond $2(1+\eta)R$ at exponentially small cost. It uses only $n/R$ and the absolute local parameter bound, independently of the family. The gamma compression costs $O_{f,C}(1)$ since $|p_f(r)|\ll_f 1+r^2$ and the oscillator gives $\int r^2|F|^2\le 2n/s$ on unit vectors. Powers $a\ge3$ cost $O(1)$ by Kim--Sarnak. Squares cost $O_f(R+1)$ by $|\alpha_p^2+\beta_p^2|\le\lambda_f(p)^2+2$ and the Rankin--Selberg upper bound $\sum_{p\le X}\lambda_f(p)^2\log p\ll_f X$ as used in IV. Hence $H$ differs from $-V_{C,R}$ up to unitary equivalence by $O_{f,C,\eta}(1+R)$ in norm. Polynomial errors do not affect the positive exponential rate. The inner limit in (6) equals $b_1(C,0)/2$ by Theorem 2.
+
+For each fixed pair $B_C(x,\gamma)\to2x$. Indeed $\coth(a/2)\ge2/a$ gives a lower bound $2x-\gamma^2/(2C)$ by arithmetic--geometric mean. Taking $a=x/C$ gives an upper bound $2x+O(C^{-2})$ uniformly in $\gamma$ and $0<x\le1/2$, by dropping the negative term. Take the supremum for the upper bound and one fixed pair at a time for the lower bound. If all nodes are real in the $w$ coordinate the list is empty and the rate is zero.
+\end{proof}
+
+\paragraph{Where an individual proof would have to improve.}
+Put $A_p=P(\tau_{\log p}+\tau_{-\log p})P$ and $c_p=\lambda_f(p)\log p/\sqrt p$ on the finite range of (6). Then
+\[
+ \Tr V_{C,R}^2=\sum_p c_p^2\Tr A_p^2+
+ 2\sum_{p<q}c_pc_q\Tr(A_p A_q).
+\]
+The diagonal is $O_{f,C,\eta}((1+R)^3)$ by $\|A_p\|\le2$ and partial summation. The off-diagonal is bounded below by minus this diagonal, so only an \emph{upper} bound is missing. More precisely,
+\[
+ \lim_{R\to\infty}R^{-1}\log\left(1+
+ \left(2\sum_{p<q}c_pc_q\Tr(A_pA_q)\right)_+\right)=2b_1(C,0).
+\]
+This isolates a signed two-prime sum with all weights explicit. A bound $O_{\varepsilon,f,C}(e^{\varepsilon R})$ for every $\varepsilon>0$ along the subsequences in (6) would suffice. Absolute summation by Cauchy--Schwarz and Rankin--Selberg instead gives $O_{f,C,\eta}((1+R)^3e^{2(1+\eta)R})$. For comparison, the zero strip alone already gives an upper rate $2+O(C^{-2})$. The diagonal estimate by itself yields no new strip. The order of limits avoids requiring uniform separation of infinitely many zeros.
+
+\section{A family gain for the dilation test}
+Use III's harmonic probability $\mu$ over both parities with Gaussian weight
+\[
+ \frac{t_f^2+1/4}{T^2}
+ \big(e^{-(t_f-T)^2/M^2}+e^{-(t_f+T)^2/M^2}\big)
+ \frac1{L(1,\mathrm{sym}^2 f)},\qquad M=T^\vartheta,\quad0<\vartheta<1.
+\]
+Here $L=2\log(T/(2\pi))$ denotes the logarithmic scale. The following uses the short Hecke orthogonality lemma of III with the continuous spectrum retained through each even moment.
+
+\begin{theorem}[Uniform first excited state]
+Fix an integer $k\ge1$, $U>0$ and $\varepsilon>0$. Then
+\[
+ \mu\left\{\sup_{\substack{|u|\le U\\1/4\le s\le L/(16k)}}
+ |Q_f(h_{1,s,u})-L|>\varepsilon L\right\}
+ \ll_{k,U,\varepsilon,\vartheta} L^{1/2-k}.
+ \tag{7}
+\]
+The same bound holds for $|2\sqrt{\pi t}\,D(t,u)-L|$ on $1\le t\le L/(16k)$, $|u|\le U$. Thus even $k=1$ yields positivity throughout this range with probability tending to one.
+\end{theorem}
+\begin{proof}
+On the central window $|t_f-T|\le M\log T$ the gamma term is $L+O_U(1)$ by Stirling and Gaussian decay, uniformly for $s\ge1/4$. The discarded family has negligible mass by III. For $l=a\log p$ the cosine integral in (1) is
+\[
+ B(l;s,u)=\cos(ul)(1-l^2/(2s))e^{-l^2/(4s)} .
+\]
+Truncate at $l\le D_0=L/(4k)$. Beyond that point $l\ge4s$, so the Gaussian is at most $e^{-l}$. Summing the absolute weights on unit logarithmic intervals costs $O((1+l)e^{(1/2+7/64)l})$, giving an exponentially small tail even with the polynomial factor. Higher powers $a\ge3$ cost $O(1)$. The $-1$ part of $\alpha_p^2+\beta_p^2=\lambda_f(p^2)-1$ costs $O(1+\sqrt s)$ by Chebyshev's bound on primes, summing in unit logarithmic intervals. It remains to control the two centered sums
+\[
+ X_a(s,u)=\sum_{a\log p\le D_0}
+ \frac{\log p}{p^{a/2}} B(a\log p;s,u)\lambda_f(p^a),
+ \qquad a=1,2 .
+\]
+
+On $S\le s\le2S$, $S\ge1/4$, put $r=s/S$, $v=u\sqrt S$. For each of $1,\partial_r,\partial_v,\partial_r\partial_v$ applied to $B$ in these coordinates, the absolute bound is $O(e^{-l^2/(16S)})$ by absorbing a fixed polynomial in $l/\sqrt S$. Thus the squared coefficient sums of each differentiated polynomial are $O(S)$ for $a=1$ and $O(1)$ for $a=2$. For the first estimate use $\sum_{e^j\le p<e^{j+1}}(\log p)^2/p\ll 1+j$ and sum against the Gaussian.
+
+The $2k$th moment of each such polynomial is $O_k((1+S)^k)$ uniformly. Indeed the Hecke expansion has indices at most $e^{2kD_0}=e^{L/2}<T^{3/2}$ and polynomial absolute coefficient mass for fixed $k$. Apply III's orthogonality lemma to the full even power, then drop the nonnegative continuous contribution. Its identity coefficient is the moment of the independent centered semicircle characters $X_p$ or $X_p^2-1$ of III. Their boundedness and independence give the claimed estimate by the scalar subgaussian bound. The coefficients here may have either sign.
+
+On each unit rectangle in $(r,v)$ the supremum of $|X_a|^{2k}$ is bounded by a constant times the integrals of the $2k$th powers of the four indicated derivatives including order zero. This follows by applying the one-dimensional fundamental theorem and averaging in each coordinate, then H\"older. Cover $1\le r\le2$, $|v|\le U\sqrt S$ by $O_U(1+\sqrt S)$ such rectangles, extending the $v$ interval at its ends. Sum over dyadic $S$ from $1/4$ to $L/(16k)$, retaining the same prime cutoff even on a final extended rectangle. The resulting expected supremum to power $2k$ is $O_{k,U}(L^{k+1/2})$. Markov gives (7), absorbing the deterministic $O_U(1+\sqrt L)$ terms. Formula (2) finishes the proof.
+\end{proof}
+
+\paragraph{Why the family estimate stops short.}
+Theorem 5 controls a particular continuum of states at a fixed fraction of $L$, beyond III's $o(L)$ scale for its full growing matrix. The finite detection time from IVe is of order $W/\delta^2$ with a large constant, while (7) stops at $L/(16k)$. More fundamentally the exceptional probability does not exclude a specified form. Theorem 2 uses fixed interpolation denominators and a fixed zero list in each bounded window. It supplies no uniform onset in the family. Combining these two limits as if they were uniform would be invalid.
+
+\clearpage
+\section*{A numerical check of the two signs}
+To test the constants independently of any claimed Maass zero, take a synthetic functional consisting of the single conjugate pair $w=0.8-0.25i$, $\bar w$, each of weight one. This is just a two-node example of the left side of (1). It has no assumed Euler product. Set $C=2$, $u=0$, $n=2R$ and $s=R/4$. Minimizing (4) gives the common predicted rate $0.49024377$. The columns below are $R^{-1}\log(1+\lambda_1^\pm)$.
+\[
+\begin{array}{r|cc}
+ R & \text{positive edge} & \text{negative edge}\\\hline
+ 20&0.521774&0.527635\\
+ 50&0.504662&0.503385\\
+ 100&0.497485&0.496782\\
+ 200&0.493817&0.493560\\
+ 400&0.492081&0.491851
+\end{array}
+\]
+For reproduction, put $z=\sqrt s\,w$, $v_0=(s/\pi)^{1/4}e^{-z^2/2}$ and $v_1=\sqrt2 z v_0$. Generate the remaining entries through index $n-1$ from
+\[
+ v_{j+1}=\sqrt{2/(j+1)}\,zv_j-\sqrt{j/(j+1)}\,v_{j-1}.
+\]
+Take a thin real QR factorization $[\Re v,\Im v]=UB$. The two nonzero eigenvalues are those of $4\pi B\,\mathrm{diag}(1,-1)B^\top$. This avoids diagonalizing a large rank-two matrix. As a separate check at $t=7$, numerical quadrature of the first excited matrix element in (2) and direct evaluation of its left side both give $5.5323638307$. The calculation checks normalization and signs only.
+
+\section*{Inputs and scope}
+This note uses the conventions and deterministic truncation of \emph{Heated Weil forms III}, the explicit formula and Rankin--Selberg estimate of IV, and the balanced difference of IVe. The independent inputs to (7) are III's short Kuznetsov lemma and its moment normalization. The eigenvalue argument does not use that lemma or the shrinking-strip estimate of IVe. Standard background includes the Hermite generating identity, the min--max principle, Kim--Sarnak and the local zero count for completed Maass functions. The finite time implication following (3) uses IVe's Fej\'er argument. All claims are presented for independent checking. No assertion of priority or of a new zero-free strip is intended.
+\end{document}

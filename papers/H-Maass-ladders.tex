@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\definecolor{ink}{RGB}{22,67,88}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\pagestyle{myheadings}
+\newcommand{\heading}[3]{\markright{\small Heated Weil forms \quad / \quad #1 \qquad #2}
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 21 DECEMBER 2026}\par
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries #3\par}\vspace{4pt}
+\noindent{\small Andrew R. Sinton \quad / \quad Revised research draft for independent review}\par\medskip\hrule\medskip}
+\setlength{\emergencystretch}{2em}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\heading{IV.H}{Maass ladders}{Prime scales, companion zeros and\\ Schatten spectra at the Maass edge}
+\noindent\textbf{Abstract.} We study limits obtained by centering standard and symmetric-power functions at heights $t,2t,3t$ and scaling by $\log|t|$. Compact support in the dual variable reduces a necessary prime test to a band strictly below $|t|^{2/3}$ for each fixed depth bound. A family of positive Hecke polynomials forces simultaneous companion zeros across ranks and heights for a sufficiently extreme zero. On a remote half-line a trace-class Hankel operator recovers the limiting horizontal depths, including ties. We distinguish these conclusions from an exclusion of all bounded-depth sequences.
+
+\section{Main implications}
+Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter as in IV.F--G. Let $L=\log|t|$ and write $L_j$ for its finite symmetric power $L$-function of degree $j+1$, $j=1,2,3$. A channel $(j,k)$ uses $L_j$ at height $kt$, $k$ a fixed positive integer. A zero $\beta+i\gamma$ there has coordinate
+\[
+             w=L(1-\beta+i(kt-\gamma)).
+\]
+We call $\Re w$ its depth. The radius of a disk in $w$ is measured from zero, not from the given zero of $L_1$. Use the following channel names:
+\[
+       F=(1,1),\qquad T=(1,3),\qquad S=(2,2),\qquad C=(3,1).
+\]
+\begin{theorem}[Companions across ranks and heights]
+Suppose $\beta_0+it$ is a zero of $L_1$. For each row there exist finite constants $D,t_0$ depending on $f$ and the row such that, for $|t|\ge t_0$, its hypothesis implies its conclusion.
+\[
+\begin{array}{c|l}
+ (1-\beta_0)L\text{ at most}&\text{channels with a zero in }|w|\le D\\\hline
+ .187 & T,\ S,\ C\text{ individually}\\
+ .225 & S,\ C\text{ individually}\\
+ .274 & C\\
+ .418 & S\text{ or } C\\
+ .486 & T\text{ or } S\text{ or } C
+\end{array}                                                     \tag{1}
+\]
+\end{theorem}
+There is no claim that the companions have identical coordinates, that $D$ is small, or that any of the hypotheses are realized. In particular the first row is compatible with IV.G's bound $.17285$ only in a narrow interval.
+
+\begin{theorem}[Prime test below the conductor]
+Let $M>0$. There are constants $0<\delta<B<2/3$, $c>0$ and a finite set $\mathcal T\subset\R$ such that at all sufficiently large zero ordinates of $L_1$ with depth at most $M$,
+\[
+ \max_{\tau\in\mathcal T}
+ \left|\frac1L\sum_{|t|^\delta<p\le |t|^B}
+ \frac{\lambda_f(p)\log p}{p^{1+1/L+i(t+\tau/L)}}\right|\ge c.       \tag{2}
+\]
+\end{theorem}
+Thus a sequence-uniform cancellation estimate for these short prime ranges would improve the order of the unrestricted logarithmic region. We do not prove such cancellation. The finite shifts and the lower bound can be chosen in terms of $M$ alone for the limiting class below. The uncontrolled starting height may depend on $f$.
+
+\section{The limiting entire function}
+Put $\mu_1=1/3,\mu_2=3/5,\mu_3=1$ and $b_j=2\mu_j$. We use the critical-line bounds and lifting hypotheses in IV.G, Section 2, from [1,2] and convexity. For each channel consider
+\[
+ H_t(s)=\frac{L_j(1+ikt+s/L)}{L_j(1+ikt+1/L)},\qquad
+ \mathcal P_t=\frac1L\sum_{p,r\ge1}
+ \frac{X_j(\alpha_p^r+\beta_p^r)\log p}{p^{r(1+ikt)}}
+                 \delta_{r\log p/L}.
+\]
+Here $X_0=1,X_1=x,X_{j+1}=xX_j-X_{j-1}$. The following construction works simultaneously for finitely many channels by a common subsequence.
+
+\begin{lemma}[Support and zeros]
+Along any sequence $|t|\to\infty$ one can extract locally uniform limits $H_t\to H$ on $\mathbb C$ and vague limits $\mathcal P_t\to P(v)dv$, with $|P|\le1$ almost everywhere. Then $H(1)=1$ and
+\[
+ H(s)=\exp\int_0^\infty P(v)\frac{e^{-sv}-e^{-v}}{v}\,dv
+       \qquad(\Re s>0).                                         \tag{3}
+\]
+The function $H$ is the bilateral Laplace transform of a distribution supported on $[0,b_j]$. Its zeros are precisely the limiting $-w$, counted with multiplicity. If $H$ has no zeros then $H=1$ and $P=0$.
+\end{lemma}
+\begin{proof}
+The positive scaled measures formed from $1$ and $X_j^2$ in place of the twisted coefficient converge to Lebesgue measure by the simple poles of zeta and Rankin--Selberg, as in IV.G, Section 5. They each have mass $\ll_f V$ on $[0,V]$, by testing with $e^{-v/V}$ and using the logarithmic derivative at $1+1/(VL)$ (for $VL<1$ use the finite small range). Cauchy--Schwarz gives the same upper bound for total variation and domination by Lebesgue measure in the limit. Terms with $r\ge2$ disappear on bounded intervals by Cauchy--Schwarz against the higher powers in the zeta measure. The Euler logarithm of the ratio gives (3) first with $\mathcal P_t$. Local convergence on the open right half-plane follows by exponential tail control and the removable singularity of the test at zero.
+
+On $\Re s\ge1$ the logarithm is bounded in modulus by $O_f(1+\log(2+|s|))$: split at $1/(1+|s|)$ and 1, use the linear mass bound and sum dyadically in between. On the line $\Re s=-L/2$, the critical-line estimate bounds $|H_t(s)|$ by
+\[
+  C_{f,\epsilon} L^{O_f(1)} e^{(\mu_j+\epsilon)L}
+                 (1+|\Im s|)^{\mu_j+\epsilon}
+\]
+since the inverse of the denominator is polynomial in $L$ by the absolute logarithmic series. Apply three-lines to $H_t(s)/(2-s)^N$ with a fixed sufficiently large $N$ on the intervening strip. Polynomial growth for each fixed $t$ justifies interpolation. The exponent on the left boundary bound is $(1-\Re s)/(1+L/2)$. This gives normality, and after passage to a subsequence gives
+\[
+ |H(s)|\le C_f(1+|s|)^N\exp(b_j(1-\Re s)_+).
+\]
+Indeed for fixed $s$ the left boundary constant and powers of $L$ disappear before sending $\epsilon$ to zero. The distributional Paley--Wiener theorem gives the support assertion with transform $e^{-sv}$. Local uniform convergence and the argument principle identify the divisor. A zero-free entire function of this type is an exponential of an affine function by Hadamard factorization. On the positive real axis $|H'/H|\le1/s$ by (3), so the slope vanishes. Normalization and uniqueness of the Laplace transform finish the proof.
+\end{proof}
+
+\paragraph{A converse at the level of sequences.}
+If a channel has no zero in any fixed scaled disk eventually, all its limiting prime measures vanish. Conversely a bounded scaled zero persists in a subsequential limit and that limit has nonzero prime measure by (3). This uses the normalized full function rather than only its logarithmic derivative. In particular escaping zeros cannot leave a nonzero constant logarithmic derivative.
+
+\section{Proof of the companion theorem}
+For $a,b,c_0>0$ use the square of IV.G,
+\[
+        (a+b\cos(2\theta)+X\cos\theta+c_0 X_2(X))^2.
+\]
+The constant pole coefficient is $A=a^2+b^2/2+c_0^2+1/2$. For $F,T,S,C$ the shifted coefficients are respectively
+\[
+       D=2a+b+2c_0,\quad b,\quad 1/2+2bc_0,\quad 2c_0 .
+\]
+We recall why this gives a joint inequality. At $p^r$ set $X=\alpha_p^r+\beta_p^r$ and $\theta=rt\log p$. Multiply the nonnegative square by $(\log p)p^{-r(1+L^{-2})}$ and the nonnegative autocorrelation $F_g(r\log p/(RL))$. Here $g(u)=(1-u^2)(1-du^2+eu^4)$ on $[-1,1]$, zero elsewhere, and $F_g=(g*\widetilde g)/\|g\|_2^2$, $\widetilde g(u)=g(-u)$. The unshifted and zeta terms give the pole term and $o(L)$ by IV.G, Section 3. Each shifted channel has, after division by $L$, upper cost $\mu_j$ by the disk inequality of IV.G (3) averaged against $|\widehat g|^2/(2\pi\|g\|_2^2)$. Retaining the given target subtracts $R\int_0^2 F_g(u)e^{-RZu}du$ or more up to $o(1)$ when its depth is at most $Z$. We use the basic disk bound, before the extra correction in IV.G.
+
+Crucially, for an auxiliary channel with no bounded scaled zero the entire normalized contribution tends to zero. It is the real part of the integral against $\mathcal P_t$ of $F_g(v/R)e^{-v/L}$, a continuous compactly supported test converging uniformly. Thus if the channels in $\mathcal A\subset\{T,S,C\}$ all escape, necessarily
+\[
+ R\int_0^2 F_g(u)(D e^{-RZu}-A)\,du
+ \le D/3+\mathbf1_{T\notin\mathcal A} b/3
+ +\mathbf1_{S\notin\mathcal A}\tfrac35(1/2+2bc_0)
+ +\mathbf1_{C\notin\mathcal A}2c_0+o(1).                       \tag{4}
+\]
+Here are rational countertests, with the last column a strict lower bound for left minus constant right.
+\[
+\begin{array}{c|rrrrrrr|r}
+ \mathcal A&Z&R&a&b&c_0&d&e&\text{excess}\\\hline
+ T&.187&4.11&.607&.533&.203&.386&.049&.00391\\
+ S&.225&3.51&.584&.465&.226&.389&.050&.00181\\
+ C&.274&2.928&.557&.146&.519&.392&.050&.00255\\
+ S,C&.418&2.04&.481&.275&.481&.400&.052&.00045\\
+ T,S,C&.486&1.795&.447&.447&.447&.404&.053&.00079
+\end{array}
+\]
+The script \texttt{verify-ladders.py} integrates the polynomial autocorrelation against the degree-31 Taylor lower bound for the exponential. If no finite common radius worked for a row, one could choose heights tending to infinity with every listed channel empty in disks of radii tending to infinity, contradicting (4). For individual conclusions combine the separate radii. This proves Theorem 1. More quantitatively the omitted channels together must contribute positively by at least the tabulated excess in the lower limit, with their indicated coefficients. Such a signal is stronger than a mere factorization of a larger $L$-function.
+
+\section{Descent from remote prime scales}
+Let $b_*=b_j$ in this section. If $P$ vanishes on $(0,b_*)$, (3) becomes
+\[
+       H(s)=C\exp\int_{b_*}^\infty P(v)e^{-sv}\frac{dv}{v}
+                   \quad(\Re s>0),\qquad C\ne0.
+\]
+Here the right side is the Laplace transform of $C\delta_0$ plus a locally integrable density supported in $[b_*,\infty)$. Indeed on every line $\Re s=\sigma>0$, the density is given by the convolution exponential of $\mathbf1_{v\ge b_*}P(v)/v$ with the zeroth term removed and the factor $C$ restored. The series converges in the weighted $L^1$ space by the factorial denominators. By uniqueness and the support lemma this density is supported at one point and hence vanishes. Thus $H=1$. In particular a single bounded scaled zero forces nonzero prime data \emph{inside} $(0,b_*)$. The argument uses compact support of the transform of the full function, not of its logarithmic derivative.
+
+For Theorem 2 we give a version uniform over possible profiles. In the standard channel consider the class of (3) with $|P|\le1$, support of the inverse transform of $H$ in $[0,2/3]$, and a zero $-x$ with $x\in[0,M]$. This class is compact for local weak-star convergence of $P$. To check closedness, on $s=1+i\tau$ formula (3) gives a common polynomial bound $C(1+|\tau|)^2$ by splitting at $1/(1+|\tau|)$ and at one. Local weak-star convergence gives pointwise convergence there. Fourier inversion against smooth tests gives convergence of the inverse distributions after tilting by $e^{-v}$, preserving support. Testing with $e^{-(s-1)v}$ times a fixed smooth compact cutoff equal to one near the support gives locally uniform convergence of $H$ by rapid Fourier decay uniformly on compact $s$ sets. This preserves a zero in the indicated compact interval. Weak-star compactness follows by diagonal extraction on bounded intervals.
+
+Exhaust $(0,2/3)$ by intervals $[\delta_n,B_n]$ increasing to it and exhaust the rational frequencies by finite increasing sets. If no finite test has a uniform positive lower bound, choose profiles with the first $n$ Fourier samples of $e^{-v}P(v)\mathbf1_{[\delta_n,B_n]}$ tending uniformly to zero. Compactness and $|P|\le1$ imply a limiting profile whose transform on this band vanishes at all rationals, hence everywhere. This contradicts the preceding support argument. The lower bound transfers, with a factor of two of slack, to the finite prime measures since endpoints carry no limiting variation atoms and powers disappear. This proves Theorem 2. The same argument for a zero anywhere in a fixed scaled disk works in every channel with upper endpoint $b_j$.
+
+\paragraph{A criterion using a single prime band.}
+A sufficient estimate to break the logarithmic barrier is the following for every $0<d<B<2/3$:
+\[
+ \sum_{|t|^d<p\le |t|^B}
+ \lambda_f(p)(\log p)p^{-1-it}=o(\log |t|).
+\]
+Indeed step approximation inserts $e^{-(1+i\tau)v}$ on this interval at bounded variation cost. Conversely a failure for even one fixed band gives a nonconstant limit and thus a bounded scaled zero after a subsequence. Its ordinate is $t+O(1/L)$, so this criterion is equivalent to divergence of the scaled depth at high zeros. It is not an easier estimate merely because the range is shorter.
+
+\section{Two operator ladders}
+\subsection{A finite compression at low prime scales}
+For a limiting standard profile put $b_*=2/3$. On $L^2(0,b_*)$ form the integral operator
+\[
+           K_P(x,y)=\mathbf1_{x+y<b_*}e^{-(x+y)}P(x+y).
+\]
+Its squared Hilbert--Schmidt norm is $\int_0^{b_*} v e^{-2v}|P(v)|^2dv$. The previous section makes this positive in the class with a target zero. To avoid inferring strong convergence from weak convergence, use nested projections $Q_n$ onto functions constant on the $2^n$ equal subintervals of $(0,b_*)$. Each compressed entry is a continuous linear test of $P$. The norms $\|Q_n K_P Q_n\|_{\rm op}$ increase to $\|K_P\|_{\rm op}$ by density. Compactness and the nonzero conclusion imply that for some fixed $n(M)$ and $c_M>0$,
+\[
+      \|Q_n K_P Q_n\|_{\rm op}\ge c_M
+\]
+throughout the target class. A finite-cover argument suffices.
+
+For real data at height $t$ the entry for normalized indicators of cells $I,J$ is computed as
+\[
+ A_t(I,J)=\int_{(0,b_*)}e^{-v}
+         \frac{|I\cap(v-J)|}{\sqrt{|I||J|}}\,d\mathcal P_t(v),
+\]
+using the complex prime measure of $F$. One may omit prime powers at fixed resolution. Only these finite matrices are asserted to converge along the chosen subsequences. At a bounded-depth zero the preceding uniform lower bound therefore gives for each integer $m\ge1$
+\[
+        \Tr((A_t^*A_t)^m)\ge(c_M/2)^{2m}
+\]
+eventually. In the other direction, decay to zero of any one fixed positive even Schatten moment for every fixed resolution, uniformly in high $|t|$, suffices to break the logarithmic barrier. This equivalence does not require increasing the matrix size with $t$.
+
+\subsection{The remote Hankel operator and its singular spectrum}
+For a subsequential limit write $w_i$ for the distinct scaled zero coordinates with positive integral orders $m_i$, arranged in nondecreasing depths $x_i=\Re w_i$. Log-free density [3] as used in IV.G gives $\#\{i:x_i\le X\}$ counted with orders $\ll_f e^{C_f X}$, and IV.G (9) gives
+\[
+              P(v)=-\sum_i m_i e^{-w_i v}\qquad(v>C_f)          \tag{5}
+\]
+almost everywhere. For the standard channel $x_i\ge.17285$. The same proof works for the other fixed lifts with their own constants and the preliminary positive exclusions of IV.G. For $V>C_f$ choose the continuous version in (5) and form the Hankel operator $K_V$ with kernel $-P(V+x+y)$ on $L^2(0,\infty)$. Put $u_i(x)=e^{-w_i x}$.
+
+\begin{theorem}[Remote singular values]
+The operator is trace class. For each existing node, its corresponding decreasing singular value satisfies
+\[
+             \lim_{V\to\infty}-V^{-1}\log s_i(K_V)=x_i .
+\]
+If $x_k<x_{k+1}$, taking $x_{k+1}=\infty$ at the end of a finite list, set $\Gamma_k=(1/(\overline w_i+w_j))_{i,j\le k}$. Then
+\[
+ \frac{\exp(V\sum_{i\le k}x_i)\prod_{i\le k}s_i(K_V)}
+      {\det\Gamma_k}
+       =\prod_{i\le k}m_i\,\big(1+O(e^{-(x_{k+1}-x_k)V})\big).    \tag{6}
+\]
+For a finite exhausted list the error is zero. Products recover tied groups and individual orders follow by ratios at simple levels, given the coordinates.
+\end{theorem}
+\begin{proof}
+The expansion $K_V=\sum_i m_i e^{-w_iV}u_i\otimes\overline{u_i}$ uses $(u\otimes v)h=u\langle v,h\rangle$ with inner product linear in $h$. Trace norms sum to $\sum m_i e^{-Vx_i}/(2x_i)<\infty$. The tail after $k$ has trace norm $O_k(e^{-Vx_{k+1}})$ as $V\to\infty$ by fixing one convergent base height. In a finite truncation the columns $u_i$ are independent by the Vandermonde determinant at zero. The two column maps with columns $u_i$ and $\overline{u_i}$ are bounded above and below on their finite coefficient spaces. Hence the singular values of their product with the diagonal $m_i e^{-V w_i}$ between them are comparable term by term to the decreasing diagonal moduli, with constants independent of $V$. The product of all $k$ nonzero singular values is exactly $\det\Gamma_k\prod_{i\le k}m_i e^{-Vx_i}$ by orthonormalizing the two column maps. Singular-value perturbation by the tail proves (6). End the truncation after a complete tied group for each individual exponential rate.
+\end{proof}
+
+This result applies to the limiting function after passage to a subsequence. It supplies no error estimate uniform when $V$ and $|t|$ grow together. In particular the remote operator and the finite prime matrix concern different orders of limits. The singular spectrum counts distinct nodes, not copies of a multiple zero.
+
+\section{Regularized products, tensor products and shifts}
+Jorgenson and Lang [4,5] give an inductive principle transferring regularized-product structure and explicit formulae between a principal function and the factors in its functional equation. Here we ask separately what extra information a step gives about the edge. We use a genus-one product in scaled coordinates, with no identification of a synthetic factor with a global scattering determinant.
+
+The local count in IV.G gives $\sum |w_i|^{-2}m_i<\infty$. For the diagonal Hilbert--Schmidt operator $D$ with entries $1/w_i$ repeated $m_i$ times, Hadamard factorization reads
+\[
+ H(s)=e^{a+bs}\det{}_2(I+sD),\qquad
+ \partial_s^r\log H(s)=(-1)^{r-1}(r-1)!
+ \Tr[D^r(I+sD)^{-r}],\quad r\ge2 .
+\]
+Thus the second derivative removes the affine ambiguity. In contrast, the Hankel singular-value formula uses each distinct node once and its order as a weight.
+
+\paragraph{Tensor steps.}
+At unramified primes $X_1X_j=X_{j+1}+X_{j-1}$. For instance the finite factors of the Rankin--Selberg product $f\times\mathrm{Sym}^2 f$ are exactly those of $L_3 L_1$. The two normalized factors at the same height give $H_C H_F$. The first row of (1) forces at least two zeros with multiplicity of this degree-six product in a bounded scaled disk at $t$, even if they coincide. Factorization alone would only force the inherited standard zero. For $f\times f$ the corresponding product is zeta times the symmetric square. Its scaled zeta ratio at $2t$ tends to one on $\Re s>0$ by the estimate below, leaving $H_S$. These identities use only the indicated finite Euler factors and continuations. No claim is made that the degree-six product is cuspidal.
+
+\paragraph{Translation and parabolic factors.}
+A finite product of normalized translates
+\[
+        \prod_\ell \left(\frac{H_{j_\ell,k_\ell}(s+a_\ell)}
+                                 {H_{j_\ell,k_\ell}(1+a_\ell)}\right)^{n_\ell}
+\]
+with $\Re a_\ell\ge0$ and integer $n_\ell$ has logarithmic prime density $\sum_\ell n_\ell e^{-a_\ell v}P_{j_\ell,k_\ell}(v)$ on the right half-plane. Positive powers add divisors, negative powers subtract them. In particular the finite factors $L_j(z)/L_j(z+1)$ that occur in normalizations of intertwining operators retain exactly the numerator profile after normalization at $s=1$, $z=1+ikt+s/L$. The denominator ratio tends to one by absolute convergence. The analogous quotient of completed factors has the same limit since the leading Stirling slopes cancel. This observation concerns individual factors. A global trace relation with a sign or a norm bound could have additional force. Iterating a known quotient identity alone supplies no such bound.
+
+\section{A single discrete Euler model for the local ladders}
+The continuous example of IV.G can be strengthened. We construct one fixed assignment at the ordinary primes, with actual phases $p^{-it}$ and exact local Hecke recurrences, which realizes the same obstruction along a sparse sequence. The construction is only a model of the right half-plane limits.
+
+Set $b=1/2$, $q=1/5$, $w=b^{-1}\mathbf1_{[0,b]}$ and
+\[
+ J(s)=1-q\int w(v)e^{-sv}dv,\qquad
+ A(v)=\sum_{n\ge1}q^n(v/n)w^{*n}(v).
+\]
+Then $0\le A\le1/4$ by $\|w^{*n}\|_\infty\le1/b$ and its support, and $-J'/J$ is the Laplace transform of $-A$ for $\Re s>0$. The normalized $J(s)/J(1)$ has support in $[0,1/2]$ in the dual variable and a real zero at $-M_0$ with $M_0\simeq5.320798$ (solve $q(e^{bM_0}-1)=bM_0$). This is outside the forced companion ranges in (1).
+
+\begin{proposition}[Discrete realization]
+There are real numbers $X_p\in[-2,2]$ fixed once and for all, and heights $t_n\to\infty$, such that for every fixed $j,k\ge1$ the normalized Euler ratios on $\Re s>0$ associated with the Satake pair of roots of $u^2-X_p u+1=0$ converge locally uniformly to $J(s)/J(1)$ for $(j,k)=(1,1)$ and to one otherwise. Moreover the unshifted scaled trace-square moments converge to Lebesgue measure at every fixed rank.
+\end{proposition}
+\begin{proof}
+First, for $L=\log t$, the measures
+\[
+    \sum_p\frac{\log p}{Lp}\delta_{(\log p/L,\,t\log p\bmod 2\pi)}
+\]
+converge vaguely on $v>0$ times the circle to $dv\,d\theta/(2\pi)$. For each nonzero fixed harmonic $k$, the Laplace transform in $v$ at a fixed $s>0$ is $o(1)$ by
+$\zeta'/\zeta(1+s/L+ikt)=o(L)$, since prime powers $r\ge2$ cost $O(1/L)$ in the normalized sum. For the complex estimate, compare with the point at real part $1+L^{-4/5}$. There the absolute series costs $O(L^{4/5})$. In the Hadamard difference, zeros within height one have horizontal gap at least $h\gg L^{-2/3}(\log L)^{-1/3}$ by [6]. The sum of squared reciprocal distances at the reference point is $O(L/h)$ there, by the positive real-part formula. Distances at the two points are comparable. The cost is $O(L^{-4/5}L/h)=o(L)$, and distant zeros contribute $O(L^{1/5})$. Pole and gamma differences are harmless. This also holds for bounded changes in height. The zero harmonic uses the zeta pole. Exponential tilting and Fourier approximation give the asserted convergence.
+
+Take for example $L_n=2^{n^2}$, $t_n=e^{L_n}$, starting at $n=2$. The bands $L_n/n\le\log p\le nL_n$ are disjoint. On the $n$th band independently draw $X_p$ with probability law
+\[
+ (1-2A(\log p/L_n) X\cos(t_n\log p))
+                  \frac{\sqrt{4-X^2}}{2\pi}\,dX,\qquad -2\le X\le2 .
+\]
+This is nonnegative and normalized. Outside the bands take $X_p=0$. For each compact interval inside $v>0$ all relevant primes eventually lie in the current band. The $X_j$ are orthonormal under the semicircle law. Conditional expectation of $X_j$ for $j\ge1$ is $-2A(v)\cos\theta$ for $j=1$ and zero otherwise. Multiplying by $e^{-ik\theta}$ and using the preceding phase limit gives exactly $-A(v)$ at $(1,1)$ and zero at every other positive channel. The function $A$ is piecewise continuous on compact intervals by uniform convergence. The trace-square expectation is one by parity and orthogonality.
+
+For each fixed rank and each continuous compactly supported test in $v\ge a>0$, the variance about the expectation is $O_{j,\mathrm{test}}(e^{-a L_n})$ by boundedness and summation of squared weights. Chebyshev and Borel--Cantelli, followed by a countable dense family of tests and the uniform local mass bounds, give one realization for all the stated tests. Extend at prime powers by the reciprocal roots and multiply at coprime indices. For fixed $j$ the traces at every prime power are bounded by $j+1$, so higher powers disappear and tails in the normalized logarithm are controlled as in (3). Formula (3) now proves convergence on the stated half-plane.
+\end{proof}
+
+\paragraph{Scope of the obstruction.}
+The example simultaneously satisfies the right-half-plane prime limits, the entire limiting support bound, all fixed local symmetric-power identities and the resulting limiting Schatten tests. Its Euler ratios are only shown to converge to these profiles on $\Re s>0$. The construction produces no finite-height zero, global functional equation, automorphic form, or spectral expansion. The negative real zero belongs to the continued \emph{limit}. It would be invalid to use Hurwitz outside the convergence domain. In particular a proof that distinguishes genuine forms must use information beyond the listed limiting data.
+
+\section{What remains}
+The useful extra condition would be a bound that uses the same automorphic form at all scales before passage to the limit. In the short prime matrix one can target the mixed products of cell sums by expanding $\Tr((A_t^*A_t)^2)$. Decay at fixed resolution needs an arithmetic estimate, since the synthetic model has nonvanishing compressions. A different possible input is a global bound on the simultaneous presence of near-edge zeros of the three lifts at $t,2t,3t$. Even exclusion of the first configuration in (1) would improve the constant to $.187$, not change its logarithmic order. We have not derived either extra estimate here.
+
+\section*{Sources}
+\small
+[1] M. Jutila and Y. Motohashi, \href{https://arxiv.org/abs/math/0505399}{Uniform Bound for Hecke $L$-Functions}, (1.1).\\[3pt]
+{[2]} Y. Lin, R. Nunes and Z. Qi, \href{https://arxiv.org/abs/2112.14396}{Strong subconvexity for self-dual GL(3) $L$-functions}, Corollary 1.2.\\[3pt]
+{[3]} J. Thorner and A. Zaman, \href{https://arxiv.org/abs/1906.07717}{An unconditional GL(n) large sieve}, Theorem 1.2.\\[3pt]
+{[4]} J. Jorgenson and S. Lang, \emph{Basic Analysis of Regularized Series and Products}, LNM 1564, introduction, pp. 7--8.\\[3pt]
+{[5]} J. Jorgenson and S. Lang, \emph{Explicit Formulas for Regularized Products and Series}, LNM 1593, Chapter I, Section 4, Theorem 4.1 and Chapter II, Theorem 2.1.\\[3pt]
+{[6]} M. J. Mossinghoff, T. S. Trudgian and A. Yang, \href{https://arxiv.org/abs/2212.06867}{Explicit zero-free regions for the Riemann zeta-function}.\\[3pt]
+{[7]} H. Kim and F. Shahidi, \href{https://arxiv.org/abs/math/0409607}{Functorial products for GL(2) times GL(3) and the symmetric cube for GL(2)}.\\[3pt]
+IV.F and IV.G are the companion drafts \emph{Near-edge Maass zeros force companions on multiple scales} and \emph{Vertical density near a Maass edge zero and a limit of positivity arguments}. The latter supplies the disk estimate and the remote prime identity.
+\end{document}

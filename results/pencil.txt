@@ -1,0 +1,12 @@
+R relative-noise separation max-node-error max-weight-error real-weights
+12 1e-12 None 0.00592 0.189 [np.float64(2.973166), np.float64(-1.852935)]
+20 1e-12 None 0.0011 0.0699 [np.float64(2.999613), np.float64(-2.01841)]
+28 1e-12 None 0.00021 0.0197 [np.float64(3.000029), np.float64(-2.008442)]
+36 1e-12 None 4.13e-05 0.0051 [np.float64(2.999999), np.float64(-1.995286)]
+44 1e-12 None 8.14e-06 0.00125 [np.float64(3.0), np.float64(-2.001161)]
+52 1e-12 None 2.03e-06 0.000374 [np.float64(3.0), np.float64(-2.00001)]
+24 1e-09 0.1 8.97e-09 8.3e-07 [np.float64(3.000001), np.float64(-2.0)]
+24 1e-09 0.01 2.8e-07 0.000113 [np.float64(3.000034), np.float64(-2.000034)]
+24 1e-09 0.001 1.9e-05 0.0762 [np.float64(3.005844), np.float64(-2.005844)]
+24 1e-09 0.0001 0.000688 2.06 [np.float64(0.945506), np.float64(0.054494)]
+24 1e-09 1e-05 0.259 3 [np.float64(-0.0), np.float64(0.999999)]

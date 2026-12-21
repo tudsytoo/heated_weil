@@ -1,0 +1,234 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\definecolor{ink}{RGB}{22,67,88}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\pagestyle{myheadings}
+\newcommand{\heading}[3]{\markright{\small Heated Weil forms \quad / \quad #1 \qquad #2}
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 21 DECEMBER 2026}\par
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries #3\par}\vspace{4pt}
+\noindent{\small Andrew R. Sinton \quad / \quad Revised research draft for independent review}\par\medskip\hrule\medskip}
+\setlength{\emergencystretch}{2em}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\heading{IV.E}{Individual zero restrictions}{A positive Hecke polynomial, local zero counts\\ and short reciprocal sums}
+\noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass cusp form we obtain an asymptotic zero-free constant $0.10966$ in the height aspect by smoothing a Stechkin inequality. We give local counts with multiplicity and an asymmetric repulsion inequality for nearby zeros. Combining the first bound with log-free density yields cancellation in the joint shift average of IV.C at relative scale $\exp(-\sqrt{\log X})$. The variance saving is subpower. All numerical inequalities for the three zero tests admit rational certificates.
+
+\section{Individual statements}
+Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter, in the normalization with central line $\Re s=1/2$. Write $\rho=\beta+i\gamma$ for its nontrivial zeros. For a real height $t$ put $L=\log |t|$. All thresholds below may depend on $f$.
+
+\begin{theorem}[A zero-free region and two local counts]
+For sufficiently large $|t|$, the number of zeros with
+\[
+ (1-\beta)L\le c,\qquad |\gamma-t|L\le h
+\]
+is at most the indicated value, counting multiplicity.
+\[
+\begin{array}{c|c|c}
+ c&h&\text{upper bound}\\\hline
+ 0.10966&0&0\\
+ 0.560&0.1&1\\
+ 1.14&0.1&2
+\end{array}
+\]
+In particular $\beta<1-0.10966/\log|\gamma|$ at large height. Every zero with $(1-\beta)\log|\gamma|\le0.560$ there is simple.
+\end{theorem}
+
+The constants concern a fixed form and the natural logarithm of height, with no explicit starting height. The method uses the classical logarithmic zero-free scale. For comparison Creech et al.\ [1] treat holomorphic newforms with explicit uniform parameters. We make no priority or record claim.
+
+\section{A square at every prime power}
+Let $X_0=1,X_1=x,X_{j+1}=xX_j-X_{j-1}$. At $p^r$ put $x=\alpha_p^r+\beta_p^r$ for the two local parameters of product one. Then $X_j(x)$ is the trace for the $j$th symmetric power at $p^r$. In particular $x$ is real, including at non-tempered primes. Use positive $a,b,c_0$ and expand
+\[
+ (a+b\cos(2\theta)+x\cos\theta+c_0 X_2(x))^2
+ =\sum_{j,k}p_{jk}X_j(x)\cos(k\theta).
+\]
+The nonzero entries are
+\[
+\begin{array}{c|l}
+(j,k)&p_{jk}\\\hline
+(0,0)&A=a^2+b^2/2+c_0^2+1/2\\
+(2,0)&2ac_0+c_0^2+1/2\\
+(4,0)&c_0^2\\
+(1,1)&B=2a+b+2c_0\\
+(3,1)&2c_0\\
+(0,2)&2ab+1/2\\
+(2,2)&2bc_0+1/2\\
+(1,3)&b\\
+(0,4)&b^2/2
+\end{array}
+\qquad D=\frac12\sum_{k>0,j}(j+1)p_{jk}.
+\]
+Indeed $x^2=1+X_2$, $xX_2=X_3+x$ and $X_2^2=X_4+X_2+1$. The expansion has nonnegative coefficients and the polynomial is nonnegative for all real $x,\theta$.
+
+\paragraph{Automorphic inputs.}
+For $0\le j\le3$ write $L_j$ for the zeta function, $L(s,f)$, and the symmetric square and cube in order. We use the standard symmetric square and cube lifts [2,3]. Level one excludes dihedral forms and the tetrahedral obstruction to cuspidality of the cube. Indeed the respective nontrivial self-twists of $f$ or its symmetric square would have to be unramified at every finite place, impossible over $\mathbb Q$. The lifts are self-dual. Their logarithmic derivatives have absolutely convergent series for $\Re s>1$ by Cauchy--Schwarz with the corresponding Rankin--Selberg and zeta series at prime powers. For $j=4$ only the unshifted term occurs. Use the quotient
+\[
+ L_4=L(s,\mathrm{Sym}^2 f\times\mathrm{Sym}^2 f)/(L_2\zeta).
+\]
+This realizes the needed finite Euler factors and is regular and nonzero at one by the simple Rankin--Selberg pole and nonvanishing on the one-line [4]. Its absolute logarithmic derivative series in the sense of the sum of absolute coefficients at $1+\epsilon$ is $O_f(1/\epsilon)$, by the same arguments. We do not use a shifted degree-five explicit formula.
+
+\section{A smoothed pair inequality}
+Write $P_j(s)=-\Re L'_j/L_j(s)$, $\kappa=1/\sqrt5$, $\sigma=1+L^{-2}$, $\sigma_1=(1+\sqrt{1+4\sigma^2})/2$. For $j\le3$ and $|v|\ge2$,
+\[
+ P_j(\sigma+iv)\le (1-\kappa)\frac{j+1}{2}\log(|v|+3)
+ -\sum_{\rho\in\mathcal S}
+ \Re\frac1{\sigma+iv-\rho}+O_{f,m}(1). \tag{1}
+\]
+Here $\mathcal S$ is any selection of at most $m$ zeros of $L_j$ to the right of the central line, counted with their available multiplicities. To see this, subtract $\kappa P_j(\sigma_1+iv)$, bounded absolutely, and use the real part of the completed logarithmic derivative. Stirling gives the displayed archimedean coefficient, and the zeta poles cost $O(1)$ at these heights. Group each zero with $1-\bar\rho$, with half weight for self-pairs. Stechkin's inequality [1, Lemma 3.1(a)] states that for $0\le u\le1$ and $y$ real,
+\[
+ F(\sigma,u,y)\ge\kappa F(\sigma_1,u,y),\qquad
+ F(s,u,y)=\frac{s-u}{(s-u)^2+y^2}+
+ \frac{s-1+u}{(s-1+u)^2+y^2}.
+\]
+Drop the unselected differences. For each selected pair the subtracted kernel is $O(1)$ since $\sigma_1-1$ is bounded below. Retain just the desired zero. This proves (1) uniformly even away from its ordinate.
+
+For $0\le d<1,e\ge0$ let $g(v)=(1-v^2)(1-dv^2+ev^4)$ on $[-1,1]$, zero outside. Put
+\[
+ G(u)=\int_\R g(v)g(v+u)\,dv,\quad F_0(u)=G(u)/G(0),
+ \quad d\nu(y)=\frac{|\int g(v)e^{-iyv}dv|^2}{2\pi G(0)}\,dy .
+\]
+Then $\nu$ is a probability with Fourier transform $F_0\ge0$, supported in frequency on $[-2,2]$. Its density is $O((1+|y|)^{-4})$ by piecewise integration by parts. Fix $R>0$. Average each $P_j$ at $\sigma+i(kt+y/(RL))$ against this same measure. The weighted sum with weights $p_{jk}$ is nonnegative. Indeed its absolutely convergent prime-power expansion is the square from Section 2 at $\theta=t\log(p^r)$ times
+\[
+ (\log p)p^{-r\sigma}F_0(\log(p^r)/(RL)).
+\]
+The common additive shift $y/(RL)$ is applied also when $k=0$.
+
+For $k=0$ the only contribution of order $L$ comes from the simple zeta pole. To justify this, restrict first to $|y|\le \epsilon_f RL$ for a sufficiently small fixed $\epsilon_f$ and use regularity there after removing the pole. Outside, absolute series bounds $O_f(L^2)$ and the tail of $\nu$ suffice. For $k>0$ use (1) on $|y|\le RL$ and the same absolute bounds for the tail. The retained kernels and pole can be averaged over all $y$ with error $o(L)$ as each is at most $L^2$. The exact identity for $\sigma>\beta$ is
+\[
+ \int\Re\frac{d\nu(y)}{\sigma+i(t+y/(RL))-\rho}
+ =RL\int_0^2 F_0(u)e^{-RL(\sigma-\beta)u}
+ \cos(RL(t-\gamma)u)\,du .
+\]
+It follows by a Laplace integral. Use the same identity with $t=0,\rho=1$ for the pole.
+
+\section{Three rational tests}
+Suppose there are at least $m$ zeros in the stated rectangle. Retain $m$ in the $(1,1)$ entry only. If $2Rh<1$, the cosine is bounded below by the nonnegative $1-(Rhu)^2/2$ on the integration interval. Dividing the preceding inequality by $L$ gives
+\[
+ R\int_0^2 F_0(u)
+ \left[mB e^{-Rcu}(1-(Rhu)^2/2)-A\right]du
+ \le(1-\kappa)D+o_f(1). \tag{2}
+\]
+The little-oh includes the shift $RL(\sigma-1)=R/L$. Use these rows in the order of Theorem 1.
+\[
+\begin{array}{c|rrrrrr|c}
+ m&R&a&b&c_0&d&e&\text{margin greater than}\\\hline
+ 1&7.643&.584&.338&.371&.398&.052&.00027\\
+ 2&2.60&.810&.130&.231&.503&.079&.00628\\
+ 3&1.18&.896&.188&.147&.238&.080&.02246
+\end{array}
+\]
+Each margin is a lower bound for the left side minus the constant right side of (2). For a reproducible rational check replace $\kappa$ by $44721359/10^8<1/\sqrt5$ and $e^{-x}$ by its degree-31 Taylor polynomial, a lower bound for $x\ge0$ by the sign of the remainder. For $0\le u\le2$ expand $G(u)=\int_{-1}^{1-u}g(v)g(v+u)dv$ and integrate each power exactly. The accompanying \texttt{verify-edge.py} performs just these operations. All three rows contradict (2) for sufficiently large height. This proves Theorem 1.
+
+\section{Repulsion from a near-extremal zero}
+
+\begin{corollary}[Asymmetric exclusion]
+Take $t$ equal to the ordinate of a zero $\rho_0$ at sufficiently large height. Put $z_j=(1-\beta_j)L$, $w_j=(\gamma_j-t)L$. Each row gives a conditional restriction on \emph{every other} zero, including any further copy at the identical point.
+\[
+\begin{array}{c|c|c}
+ \text{if }z_0\le &\text{and }|w_j|\le &\text{then }z_j>\\\hline
+ .110&5&230\\
+ .120&.85&7\\
+ .150&.38&1.8
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+Use the first polynomial and first smoothing parameters throughout. Define
+\[
+ J(z)=B R\int_0^2 F_0(u)e^{-Rzu}du,\qquad c_*=0.10966.
+\]
+The same rational integration gives $-J'(c_*)<28.60$ and
+\[
+ V=\int (y/R)^2d\nu(y)=
+ \frac{\int |g'(u)|^2du}{R^2\int g(u)^2du}<.043 .
+\]
+For the first bound replace the exponential by its degree-32 Taylor upper bound. The second identity is Plancherel for the weak derivative of the continuous zero extension. The contribution of $\rho_0$ after division by $L$ is $J(z_0+1/L)$. By convexity it falls below $J(c_*)$ by at most $28.60(z_0-c_*)+o(1)$ since $z_0>c_*$ by Theorem 1.
+
+For any fixed finite selection of other zeros with bounded $w_j,z_j$, return to (1) before the cosine estimate. Their exact positive contributions after division by $L$ are of the form
+\[
+ B\int\frac{Z_j}{Z_j^2+(w_j-y/R)^2}\,d\nu(y)
+ \ge\frac{B Z_j}{Z_j^2+w_j^2+V},\qquad Z_j=z_j+1/L ,
+\]
+by Jensen's inequality and symmetry. The subtraction at $\sigma_1$ still costs only $o(1)$ after normalization. The first-row margin thus gives the joint constraint
+\[
+ \sum_{j\ne0}^{\rm selected}\frac{2.248\,z_j}{z_j^2+w_j^2+.043}
+ \le 28.60(z_0-.10966)-.00027+o(1). \tag{4}
+\]
+Here $z_j\ge.109$ eventually by Theorem 1 at $\gamma_j$ and $\log|\gamma_j|/L\to1$. For the three rows $(s,h,C)$ above, the minimum of $2.248 z/(z^2+h^2+.043)$ on $[.109,C]$ occurs at an endpoint. In each case both endpoint values exceed $28.60(s-.10966)-.00027$, giving a contradiction even for a single additional zero. This proves the claims.
+\end{proof}
+
+The large value $230$ refers to displacement from the one-line in units of $1/L$. The first row requires a zero in a very narrow range next to the proved boundary. It gives no unconditional strip of width $230/L$ and may be vacuous. The thresholds are asymptotic throughout.
+
+\section{Cancellation for the joint shift average}
+Let $a_n$ be either the Dirichlet coefficients $\mu_f(n)$ of $1/L(s,f)$ or $\ell(n)\lambda_f(n)$ with $\ell(n)=(-1)^{\Omega(n)}$. Take a fixed real smooth nonnegative $\psi$ of integral one supported on $[-1,1]$, $\psi_h(v)=\psi(v/h)/h$. In this section $h$ denotes the relative interval scale. Put
+\[
+ S_h(v)=\sum_n a_n n^{-1/2}\psi_h(v-\log n),\qquad
+ V_h(y)=h\int_y^{y+1}|S_h(v)|^2dv .
+\]
+
+\begin{theorem}[A subpower saving]
+Fix $\delta\ge0$ and $a>0$. Set $h=e^{-a\sqrt Y}$. For every $0<c<0.10966$, uniformly on $Y\le y\le(1+\delta)Y$,
+\[
+ V_h(y)\ll_{f,\psi,\delta,a,c} h\exp\left(y-\frac{2cy}{a\sqrt Y}\right). \tag{3}
+\]
+The same bound holds for the absolute value of the signed off-diagonal sum in IV.C at this scale.
+\end{theorem}
+\begin{proof}
+Let $\Psi(z)=\int\psi(v)e^{-zv}dv$. The Dirichlet series for $a_n$ is $G_f(s)/L(s,f)$, where $G_f=1$ in the reciprocal case and otherwise
+\[
+ G_f(s)=\prod_p[1+(2-\lambda_f(p)^2)p^{-2s}+p^{-4s}]^{-1}.
+\]
+This follows by multiplying the two quadratic local factors at opposite arguments. The product and its inverse are bounded in $\Re s\ge3/4$ by Rankin--Selberg and local unitarity, as in IV.C. With $H=\exp((a+\epsilon)\sqrt Y)$, $l=\log H$, start with
+\[
+ S_h(v)=\frac1{2\pi i}\int_{(1+1/l)}
+ \frac{G_f(s)}{L(s,f)}\Psi(h(s-1/2))e^{(s-1/2)v}\,ds.
+\]
+Here $\epsilon>0$ is sufficiently small that some $c_1<0.10966$ satisfies $c_1/(a+\epsilon)>c/a$. On this line the reciprocal is bounded by a fixed power of $l$ from the Euler product. Indeed the absolute logarithmic series is $O_f(\log l)$ by Cauchy--Schwarz against zeta and the Rankin--Selberg logarithm. The transform is $O_N((1+h|\Im s|)^{-N})$ in the entire strip used below. Truncating at heights between $H$ and $2H$ on each side costs
+\[
+ \ll_N l^{O(1)}e^{v/2+v/l}H(hH)^{-N}.
+\]
+Choose $N$ large depending on the fixed parameters, using $v\le(1+\delta)Y+1$.
+
+\paragraph{Safe lines.}
+Fix $M>1+c_1$ large. By log-free density [5, Theorem 1.2] with fixed conductor and height $3H$, there are $O_{f,M}(1)$ zeros of $L(s,f)$ with
+\[
+ \Re s\ge 1-(2M+5)/l,\qquad |\Im s|\le 3H.
+\]
+Mark the union of closed intervals of radius one about their ordinates. Choose both truncation heights outside this union. On unmarked ordinates move to $1-M/l$ and on marked ordinates to $1-c_1/l$, using horizontal segments at the endpoints. The total marked length and number of transitions are bounded independently of $H$. No pole is crossed. On the shallow strip this follows from Theorem 1 and nonvanishing on $\Re s=1$ on compact heights, with the strict slack in $c_1$ absorbing $\log(3H)/l$. On the deeper portions it follows from the definition of the intervals.
+
+\paragraph{Reciprocal bounds along the path.}
+Uniformly on the path $1/L(s,f)\ll_{f,M,c_1} l^{O_{f,M,c_1}(1)}$. Here are details to avoid assuming bounds for derivatives at zeros. Center disks at $1+1/l+it'$ at each ordinate of integration. Away from the marked intervals and at their endpoints take radius $(M+2)/l$. These disks are zero-free by construction for large $H$. At marked heights use radius $(1+c_2)/l$ where $c_1<c_2<0.10966$, using Theorem 1 again. In each case the required segments lie within a fixed fraction of the radius. On the disks $\log|L(s,f)|\ll_{f,M}\log l$ from above. Indeed at $1+1/l$ use absolute convergence, and at $-1/l$ use the functional equation and Stirling, costing a fixed power of $H$ up to height $4H$. For the strip interpolation at ordinate $t'$ apply the three-lines theorem to $L(s,f)e^{(s-it')^2}$, which also controls heights beyond $4H$. The exponent on the polynomial loss is $O_M(1/l)$. The Euler branch of the logarithm is $O_f(\log l)$ at each center. Borel--Carathéodory on the smaller disk gives the asserted inverse bound.
+
+Thus the shifted integral is at most a power of $l$ times
+\[
+ e^{v/2}\left(e^{-c_1v/l}+H e^{-Mv/l}\right).
+\]
+The horizontal pieces at the two truncation heights have the original tail saving by rapid decay. Choose $M>c_1+(a+\epsilon)^2+1$. The second term is negligible relative to the first. The strict inequality for $c_1/(a+\epsilon)$ absorbs every logarithmic loss. We obtain
+$|S_h(v)|\ll\exp(v/2-cv/(a\sqrt Y))$ throughout the required range. Squaring and integrating proves (3).
+
+The diagonal is $O_f(1+y)$ by Rankin--Selberg for $\lambda_f$ and the factorization $n=ab^2$ with $a,b$ squarefree coprime on the support of $\mu_f$. Subtract it from (3) and use the triangle inequality. This proves the off-diagonal assertion.
+\end{proof}
+
+\paragraph{Interpretation.}
+For $a=1$ and $y=Y=\log X$ the bound is $hX\exp(-c'\sqrt{\log X})$ for every $0<c'<0.21932$. Up to polynomial factors in $\log X$ the elementary Cauchy bound is $hX$. The saving is genuine but smaller than $X^\eta$ as a gain for every fixed $\eta>0$. Since its logarithm is $o(Y)$, inserting (3) in the rate criterion of IV.C gives no fixed improvement on $b\le1/2$. Theorem 1 is the source of the saving, so reversing this implication would be circular. The proof of Theorem 1 uses positivity on prime powers, independently of the reciprocal criterion.
+
+\section*{References and dependencies}
+\small
+[1] S. Creech, A. Hamieh, S. Khunger, K. Sinha, J. Streipel and K. M. Tsang, \href{https://arxiv.org/abs/2509.20873}{Explicit zero-free regions for automorphic $L$-functions}, especially Lemma 3.1 and Theorem 1.1.\\[4pt]
+{[2]} S. Gelbart and H. Jacquet, A relation between automorphic representations of GL(2) and GL(3), Ann. Sci. ENS 11 (1978), 471--542.\\[4pt]
+{[3]} H. Kim and F. Shahidi, \href{https://arxiv.org/abs/math/0409607}{Functorial products for $\mathrm{GL}_2\times\mathrm{GL}_3$ and the symmetric cube for $\mathrm{GL}_2$}, and their cuspidality criterion for the symmetric cube.\\[4pt]
+{[4]} H. Jacquet and J. Shalika, On Euler products and the classification of automorphic representations, Parts I and II, Amer. J. Math. 103 (1981). We use standard Rankin--Selberg pole theory and one-line nonvanishing.\\[4pt]
+{[5]} J. Thorner and A. Zaman, \href{https://arxiv.org/abs/1906.07717}{An unconditional $\mathrm{GL}(n)$ large sieve}, Theorem 1.2.\\[4pt]
+IV.C refers to the companion draft \emph{Short prime variance and a local reciprocal transform for Maass zeros}, equation (14) and the final section.
+\end{document}

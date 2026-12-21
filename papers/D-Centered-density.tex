@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\definecolor{ink}{RGB}{22,67,88}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\pagestyle{myheadings}
+\newcommand{\heading}[3]{\markright{\small Heated Weil forms \quad / \quad #1 \qquad #2}
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 21 DECEMBER 2026}\par
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries #3\par}\vspace{4pt}
+\noindent{\small Andrew R. Sinton \quad / \quad Revised research draft for independent review}\par\medskip\hrule\medskip}
+\setlength{\emergencystretch}{2em}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\heading{IV.D}{Centered density}{Centered mollification in degree two\\ and regular degree-three windows}
+
+\noindent\textbf{Abstract.} We estimate the squared error of a smoothed reciprocal approximation by transferring two short Hecke polynomials to independent compact groups. The dual polynomial is conjugated inside an absolute value before transfer. A zero-preserving quadratic polynomial permits Jensen averaging without a first moment. The degree-three result assumes uniform modulus truncation. The Pieri calculation restricts the first index to the length of the reciprocal factor. Both claims are for harmonic sums, with no conclusion for a preassigned form.
+
+\paragraph{Relation to the series.}
+The individual detectors of IV.A--C motivate asking how frequently a family member has zeros beyond a prescribed displacement. Here the argument uses a spectral mean square. The Selberg device $F(2-F)$ turns the centered error into a Jensen majorant. For comparison see Blomer--Thorner, Theorem 1.4, for a global conductor family with logarithmic losses, Liu--Streipel, \emph{Int. J. Number Theory} 20 (2024), 849--866, and Sun--Wang, \href{https://arxiv.org/abs/2412.02416}{arXiv:2412.02416}, for spectral-aspect context. The families, weights, mollifiers and heights differ. The compact model below is a comparison of finite polynomial norms via characters. It requires no identification of an individual Satake parameter with a Haar sample.
+
+\begin{theorem}[Degree two]
+
+Use both parities of level-one Hecke--Maass cusp forms with real spectral parameters $T\le t_f\le T+M$, $M=T^\vartheta$, $0<\vartheta\le1$. Put $\omega_f=1/L(1,\mathrm{sym}^2 f)$, $L_0=\log T$, and $\E_T X=(TM)^{-1}\sum_f\omega_f X_f$. For an interval $J\subset[-T,T]$ of length $H$, count zeros of $L(s,f)$ with multiplicity, $\Re s\ge1/2+\delta$, $\Im s\in J$. For $0<c<2\vartheta$ we obtain
+\[
+ \E_T N_f(\delta,J)\ll_{\vartheta,c}
+ (H+1)\delta^{-1}T^{-c\delta},\qquad 1/L_0\le\delta<1/2 .
+\]
+\end{theorem}
+The point is to compare short \emph{centered} polynomials with a product of independent compact groups. All Mellin cutoffs have transition intervals of fixed positive length in $\log n/\log T$. Thus shifts of size $1/\log T$ have bounded integral cost.
+
+\section{The short polynomial input}
+For any fixed $\xi>0$ and $P_f=\sum_{n\le T^{1+\vartheta-\xi}}d_n\lambda_f(n)$ with coefficients independent of $f$, we use
+\[
+ \E_T |P_f|^2\ll_{\xi,\vartheta}\sum|d_n|^2=\E_* |P_*|^2. \tag{1}
+\]
+Here the star model has independent Haar $\mathrm{SU}(2)$ matrices $U_p$ and $\lambda_*(p^j)=\mathrm{tr}(\mathrm{Sym}^j U_p)$, extended multiplicatively. The equality is orthogonality. Products of polynomials reduce by Hecke multiplication in both models with the same coefficients and indices at most the product of lengths.
+
+Use the short-range calculation of Jutila--Motohashi [JM, (2.2), (3.8)--(3.15)]. Cover the window with $O(M/G)$ intervals about $K\asymp T$, $G=T^{\vartheta-\epsilon}$ for fixed $0<\epsilon<\min(\vartheta,\xi)/3$. Majorize each by a constant times $(r^2+1/4)K^{-2}\sum_{\pm} e^{-(r\pm K)^2/G^2}$. The continuous quadratic form is nonnegative. The diagonal is $O(KG)\sum |d_n|^2$. In the geometric term the Bessel argument $x=4\pi\sqrt{mn}/l$ is $\ll KG T^{-\xi+\epsilon}$. For $l$ polynomially bounded, the Gaussian Fourier representation in [JM] localizes to $|v|\le2\log T/G$ with phase $\pm x\cosh v\pm 2Kv$. The first derivative has size $\gg K$. After rescaling $v$ by $1/G$, higher phase derivatives of fixed order at least two are $O(x/G^2)$ and the amplitude costs at most a fixed polynomial times powers of $\log T$ under differentiation. Repeated integrations by parts give arbitrary savings since $K/G$ is a positive power. For $l>T^B$ use the $x^2$ bound in [JM, (3.10)] and trivial Kloosterman bound with $B$ sufficiently large. This is entrywise so summing costs no logarithmic loss. Only the same-sign formula is used.
+
+\section{A degree-three short polynomial inequality}
+Let $\Omega$ be a fixed Weyl-invariant compact set of imaginary triples of sum zero, separated from the Weyl walls and coordinate hyperplanes. Use spherical level-one cuspidal forms with $\mu_\pi\in T\Omega$. Count each spectral orbit once. Write
+\[
+ \E_T^{(3)}X=T^{-5}\sum_{\mu_\pi\in T\Omega}
+ \frac{X_\pi}{\mathcal N(\pi)}
+\]
+in the spectral normalization of Blomer--Buttcane [BB, Section 5], with the discrete measure understood in their convention. This is a mass bound and requires no division by an asymptotic for the number of forms. Put $\lambda_\pi(n)=A_\pi(1,n)$.
+
+\paragraph{Uniform truncation hypothesis (UT).}
+For each fixed $\xi$ and sufficiently small fixed $\epsilon$ in the lemma below and each $A>0$, choose fixed pole-killing order and $B$ large enough that the sum of geometric terms with $\max(D_1,D_2)>T^B$ is $O(T^{-A})$ per matrix entry, uniformly over the indicated index pairs and regular centers for the tests below. This includes all three Weyl elements. The truncation discussion of [BB, Section 5.2] motivates UT. Tracking the dependence on both indices and the ball center is left open here.
+
+\begin{theorem}[Degree three, regular region, assuming UT]
+In the first theorem replace $\E_T$ by $\E_T^{(3)}$, use the standard degree-three $L$-function, and take any $0<c<1$. At the central height, in conductor notation $Q\asymp T^3$ this gives any exponent below $1/3$ in $Q$.
+\end{theorem}
+
+\begin{lemma}[Anisotropic range under UT]
+For fixed $\xi>0$, polynomials in $A_\pi(m_1,m_2)$ supported on
+\[
+ m_1m_2\le T^{2-\xi},\qquad m_1\le T^{1/2}
+\]
+satisfy (1) with $\E_T^{(3)}$ and the independent $\mathrm{SU}(3)$ model.
+\end{lemma}
+\begin{proof}
+Use the same-sign Hermitian spectral pairing in the Kuznetsov formula preceding [BB, (5.1)] with the Weyl invariant test (5.3). Explicitly, for center $\mu^0$, cyclic $\nu_j=(\mu_j-\mu_{j+1})/3$ and sufficiently large fixed $K$, take
+\[
+ \left(\prod_{j=1}^3\prod_{n=0}^K
+ \frac{\nu_j^2-(1+2n)^2/9}{T^2}\right)^2
+ \left(\sum_{w\in S_3}\exp\left(G^{-2}\sum_j((w\mu)_j-\mu^0_j)^2\right)\right)^2.
+\] Use balls of radius $G=T^{1-\epsilon}$, $0<\epsilon<\xi/10$ sufficiently small. The fixed pole-killing polynomial is normalized to be comparable to one at each regular center after scaling. The test is nonnegative on the unitary spectrum. Indeed each squared factor is real before squaring there, by Weyl invariance and stability of the parameter multiset under $\mu\mapsto-\bar\mu$. On the imaginary plane it majorizes a fixed positive constant on the smaller ball. Its diagonal integral is $O_\Omega(T^3 G^2)$ by Gaussian decay and the spectral density. Use $O_\Omega((T/G)^2)$ balls. This accounts for the total normalization without losing $T^\epsilon$. Continuous terms are discarded only for the whole nonnegative square.
+
+Here are the support checks for two indices $m,n$ in the range. For the long element the arguments have absolute values
+\[
+ |y_1|=m_1 n_2 D_2/D_1^2,\qquad |y_2|=m_2 n_1 D_1/D_2^2 .
+\]
+The minimum in [BB, (5.6)] is at most the geometric mean
+$(|y_1 y_2|)^{1/4}\le T^{1-\xi/2}$, strictly below $T^{1-\epsilon}$. For the two short elements the arguments in (5.1) are bounded by
+\[
+ m_1m_2 n_2/(D_1D_2),\qquad n_1m_1m_2/(D_1D_2).
+\]
+For the first, $D_2\mid D_1$ and $m_2D_1=n_1D_2^2$, so $D_2\ge m_2/n_1$ and the argument is at most $m_1 n_1 n_2$. Both bounds are therefore at most $T^{5/2-\xi}$. Apply the short-element cutoff following [BB, (5.17)], at $T^{3-\epsilon}$. By UT truncate the moduli at a sufficiently large power first, taking the fixed pole-killing order sufficiently large for polynomial indices. On the truncated range arbitrary savings absorb the trivial Kloosterman estimates, the covering number and the polynomial count of matrix entries. The diagonal is precisely character orthogonality by the unramified Schur polynomial formula. This proves the lemma.
+\end{proof}
+
+\paragraph{Why the first index stays short.}
+At $p$, $\lambda_\pi(p^j)$ represents $\mathrm{Sym}^j$ and $\mu_\pi(p^k)$ represents $(-1)^k\Lambda^k$ for $0\le k\le3$. Here $\mu_\pi(p^k)$ denotes the inverse coefficient, distinguished from the spectral triple by its argument. A constituent in their product has a Young diagram of size $j+k$ extending a row of length $j$ by a vertical strip. For rows $r_1,r_2,r_3$, its indices are $m_1=p^{r_2-r_3}$, $m_2=p^{r_1-r_2}$. Thus $m_1\mid p^k$ and $m_1m_2\le p^{j+k}$. By multiplicativity the reduction of $\lambda_\pi(n)\mu_\pi(d)$ has $m_1\le d$, $m_1m_2\le nd$. This argument needs the standard orientation of $\lambda_\pi$, including after the dual step below.
+
+\section{An elementary compact-group estimate}
+Let $\beta=1/(10L_0)$. Uniformly for $\Re s_1,\Re s_2\ge1/2+\beta$, in the star model,
+\[
+ \left\|L_*(s_1)/L_*(s_2)\right\|_{2,*}
+ \ll (2+L_0|s_1-s_2|)^A \tag{2}
+\]
+with a fixed exponent $A$. Initially take any finite set of Euler factors. For $x=p^{-s_1},y=p^{-s_2}$ the local ratio is
+$(1-\lambda y+y^2)/(1-\lambda x+x^2)$, $\lambda=\mathrm{tr}(U_p)$. Its difference from one is $(x-y)(\lambda-x-y)/(1-\lambda x+x^2)$. Since $\E_*\lambda=0$ and the denominator has modulus $\ge(1-2^{-1/2})^2$, its expected squared modulus (of the ratio) is at most
+\[
+ 1+C p^{-1-2\beta}\min(1,|s_1-s_2|\log p).
+\]
+Use the segment integral for $x-y$. The sum of the error majorants is $O(1+\log(2+|s_1-s_2|/\beta))$ by grouping $j\le\log p<j+1$, Chebyshev's bound giving mass $O(1/j)$ for $j\ge1$. Independence proves (2). We can do all contour operations for finitely many primes and pass to the limit in $L^2$ for $L_*$ alone by $\sum n^{-1-2\beta}<\infty$. In each application the mollifier is finite and uses only included primes.
+
+For degree three the same estimate holds. Write $D(x)=\det(I-xU)$ for $U\in\mathrm{SU}(3)$. The difference $D(y)/D(x)-1$ is $(x-y)(\mathrm{tr}\,U+O(|x|+|y|))$ uniformly for $|x|,|y|\le2^{-1/2}$, by expanding the determinant and bounding the reciprocal. The trace has zero Haar mean. This proves the same local bound, and $\mathrm{Sym}^j$ are again orthonormal characters. This step estimates a centered error and never assumes the uncentered mollified mean equals one.
+
+Let $k=2,3$ denote the degree. Write $r=k/2$ and set $a_*=\vartheta$ in degree two and $a_*=1/2$ in degree three. Choose $0<a_0<a<a_*$ and a smooth real cutoff $P$ equal to one below $a_0$ and zero above $a$. Put
+\[
+ M_f(s)=\sum_d \mu_f(d)d^{-s}P(\log d/L_0),\qquad
+ \widehat P_T(z)=-\frac1z\int P'(v)T^{vz}\,dv .
+\]
+Here $\mu_f$ are the coefficients of $1/L(s,f)$. The transform has residue one and, by integration by parts, for either sign of $\Re z$ satisfies
+\[
+ |\widehat P_T(z)|\ll_N
+ |z|^{-1}(1+L_0|z|)^{-N}
+ \max(T^{a_0\Re z},T^{a\Re z}). \tag{3}
+\]
+For $s=1/2+u+it$, $2\beta\le u\le4$, Mellin inversion of $M_*(s)$ and moving to $\Re z=\beta-u$ gives
+\[
+ \|L_*(s)M_*(s)-1\|_{2,*}
+ \ll T^{-a_0u}. \tag{4}
+\]
+Indeed the residue is exactly one. Apply (2) to $s,s+z$ and integrate (3) with $N>A+2$, noting $L_0|\Re z|\ge1/10$ and $T^{a_0\beta}=O(1)$. This is uniform in $t$.
+
+We need a second estimate with mismatched real parts. For arbitrary real $v,\tau$,
+\[
+ \|L_*(1/2+\beta+i(v+\tau))M_*(1/2-\beta+iv)\|_{2,*}
+ \ll (2+L_0|\tau|)^A . \tag{5}
+\]
+Use the same representation at $\Re z=2\beta$ without crossing zero, so both arguments in (2) have real part $1/2+\beta$. The shift difference is bounded by $|\tau|+|\Im z|$. This proves (5) by (3).
+
+\section{Transfer through a product cutoff}
+Choose $r+a<b_0<b_1<r+a_*$ and $0<e<a_*-a$. Take $V$ as above with endpoints $b_0,b_1$ and $W$ with endpoints $r,r+e$. Their transforms satisfy (3) with the corresponding endpoints. In particular all three are smooth \emph{logarithmic} cutoffs. Put $F_f(s)=L(s,f)M_f(s)$. We claim
+\[
+ (\E_T|F_f(s)-1|^2)^{1/2}\ll T^{-a_0 u}
+ \quad (2\beta\le u\le4,\ |t|\le T+4). \tag{6}
+\]
+
+In this proof $\E_T$ denotes the appropriate mass in either degree. First take the coefficients of $F_f(s)-1$ multiplied by $V(\log(dn)/L_0)$, giving a polynomial of length $\le T^{b_1}$. By (1) use its star norm. In the star model one may replace $V(v)$ for $v<0$ by a smooth compact extension coinciding with it for $v\ge0$. Fourier inversion represents the polynomial as an integral of $F_*(s+i\tau)-1$ against a kernel of size $O_N(L_0(1+L_0|\tau|)^{-N})$. This follows by $L^2$ convergence of the series for $L_*$ and finite multiplication. Thus (4) bounds the short part as claimed.
+
+The remainder, up to sign, is
+\[
+ \frac1{2\pi i}\int_{\Re w=-u-\beta}
+ \widehat V_T(w) \chi_f(s+w)L(1-s-w,\widetilde f)M_f(s+w)\,dw, \tag{7}
+\]
+by starting on the right of absolute convergence, crossing only the cutoff pole and applying the functional equation. Here $\chi_f$ includes the root number. For $s+w=1/2-\beta+iv$ its size is $O((T+|v|+3)^{k\beta})$ by Stirling uniformly through the transition heights. This factor can be taken outside the spectral norm by its supremum.
+
+In (7) replace the dual $L$ by its sum with weights $W(\log n/L_0)$. The error is $O_B(T^{-B})$ for any fixed $B$, \emph{after integration}. To check, move to $\Re(s+w)=1/2-D$ for a large fixed $D$ before expanding. The gamma numerator has no poles to the left, and the reciprocal gamma is entire. The discarded terms $n>T^r$ there are $O(T^{-rD+O(1)})$ by the elementary Hecke bound. The other factors cost $T^{kD}$ times $(1+|\Im w|)^{kD}$, $T^{aD+O(1)}$ and $T^{-b_0(D+u)}$ respectively, with rapid decay from (3). The net exponent is at most $(r+a-b_0)D+O(1)$ with the additive constant independent of $D$. Move the retained finite sum back to (7).
+
+For each height $v$, take the complex conjugate of the truncated dual sum alone inside the absolute value of the product. Unitarity gives $\overline{\lambda_{\widetilde f}(n)}=\lambda_f(n)$, and the product now has arguments $1/2+\beta+iv$ and $1/2-\beta+iv$. Its length is at most $T^{r+e+a}$, so (1) applies. Fourier inversion of the compact extension of $W$ in the star model and (5) give a bounded norm since the Fourier kernel absorbs $(2+L_0|\tau|)^A$. Integrating (3) for $V$ costs $O(T^{-b_0u})$, absorbing the mild growth of $\chi_f$. This proves (6) without discarding a signed continuous contribution or invoking a parity projection.
+
+\section{Zero counting}
+Choose $1/5<q<1$ with $2a_0q>c$, which is possible by the initial choices. If $q\delta<2\beta$, use the local count since $\delta L_0$ is bounded. Otherwise use
+\[
+ G_f(s)=1-(1-F_f(s))^2=F_f(s)(2-F_f(s)).
+\]
+All target zeros retain at least their multiplicity. Everywhere $\log |G_f|\le |1-F_f|^2$. At $s_0=5/2+iv$, $F_f=1+O(T^{-a_0})$ by the flat cutoff, absolute convergence and the local parameter bound, hence $-\log|G_f(s_0)|\ll T^{-2a_0}$. Apply disk Jensen at radius $2-q\delta$. The boundary displacement is $u=q\delta+(2-q\delta)(1-\cos\phi)$, so (6) gives averaged Jensen sum
+\[
+ \ll L_0^{-1/2}T^{-2a_0 q\delta}+T^{-2a_0}.
+\]
+Integrate $v$ over $J$ enlarged by one on each side. Every target zero contributes $\gg_q\delta$ for $|v-\gamma|\le c_q\sqrt\delta$ by squared distance to the center. Its integrated cost is $\gg_q\delta^{3/2}$. Use $\delta L_0\ge1$ to conclude. The local count also follows from ordinary Jensen and polynomial growth near these heights.
+
+\begin{corollary}
+For bounded $H$ and $\delta=d\log\log T/\log T$ with fixed $d>1/(2a_*)$, the normalized harmonic mass of forms with a target zero tends to zero, under UT in degree three.
+\end{corollary}
+\begin{proof}
+Take $1/d<c<2a_*$. The mass is $O((\log T)^{1-cd}/\log\log T)$ by the first moment of the count.
+\end{proof}
+This is a statement about the displayed mass. A proportion requires a lower mass bound and unweighting requires additional control of the weights.
+
+\paragraph{Scope and checks.}
+For bounded $H$ take $\delta=d\log\log T/\log T$ with $d>1/(2a_*)$. Choose $c$ close enough to $2a_*$ to obtain vanishing mass. For fixed $\delta\log T$ the bound still allows order $\log T$. No nonvanishing proportion at the center follows. At fixed displacement retain any stronger bound proved by a different method.
+
+The three length margins are independent. For instance in degree three $a=0.40$, $b_0=1.93$, $b_1=1.96$, $e=0.04$ give primal length $T^{1.96}$, dual length $T^{1.94}$ and discarded exponent $-0.03D+O(1)$. The endpoint $a=1/2$ is not included. In checking this draft the most important external step is uniform modulus truncation and transform support for the regular balls in the lemma. The proof requires no assertion that every multi-index product below the conductor is negligible.
+
+
+\appendix
+\section{Why the uncentered model requires extra care}
+This tests the full reciprocal and unrestricted heights used in the incoming non-self-dual manuscript. The squarefree mollifier and restricted height range of Sun--Wang are different.
+For fixed rank $N\ge3$ let $U$ be Haar on $\mathrm{SU}(N)$ and $L_p(s)=\det(1-p^{-s}U)^{-1}$. To quadratic order the mean of the product of the ratio at $(a,a+z_1)$ and its dual at $(b,b+z_2)$ has nonconstant term
+\[
+ (p^{-a}-p^{-a-z_1})(p^{-b}-p^{-b-z_2}).
+\]
+Indeed $\mathrm{tr}\,U$ has mean zero and mean square modulus one, while neither $\mathrm{Sym}^2$ nor $\Lambda^2$ has invariants. This gives the leading four zeta factors. At rank two $\Lambda^2$ is trivial and the same-side terms survive. The local calculation by itself gives no global uniform decay exponent.
+
+\begin{proposition}[Bias of a linear taper]
+For the independent degree-three model with $Y_1=Y,Y_2=Y^2$, let $P_{\rm lin}(n)$ equal one up to $Y$, decline linearly in $\log n$ to zero at $Y^2$ and vanish thereafter. At $s=9/10+it$ there exist real $t$ for which
+\[
+ \E_*|L_*(s)M_{\rm lin}(s)|^2\ge 1+cY^{-17/25}/\log Y .
+\]
+In particular an error $O(Y^{-4/5}/\log^2Y)$ uniform in all heights is impossible for this uncentered quantity.
+\end{proposition}
+\begin{proof}
+The exact local mean of $L_p(s)/L_p(s+z)$ is $1+p^{-3s}(p^{-2z}-p^{-3z})$, by pairing $\mathrm{Sym}^1$ with $\Lambda^2$ and $\mathrm{Sym}^0$ with $\Lambda^3$. Thus the global first moment with taper is a finite phase polynomial. Each selected prime contributes a cube in the phase and either a square or a cube to the taper argument. This expansion follows by taking the finite reciprocal series first and using mean-square convergence for the numerator.
+
+On the torus of primes up to $Y^2$ set $p^{-3it}=1$ on $\mathcal P=[Y^{2/5},2Y^{2/5}]$ and average the other coordinates independently. Only subsets of $\mathcal P$ remain. The singleton contribution is
+$\sum_{\mathcal P}p^{-27/10}(P_{\rm lin}(p^2)-P_{\rm lin}(p^3))\gg Y^{-17/25}/\log Y$
+by the prime number theorem, since the difference tends uniformly to $1/5$. Larger subsets cost $O((\sum_{\mathcal P}p^{-27/10})^2)$ by absolute summation. Some assignment attains at least this average in real part. Use Kronecker approximation and then the lower bound by the squared modulus of the mean.
+\end{proof}
+The argument gives no polynomial bound on the witnessing height. It does not contradict a restricted-height result. The centered proof above has different cutoffs and a different observable.
+\section*{References}
+\small
+[JM] M. Jutila and Y. Motohashi, \href{https://arxiv.org/abs/math/0505399}{Uniform Bound for Hecke L-Functions}, (2.2), (3.8)--(3.15).\\[4pt]
+{[BB]} V. Blomer and J. Buttcane, \href{https://arxiv.org/abs/1512.01152}{Global decomposition of GL(3) Kloosterman sums and the spectral large sieve}, Sections 5.1--5.3.\\[4pt]
+D. Goldfeld, \emph{Automorphic Forms and L-Functions for the Group GL(n,R)}, for unramified coefficients and functional equations. See also V. Blomer and J. Thorner, \href{https://arxiv.org/abs/2410.17158}{Zeros of automorphic L-functions in families near the critical line}, for a different family normalization and density method.
+\end{document}

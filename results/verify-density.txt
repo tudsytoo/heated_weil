@@ -1,0 +1,11 @@
+auxiliary margin x 10^8 floored 107961
+1 0 17083/100000 473/100 margin (before compulsory gains) floored in units of 10^-8: 10633
+after gains, margin times 10^8 floored 2220067
+1 0 3457/20000 473/100 margin (before compulsory gains) floored in units of 10^-8: -2195987
+after gains, margin times 10^8 floored 13446
+2 0 1049/1000 129/100 margin (before compulsory gains) floored in units of 10^-8: -1089205
+multiplicity corrected 6.0400376973393654e-05
+3 0 2 1 margin (before compulsory gains) floored in units of 10^-8: -1160100
+multiplicity corrected 0.0013703588771813296
+1 0 2283/10000 24/5 margin (before compulsory gains) floored in units of 10^-8: 215796
+1 0 253/1000 421/100 margin (before compulsory gains) floored in units of 10^-8: 184947

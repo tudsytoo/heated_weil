@@ -1,0 +1,319 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\definecolor{ink}{RGB}{22,67,88}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\pagestyle{myheadings}
+\newcommand{\heading}[3]{\markright{\small Heated Weil forms \quad / \quad #1 \qquad #2}
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 21 DECEMBER 2026}\par
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries #3\par}\vspace{4pt}
+\noindent{\small Research manuscript for independent review}\par\medskip\hrule\medskip}
+\begin{document}
+\heading{IVb}{One-sided detection and family bounds}{A single odd mode for Weil positivity\\ and bounds at conductor scale}
+
+\noindent\textbf{Abstract.}
+For a fixed level-one Maass form we give a one-sided criterion using just the second Dirichlet mode on expanding intervals. The maximum negative part of its Weil value over any fixed relative window has exponential rate equal to the rightmost zero displacement. The proof uses positive averages with finitely many exact moment constraints. In the harmonic family of Paper III we bound the probability of any negative value of this same mode up to diameter $cL$, with explicit constants. We give explicit exceptional proportions for the entire slowly varying class at fixed diameter and improve the simultaneous sparse-support theorem of Paper IVa by accounting for repeated differences. No individual zero exclusion is claimed.
+
+\section{The odd mode}
+Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter $t_f$ and parity $\epsilon_f$. Write $z=\rho-1/2=x+i\gamma$ for distinct centered zeros of its completed $L$-function, $m_z$ for their multiplicities and $b=\sup_z x$. We use the symmetry under conjugation and negation. On $I_d=(-d/2,d/2)$ set $a=2\pi$ and
+\[
+ g_d(y)=\sqrt{2/d}\sin(ay/d)\,1_{I_d}(y),\qquad
+ k(v)=(1-v)\cos(av)+\sin(av)/a\quad(0\le v\le1),
+\]
+with $k=0$ for $v>1$. Set $\widehat g(t)=(2\pi)^{-1/2}\int g(y)e^{ity}dy$ and
+\begin{align*}
+ p_f(t)&=-2\log\pi+\sum_\pm\Re\psi((1/2+\epsilon_f+i(t\pm t_f))/2),\\
+ G_f(d)&=\int_{\R} p_f(t)|\widehat g_d(t)|^2dt,\\
+ A_f(d)&=\sum_{p^h<e^d}(\alpha_p^h+\beta_p^h)(\log p)p^{-h/2} k(h\log p/d),\\
+ Q_f(d)&=G_f(d)-2A_f(d).
+\end{align*}
+Here $\psi=\Gamma'/\Gamma$, $\alpha_p+\beta_p=\lambda_f(p)$ and $\alpha_p\beta_p=1$. Direct integration gives the autocorrelation $k(|u|/d)$. Thus $Q_f(d)$ is the physical Weil value in Paper IV. In contrast to the first mode, the odd mode has zero mean and its transform changes sign under $z\mapsto-z$.
+
+\begin{theorem}[One-sided growth]
+For every $0<\theta<1$, writing $r_+=\max(r,0)$,
+\[
+ \lim_{D\to\infty}\frac1D\log\left(1+
+ \max_{(1-\theta)D\le d\le D}(-Q_f(d))_+\right)=b.
+ \tag{1}
+\]
+Consequently GRH for $f$ is equivalent to $Q_f(d)\ge0$ for all sufficiently large $d$. Equivalently, $A_f(d)$ is bounded above for all sufficiently large $d$. If GRH holds then $Q_f(d)=O_f(d^{-3})$.
+\end{theorem}
+
+The assertion uses only one prescribed shape and tests a single sign. If $b>0$, every sufficiently late relative window contains a violation growing faster than $e^{rD}$ for any $0<r<b$. We do not claim a violation at every diameter or on every interval of fixed width.
+
+\section{Putting the sign on the zero side}
+Write $F_d(z)=\int g_d(y)e^{zy}\,dy$. Direct integration gives
+\[
+ F_d(z)=\frac{\sqrt{2}a}{d^{3/2}}
+ \frac{e^{zd/2}-e^{-zd/2}}{z^2+a^2/d^2}.
+\]
+The apparent poles are removable. In the explicit formula $F_d(z)\overline{F_d(-\bar z)}=-F_d(z)^2$. The formula applies by smooth approximation in $H_0^1$, as in Paper IV. Therefore
+\[
+ P(d):=-\frac{d^3}{4a^2}Q_f(d)
+ =\frac12\sum_z m_z
+ \frac{e^{zd}+e^{-zd}-2}{(z^2+a^2/d^2)^2}.
+ \tag{2}
+\]
+The central node contributes zero exactly. Nonzero nodes are bounded away from zero for fixed $f$ and $\sum_{z\ne0}m_z|z|^{-4}<\infty$ by the local count $O_f(\log(2+|t|))$ per unit ordinate. This proves the exponential upper bound for large $d$. On GRH, $Q_f$ is a sum of nonnegative squares and (2) gives the stated decay. Also $G_f(d)=p_f(0)+O_f(d^{-2})$ since $|p_f(t)-p_f(0)|\ll_f t^2$ and $\norm{g_d'}_2=a/d$.
+
+Suppose $0<r<b$ and choose $z_*$ with $x_*>r$. Fix $0<\delta<r$. Pairing opposite nodes in (2), for all sufficiently large $d$,
+\[
+ P(d)=\sum_{x\ge\delta}m_z z^{-4} e^{zd} R_z(d)+O_f(1+e^{\delta d}),
+ \qquad R_z(d)=\left(1+\frac{a^2}{z^2d^2}\right)^{-2}.
+ \tag{3}
+\]
+Each real node in this sum has a positive coefficient. This sign is essential. For a nonreal target the problem is to produce a large \emph{positive} average despite the other oscillatory terms. An absolute-value estimate cannot do this by itself.
+
+\section{Smoothing the moving amplitudes}
+Let $\sigma$ be uniform probability on $[-1,1]$ with bilateral transform $M(z)=\sinh(z)/z$. Take $N=\lfloor\varepsilon D\rfloor$, $d_0=(1-2\varepsilon)D$ and $\sigma_N=\sigma^{*N}$. We use a sufficiently small fixed $\varepsilon>0$ depending on $\delta,\theta,r,z_*$. In particular $3\varepsilon<\theta$ and
+\[
+ (1-2\varepsilon)x_*+\varepsilon\log|M(z_*)|>r.
+ \tag{4}
+\]
+For $x\ge\delta$, $M(z)\ne0$.
+\begin{lemma}[Uniform amplitude estimate]
+For $x\in[\delta,1/2]$ and $t$ in any fixed compact interval,
+\[
+ \int e^{zu} R_z(d_0+t+u)\,d\sigma_N(u)
+ =M(z)^N\big(1+O_\delta(D^{-2})\big).
+ \tag{5}
+\]
+The estimate is uniform in $\gamma$. The lower cutoff on $D$ may depend on the interval.
+\end{lemma}
+\begin{proof}
+The elementary bound
+\[
+ |M(z-v)/M(z)|\le e^{C_\delta v}\quad(v\ge0)
+ \tag{6}
+\]
+holds uniformly. For $v\le\delta/2$ integrate the bounded logarithmic derivative $\coth w-1/w$ along the segment. For $v\ge\delta/2$, $|M(z)|\gg_\delta(1+|\gamma|)^{-1}$ and $|M(z-v)|\ll e^v/(1+|\gamma|)$ by the integral for bounded $|\gamma|$ and the sinh formula otherwise. Absorb the fixed constant in the exponential.
+
+Expand $R_z(d)=\sum_{\ell\ge0}(-1)^\ell(\ell+1)(a/z)^{2\ell}d^{-2\ell}$, uniformly absolutely here. For $\ell\ge1$ represent $d^{-2\ell}$ by its gamma integral. The normalized integral of that power is
+\[
+ \frac1{\Gamma(2\ell)}\int_0^\infty
+ v^{2\ell-1}e^{-v(d_0+t)}
+ \left(\frac{M(z-v)}{M(z)}\right)^N dv.
+\]
+Fubini follows from $d_0+t>N$. Choose $\varepsilon$ so $d_0+t-C_\delta N>D/2$ eventually. The last display has modulus at most $(2/D)^{2\ell}$. Summation gives (5). In particular the error is relative to the possibly very small complex transform, which an unweighted Taylor estimate would fail to guarantee.
+\end{proof}
+
+\section{A positive filter with exact cancellation}
+For $t$ in a fixed bounded interval put $P_N(t)=\int P(d_0+t+u)d\sigma_N(u)$. By (3)--(5) the contribution from $x\ge\delta$ is
+\[
+ \sum_{x\ge\delta} C_z(D)\Phi_{z,D}(t),\quad
+ C_z(D)=m_z z^{-4}e^{zd_0}M(z)^N,\quad
+ \Phi_{z,D}(t)=e^{zt}\big(1+O_\delta(D^{-2})\big).
+\]
+Here $\Phi$ is defined exactly by the normalized integral in (5) times $e^{zt}$, so conjugate nodes give conjugate functions. Real nodes have $C_z>0$ and $\Phi_{z,D}>0$. Choose a fixed $H>|\gamma_*|$ so large that
+\[
+ (1-2\varepsilon)/2+\varepsilon\log(C/(1+H))<0,
+\]
+where $|M(z)|\le C/(1+|\gamma|)$ in the strip. The tail $|\gamma|>H$ in this sum is exponentially small by absolute summability. This choice is independent of the eventual bounded $t$ interval, which affects only the implied constant.
+
+Take one representative with $\gamma>0$ of each remaining nonreal conjugate pair. We construct a positive probability $\eta_0$ annihilating each $e^{zt}$ in this finite list. For a node $x+i\gamma$ take a probability on $\{0,\pi/\gamma\}$ whose masses have ratio $e^{x\pi/\gamma}:1$. Its transform vanishes at the node. Convolve all these probabilities and a uniform probability on $[-1,1]$. The result has compact support and density bounded below on a nonempty open interval $J$. Use this support as the fixed bounded interval in the preceding estimates.
+
+Consider the real vector of functions $v_D$ consisting of $1$ and the real and imaginary parts of the listed $\Phi_{z,D}$. On $J$ it tends uniformly to the corresponding vector $v$ of exponentials in real coordinates. These limiting functions are linearly independent by the Vandermonde determinant for distinct exponents, including zero. Shrink $J$ to a bounded closed subinterval of positive length. The Gram matrix $\int_J v_D v_D^{\mathsf T}dt$ is uniformly invertible for large $D$. Consequently any real change of moments $\Delta$ can be implemented by a density on $J$ of sup norm $O(\norm{\Delta})$, by multiplying $v_D^{\mathsf T}$ by the inverse Gram matrix and $\Delta$.
+
+First correct the $O(D^{-2})$ errors of $\eta_0$ for the perturbed functions to give zero moments and preserve mass one. If the target is nonreal, replace it by its conjugate if necessary and prescribe in addition a moment
+\[
+ \int\Phi_{z_*,D}\,d\eta_D=\tau\,\overline{C_{z_*}(D)}/|C_{z_*}(D)|
+\]
+instead of zero. Here $\tau>0$ is fixed sufficiently small that both corrections leave a nonnegative density on $J$. Elsewhere leave $\eta_0$ unchanged. For a real target only the first correction is used. All real terms survive with positive sign. The target contribution is $2\tau|C_{z_*}|$ in the nonreal case and $\gg C_{z_*}$ in the real case. The rest is bounded below by $-O(1+e^{\delta D})$, since all sampled diameters lie inside $[(1-\theta)D,D]$ eventually.
+
+By (4) this positive probability average of $P$ exceeds $D^3e^{rD}$ for all sufficiently large $D$. Equation (2) now forces the claimed positive peak of $-Q_f$. Taking $r\uparrow b$ proves Theorem 1. The filter uses unknown nodes only in the proof of existence. The observed test remains the single odd sine.
+
+\section{How often does this same mode fail in the family?}
+Now let $f$ vary. Use both parities and the harmonic probability proportional to
+\[
+ \frac{(t_f^2+1/4)\left(e^{-(t_f-T)^2/M_0^2}+e^{-(t_f+T)^2/M_0^2}\right)}
+ {T^2L(1,\operatorname{sym}^2 f)},\quad M_0=T^\vartheta,\quad
+ 0<\vartheta<1,\quad L=2\log(T/2\pi).
+\]
+Here $L$ outside an $L$-function denotes the logarithmic conductor scale. Define
+\[
+ I=\int_0^1 v k(v)^2dv=\frac1{24}+\frac1{32\pi^2},\qquad
+ J=\int_0^1 v^3 k'(v)^2dv=\frac{\pi^2}{30}+\frac3{32\pi^2}.
+\]
+The evaluations follow by expanding the squares and using $k'(v)=-a(1-v)\sin(av)$.
+\begin{theorem}[Simultaneous exception bound]
+Fix an integer $h\ge1$ and $0<c<1/(2h)$. Then
+\[
+ \limsup_{T\to\infty}\Pr\{\exists\,0<d\le cL:\ Q_f(d)\le0\}
+ \le \frac{1+\sqrt{J/I}}2(2h-1)!!(4Ic^2)^h .
+ \tag{7}
+\]
+For every $D=o(L)$ the probability of such a failure up to $D$ tends to zero.
+\end{theorem}
+
+\noindent Examples of upper bounds, rounded up at the open endpoints of the indicated ranges, are
+\[
+ \begin{array}{c|c|c}
+ h & c\ \text{range} & \text{limsup of exceptional mass}\\ \hline
+ 1 & c<1/2 &0.084011\\
+ 2 & c<1/4 &0.000707\\
+ 3 & c<1/6 &0.00000348\\
+ 4 & c<1/8 &0.0000000122
+ \end{array}
+\]
+These are harmonic asymptotic bounds on a single shape across all smaller diameters. They are neither finite-sample estimates nor bounds on the mass of forms violating GRH.
+
+\subsection*{Moment input and reduction}
+We spell out the transfer from Paper III. For $D=cL$ choose a fixed $\xi>0$ so $e^{2hD}\le T^{2-\xi}$. For real sums of $\lambda_f(p)$ or $\lambda_f(p^2)$ with indices at most $e^D$ and coefficients of polynomial total mass in $T$, expand the $2h$th power by the Hecke rule. Every resulting index is at most $e^{2hD}$ and the coefficient mass is polynomial in $T$. Lemma 3 of Paper III applies with arbitrary power saving to each term in the positive Kuznetsov average. Its discrete mass is $1+O(T^{-1}\log^2 T)$. Dropping the nonnegative Eisenstein polynomial gives an upper bound by the independent semicircle moment times $1+o(1)$ plus $O_A(T^{-A})$, uniformly for these sums with a fixed polynomial bound. The semicircle variables $X_p$ have mean zero, variance one, and even moments the Catalan numbers. For squares use $X_p^2-1$. The same reasoning applies to absolute even powers of complex sums. This is the sole trace input below.
+
+On $|t_f-T|\le M_0\log T$, a set of probability $1-O_A(T^{-A})$, Stirling and $\norm{g_d'}_2=a/d$ give $G_f(d)=L+O(1)$ uniformly for $d\ge\log2$. For smaller $d$ there are no shifts and $p_f(t)\ge\log T-O(1)$ everywhere, since at least one of $|t\pm t_f|$ is at least $t_f$. Powers of order three and above cost $O(1)$ by Kim--Sarnak. The deterministic square term is uniformly $O(1)$ by
+\[
+ \sum_{p\le X}\frac{\log p}{p}=\log X+O(1),\qquad
+ \int_0^1 k(v)\,dv=0 .
+\]
+Indeed partial summation gives main term $(d/2)\int k$ and bounded error by bounded variation.
+
+For the fluctuating squares let $U_f(d)=\sum_p \lambda_f(p^2)(\log p)p^{-1} k(2\log p/d)$. Its derivative has squared weight sum $O(d^{-4})$ for $d\ge\log2$, by convergence of $\sum(\log p)^4/p^2$. The second moment input and integration of the derivative from $\log2$ bound $\norm{\sup_{d\le D}|U_f(d)|}_{L^2(\mu)}$ by $O(1)$. Here and below the cutoff produces no boundary term since $k(1)=k'(1)=0$. It follows on this entire range $d\ge\log2$ that
+\[
+ Q_f(d)=L-2S_f(d)+o_{\Pr}(L),\qquad
+ S_f(d)=\sum_p\lambda_f(p)(\log p)p^{-1/2} k(\log p/d),
+ \tag{8}
+\]
+where the error divided by $L$ tends to zero in probability in the supremum norm.
+
+\subsection*{Maximal inequality}
+Write $M_h=(2h-1)!!$. Scalar Gaussian moment domination by multinomial expansion and the prime number theorem give, as $d\to\infty$ inside the permitted range,
+\[
+ \E |S_f(d)|^{2h}\le (M_h+o(1)) I^h d^{2h},\qquad
+ \E |S_f'(d)|^{2h}\le (M_h+o(1)) J^h.
+\]
+Indeed the variance measure for $u=\log p$ is asymptotically $u\,du$ under dilation, and the differentiated weight introduces $-v k'(v)/d$. The estimates are bounded on compact $d$ intervals. The errors after any sufficiently large fixed lower cutoff are uniform by partial summation and the uniform trace estimate.
+
+For any nonnegative absolutely continuous $F$ starting at zero,
+$2\sup_{[0,D]} F\le F(D)+\int_0^D |F'|$. Apply this to $F=|S_f|^{2h}$ with the function extended by zero at $0$. H\"older gives
+\[
+ \E\sup_{d\le D}|S_f(d)|^{2h}
+ \le \tfrac12 M_h I^h D^{2h}(1+\sqrt{J/I}+o(1)).
+\]
+In fact the derivative integral is at most the integral of $2h(\E|S_f|^{2h})^{1-1/(2h)}(\E|S_f'|^{2h})^{1/(2h)}$. Use (8) and Markov at $(1-\epsilon)L/2$, then send $\epsilon\downarrow0$. This proves (7). For $D=o(L)$ compare to arbitrarily small fixed $c$.
+
+\subsection*{A genuine obstruction to concentration}
+At fixed $0<c<1/4$, $Q_f(cL)/L$ cannot converge in probability to one. To prove this, retain the Eisenstein term in the second moment of $S_f$. Its normalized contribution is
+\[
+ \ll T^{-1}\log^2 T\left(\sum_{p<e^D}2(\log p)/\sqrt p\right)^2
+ \ll T^{-1}e^D\log^2 T=o(1).
+\]
+This uses $|\lambda_{it}(p)|\le2$ and the continuous mass from Paper III. Thus $\E S_f(D)^2\sim I D^2$, while $\E S_f(D)^4\le(3+o(1))I^2 D^4$. Paley--Zygmund and (8) imply for $0<\lambda<1$
+\[
+ \liminf_{T\to\infty}\Pr\{|Q_f(cL)/L-1|>2c\sqrt{\lambda I}\}
+ \ge (1-\lambda)^2/3.
+ \tag{9}
+\]
+Apply the inequality first with a slightly larger $\lambda$ to absorb the error. Thus a proof of positivity at fixed fraction must allow fluctuations of order $L$. This argument does not show a negative value.
+
+\section{Many occupied intervals and repeated differences}
+The previous section concerns one dense test. We now allow the locations and shapes to depend on $f$. Use unit vectors $g\in H_0^1(I_D)$ with $\norm{g'}_2\le B$, $B\ge1$, covered in support by $m$ intervals of length $1\le w\le D$. Write $Q_f(g)$ for their full Weil form. For fixed $h$ suppose $2hD\le(2-\xi)\log T$ and $B$ is at most a fixed power of $L$. The notation $O_{\Pr}(X)$ means that the quotient by $X$ is bounded in harmonic probability.
+
+\begin{theorem}[Simultaneous bound]
+Uniformly over this class,
+\[
+ \sup_g |Q_f(g)-L|
+ =O_{\Pr}\left(1+mw+
+ m^{1-1/(2h)}(1+BD)^{1/(2h)}\sqrt{Dw}\right).
+ \tag{10}
+\]
+For $D=cL$, $c<1/(2h)$, $B=L^\beta$, $m\le L^\nu$, $w=L^\alpha$, this gives uniform $o_{\Pr}(L)$ if
+\[
+ (2-1/h)\nu+\alpha+(1+\beta)/h<1 .
+ \tag{11}
+\]
+\end{theorem}
+
+\begin{proof}
+As in Paper IVa use a smooth partition $\chi(y/w-j)$ supported on $|y/w-j|\le1$, and translate pieces $g_j$ to center zero. Put $e_j^2=\norm{g_j}_2^2+B^{-2}\norm{g_j'}_2^2$. Bounded overlap gives $\sum e_j^2\ll1$ and at most $4m$ are nonzero. For each integer $q$ with $|q|\le D/w+3$, retain positive shifts $u<D$ with $|u-qw|\le2w$. Denote by $Z_q(\omega)$ their prime and fluctuating square coefficients times $e^{i\omega u}$, summed together. Each squared weight sum is $O(Dw)$ by the Chebyshev bound in unit log intervals. The deterministic part is $O(w)$ per block including higher powers. For $\omega_n=2\pi n/(16w)$ put
+\[
+ X_q=\sup_{n\in\mathbb Z}\frac{|Z_q(\omega_n)|}{1+\omega_n^2/B^2}.
+\]
+The moment input of Section 5 and the centered bounded semicircle model give $\E|Z_q(\omega)|^{2h}\ll_h(Dw)^h$ uniformly, by separating the two sums and real and imaginary parts. Summing over $n,q$ gives
+\[
+ \E\sum_q X_q^{2h}\ll_h (1+BD)(Dw)^h.
+\]
+A forward pairing between pieces $j$ and $i$ uses only $q=j-i$ and residual shifts of size at most $2w$. Periodizing the centered pieces with period $16w$ introduces no wraparound. Parseval and Cauchy--Schwarz on the circle bound this pairing by $C(w+X_q)e_i e_j$. The backward pairing is handled by adjunction. The gamma term is $L+O(1)$ on the central spectral window by the same derivative estimate as before.
+
+Now keep the differences together. Put $r_q=\sum_i e_i e_{i+q}$. Then $\norm r_\infty\ll1$ and $\norm r_1\ll m$, so for $p=2h/(2h-1)$,
+\[
+ \sum_q X_q r_q\le\norm X_{2h}\norm r_p
+ \ll \norm X_{2h}\, m^{1-1/(2h)} .
+\]
+Markov proves (10) with a common random bound valid for every choice of the pieces. Substitution gives (11), which also implies $\nu+\alpha<1$.
+\end{proof}
+
+\paragraph{Supports with distinct differences.}
+Suppose the intervals have centers in $w\mathbb Z$ and all nonzero ordered differences of the centers are distinct. A piece index lies within two cells of one of the centers. Apart from $O(1)$ offsets near zero, each offset $q$ then has $O(1)$ contributing index pairs. Cauchy--Schwarz gives $\sum r_q^2\ll1$ by summing $e_i^2 e_j^2$, with the few exceptional offsets bounded by $\norm r_\infty$. Interpolating between $\ell^1$ and $\ell^2$ replaces the power of $m$ in (10) by $1-1/h$. For $h=2$, fixed $B,w$ and $c<1/4$, this permits $m\le L^{1/2-\epsilon}$ instead of $L^{1/3-\epsilon}$ for arbitrary locations or $L^{1/4-\epsilon}$ in IVa. The square-root power is the combinatorial ceiling for distinct differences in an interval of $O(L)$ cells.
+
+\paragraph{The full derivative ball at sublinear length.}
+The periodization argument with one piece of width $D$ works for $B<1$ as well if $BD\ge\pi$, by using the whole vector as the piece. For fixed $C\ge\pi$ and $B=C/D$, the second moment gives $\sup_g|Q_f(g)-L|=O_{\Pr}(1+D)$ for every $1\le D=o(L)$. This covers dense tests varying with $f$. At fixed fraction, (9) rules out extending relative concentration to this class when $C\ge2\pi$.
+
+\section{Dense support at a fixed fraction}
+We can still prove positivity on a full set of slowly varying dense tests with an explicit exceptional proportion. Two details help. The deterministic prime squares have a favorable sign after integration, and the use of antiperiodic frequencies removes the zero Fourier mode from the variance bound.
+
+\begin{theorem}[Simultaneous dense positivity]
+Let $C\ge\pi$ be fixed, $D=cL$, $0<c<1/(2h)$ and $h\ge1$ a fixed integer. For every $\lambda>0$, the limsup harmonic probability that \emph{some} unit $g\in H_0^1(I_D)$ with $\norm{g'}_2\le C/D$ has $Q_f(g)\le0$ is at most
+\[
+ (2h-1)!!\, ((1+\lambda)c)^{2h}
+ \sum_{n=0}^\infty\left(1+\lambda\frac{\pi^2(n+1/2)^2}{C^2}\right)^{-2h}.
+ \tag{12}
+\]
+\end{theorem}
+
+\begin{proof}
+Write $R_g(u)=\int g(y+u)\overline{g(y)}\,dy$. We have $|R_g|\le1$ and $|R'_g|\le C/D$. By partial summation using the bounded Mertens remainder, the deterministic square term in the Weil form is
+\[
+ 2\sum_{2\log p<D}\frac{\log p}p \Re R_g(2\log p)
+ =\int_0^D \Re R_g(u)\,du+O_C(1)
+ =\frac12\left|\int g\right|^2+O_C(1).
+\]
+The sign follows from $\alpha_p^2+\beta_p^2=\lambda_f(p^2)-1$ and the minus sign on the translation sum. The gamma term is $L+O_C(1)$ on the central spectral window, and higher powers are bounded absolutely.
+
+Extend the zero-padded vector on $(-D,D)$ by antiperiodicity of step $2D$. The orthonormal exponentials have frequencies $\omega_n=\pi(n+1/2)/D$, $n\in\mathbb Z$. Parseval gives weights $w_n\ge0$ (squared Fourier coefficients) with $\sum w_n=1$, $\sum\omega_n^2w_n\le C^2/D^2$. For $|u|<D$ no translate from another copy overlaps the original support, so
+$\Re R_g(u)=\sum w_n\cos(\omega_n u)$. The forward and backward prime terms together therefore have multipliers
+\[
+ Y_n=2\sum_{\log p<D}\lambda_f(p)\frac{\log p}{\sqrt p}\cos(\omega_n\log p).
+\]
+For the fluctuating squares the analogous multipliers have uniformly bounded second moments by Section 5. With $b_n=1+\lambda D^2\omega_n^2/C^2$, their maximum absolute value divided by $b_n$ is $O_{\Pr}(1)$ by summing the second moment bounds with $b_n^{-2}$. Since $\sum w_nb_n\le1+\lambda$ these squares cost $O_{\Pr}(1)$ uniformly over the whole class. Thus failure implies, outside an event of vanishing probability,
+\[
+ \max_{n\ge0}|Y_n|/b_n\ge(1-\epsilon)L/(1+\lambda)
+\]
+for any fixed $\epsilon>0$. The indices $-n-1$ duplicate the cosine multipliers.
+
+For each fixed $n$ the diagonal variance divided by $D^2$ tends by partial summation to
+\[
+ 4\int_0^1 v\cos^2(\pi(n+1/2)v)\,dv
+ =1-\frac4{\pi^2(2n+1)^2}\le1.
+\]
+For all $n$ the variance is $O(D^2)$. Gaussian domination as in Section 5 gives the moment bound $(2h-1)!!$ times the $h$th power of the diagonal variance, up to relative normalization $1+o(1)$ and a uniform additive power saving. Sum Markov's inequality over $n\ge0$, using dominated convergence with weights $b_n^{-2h}$, then let $\epsilon$ decrease to zero. This proves (12).
+\end{proof}
+
+For $C=2\pi$ and $\lambda=1/(4h)$, the following conservative upper bounds use (12) at the limiting values of $c$ from below.
+\[
+ \begin{array}{c|c|c}
+ h& c\ \text{range}&\text{limsup failure mass for all shapes combined}\\ \hline
+ 2&c<1/4&0.05213\\
+ 3&c<1/6&0.001392\\
+ 4&c<1/8&0.00002676
+ \end{array}
+\]
+For reproducibility sum the first 100 terms and bound the tail by
+$(16h)^{2h}99^{1-4h}/(4h-1)$, by integral comparison. This class is infinite dimensional in the sense that its linear span is infinite dimensional. The derivative constraint excludes high Dirichlet modes taken alone. Unlike (7), this is a bound at a specified diameter with a specified budget, not at every smaller diameter with its own rescaled budget.
+
+\section{Scope and dependencies}
+Theorem 1 is a fixed-form equivalence. Theorem 3 bounds the family mass of failure of that exact test on a finite range. The family changes as the range grows, so there is no fixed-form subsequence conclusion. Theorem 4 saves a power of the number of occupied intervals but does not establish positivity for all dense tests at fixed fraction. Theorem 5 treats the full slowly varying class at a fixed diameter with an explicit, generally nonvanishing exception bound. The unresolved arithmetic question is an upper bound for $A_f(d)$ for a fixed form. A bound $A_f(d)\le e^{rd}$ eventually with $0<r<1/2$ would force $b\le r$.
+
+\small
+\noindent\textbf{Dependencies.} Paper III, \emph{High moments and average positivity of heated Weil forms}, Lemma 3 and Sections 3--4. Paper IV, \emph{Frequency constraints, prime translations and the rightmost Maass zero}, Sections 1--3. Paper IVa, \emph{Near-minimal derivative budgets and family positivity on separated intervals}, Sections 4--6. These are companion research drafts. Standard inputs are the automorphic explicit formula, local zero count, Kim--Sarnak, the prime number theorem and the same-sign Kuznetsov formula as specified there. No independent verification or priority claim is implied.
+\end{document}

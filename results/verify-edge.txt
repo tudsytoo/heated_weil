@@ -1,0 +1,7 @@
+1 0 5483/50000 7643/1000 margin exceeds 27193 x 10^-8
+slope, variance 28.589902785459195 0.042499474287168604
+repulsion .110 5 230 gap exceeds 31528 x 10^-8
+repulsion .120 .85 7 gap exceeds 1974794 x 10^-8
+repulsion .150 .38 1.8 gap exceeds 2714937 x 10^-8
+2 1/10 14/25 13/5 margin exceeds 628283 x 10^-8
+3 1/10 57/50 59/50 margin exceeds 2246725 x 10^-8

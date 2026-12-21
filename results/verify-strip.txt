@@ -1,0 +1,9 @@
+Taylor margin after required saving 583/3100000
+auxiliary margin x 10^8 floored 107961
+1 0 2659/20000 313/50 margin (before compulsory gains) floored in units of 10^-8: 15633
+1 0 6727/50000 313/50 margin (before compulsory gains) floored in units of 10^-8: -3020955
+gain x 10^8 floored 1043845
+gain x 10^8 floored 437884
+gain x 10^8 floored 761504
+gain x 10^8 floored 885763
+final margin x 10^8 floored 108044

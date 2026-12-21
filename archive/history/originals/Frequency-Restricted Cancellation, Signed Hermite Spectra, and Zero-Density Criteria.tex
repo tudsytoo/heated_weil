@@ -1,0 +1,630 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+
+\title{\textbf{Frequency-Restricted Arithmetic Cancellation, Signed Hermite Spectra, and Zero-Density Criteria for Heated Maass Weil Forms}}
+\author{Andrew R.\ Sinton}
+\date{December 21, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a unified theory connecting individual zero-detection criteria and harmonic family positivity for level-one Hecke--Maass cusp forms $f$, separating three distinct mechanisms of cancellation: family averaging, finite-dimensional spectral compression, and frequency-restricted arithmetic cancellation.
+
+In Part~I, we develop the individual-form spectral and prime-correlation theory. We prove that on unrestricted $L^2(I_D)$ ($I_D = (-D/2, D/2)$), Kronecker modulation removes all prime signs ($\|V(c)\| = \|V(|c|)\| \asymp_f e^{D/2}$), and every prime-only first-passage path carries the same sign. Imposing a Sobolev derivative budget $\|g'\|_2 \le B\|g\|_2$ collapses the growth exponent of both signed $j$-th Rayleigh edges $R_j^\pm(D, B)$—and of the eigenvalues of the compact gamma-weighted operators $K_D, B_D$—to the $j$-th rightmost zero displacement $b_j$, all the way down to the Poincar\'e threshold $DB > j\pi$. At the exact threshold $B = \pi/D$, a single rigid cosine $A(D)$ recovers $b_1$ via Volterra inversion (and the central multiplicity $m_0$ under GRH), while the single odd sine $g_d(y) = \sqrt{2/d}\sin(2\pi y/d)$ gives a one-sided criterion for $b_1$. Passing to regularized products and heat dilations, an odd step function produces the dyadic quotient $\mathcal{H}(s) = \frac{2}{s^2}\frac{d}{ds}\log\frac{\Xi(2s)}{\Xi(s)}$ and bounded-gap prime-power criterion $B_n(\eta)$; translating the center to height $\tau$ removes the $\gamma^{-2}$ penalty and yields finite one-sided deadlines $O(W/\Delta)$ (disk) and $O(W/\delta^2)$ (heat dilation $D(t, u) = \Theta(t/4, u) - \Theta(t, u)$) without zero-spacing assumptions. Bridging to growing Hermite matrices $H_{n,s,u}$, we prove that $2\sqrt{\pi t}\,D(t, u)$ is an exact probability average of first-excited elements $Q_f(h_{1,s,u})$, determine the exact exponential rates $B_C(x, \gamma - u)$ at both edges (each visible conjugate pair contributes one positive and one negative eigenvalue regardless of multiplicity), and show that the short prime-correlation energy $E(T, h) = D(T) + S(T, h)$ satisfies $2b^2 = \lim T^{-1}\log(1 + S(T, e^{-\sqrt{T}})_+)$, localizes off-line zeros to primes near $e^{2bT}$, and forces large shifted-prime sums whenever $b > 1/4$.
+
+In Part~II, we establish the corresponding harmonic family bounds and zero-density links: uniform positivity on sparse $m$-interval blocks (exploiting repeated differences), dense slowly varying tests at fixed $D = cL$ (alongside a Paley--Zygmund obstruction to concentration), one-sided Hermite moment bounds for the odd sine and the first excited state (with exact rational variance constants and $2^h/\sqrt{\pi h}$ gain), harmonic mean control of $B_{n,f}(\eta)$ up to $c_0 L$, wide-window excited-state positivity up to $s \le \frac{8}{39k}(1+\vartheta-\varepsilon)L$, and the Heisenberg-time crossover for family-averaged short prime correlations. Using mollification, an exact divisor-cancellation identity for the short mollified piece $A_f(s)$ that saves five powers of $\log T$, and the Jutila--Motohashi spectral large sieve, we prove short-window zero-density bounds at fixed displacement $\delta$ and in shrinking strips $\delta \gg \log\log T / \log T$; upgrading to a two-scale Selberg mollifier, an exact 8-zeta double-Mellin diagonalization, and half-plane Poisson--Jensen yields a \emph{log-free} short-window zero-density theorem valid down to $\delta \ge (\log T)^{-1}$ with explicit exponent $c < \vartheta/2$, linked directly to the finite detectors $D_n$ and $D(n, \tau)$. We conclude with three structural obstructions to quadratic-twist conductor amplification.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+Let $f$ be a level-one Hecke--Maass cusp form of real spectral parameter $t_f$, parity $\epsilon_f \in \{0, 1\}$, and Satake parameters $\alpha_p + \beta_p = \lambda_f(p)$, $\alpha_p \beta_p = 1$. Write $\Xi(s) = \Lambda(\frac{1}{2} + s, f)$ and $U = \Xi'/\Xi$, and denote its centered zeros by $z = \rho - \frac{1}{2} = x + i\gamma$ (with $z^* = -\bar{z}$, $w = \gamma - ix$, and multiplicities $m_z$). Order the distinct rightward displacements by
+\[
+b_j := \sup\big(\{0\} \cup \{a > 0 : \#\{z : x \ge a\} \ge j\}\big), \qquad b := b_1 = \sup_z x \in [0, 1/2].
+\]
+For a test function $g$ on $I_D = (-D/2, D/2)$ with bilateral Laplace transform $F_g(z) = \int g(y) e^{zy}\,dy$ and unitary Fourier transform $\widehat{g}(t) = F_g(it)/\sqrt{2\pi}$, Weil's explicit formula reads
+\begin{align}
+Q_f(g) &= \sum_z m_z F_g(z)\overline{F_g(z^*)}
+= \int_\R p_f(t)|\widehat{g}(t)|^2\, dt - \langle T_D g, g \rangle, \label{eq:weil}\\
+p_f(t) &= -2\log\pi + \sum_{\pm} \Re\psi\!\left(\frac{1/2 + \epsilon_f + i(t \pm t_f)}{2}\right), \notag\\
+T_D &= P_D \sum_{p^a < e^D} \frac{(\alpha_p^a + \beta_p^a)\log p}{p^{a/2}}(\tau_{a\log p} + \tau_{-a\log p}) P_D. \notag
+\end{align}
+In the companion manuscripts~\cite{SintonI, SintonII, SintonIII}, we developed the semiclassical quantization of heated Weil forms, composite contacts and certified Maass positivity, and unconditional Kuznetsov family averaging with Schatten-$2k$ ladders. The present manuscript unifies the individual-form zero-detection theory and the family-averaging theory into a two-part monograph:
+\begin{itemize}
+\item \textbf{Part~I (Sections~2--7):} Individual-form frequency-restricted cancellation, regularized quotients, signed Hermite spectra, and short prime correlations. We prove why unrestricted $L^2$ norms erase prime signs, how Sobolev budgets $DB > j\pi$ and compact gamma weighting isolate every $b_j$, and how single prescribed modes suffice (Sections~2--3); construct dyadic and translated regularized quotients with finite detection deadlines $O(W/\Delta)$ and $O(W/\delta^2)$ (Sections~4--5); and establish the exact Hermite dilation identity, the two-signed-eigenvalue law $B_C(x, \gamma - u)$, and the short prime-correlation dichotomy (Sections~6--7).
+\item \textbf{Part~II (Sections~8--10):} Harmonic family positivity, short-window zero density, and twist obstructions. We prove unconditional Kuznetsov positivity across sparse blocks, dense slowly varying classes, one-sided Hermite moments, $B_{n,f}(\eta)$ blocks, and wide-window excited states (Section~8); establish short-window fixed-displacement and shrinking-strip zero-density bounds via mollification and the spectral large sieve, linked directly to the finite detectors of Part~I (Section~9); and record three structural obstructions to quadratic-twist conductor amplification (Section~10).
+\end{itemize}
+
+\subsection*{Relation to Prior Art}
+Finite-interval truncations of Weil's quadratic form were pioneered by Yoshida~\cite{Yoshida}, and Bombieri~\cite{Bombieri} proved that when an $L$-function has finitely many off-line zeros, the negative index of the truncated Weil form equals the number of off-line conjugate pairs for sufficiently large truncation. Recent work of Suzuki~\cite{Suzuki, Suzuki25, Suzuki26a, Suzuki26b} develops screw-function and de Branges Hilbert-space frameworks for Weil's distribution (focusing on RH-conditional spectral convergence and shifted zero boundaries), while Connes~\cite{Connes26} analyzes the smallest on-line eigenvalue of the truncated Weil form for $\zeta(s)$ via prolate spheroidal wave functions. By contrast, Part~I characterizes the \emph{off-line} exponential growth rates at both signed edges for level-one Maass forms—without assuming finitely many off-line zeros—and pinpoints the Poincar\'e frequency threshold separating Kronecker sign removal from arithmetic cancellation. The finite-deadline arguments in Section~5 sit in the classical Tur\'an power-sum / Fej\'er oscillation tradition~\cite{Turan}, and the short prime-correlation energy of Section~7 is the off-line $\mathrm{GL}_2$ counterpart of Goldston--Montgomery~\cite{GoldstonMontgomery}. In Part~II, our short-window zero-density bounds complement earlier $\mathrm{GL}_2$ zero-density estimates of Kowalski--Michel~\cite{KowalskiMichel}, Luo~\cite{Luo}, Hough~\cite{Hough}, Liu--Streipel~\cite{LiuStreipel}, and Blomer--Thorner~\cite{BlomerThorner}; the mollified spectral large-sieve proof is logically independent of the Kuznetsov Weil-form bounds in Section~8 and is linked back to control the finite detectors of Part~I.
+
+\medskip
+\noindent\textbf{Tool and Computational Resource Disclosure.}
+Large language models (including Neon and Astra~6.3) were used as research and writing assistants during the preparation of this manuscript, including proof exploration, adversarial auditing, drafting, and numerical verification. All mathematical statements, proofs, derivations, and computer-assisted bounds were reviewed and verified by the author, who bears sole responsibility for the content of this paper.
+
+\part{Frequency-Restricted Weil Operators, Signed Hermite Spectra, and Short Prime Correlations}
+
+\section{Sign-Removal Obstructions and Frequency-Restricted Edges}
+
+\subsection{Why Signs Disappear on Full $L^2(I_D)$}
+For real coefficients $c_p$, let $V(c) = P_D \sum_{p < e^D} c_p (\tau_{\log p} + \tau_{-\log p}) P_D$ be the prime-only stopped translation operator.
+
+\begin{theorem}[Kronecker Sign-Removal and Unrestricted Norm]\label{thm:kronecker}
+For arbitrary real $\{c_p\}$, $\|V(c)\|_{L^2(I_D)} = \|V(|c|)\|_{L^2(I_D)}$, and both signed edges equal $\|V(|c|)\|$. For any fixed level-one Hecke--Maass cusp form $f$, unconditionally (regardless of GRH),
+\[
+\|T_D\|_{L^2(I_D)} \asymp_f e^{D/2}.
+\]
+Moreover, for any prime-only first-passage crossing path from $1$ to $n$ with forward/backward counts $u_p, v_p$, $u_p - v_p = \nu_p(n)$ forces every nonzero path product to carry the identical sign $\prod_{p \mid n} \sgn(\lambda_f(p))^{\nu_p(n)}$.
+\end{theorem}
+
+\begin{proof}
+Unitary modulation $(U_t g)(y) = e^{ity} g(y)$ preserves $I_D$ and conjugates $\tau_{\pm \log p}$ to $e^{\pm it\log p}\tau_{\pm\log p}$. By $\mathbb{Q}$-linear independence of $\{\log p\}$ and Kronecker's theorem, there exists a sequence $t_j$ with $e^{it_j \log p} \to \sgn(c_p)$ simultaneously, giving $U_{t_j}^* V(c) U_{t_j} \to V(|c|)$ in norm. For the Maass form, Rankin--Selberg gives $\sum_{p \le X} \lambda_f(p)^2 \log p \sim X$ and $\sum_{p \le X} \lambda_f(p)^4 \log p \ll_f X$ (via $\lambda_f(p)^2 = 1 + \lambda_{\mathrm{sym}^2 f}(p)$ and cuspidality of $\mathrm{sym}^2 f$); H\"older interpolation gives $\sum_{Xe^{-2} < p \le Xe^{-1}} |\lambda_f(p)| \log p \gg_f X$. Testing $V(|c|)$ on two fixed-width constant end blocks yields $\gg_f e^{D/2}$, while Kim--Sarnak and the second moment bound prime powers $a \ge 2$ by $O_f(D)$.
+\end{proof}
+
+\subsection{Logarithmic Energy Sampling and Constrained Rayleigh Edges}
+Define the logarithmic energy $E(g) := \int_\R \log(2 + |t|)|\widehat{g}(t)|^2\, dt$. For $BD > j\pi$ and $s = \pm 1$, define the $j$-th constrained Rayleigh edge
+\[
+R_j^s(D, B) := \sup_{V} \inf_{\substack{g \in V \\ \|g\|_2 = 1}} s\langle T_D g, g \rangle,
+\]
+over complex $j$-planes $V \subset H_0^1(I_D)$ with $\|g'\|_2 \le B\|g\|_2$ ($\Lambda_\pm = R_1^\pm$). Choose $C_f$ with $p_f + C_f \ge 1$, let $A_D$ be the positive operator from closing $\int (p_f + C_f)|\widehat{g}|^2$ on $I_D$, and set the compact self-adjoint operators
+\[
+K_D := A_D^{-1/2} T_D A_D^{-1/2}, \qquad B_D := A_D^{-1/2}(T_D + C_f I) A_D^{-1/2}.
+\]
+
+\begin{lemma}[Logarithmic Energy Sampling]\label{lem:sampling}
+For any $0 \le a \le 1/2$ and $D \ge 1$,
+\begin{equation}\label{eq:sampling}
+\sum_{|x| \le a} m_z |F_g(z)|^2 \ll_f (1 + D) e^{aD} E(g).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take a smooth bounded-overlap partition $\chi_j(y) = \chi(y - j)$ supported in $[j - 1, j + 1]$ ($O(1 + D)$ active pieces) and set $g_j = \chi_j g$. Translating to $0$ costs $e^{a(D/2 + 1)}$, and multiplying by a smooth cutoff times $e^{xy}$ gives $|F_{g_j}(z)|^2 \ll e^{aD}\int (1 + |\gamma - t|)^{-4}|\widehat{g_j}(t)|^2\,dt$. Summing over zeros with the local count $O_f(\log(2 + |t|))$ and applying Cauchy--Schwarz over pieces yields~\eqref{eq:sampling}, using the equivalent norm $E(g) \asymp \|g\|_2^2 + \int_0^1 \|\tau_h g - g\|_2^2\, dh/h$.
+\end{proof}
+
+\begin{theorem}[Near-Poincar\'e Edges and Gamma-Weighted Eigenvalues]\label{thm:poincare-edges}
+Fix $j \ge 1$ and $s = \pm 1$.
+\begin{enumerate}
+\item If $\liminf DB(D) > j\pi$ and $\log\log(3 + B(D)) = o(D)$ (in particular, for any fixed $B > 0$ or $B = D^A, e^{AD}$), then
+\[
+\lim_{D \to \infty} D^{-1} \log\big(1 + (R_j^s(D, B(D)))_+\big) = b_j.
+\]
+No admissible $j$-plane exists when $DB < j\pi$.
+\item The negative index of $Q_f$ on $I_D$ equals $\#\{\lambda > 1 : \lambda \in \operatorname{spec}(B_D)\}$, and for $H \in \{K_D, B_D\}$,
+\[
+\lim_{D \to \infty} D^{-1} \log\big(1 + \lambda_j^+(sH)\big) = b_j.
+\]
+\item \emph{Conditional GRH edge limits:} Under GRH, for every fixed $B > 0$, $\Lambda_+(D, B) \le C_f + 2\log(2 + B)$ for all $D$ (forcing $B \ge \exp(c_f e^{D/2})$ to reach $e^{D/2}$), $\kappa_D = \sup\operatorname{spec}(B_D) \to 1^-$, and
+\[
+\lim_{D \to \infty} \Lambda_+(D, B) = G_f(B) := \sup_{\mu \in \mathcal{P}_B} \int p_f\, d\mu, \qquad
+\lim_{D \to \infty} D^{-1} \Lambda_-(D, B) = J_f(B) := \sup_{\mu \in \mathcal{P}_B} \int m\, d\mu,
+\]
+where $\mathcal{P}_B$ is the set of probability measures on $\R$ with second moment $\le B^2$ and $m(t) = m_{it}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+For the upper bounds in (1)--(2), if $a > b_j$, fewer than $j$ right-hand nodes have $x > a$; imposing $F_g(z) = 0$ on those nodes leaves a nonzero vector in any $j$-plane, to which~\eqref{eq:sampling} and Jensen ($E(g) \le \log(2 + B)$) apply. For the lower bounds, given $0 < r < b_j$ pick $j$ distinct nodes $z_i$ with $x_i > r$, fix $C \in (j\pi, \liminf DB)$, take $\varepsilon > 0$ small with $l = 1 - 4\varepsilon$, $j\pi/l < C$, and $l x_i + 2\varepsilon \log|M(z_i)| > r$ ($M(z) = \sinh(z)/z$). Convolve the $i$-th normalized Dirichlet sine $u_i$ on $I_{lD}$ with $\sigma^{*\lfloor \varepsilon D \rfloor}$ (uniform on $[-1, 1]$) and a fixed-support bounded-variation complex measure $\nu_i$ interpolating $V_i(0) = V_i(z_i) = 1$, $|V_i(z_i^*)| = 1$ (with phase matching $-s$), and $V_i = 0$ on all other low nodes $|\gamma| \le H$. Rescaling by $\sqrt{D}\,g(Dy)$ converges in $H^1(\R)$ to the first $j$ unit-interval sines, preserving the budget $C/D$ while making $-s Q_f(g) \ge e^{rD}$ uniformly on the unit sphere of $\mathrm{span}\{g_1, \dots, g_j\}$. Part (3) follows by testing nonresonant/resonant frequency mixtures $D^{-1/2}\phi(y/D)\sum \sqrt{a_j} e^{-it_j y}$ and weak compactness of $|\widehat{g}_D|^2$ in $\mathcal{P}_B$.
+\end{proof}
+
+\section{Rigid Single-Mode Criteria}
+
+Theorem~\ref{thm:poincare-edges} uses zero-dependent interpolation in its proof. Remarkably, three completely explicit, form-independent single-mode observables also recover $b = b_1$:
+
+\begin{theorem}[Rigid Cosine, One-Sided Odd Sine, and Tent Prime Statistic]\label{thm:single-modes}
+Fix $0 < \theta < 1$.
+\begin{enumerate}
+\item \emph{Exact-threshold cosine ($B = \pi/D$):} For $g_D(y) = \sqrt{2/D}\cos(\pi y/D)\mathbf{1}_{I_D}$ and $A(D) = \frac{1}{2}\langle T_D g_D, g_D \rangle$,
+\[
+\lim_{D \to \infty} \frac{1}{D}\log\!\left(1 + \max_{(1-\theta)D \le d \le D} |A(d)|\right) = b.
+\]
+Under GRH, $A(D) = -\frac{4m_0}{\pi^2} D + \frac{p_f(0)}{2} + \frac{\pi^2 p_f''(0)}{4D^2} + O_f(D^{-3})$ (so $\lim A(D)/D$ determines the central multiplicity $m_0$), and the residual $Z(D) = \frac{D^3}{4\pi^2}(G(D) - 2A(D) - \frac{8m_0 D}{\pi^2})$ recovers all nonzero multiplicities $m_{i\omega}$ via Fourier averaging.
+\item \emph{One-sided odd sine:} For $g_d(y) = \sqrt{2/d}\sin(2\pi y/d)\mathbf{1}_{I_d}$, $k(v) = (1 - v)\cos(2\pi v) + \frac{\sin(2\pi v)}{2\pi}$, and $Q_f(d) = G_f(d) - 2A_f(d)$,
+\[
+\lim_{D \to \infty} \frac{1}{D}\log\!\left(1 + \max_{(1-\theta)D \le d \le D} (-Q_f(d))_+\right) = b.
+\]
+Thus GRH is equivalent to $Q_f(d) \ge 0$ for all sufficiently large $d$, in which case $Q_f(d) = O_f(d^{-3})$.
+\item \emph{Single prime statistic:} For $h(y) = \sqrt{3/2}(1 - |y|)_+$, $K(s) = \int h(y)h(y + s)\,dy$, and $P_h(u) = \sum_p \frac{\lambda_f(p)\log p}{\sqrt{p}} K(u - \log p)$,
+\[
+\lim_{D \to \infty} \frac{1}{D}\log\!\left(1 + \max_{(1-\theta)D \le u \le D - 3} |P_h(u)|\right) = b.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+For (1), $A(d) = \int_0^d k_1(u/d)\,d\mu_f(u)$ where $k_1$ vanishes to order $3$ at $v = 1$; integrating by parts four times against the fourth primitive $H(d) = \frac{1}{6}\int_0^d (d - u)^3 d\mu_f(u)$ yields a Volterra inequality $\max_{d \le D} |H(d)| \ll (1 + D)^{C'}\max_{a_0 \le d \le D} |A(d)|$, which recovers the exponential lower bound of Theorem~\ref{thm:poincare-edges} using $C^4$-smooth autocorrelations. For (2), the odd sine gives $F_d(z)\overline{F_d(z^*)} = -F_d(z)^2$, cancelling the central node and placing a positive sign on every real node in $P(d) = -\frac{d^3}{16\pi^2} Q_f(d) = \sum_{x \ge \delta} m_z z^{-4} e^{zd} R_z(d) + O_f(1 + e^{\delta d})$. Smoothing $R_z$ against $\sigma^{*N}$ gives relative error $O_\delta(D^{-2})$; convolving positive two-point measures on $\{0, \pi/\gamma\}$ annihilates all competing low nonreal nodes, and a small Gram-matrix perturbation on an open interval $J$ fixes exact cancellation and positive phase on $z_*$, forcing $-Q_f(d) > e^{rD}$. Part (3) follows by two-packet isolation $g_\pm(y) = 2^{-1/2}(h(y - u/2) \pm h(y + u/2))$ since $F_h(z)$ has no off-axis zeros.
+\end{proof}
+
+\section{Dyadic Regularized Quotients and Bounded-Gap Criteria}
+
+Motivated by Jorgenson--Lang regularized products~\cite{JL} and prior screw-function / Li-coefficient criteria~\cite{Suzuki, Lagarias}, consider the unnormalized odd step $h_d = \mathbf{1}_{[0, d/2]} - \mathbf{1}_{[-d/2, 0]}$ and $H(d) = Q_f(h_d) = 4R(d/2) - R(d)$ ($R(d) = Q_f(\mathbf{1}_{[0, d]})$).
+
+\begin{theorem}[Dyadic Quotient and Finite Prime-Power Alternative]\label{thm:dyadic}
+For $\Re s > 1/2$,
+\[
+\mathcal{H}(s) := \int_0^\infty e^{-sd} H(d)\, dd = \frac{2}{s^2}\frac{d}{ds}\log\frac{\Xi(2s)}{\Xi(s)}.
+\]
+Fix $0 \le \eta < 1/2$, set $s(w) = \eta + (1 - \eta)\frac{1 - w}{1 + w}$, and define the finite prime-power coefficient
+\begin{equation}\label{eq:Bn}
+B_n(\eta) := [w^n]\, 2(1 + w) \sum_{2 \le m \le e^{20n}} b_m \big(m^{-s(w)} - 2m^{-2s(w)}\big),
+\end{equation}
+where $b_{p^a} = (\alpha_p^a + \beta_p^a)\log p / p^{a/2}$. Then:
+\begin{enumerate}
+\item $\mathcal{H}(s)$ is holomorphic in $\Re s > \eta$ if and only if $b \le \eta$; in particular, eventual nonnegativity of $H(d)$ is equivalent to GRH without a real-zero proviso (by Landau's theorem and the negative residue $-2m_b/b^2$ at a real terminal pole).
+\item $b \le \eta \iff B_n(\eta) \ge -O_{f, \eta}(1)$ as $n \to \infty$ (equivalently, along any sequence of consecutive blocks of lengths and starting indices tending to $\infty$). If $b > \eta$, then with $\rho \in (0, 1)$ the minimal pole modulus of $\mathcal{H}(s(w))$, there exist $J \ge 1$ and $C_1, C_2 > 0$ such that $C_1 \rho^{-n} \le \max_{0 \le j < J} (-B_{n+j}(\eta))_+ \le C_2 \rho^{-n}$ for all large $n$.
+\item Keeping only primes $m = p$ in~\eqref{eq:Bn} ($B_n^{(1)}(\eta)$) yields the equivalent criterion $b \le \eta \iff B_n^{(1)}(\eta) \ge -O_f(n + 1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Termwise integration of $R(d)$ gives $2U(s)/s^2$, and dilation cancels the central node $m_0 d^2$. If $b > \eta$, doubling a node beyond $\eta$ terminates at a pole of $\mathcal{H}(s)$. For $p_\eta(w) = (1 - (1 - 2\eta)w)^2$, $p_\eta(w)\mathcal{H}(s(w))/(1+w) = 2(1+w)(2U(2s(w)) - U(s(w)))$; Cauchy's formula on $|w| = 1/8$ bounds the truncation tail $m > e^{20n}$ by $O(e^{-n})$ via Kim--Sarnak, and the gamma terms have $o_f(1)$ Taylor coefficients by Riemann--Lebesgue. The bounded-gap negative excursions follow from compact-group recurrence on the torus generated by the nearest poles $w_j = \rho e^{i\theta_j}$, since any positive real nearest pole has negative residue.
+\end{proof}
+
+\section{Translated Quotients, Heat Signs, and Finite Deadlines}
+
+A centered disk map suffers a $\gamma^{-2}$ detection penalty for high zeros. To obtain quantitative finite deadlines independent of height and zero spacing—in the spirit of Tur\'an's power-sum method~\cite{Turan}—we translate the center to $\tau \in \R$ in two complementary ways:
+
+\subsection{Translated Regularized Quotient (Linear Exponent $\Delta$)}
+Define $\mathcal{R}_\tau(s) := \frac{\Xi(2s + 1/2 + i\tau)}{\Xi(s + i\tau)}$ (whose numerator is zero-free for $\Re s > 0$) and $V_\tau(s) := 2U(2s + 1/2 + i\tau) - U(s + i\tau)$, with Taylor coefficients $D_n := [v^{n-1}] V_\tau(1 - v) = \sum_z (b_z^n - a_z^n)$ ($n \ge 2$), where $a_z = (1 + i\tau - z)^{-1}$ and $b_z = 2/(5/2 + i\tau - z)$.
+
+\begin{theorem}[One-Sided Finite Disk Test]\label{thm:finite-disk}
+Fix $0 \le \eta < \delta < 1/2$, $\Delta = \delta - \eta$, and $\tau \in \R$. Set $W = 1 + 10\Re U(1 + i\tau) \ll \log(3 + |t_f| + |\tau|)$ and $N = \lceil 128 W / \Delta \rceil$.
+\begin{enumerate}
+\item If there is a zero with $x \ge \delta$ and $|\gamma - \tau| \le \sqrt{\Delta/2}$, then $\Re D_n < -W(1 - \eta)^{-n}$ for some $2 \le n \le N$.
+\item Conversely, any such violation forces a zero with $x > \eta$ and $|\gamma - \tau| < 1 - \eta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $R = \max_z |a_z|$, so $(R(1-\eta))^{-1} \le 1 - \Delta/2$. With $u_z = a_z/R$, $u_* = e^{i\phi}$, and Fej\'er weights $p_n = (1 - n/(N+1))(1 + \cos n\phi)$, the Fej\'er kernel gives $\sum_z \sum_{n=2}^N p_n \Re(u_z^n) \ge N/4 - 3 - 12W$. If the inequality failed for all $2 \le n \le N$, then the same sum would be at most $20W/\Delta$, contradicting $N \ge 128W/\Delta$. For the converse, $|D_n| \le (W/5)(1 - \eta)^{2-n} + 4W/5$ whenever all $|a_z| \le (1 - \eta)^{-1}$.
+\end{proof}
+
+\subsection{Heat Signs and Balanced Dilations (Quadratic Exponent $\delta^2$)}
+Define the translated heat sum and balanced dilation
+\[
+\Theta(t, u) := \sum_z e^{t(z - iu)^2}, \qquad D(t, u) := \Theta(t/4, u) - \Theta(t, u) \qquad (t > 0),
+\]
+and the negative Gaussian mass $M(t, \tau) := \int_\R e^{-(u - \tau)^2} \Theta(t, u)_-\, du$.
+
+\begin{theorem}[Local Heat Growth and Finite Dilation Deadline]\label{thm:heat-dilation}
+Let $W = \log(3 + |t_f| + |\tau|)$.
+\begin{enumerate}
+\item \emph{Local growth:} For any compact interval $I$ of positive length, either sign, and $F \in \{\Theta, D\}$,
+\[
+\lim_{t \to \infty} \frac{1}{t}\log\!\left(1 + \int_I F(t, u)_\pm\, du\right) = \max\big\{0, \sup_z (x^2 - \mathrm{dist}(\gamma, I)^2)\big\},
+\]
+and $\lim_{t \to \infty} t^{-1}\log(1 + M(t, \tau)) = b^2$.
+\item \emph{Finite deadline on $D(n, \tau)$:} There exist absolute constants $K, C_K > 1$ such that if $0 < \delta < 1/2$ and a zero satisfies $|x| \ge \delta$, $|\gamma - \tau| \le \delta/2$, then
+\[
+D(n, \tau) < -K W e^{n\delta^2 / 4} \qquad \text{for some } 1 \le n \le \lceil C_K W \delta^{-2} \rceil.
+\]
+Conversely, any such violation forces a zero with $x^2 - (\gamma - \tau)^2 > \delta^2/4$ (in particular, $|\gamma - \tau| < 1/2$). (The negative mass $M(n, \tau)$ satisfies the analogous test with deadline $\lceil C W \delta^{-4} \rceil$ and height enlargement $2\sqrt{n}$.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+For (1), adding $u^2$ to the exponents $x_j^2 - (\gamma_j - u)^2$ yields finitely many affine functions with isolated crossings, isolating a dominant pair on a subinterval where $\cos(2tx(\gamma - u))$ takes both signs. For (2), with $a_z = e^{(z - i\tau)^2}$ and $R = \max|a_z| \ge e^{3\delta^2/4}$, $|\Theta(j/4, \tau)| \ll W R^{j/4}$; if $D(j, \tau) \ge -KW e^{j\delta^2/4}$ throughout, the Fej\'er-weighted sum $\sum_{j=1}^N p_j R^{-j}\Theta(j, \tau) \ge N/4 - O(W)$ is bounded above by $O((1 + K)W\delta^{-2})$, forcing a contradiction for $N \ge C_K W \delta^{-2}$.
+\end{proof}
+
+\section{Dilation as a Hermite Average and Two Signed Eigenvalues per Pair}
+
+Let $h_j$ be the real normalized Hermite functions ($h_0(r) = \pi^{-1/4} e^{-r^2/2}$), $h_{j, s, u}(r) = s^{1/4} h_j(\sqrt{s}(r - u))$, and $H_{n, s, u} = Q_f|_{\mathrm{span}\{h_{j, s, u} : 0 \le j < n\}}$.
+
+\begin{theorem}[Dilation as a Probability Average]\label{thm:dilation-avg}
+For every $t > 0$ and $u \in \R$,
+\begin{equation}\label{eq:dilation-avg}
+2\sqrt{\pi t}\, D(t, u) = \int_{t/4}^t Q_f(h_{1, s, u})\, \frac{\sqrt{t}}{2 s^{3/2}}\, ds,
+\end{equation}
+where $\frac{\sqrt{t}}{2s^{3/2}}\,ds$ is a probability measure on $[t/4, t]$. Consequently, for any measurable $n(s) \ge 2$, real $A$, and $p \ge 1$,
+\[
+\big(A - 2\sqrt{\pi t}\, D(t, u)\big)_+^p \le \int_{t/4}^t \Tr\big[(A I - H_{n(s), s, u})_+^p\big]\, \frac{\sqrt{t}}{2 s^{3/2}}\, ds.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $h_{1, s, u}(r)^2 = 2 s^{3/2}(r - u)^2 e^{-s(r - u)^2}/\sqrt{\pi}$,~\eqref{eq:weil} gives $Q_f(h_{1, s, u}) = -4\sqrt{\pi}\, s^{3/2} \partial_s \Theta(s, u)$. Integrating over $[t/4, t]$ yields~\eqref{eq:dilation-avg}, and convexity plus the spectral theorem gives the trace inequality.
+\end{proof}
+
+Now fix $C > 0$, $u \in \R$, $n/R \to C$, and $s = R^2/(2n)$. For $x > 0$, set
+\[
+B_C(x, y) := \inf_{a > 0} \left\{ C a + \frac{x^2 \coth(a/2) - y^2 \tanh(a/2)}{2C} \right\}.
+\]
+List the strictly positive values $B_C(x, \gamma - u)$ over distinct conjugate pairs $\{w, \bar{w}\}$ ($x > 0$) in decreasing order $b_1 \ge \dots \ge b_d > 0$ and append zeros.
+
+\begin{theorem}[Two Signed Eigenvalues per Visible Pair and Prime-Only Criterion]\label{thm:two-edges}
+Let $\lambda_j^\pm$ be the $j$-th largest eigenvalue of $(\pm H_{n, s, u})_+$.
+\begin{enumerate}
+\item For each fixed $j \ge 1$, $\lim_{R \to \infty} R^{-1} \log(1 + \lambda_j^\pm) = b_j$. Thus each visible conjugate pair contributes one eigenvalue at each edge regardless of multiplicity $m_w$, and every Schatten $p$-norm ($1 \le p \le \infty$) has rate $b_1$.
+\item At $u = 0$, let $A_p = P(\tau_{\log p} + \tau_{-\log p})P$, $c_p = \lambda_f(p)\log p/\sqrt{p}$ for $p \le \exp(2(1 + \eta)R)$, and $V_{C, R} = \sum_p c_p A_p$ ($n = 2\lceil CR/2 \rceil$). Then
+\[
+b = \lim_{\substack{C \to \infty \\ C \in \N}} \lim_{R \to \infty} \frac{\log(1 + \Tr V_{C, R}^2)}{4R}
+= \lim_{\substack{C \to \infty \\ C \in \N}} \lim_{R \to \infty} \frac{\log\!\left(1 + \big(2\sum_{p < q} c_p c_q \Tr(A_p A_q)\big)_+\right)}{4R}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Analytic continuation of Mehler's formula gives $Z_R(a) = \sum_{j \ge 0} e^{-aj}|h_{j,s,u}(w)|^2$, and exponential tilting proves $\lim R^{-1}\log \sum_{j < n-q} |h_{j,s,u}(w)|^2 = B_C(x, \gamma - u)$. Discarding $|\gamma - u| > B$ costs $O_f(e^{-R})$; min--max gives the upper bound, and Lagrange interpolation $F_w(r) = G_w(r)\prod_{v \in S \setminus \{w\}} \frac{r - v}{w - v}$ on $\mathrm{span}\{F_w \pm F_{\bar{w}}\}$ gives the lower bound on both edges. Part (2) follows by removing shifts beyond $2(1 + \eta)R$ via the Mehler tail, bounding gamma and prime-power terms by $O_{f, C, \eta}(1 + R)$, taking $B_C(x, \gamma) \to 2x$, and noting the diagonal $\sum c_p^2 \Tr A_p^2 = O((1 + R)^3)$.
+\end{proof}
+
+\section{Short Prime Correlations and the Shifted-Prime Dichotomy}
+
+Replacing the hard Hermite projection in Theorem~\ref{thm:two-edges}(2) by geometric weights $r^{N/2}$ yields a positive Gaussian kernel in $l_p - l_q$. Taking $r = 0$, $s = T$, and averaging modulations of the ground state against the Fej\'er measure $d\nu_h(u) = \frac{h}{2\pi}(\frac{\sin(hu/2)}{hu/2})^2 du$ ($0 < h \le 1$) produces the short prime-correlation energy (the off-line $\mathrm{GL}_2$ analogue of Goldston--Montgomery~\cite{GoldstonMontgomery})
+\[
+E(T, h) := \sum_{p, q} a_p a_q K\!\left(\frac{l_p - l_q}{h}\right) = D(T) + S(T, h), \qquad
+a_p = \frac{\lambda_f(p) l_p}{\sqrt{p}} e^{-l_p^2 / (4T)},
+\]
+where $l_p = \log p$, $K(v) = (1 - |v|)_+$, $D(T) = \sum_p a_p^2 \sim T$, and $S(T, h)$ sums ordered distinct primes.
+
+\begin{theorem}[Short-Correlation Dichotomy and Prime-Size Localization]\label{thm:short-corr}
+Let $h = h(T)$ with $\log(1/h)/T \to \kappa \ge 0$.
+\begin{enumerate}
+\item \emph{Quantitative dichotomy:}
+\[
+(2b^2 - \kappa)_+ \le \liminf_{T \to \infty} \frac{\log(1 + S(T, h)_+)}{T}
+\le \limsup_{T \to \infty} \frac{\log(1 + S(T, h)_+)}{T}
+\le \min\{2b^2, (1/2 - \kappa)_+\}.
+\]
+In particular, $2b^2 = \lim_{T \to \infty} T^{-1}\log(1 + S(T, e^{-\sqrt{T}})_+)$. Under GRH, $S(T, h) = -D(T) + O_f(\sqrt{T}\log^2(3/h))$.
+\item \emph{Localization in prime size:} For any fixed real $\chi \in C_c^\infty((0, \infty))$ and $\log(1/h) = o(T)$, replacing $a_p$ by $a_p \chi(l_p/T)$ gives $\limsup T^{-1}\log E_\chi(T, h) \le \max_{v \in \mathrm{supp}\,\chi} \{2bv - v^2/2\}$. If $b > 0$ and $\chi = 1$ near $2b$, then $S_\chi(T, h) = \exp((2b^2 + o(1))T)$, confining the signal to primes $\exp((2b \pm \delta)T)$.
+\item \emph{Power widths and shifted primes:} At $h = e^{-\kappa T}$ ($0 < \kappa < 1/2$), a power saving $s_\kappa \le 1/2 - \kappa - \delta$ forces a zero-free strip $b \le \sqrt{1/4 - \delta/2}$; unconditionally, a log-free density bound $N_f(1 - y, H) \ll_f H^{A_0 y}$~\cite{LemkeOliverThorner} gives $s_\kappa \le \max(0, \max_{1/2 - b \le y \le 1/2}[2(1/2 - y)^2 - \kappa(1 - A_0 y)_+])$. Conversely, if $b > 1/4$ and $h = e^{-\sqrt{T}}$, then for every $0 < \sigma < 2b$ and large $T$, some dyadic block $X \le p < 2X$ ($X \le e^{3T}$) and shift $j \ge 1$ satisfy $|B_{X, j}| > X^\sigma$ (exceeding the square-root scale).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+By Parseval, $E(T, h) = 2\int_\R |\sum_p a_p \cos(u l_p)|^2 d\nu_h(u)$. The Gaussian explicit formula gives $\sum_p a_p \cos(u l_p) = -\sqrt{\pi T}\,\Theta(T, u) + G_T(u) - P_T(u)$ with $G_T \ll_f \log(3 + |u|)$ and $\int |P_T|^2 d\nu_h \ll_f \sqrt{T}$. Local zero counts bound $E(T, h) \ll_f \sqrt{T} e^{2b^2 T} \log^2(3/h)$, while Theorem~\ref{thm:heat-dilation}(1) supplies the lower bound $(2b^2 - \kappa)_+$ after avoiding isolated zeros of $\mathrm{sinc}^2$. For (2), transfer $\chi(l/T)$ to time $\lambda T$ via $m_T(l) = \chi(|l|/T)\exp((\lambda^{-1} - 1)l^2/(4T))$ and optimize $\lambda = v_0/(2b)$. Part (3) follows by rewriting $q = p + j$ and applying the triangle inequality over $O(hX)$ shifts.
+\end{proof}
+
+\begin{remark}[Dirichlet / Landau--Siegel Specialization]\label{rem:siegel}
+Specializing Theorems~\ref{thm:single-modes}(2) and~\ref{thm:short-corr} to a real primitive Dirichlet character $\chi_d$ with a hypothetical Landau--Siegel zero $\beta = \frac{1}{2} + b$ ($b = \frac{1}{2} - O(1/\log|d|)$) connects directly to the odd heated block of~\cite{SintonIII}:
+\begin{enumerate}
+\item Under $\mathrm{GRH}^*$, the real pair $\pm b$ contributes $-16\pi^2(\cosh(bD) - 1)/\big(D^3(b^2 + 4\pi^2/D^2)^2\big)$ to the odd-sine value $Q_{\chi_d}(D)$, overcoming the $\log|d|$ archimedean background at radius $R_{\mathrm{odd}}^*(d) = D^*/2$ satisfying
+\[
+R_{\mathrm{odd}}^*(d) = \frac{1}{2b}\big(\log\log|d| + 3\log\log\log|d| - \log(8\pi^2/b^4) + o(1)\big),
+\]
+exceeding the odd two-bump window $[\log\log|d| - 1.425,\, \log\log|d| + 1.371]$ of~\cite{SintonIII} only by the $+3\log\log\log|d|$ penalty from the odd sine's $D^{-3}$ transform decay.
+\item In Theorem~\ref{thm:short-corr}, a Siegel zero makes $\chi_d(p) = -1$ on almost all small primes, so $\chi_d(p)\chi_d(q) = +1$ and $S_{\chi_d}(T, h)$ achieves the full unsigned rate $\frac{1}{2} - \kappa$. The onset time where $e^{2b^2 T} = e^{T/2}$ overcomes the GRH ceiling $(\log|d|)\sqrt{T}$ is $T_{\mathrm{onset}} \sim 2\log\log|d|$; substituting into the prime-size localization $p \sim e^{2bT}$ yields $p_{\mathrm{onset}} \sim (\log|d|)^2$, matching the least-split-prime threshold $n^+(d) \le (1 + o(1))\log^2|d|$ of~\cite{SintonIII}.
+\end{enumerate}
+\end{remark}
+
+\part{Harmonic Family Positivity, Zero Density, and Obstructions}
+
+\section{Uniform Family Positivity Across Test Classes}
+
+Let $\mu$ be the harmonic probability measure over level-one Hecke--Maass cusp forms of both parities with weight proportional to $\frac{t_f^2 + 1/4}{T^2}(e^{-(t_f - T)^2/M^2} + e^{-(t_f + T)^2/M^2}) L(1, \mathrm{sym}^2 f)^{-1}$ ($M = T^\vartheta$, $0 < \vartheta < 1$, $L = 2\log(T/(2\pi))$), and let $\mu_h$ denote its wide-window counterpart $h_{T, M}^\#$ from~\cite{SintonIII}.
+
+\begin{theorem}[Simultaneous Block, Dense, Odd-Sine, and Excited-State Bounds]\label{thm:family-suite}
+Unconditionally, as $T \to \infty$:
+\begin{enumerate}
+\item \emph{Sparse $m$-interval blocks:} Let $\mathcal{G}$ be unit vectors $g \in H_0^1(I_D)$ with $\|g'\|_2 \le B$ ($B \le L^{O(1)}$) covered by $m$ intervals of length $1 \le w \le D$. For fixed $h \ge 1$ and $2hD \le (2 - \xi)\log T$,
+\[
+\sup_{g \in \mathcal{G}} |Q_f(g) - L| = O_{\Pr}\!\left(1 + mw + m^{1 - 1/(2h)}(1 + BD)^{1/(2h)}\sqrt{Dw}\right).
+\]
+In particular, the full derivative ball ($w = D, m = 1, B = L^\beta$) satisfies $\sup |Q_f(g)/L - 1| \to 0$ in probability for $D = cL\frac{\log\log L}{\log L}$ ($c < \frac{1}{2(1 + \beta)}$); at fixed $D = cL$ ($c < 1/(2h)$), $o_{\Pr}(L)$ holds whenever $(2 - 1/h)\nu + \alpha + (1 + \beta)/h < 1$ ($m \le L^\nu, w = L^\alpha$), and for distinct-difference centers the $m$-exponent improves to $1 - 1/h$ (allowing $m \le L^{1/2 - \epsilon}$ at $h = 2$). For the tent prime statistic, $\max_{3 \le u \le cL - 3} |P_h(u)| \ll_\delta L^{3/4 + \delta}$ ($c < 1/4$).
+\item \emph{Dense slowly varying class at fixed $D = cL$:} For fixed $C \ge \pi$, $D = cL$ ($0 < c < 1/(2h)$), and $\lambda > 0$, using antiperiodic frequencies $\omega_n = \pi(n + 1/2)/D$ and favorable deterministic prime squares, the limsup probability that \emph{some} unit $g \in H_0^1(I_D)$ with $\|g'\|_2 \le C/D$ has $Q_f(g) \le 0$ is at most
+\item \emph{Wide-window uniform first excited state and one-sided Hermite constants:} Under $\mu_h$ with $c_k(\vartheta, \varepsilon) = \frac{8}{39k}(1 + \vartheta - \varepsilon)$,
+\[
+\mu_h\!\left\{ \sup_{\substack{|u| \le U \\ 1/4 \le s \le c_k(\vartheta, \varepsilon) L}} |Q_f(h_{1, s, u}) - L| > \varepsilon L \right\} \ll_{k, U, \varepsilon, \vartheta} L^{1/2 - k},
+\]
+and the same holds for $|2\sqrt{\pi t}\,D(t, u) - L|$ on $1 \le t \le c_k(\vartheta, \varepsilon) L$ (upgrading Gaussian-window $L/(16k)$ by $3.3\times$ at $k = 1$, to $s \le 0.205 L$). At $u = 0$, the prime kernel $B(l; s) = (1 - l^2/(2s))e^{-l^2/(4s)}$ has exact rational limiting variance constants $I_{\mathrm{exc}} = 1$, $\mathrm{Cov} = 1/2$, $J_{\mathrm{exc}} = 3/2$, and $R_{\mathrm{exc}} = 4(J_{\mathrm{exc}} - \frac{1}{4}I_{\mathrm{exc}}) = 5$. Applying the degree-$h$ one-sided probabilists' Hermite polynomial $W_h(y)$ ($y = \sqrt{s/(cL)}$) gives, for $0 < c < c_h(\vartheta, \varepsilon)$,
+\[
+\mu_h\!\left\{\sup_{1/4 \le s \le cL} Q_f(h_{1, s, 0}) \le 0\right\} \le \big(C_{\mathrm{herm}}(h) + o(1)\big)\!\left(\frac{4c}{L}\right)^h, \qquad
+C_{\mathrm{herm}}(h) = \frac{1 + \sqrt{1 + 5/h}}{2}\, h!,
+\]
+improving the absolute $2h$-th moment constant $C_{\mathrm{abs}}(h) = \frac{1 + \sqrt{6}}{2}(2h - 1)!!$ by $\frac{C_{\mathrm{abs}}(h)}{C_{\mathrm{herm}}(h)} \sim \frac{2^h}{\sqrt{\pi h}}$ ($1.80\times$ at $h=2$, $3.28\times$ at $h=3$, $6.04\times$ at $h=4$, $11.25\times$ at $h=5$).
+\item \emph{Family-averaged short prime correlations (Heisenberg-time crossover):} For the truncated short prime-correlation energy $E_f^{\mathrm{trunc}}(\tau, h) = D^{\mathrm{trunc}}(\tau) + S_f^{\mathrm{trunc}}(\tau, h)$ ($\log p \le \frac{\sigma}{2}L$, $\sigma < 1 + \vartheta$) in the sub-Heisenberg regime $\tau \ll L^2$, Kuznetsov orthogonality gives unconditionally $\E_{\mu_h}[S_f^{\mathrm{trunc}}(\tau, h)] = o(\tau)$ and $\E_{\mu_h}[E_f^{\mathrm{trunc}}(\tau, h)] = \tau + o(\tau)$. Under the GUE pair-correlation form factor $K(u) = \min(u, 1)$ with $\alpha = \sqrt{\tau}/L$, the normalized energy obeys $\E[E_f(\tau, h)]/\tau \approx 1 - e^{-1/(2\alpha^2)} + \alpha^{-1}\sqrt{\pi/2}\,\mathrm{erfc}(1/(\sqrt{2}\alpha))$, remaining at $1.000$ throughout the Kuznetsov regime ($\alpha \le 0.25$), dropping to $0.791$ at the Heisenberg time $\alpha = 1$ ($\tau = L^2$), and reaching the GRH cancellation $S/\tau \to -1$ of Theorem~\ref{thm:short-corr}(1) only for $\tau \gg L^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$h$ & $c$ range & Two-sided (all $d$) & One-sided $\mathcal{E}_h$ (all $d$) & Endpoint only ($1/K$) \\
+\midrule
+2 & $< 1/4$  & $7.07\times 10^{-4}$  & $3.89\times 10^{-4}$  & $2.52\times 10^{-4}$ \\
+3 & $< 1/6$  & $3.48\times 10^{-6}$  & $1.051\times 10^{-6}$ & $7.53\times 10^{-7}$ \\
+4 & $< 1/8$  & $1.22\times 10^{-8}$  & $1.988\times 10^{-9}$ & $1.514\times 10^{-9}$ \\
+5 & $< 1/10$ & $4.30\times 10^{-11}$ & $2.884\times 10^{-12}$ & $2.287\times 10^{-12}$ \\
+\bottomrule
+\end{tabular}
+\caption{Asymptotic harmonic upper bounds on simultaneous failure $\exists\, 0 < d \le cL$ with $Q_f(d) \le 0$ for the odd sine.}
+\label{tab:onesided}
+\end{table}
+
+\section{Short-Window Zero-Density Bounds and Linking the Detectors}
+
+To control the finite detectors $D_n$ (Theorem~\ref{thm:finite-disk}) and $D(n, \tau)$ (Theorem~\ref{thm:heat-dilation}) across the family, we prove unconditional zero-density estimates on $T \le t_f \le T + M$ ($M = T^\vartheta$, $0 < \vartheta \le 1$, $\omega_f = L(1, \mathrm{sym}^2 f)^{-1}$), counting zeros $N_f(\delta, J)$ with $x \ge \delta$ and $\gamma \in J \subset [-T, T]$ ($|J| = H$).
+
+\begin{theorem}[Fixed-Displacement and Shrinking-Strip Zero Density]\label{thm:zero-density}
+Let $L_0 = \log T$ and $Y = TM / L_0^6$.
+\begin{enumerate}
+\item \emph{Fixed displacement ($0 < \delta < 1/2$):} For every $\epsilon > 0$,
+\[
+\frac{1}{TM} \sum_{T \le t_f \le T + M} \omega_f N_f(\delta, J) \ll_{\epsilon, \delta, \vartheta} (H + 1) T^{-E(\vartheta, \delta) + \epsilon}, \qquad
+E(\vartheta, \delta) = \max\!\left\{\frac{(1 + \vartheta)\delta}{1 - \delta},\; 2\delta(\vartheta + 2\delta)\right\}.
+\]
+\item \emph{Shrinking strips ($2/L_0 \le \delta < 1/2$):} Uniformly in $\delta$ for large $T$,
+\[
+\frac{1}{TM} \sum_{T \le t_f \le T + M} \omega_f N_f(\delta, J) \ll_\vartheta (H + 1) \left(L_0^3 (1 + \log L_0) Y^{-\delta} + L_0^2 Y^{-2\delta}\right).
+\]
+In particular, for bounded $H$ the left-hand side is $o(1)$ down to $\delta = c \log\log T / \log T$ with $c > 3/(1 + \vartheta)$ (improving $7/(2(1 + \vartheta))$). Moreover, for intervals $J \subset \{|v| \ge 1\}$ bounded away from the real axis, avoiding the pole of $\zeta(1 + 2it)$ reduces $\|M_Y(1/2 + it)\|_2$ from $L_0^{3/2}$ to $L_0^{1/2}$ and sharpens the first term to $L_0^2(1 + \log L_0) Y^{-\delta}$, giving $o(1)$ down to $c > 2/(1 + \vartheta)$.
+\item \emph{Linking to the finite detectors:} For $0 < \eta < \delta < 1/2$, the event $\mathcal{A}_f$ that the finite disk test $\Re D_n < -W(1 - \eta)^{-n}$ fires for some $|\tau| \le H$, $2 \le n \le N(f, \tau)$ satisfies $\{N_f(\delta, H) > 0\} \subseteq \mathcal{A}_f \subseteq \{N_f(\eta, H + 1) > 0\}$, so its harmonic mass is $\ll (H + 1) T^{-E(\vartheta, \eta) + \epsilon}$ with no union loss. Likewise, the heat-dilation grid test $D(n, \tau) < -KW e^{n\delta^2/4}$ ($n \le \lceil C_K W \delta^{-2} \rceil$) is sandwiched between $\{N_f(\delta, H) > 0\}$ and $\{N_f(\delta/2, H + 1/2) > 0\}$, tending to $0$ in harmonic mass down to $\delta = c\log\log T / \log T$ ($c > 6/(1 + \vartheta)$, or $c > 4/(1 + \vartheta)$ off the real axis).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Set $M_Y(s) = \sum_{a \le Y} \mu_f(a) a^{-s}$ and split $L(s, f) M_Y(s) - 1 = A_f(s) + B_f(s)$ via a smooth Mellin cutoff $V(an/X)$. For (1), Jutila--Motohashi's spectral large sieve~\cite{JutilaMotohashi} bounds $\E|A_f|^2$, $\E|B_f|$, and $\E|B_f|^2$ on circles around $3/2 + i\tau$ of radius $1 - \delta + 2\kappa$, and optimizing $(Y, X)$ between the first and second tail moments gives $E(\vartheta, \delta)$. For (2), set $X = Y$; since $V(m/Y)$ is supported on $(Y, 2Y)$, every proper divisor $a \mid m$ satisfies $a \le m/2 < Y$, so the only omitted divisor in $\sum_{a \mid m,\, a \le Y} \mu_f(a)\lambda_f(m/a)$ is $a = m$ itself. By $\mu_f * \lambda_f = \delta_1$, the short piece collapses identically to
+\[
+A_f(s) = -\sum_{Y < m < 2Y} \mu_f(m) m^{-s} V(m/Y) = -\sum_{\substack{Y < rq^2 < 2Y \\ (r, q) = 1}} \mu(r)\mu(q)^2 \lambda_f(r) (rq^2)^{-s} V(rq^2/Y),
+\]
+eliminating all Hecke multiplication and divisor-sum losses. Direct short-range Kuznetsov orthogonality then gives $\E|A_f|^2 \ll L_0 Y^{-2u}$ (saving $L_0^5$) and $|\E A_f| \ll Y^{-u}$ (saving $L_0$). Shifting the approximate-functional-equation contour past $w = 0$ saves one $1 + \log L_0$ factor in $\|L(1/2 + ib, f)\|_2$, yielding $\E|B_f| \ll L_0^2(1 + \log L_0) Y^{-u}$ (and $L_0(1 + \log L_0) Y^{-u}$ for $|v| \ge 1$). Applying $\log|1 + a + b| \le \Re a + 2|a|^2 + 2|b|$ and Jensen's formula on circles of radius $1 - \delta + 1/L_0$ gives the shrinking-strip bound. Part (3) follows directly from the converses in Theorems~\ref{thm:finite-disk} and~\ref{thm:heat-dilation}.
+\end{proof}
+
+\subsection{Log-Free Short-Window Zero Density via Two-Scale Mollification}
+Replacing the Cauchy--Schwarz bound on $B_f(s)$ by a direct mollified second moment removes all remaining $\log T$ losses and reaches the microscopic scale $\delta \asymp (\log T)^{-1}$ in short spectral windows.
+
+\begin{theorem}[Log-Free Short-Window Zero Density]\label{thm:log-free-zd}
+Fix $0 < \vartheta \le 1$ and $0 < c < \vartheta/2$, and let $M = T^\vartheta$. For any interval $J \subset [-T/4, T/4]$ of length $H \ge 1$ and every $\delta \in [(\log T)^{-1}, 1/2)$,
+\begin{equation}\label{eq:log-free-zd}
+\frac{1}{TM} \sum_{T \le t_f \le T + M} \omega_f\, N_f(\delta, J)
+\ll_{\vartheta, c} (H + 1) \min\!\left(\log T,\; \frac{1}{\delta}\right) T^{-c\delta},
+\end{equation}
+where the sum runs over both parities. In particular, at $\delta = C/\log T$ the bound improves on the trivial local zero count $(H + 1)\log T$ by $e^{-cC}$, and for bounded $H$ the heat-dilation grid detector of Theorem~\ref{thm:heat-dilation}(2) tends to $0$ in harmonic mass down to $\delta > \frac{2}{c}\frac{\log\log T}{\log T}$.
+\end{theorem}
+
+\begin{proof}
+Fix $0 < \theta_0 < \vartheta$ and $0 < \eta_1 < 1$ with $\frac{1}{2}\eta_1 \theta_0 = c$, and set $Y_2 = T^{\theta_0}$ and $Y_1 = Y_2^{\eta_1}$. Define the two-scale Selberg mollifier
+\[
+M_{Y_1, Y_2}(s) := \sum_{a \le Y_2} \mu_f(a)\, P_{Y_1, Y_2}(a)\, a^{-s}, \qquad
+P_{Y_1, Y_2}(a) := \begin{cases}
+1, & a \le Y_1, \\
+\dfrac{\log(Y_2/a)}{\log(Y_2/Y_1)}, & Y_1 < a \le Y_2,
+\end{cases}
+\]
+and set $F_f(s) := L(s, f) M_{Y_1, Y_2}(s)$ at $s = \frac{1}{2} + u + it$ ($0 \le u \le 1/2$, $|t| \le T/2$).
+
+\emph{Step 1 (Vanishing of the Kuznetsov off-diagonal).}
+In the approximate functional equation for the product $|L(s, f)|^2 = L(s, f) L(\bar{s}, f)$, the root number squares to $\epsilon_f^2 = +1$ independently of parity, and the Dirichlet sums truncate at $n_1 n_2 \le T^2 \exp(C\sqrt{\log T})$ with $O_A(T^{-A})$ error. Multiplying by $|M_{Y_1, Y_2}(s)|^2$ and reducing $\lambda_f(n_i)\lambda_f(r_i)$ by Hecke multiplicativity produces Kuznetsov indices $(m_1, m_2)$ satisfying
+\[
+\sqrt{m_1 m_2} \le \sqrt{n_1 n_2 \cdot a_1 a_2} \le T \exp\!\left(\tfrac{C}{2}\sqrt{\log T}\right) Y_2 \ll \frac{TM}{(\log T)^5},
+\]
+since $\theta_0 < \vartheta$. By short-window Kuznetsov orthogonality, the entire Kloosterman off-diagonal sum is $O_A(T^{-A})$. Because $|t| \le T/2$ keeps $L(s, E_{ir}) = \zeta(s + ir)\zeta(s - ir)$ bounded away from its pole at $1$, the Eisenstein contribution is nonnegative up to $O_A(T^{-A})$ and may be dropped for an upper bound:
+\[
+\E_h\big[|F_f(\tfrac{1}{2} + u + it)|^2\big] \le \mathrm{Diag}_+(u, t) + \mathrm{Diag}_-(u, t) + O_A(T^{-A}).
+\]
+
+\emph{Step 2 (Exact 8-zeta double-Mellin diagonalization).}
+Represent the two-scale weight by $P_{Y_1, Y_2}(a) = \frac{1}{2\pi i}\int_{(2)} \frac{Y_2^z - Y_1^z}{z^2 \log(Y_2/Y_1)} a^{-z}\,dz$. On the Hecke diagonal, Chebyshev orthonormality $\E_{\mathrm{diag}}[U_k U_\ell] = \delta_{k, \ell}$ factors the prime-by-prime expectation of $L(s, f) L(\bar{s}, f) / \big(L(s + z_1, f) L(\bar{s} + z_2, f)\big)$ into
+\[
+\frac{\zeta(1 + 2u)\,\zeta(1 + 2u + z_1 + z_2)}{\zeta(1 + 2u + z_1)\,\zeta(1 + 2u + z_2)}
+\cdot \frac{\zeta(1 + 2u + 2z_1 + 2it)\,\zeta(1 + 2u + 2z_2 - 2it)}{\zeta(1 + 2u + z_1 + 2it)\,\zeta(1 + 2u + z_2 - 2it)}
+\cdot \mathcal{E}_8(u, t; z_1, z_2),
+\]
+where the residual Euler product satisfies $|\mathcal{E}_{8, p} - 1| = O(p^{-2 + 4\varepsilon})$ and is therefore holomorphic and $O(1)$ uniformly in $t$ for $\Re(u + z_i) > -1/4$.
+
+To shift the contour cleanly without logarithmic losses, first truncate both vertical integrals on $\Re z_i = 2$ at $|\Im z_i| \le U_0 := Y_2^5$; since all eight zeta factors and $\mathcal{E}_8$ are $O(1)$ on $\Re z_i = 2$ and $|(Y_2^z - Y_1^z)/z^2| \ll Y_2^2/(1 + |\Im z|^2)$, the truncation error is $O(Y_2^4 / U_0) = O(Y_2^{-1}) \ll Y_1^{-u}$. Let $\sigma_{\mathrm{VK}}(\tau) := c_0 (\log(3 + |\tau|))^{-2/3}(\log\log(9 + |\tau|))^{-1/3}$ be the classical Vinogradov--Korobov zero-free width, so that $|\zeta(s)|^{\pm 1} \ll (\log(3 + |\Im s|))^{2/3 + \varepsilon}$ for $\Re s \ge 1 - \sigma_{\mathrm{VK}}(\Im s)$ and $|\Im s| \ge 1$. Shift both $z_1, z_2$ to the indented contour
+\[
+\Gamma_u := \big\{z = -u - \tfrac{1}{4}\sigma_{\mathrm{VK}}(|\tau| + 2|t|) + i\tau : |\tau| \le U_0\big\}.
+\]
+Along $\Gamma_u \times \Gamma_u$, every argument of the eight zeta factors lies inside the zero-free region and away from $s = 1$, while $\Re(u + z_i) > -1/4$ keeps $\mathcal{E}_8 = O(1)$. Shifting past $\Re z_i = 0$ and $\Re z_i = -u$ collects: (i) the double residue at $(z_1, z_2) = (0, 0)$, which equals $1$ identically; (ii) the simple pole $z_1 + z_2 = -2u$ of $\zeta(1 + 2u + z_1 + z_2)$, whose remaining one-dimensional integral over $\Gamma_u$ contributes $O\big(Y_1^{-2u}/(u\log Y_2)^2\big) \ll Y_1^{-u}$ for $u \ge (\log Y_1)^{-1}$; and (iii) the simple square-factor poles $z_1 = -u - it$ and $z_2 = -u + it$, each contributing $O\big(Y_1^{-u}/(u\log Y_2)\big) \ll Y_1^{-u}$. The horizontal segments at $|\Im z_i| = U_0$ cost $O(Y_2^4 U_0^{-2} (\log U_0)^4) = O(Y_2^{-5})$. On $\Gamma_u \times \Gamma_u$, using $|Y_2^{z_i} - Y_1^{z_i}| \ll Y_1^{-u} \exp\big(-\frac{1}{4}\sigma_{\mathrm{VK}}(|\tau_i| + 2|t|)\log Y_1\big)$ and $|\zeta(1 + 2u)| \ll u^{-1}$, the shifted double integral is bounded by
+\[
+\ll \frac{Y_1^{-2u}}{u(\log Y_2)^2} \left(\int_{-U_0}^{U_0} \frac{(\log(3 + |\tau| + |t|))^{4/3 + \varepsilon}}{u^2 + \tau^2}\,d\tau\right)^2
+\ll \frac{Y_1^{-2u}}{u^2 (\log Y_2)^2} \ll Y_1^{-u},
+\]
+with no $\log T$ loss (for $|\tau| \le 1$, the denominator $\zeta(1 + 2u + z_i)^{-1}$ supplies an extra $O(u + |\tau|)$ factor, while on $|\tau| \ge 1$ the $\tau^{-2}$ decay and $(\log Y_2)^{-2}$ absorb the logarithmic factor). In the dual term $\mathrm{Diag}_-(u, t)$, the $w = \pm u$ poles cancel identically against $\mathrm{Diag}_+(u, t)$, and the dual prefactor $Q_K(t)^{-2u} \asymp T^{-4u}$ bounds the remainder by $O(T^{-4u}\log T) \ll Y_1^{-u}$. Hence, uniformly for $u \in [(\log Y_1)^{-1}, 1/2]$ and $|t| \le T/2$,
+\begin{equation}\label{eq:mollified-2nd}
+\E_h\big[|F_f(\tfrac{1}{2} + u + it)|^2\big] \le 1 + C_{\vartheta, \theta_0, \eta_1}\, Y_1^{-u}.
+\end{equation}
+
+\emph{Step 3 (Half-plane Poisson--Jensen).}
+For any $t_0 \in [-T/4, T/4]$, set $\sigma_0 := \frac{1}{2} + \frac{\delta}{2}$ and $s_1 := \sigma_0 + 2 + it_0$. By the Poisson--Jensen identity on $\Re s > \sigma_0$,
+\[
+\sum_{\Re\rho > \sigma_0} \log\!\left|\frac{\rho + \bar{s}_1 - 2\sigma_0}{\rho - s_1}\right|
+= \frac{1}{\pi}\int_{-\infty}^\infty \frac{2}{4 + (t - t_0)^2} \log|F_f(\sigma_0 + it)|\,dt - \log|F_f(s_1)|.
+\]
+Every zero with $\Re\rho \ge \frac{1}{2} + \delta$ and $|\gamma - t_0| \le 1$ contributes at least $c_2 \delta$ on the left-hand side, and all other zeros contribute nonnegatively. Because $P_{Y_1, Y_2}(a) = 1$ for $a \le Y_1$, we have $F_f(s_1) = 1 + \sum_{m > Y_1} \gamma_f(m) m^{-s_1} = 1 + O(Y_1^{-5/4})$ deterministically, so $-\log|F_f(s_1)| = O(Y_1^{-5/4}) \ll Y_1^{-\delta/2}$. Taking $\E_h$ and applying Jensen's inequality $\E_h \log|F_f| \le \frac{1}{2}\log\E_h |F_f|^2 \ll Y_1^{-\delta/2}$ on $|t| \le T/2$ via~\eqref{eq:mollified-2nd} (while the $|t| > T/2$ tail contributes $O(\frac{\log T}{T})$) gives
+\[
+\E_h\big[N_f(\delta, [t_0 - 1, t_0 + 1])\big] \ll_{\vartheta, \theta_0, \eta_1} \frac{1}{\delta} Y_1^{-\delta/2} = \frac{1}{\delta} T^{-c\delta}.
+\]
+Combining this with the trivial local zero count $O(\log T)$ on $[t_0 - 1, t_0 + 1]$ and covering $J$ by $O(H + 1)$ unit intervals yields~\eqref{eq:log-free-zd}.
+\end{proof}
+
+\begin{corollary}[Short-Window Positive-Proportion Non-Vanishing]\label{cor:nonvanishing}
+Fix $0 < \vartheta \le 1$ and $\varepsilon > 0$, and let $\mu_h^{\mathrm{even}}$ be the normalized harmonic probability measure on even level-one Hecke--Maass cusp forms in the short spectral window $T \le t_f \le T + T^\vartheta$. Then for all sufficiently large $T$,
+\[
+\mu_h^{\mathrm{even}}\!\left\{L(\tfrac{1}{2}, f) \ne 0\right\} \ge \frac{\vartheta}{1 + \vartheta} - \varepsilon.
+\]
+In particular, as $\vartheta \to 1^-$ (dyadic shell), this recovers the proportion $\frac{1}{2} - \varepsilon$ with zero off-diagonal Kloosterman estimation.
+\end{corollary}
+
+\begin{proof}
+Fix $0 < \theta_0 < \vartheta$, set $Y = T^{\theta_0}$, and take the single-scale Selberg mollifier $M_Y(s) = \sum_{a \le Y} \mu_f(a)\frac{\log(Y/a)}{\log Y} a^{-s}$. Projecting onto even forms combines the same-sign and opposite-sign Kuznetsov formulas with weight $\frac{1}{2}(H^+ + H^-)$; for $\sqrt{m_1 m_2} \ll TM/(\log T)^5$, both Bessel transforms $H^+$ and $H^-$ are $O_A(T^{-A})$, so $\E_h^{\mathrm{even}}$ reduces to the Hecke diagonal minus the nonnegative Eisenstein term plus $O_A(T^{-A})$.
+
+For an even form ($\epsilon_f = +1$), the approximate functional equation at $s = 1/2$ truncates at $n \le T\exp(C\sqrt{\log T})$ with $O_A(T^{-A})$ error, giving $na \le TY\exp(C\sqrt{\log T}) \ll TM/(\log T)^6$. On the Hecke diagonal,
+\[
+\E_h^{\mathrm{even}}\!\left[L(\tfrac{1}{2}, f) M_Y(\tfrac{1}{2})\right]
+= 2 \sum_{\substack{rq^2 \le Y \\ (r, q) = 1}} \frac{\mu(r)\mu(q)^2}{rq}\frac{\log(Y/(rq^2))}{\log Y} + O(T^{-1/2}\log^2 T).
+\]
+The generating Dirichlet series is $\prod_p (1 - p^{-1-z} + p^{-1-2z}) = \frac{\zeta(1 + 2z)}{\zeta(1 + z)}\,\mathcal{E}_1(z)$ with $\mathcal{E}_1(0) = 1$; since $\lim_{z \to 0}\frac{\zeta(1 + 2z)}{\zeta(1 + z)} = \frac{1}{2}$, the double-pole residue of $\frac{Y^z}{z^2 \log Y}$ at $z = 0$ gives $\E_h^{\mathrm{even}}[L(\frac{1}{2}, f)M_Y(\frac{1}{2})] = 1 + O((\log Y)^{-1})$.
+
+For the second moment, odd Maass forms have $L(\frac{1}{2}, f) = 0$ and harmonic mass $\frac{1}{2} + O(T^{-1}\log^2 T)$, so $\E_h^{\mathrm{even}}[|L(\frac{1}{2}, f)M_Y(\frac{1}{2})|^2] = (2 + o(1))\,\E_h^{\mathrm{both}}[|L(\frac{1}{2}, f)M_Y(\frac{1}{2})|^2]$. Taking $u \to 0^+$ at $t = 0$ in the exact 8-zeta diagonal of Theorem~\ref{thm:log-free-zd} (with $\log Q_K = \frac{2}{\theta_0}\log Y + O(1)$ and $\frac{\zeta(1 + z_1 + z_2)\zeta(1 + 2z_1)\zeta(1 + 2z_2)}{\zeta(1 + z_1)^2\zeta(1 + z_2)^2} \sim \frac{z_1 z_2}{4(z_1 + z_2)}$) yields
+\[
+\E_h^{\mathrm{both}}\!\left[|L(\tfrac{1}{2}, f) M_Y(\tfrac{1}{2})|^2\right]
+\le \frac{1}{2} + \frac{2\log Y}{\theta_0}\cdot \frac{1}{4\log Y} + o(1)
+= \frac{1}{2}\!\left(1 + \frac{1}{\theta_0}\right) + o(1),
+\]
+whence $\E_h^{\mathrm{even}}[|L(\frac{1}{2}, f)M_Y(\frac{1}{2})|^2] \le 1 + \frac{1}{\theta_0} + o(1)$. By Cauchy--Schwarz,
+\[
+\mu_h^{\mathrm{even}}\!\left\{L(\tfrac{1}{2}, f) \ne 0\right\}
+\ge \frac{\big(\E_h^{\mathrm{even}}[L(\tfrac{1}{2}, f)M_Y(\tfrac{1}{2})]\big)^2}{\E_h^{\mathrm{even}}[|L(\tfrac{1}{2}, f)M_Y(\tfrac{1}{2})|^2]}
+\ge \frac{\theta_0}{1 + \theta_0} - o(1).
+\]
+Letting $\theta_0 \to \vartheta^-$ completes the proof.
+\end{proof}
+
+\section{Structural Obstructions to Quadratic-Twist Amplification}
+
+Finally, we record why transferring family bounds to a fixed form $f$ via quadratic twists preserving $\chi(p) = 1$ ($p \le X = e^D$) fails structurally:
+\begin{enumerate}
+\item \emph{Conductor swamping:} For a prime $q \equiv 1 \pmod{8\prod_{3 \le p \le X} p}$, the even quadratic twist satisfies $Q_{f \otimes \chi}(g) = Q_f(g) + 2\log q\,\|g\|_2^2$, where $\log q \ge (1 + o(1)) X$ (and $\log q > \sqrt{X}$ even under Dirichlet GRH by Lamzouri--Li--Soundararajan~\cite{LLS}), swamping the prime operator norm $O_f(\sqrt{X})$.
+\item \emph{Plancherel obstruction to subtraction:} For any finite real linear combination $\sum_j a_j Q_\pi(g_j)$ with spectral weight $W(t) = \sum_j a_j |F_{g_j}(it)|^2$, Plancherel gives $(2\pi)^{-1}\int W(t)\,dt = \sum_j a_j \|g_j\|_2^2$. If the conductor cancels ($\sum a_j \|g_j\|_2^2 = 0$) and $W \ge 0$ everywhere, then $W \equiv 0$.
+\item \emph{Conditioning obstruction:} Among characters modulo a prime $q > X^h$, the event $E = \{\chi(p) = 1 \text{ on } \mathcal{P}\}$ ($|\mathcal{P}| = N$) satisfies $\Pr(E) \le \binom{N}{h}^{-1}$ by character orthogonality, so the conditioning bound $|S_1| \le \Pr(E)^{-1/(2h)}(\E|S_\chi|^{2h})^{1/(2h)}$ loses at least $\binom{N}{h}^{1/(2h)}\|u\|_2 \gg_f e^{D/2} D^{-3}$, wiping out the sought cancellation.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{BlomerHarcos}
+V.~Blomer and G.~Harcos,
+\emph{The spectral decomposition of shifted convolution sums},
+Duke Math.\ J.\ \textbf{144} (2008), 321--339.
+
+\bibitem{BlomerThorner}
+V.~Blomer and J.~Thorner,
+\emph{Zeros of automorphic $L$-functions in families near the critical line},
+arXiv:2410.17158 (2024).
+
+\bibitem{Bombieri}
+E.~Bombieri,
+\emph{Remarks on Weil's quadratic functional in the theory of prime numbers, I},
+Atti Accad.\ Naz.\ Lincei Cl.\ Sci.\ Fis.\ Mat.\ Natur.\ Rend.\ Lincei (9) Mat.\ Appl.\ \textbf{11} (2000), 183--233.
+
+\bibitem{Connes26}
+A.~Connes,
+\emph{On eigenvalues of the Weil quadratic form},
+arXiv:2612.11934 (2026).
+
+\bibitem{GoldstonMontgomery}
+D.~A.~Goldston and H.~L.~Montgomery,
+\emph{Pair correlation of zeros and primes in short intervals},
+in \emph{Analytic Number Theory and Diophantine Problems}, Progr.\ Math.\ \textbf{70}, Birkh\"auser, 1987, 183--203.
+
+\bibitem{Hough}
+B.~Hough,
+\emph{Zero-density estimate for modular form $L$-functions in weight aspect},
+Acta Arith.\ \textbf{154} (2012), 187--216.
+
+\bibitem{IK}
+H.~Iwaniec and E.~Kowalski,
+\emph{Analytic Number Theory},
+AMS Colloquium Publications \textbf{53}, 2004.
+
+\bibitem{JL}
+J.~Jorgenson and S.~Lang,
+\emph{Explicit Formulas for Regularized Products and Series},
+Lecture Notes in Math.\ \textbf{1593}, Springer, 1994.
+
+\bibitem{JutilaMotohashi}
+M.~Jutila and Y.~Motohashi,
+\emph{Uniform bound for Hecke $L$-functions},
+Acta Math.\ \textbf{195} (2005), 61--115.
+
+\bibitem{KowalskiMichel}
+E.~Kowalski and P.~Michel,
+\emph{Zeros of families of automorphic $L$-functions close to $1$},
+Pacific J.\ Math.\ \textbf{207} (2002), 411--431.
+
+\bibitem{Lagarias}
+J.~C.~Lagarias,
+\emph{Li coefficients for automorphic $L$-functions},
+Ann.\ Inst.\ Fourier \textbf{57} (2007), 1689--1740.
+
+\bibitem{LLS}
+Y.~Lamzouri, X.~Li, and K.~Soundararajan,
+\emph{Conditional bounds for the least quadratic non-residue and related problems},
+Math.\ Comp.\ \textbf{84} (2015), 2391--2412.
+
+\bibitem{LemkeOliverThorner}
+R.~J.~Lemke Oliver and J.~Thorner,
+\emph{Effective log-free zero density estimates for automorphic $L$-functions and the Sato--Tate conjecture},
+Int.\ Math.\ Res.\ Not.\ IMRN (2018), 5424--5460.
+
+\bibitem{LiuStreipel}
+S.-C.~Liu and J.~Streipel,
+\emph{The twisted second moment of $L$-functions associated to Hecke--Maass forms},
+Preprint (2023).
+
+\bibitem{Luo}
+W.~Luo,
+\emph{Values of symmetric square $L$-functions at $1$},
+J.\ Reine Angew.\ Math.\ \textbf{506} (1999), 215--235.
+
+\bibitem{SintonI}
+A.~R.~Sinton,
+\emph{Heated Weil Forms: Local Detection, Finite-Dimensional Scaling, and Exact Subleading Quantization},
+Preprint (2026).
+
+\bibitem{SintonII}
+A.~R.~Sinton,
+\emph{Composite Contacts, Unfiltered Multi-Prime Composition, and Certified Finite-Radius Positivity for Heated Maass Weil Forms},
+Preprint (2026).
+
+\bibitem{SintonIII}
+A.~R.~Sinton,
+\emph{Heated Weil Forms in Automorphic Families: Unconditional Kuznetsov Transfer, Krein Phase Transitions, and Odd-Block Exceptional Zeros},
+Preprint (2026).
+
+\bibitem{Suzuki}
+M.~Suzuki,
+\emph{Aspects of the screw function corresponding to the Riemann zeta-function},
+J.\ Lond.\ Math.\ Soc.\ \textbf{108} (2023), 1448--1487.
+
+\bibitem{Suzuki25}
+M.~Suzuki,
+\emph{On the Hilbert space derived from the Weil distribution},
+Proc.\ Roy.\ Soc.\ Edinburgh Sect.\ A (2025).
+
+\bibitem{Suzuki26a}
+M.~Suzuki,
+\emph{Weil's quadratic form via the screw function},
+arXiv:2606.09096 (2026).
+
+\bibitem{Suzuki26b}
+M.~Suzuki,
+\emph{Spectral convergence associated with Weil's quadratic form},
+arXiv:2610.32704 (2026).
+
+\bibitem{Turan}
+P.~Tur\'an,
+\emph{On a New Method of Analysis and Its Applications},
+Wiley-Interscience, New York, 1984.
+
+\bibitem{Yoshida}
+H.~Yoshida,
+\emph{On Hermitian forms attached to zeta functions},
+in \emph{Zeta Functions in Geometry (Tokyo, 1990)}, Adv.\ Stud.\ Pure Math.\ \textbf{21}, Kinokuniya, 1992, 281--325.
+
+\end{thebibliography}
+
+\end{document}

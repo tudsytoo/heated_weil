@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\definecolor{ink}{RGB}{22,67,88}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\pagestyle{myheadings}
+\newcommand{\heading}[3]{\markright{\small Heated Weil forms \quad / \quad #1 \qquad #2}
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 21 DECEMBER 2026}\par
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries #3\par}\vspace{4pt}
+\noindent{\small Andrew R. Sinton \quad / \quad Revised research draft for independent review}\par\medskip\hrule\medskip}
+\setlength{\emergencystretch}{2em}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\heading{VI}{Hybrid reductions}{Hybrid level and spectral parameters on $\mathrm{GL}_3$\\ Exact reductions and open moment estimates}
+\noindent\textbf{Status.} This is a research note. The local identities, index bounds and implications below do not establish a hybrid zero-density theorem or a nonvanishing proportion. We separate the required spectral estimates from the consequences of those estimates.
+
+\section{Index restrictions and the length of a mollifier}
+Let $p$ be an odd prime and $T\to\infty$. Put $Q=pT^3$, a reference conductor at a regular spectral center with all parameters of magnitude comparable to $T$, and set
+\[
+ Y_*=\min(p,\sqrt{pT}),\quad \theta_*=\log Y_*/\log Q.
+\]
+The intended family consists of spherical newforms of conductor $p$ and trivial central character, with a nonnegative regular spectral weight and harmonic weights. Spectral averaging will always be normalized by actual positive mass when we discuss proportions.
+
+\begin{lemma}
+Use the Weyl-cell conventions of the Kuznetsov formula preceding and including (5.1) of [BB]. Impose the bottom-row congruences $\gamma_{31}=\gamma_{32}=0\bmod p$ on an integral representative. Suppose $m_1m_2n_1n_2\le N$ and $p\nmid m_1m_2n_1n_2$. The short arguments satisfy $|y|\le N/p^3$ and the long arguments satisfy $|y_1y_2|\le N/p^2$.
+\end{lemma}
+\begin{proof}
+Write $\gamma=u\,\mathrm{diag}(1/D_2,D_2/D_1,D_1)wu'$ with upper unipotents and positive integer moduli. Left multiplication preserves the bottom row and the minor of rows $2,3$ and columns $1,2$. The latter is divisible by $p$. Apart from row signs, the needed entries are
+\[
+\begin{array}{c|ccc}
+ w&\gamma_{31}&\gamma_{32}&\text{minor}\\\hline
+4&D_1&D_1u'_{12}&0\\
+5&0&D_1&D_2\\
+6&D_1&D_1u'_{12}&-D_2
+\end{array}
+\]
+These follow by multiplying the permutation matrices in \texttt{hybrid.py}. In cell 4 the compatibility $m_2D_1=n_1D_2^2$ gives $v_p(D_1)=2v_p(D_2)\ge2$. In cell 5, $m_1D_2=n_2D_1^2$ gives $v_p(D_2)=2v_p(D_1)\ge2$. Hence $p^3\mid D_1D_2$ on either short cell. The short numerators are $m_1m_2n_2$ and $n_1m_1m_2$ over $D_1D_2$. In cell 6 both moduli are divisible by $p$ and $|y_1y_2|=m_1m_2n_1n_2/(D_1D_2)$.
+\end{proof}
+Take $p\ge T^\alpha$ for fixed $\alpha>0$, $0<\epsilon<1$, $Y=Y_*^{1-\epsilon}$ and $N=QY^2\exp(C\sqrt{\log Q})$ for fixed $C$. Then
+\[
+ |y|\le T^3 Q^{-\epsilon c_\alpha},\qquad
+ |y_1y_2|\le T^4 Q^{-\epsilon c_\alpha},\qquad
+ c_\alpha=\min(\alpha/(\alpha+3),1/4).
+\]
+Indeed $\theta_*\ge c_\alpha$, and half the saving $Y_*^{-2\epsilon}$ absorbs the subpower term eventually. The smaller of $|y_1|^{1/3}|y_2|^{1/6}$ and its transpose is at most $|y_1y_2|^{1/4}$. This explains the support calculation. It gives no summable bound on the transforms, especially for $p$ larger than any fixed power of $T$. At $p\asymp T$ both restrictions are active and there is no spare power at $Y=Y_*$.
+
+\section{Local corrections}
+For the local type in [BC, Lemma 1] write $\alpha_p=p^{-1/2-\rho}$, $\beta_p=p^{2\rho}$, $\rho\in i\R$. Unitarity conjugates the two parameters in the dual factor, so
+\[
+ L_p(s,\widetilde\pi)=
+ [(1-\overline{\alpha_p}p^{-s})(1-\overline{\beta_p}p^{-s})]^{-1}.
+\]
+The $p^k$ coefficient has modulus at most $\sum_{j=0}^kp^{-j/2}$. Omitting the inverse factor gives a relative error $O(p^{-1/2})$ on $\Re s\ge1/2$. At $\rho=0$ the linear term already has this size. For centered estimates one can separate the prime using $|LF-1|\le |L||F-1|+|L-1|$ for $L=L_p$ and $F$ the product away from $p$. At the center the squared error from this operation alone costs $O(p^{-1})$.
+
+\begin{proposition}[Four independent shifts]
+For $U$ Haar on $\mathrm{SU}(3)$ write $a=\Tr U$, $b=\bar a$, $D(y)=1-ay+by^2-y^3$. Define $c$ by
+\[
+ D(y_1)D(y_2)=c_0+c_a a+c_b b+c_{aa}a^2+c_{ab}ab+c_{bb}b^2 .
+\]
+With $|x_i|<1$ and Schur polynomials $s_\lambda=s_\lambda(x_1,x_2)$, the exact integral is
+\begin{align*}
+ \E\frac{D(y_1)D(y_2)}{D(x_1)D(x_2)}
+ &=c_0+c_{ab}+(c_b+c_{aa})s_1+(c_a+c_{bb})s_{11}\\
+ &\quad+c_{aa}s_{22}+c_{bb}s_2+c_{ab}s_{21}.
+\end{align*}
+\end{proposition}
+\begin{proof}
+The Cauchy identity expands the inverse denominator in $s_\lambda(x_1,x_2)\chi_\lambda(U)$ with partitions of length at most two. In this range distinct partitions remain distinct on $\mathrm{SU}(3)$, and the dual to $(r,s)$ is $(r,r-s)$. Decompose $a^2,b^2,ab$ as in V and pair with the dual characters. Absolute convergence follows from geometric decay times polynomial dimensions.
+\end{proof}
+For $x_i=y_i$ the ratio is one pointwise. At $x_1=x_2=0$ and $y_1=y_2=y$ the integral is $1-4y^3+y^6$. For prime variables of modulus at most $p^{-\sigma}$, $\sigma>1/3$, the correction is $O(p^{-3\sigma})$ since all nonconstant monomials have degree at least three. This gives a convergent product of corrections. It cannot simply be removed before shifting contours.
+
+\section{What would suffice for the density estimate}
+Let $\E$ denote a positive probability average, $J$ an interval of length $H$ in $[-T/4,T/4]$, and $J^+$ its enlargement by one at each end. Let $F_\pi=L(s,\pi)M_\pi(s)$ be holomorphic in the disks below. Assume $Y\in[Q^\kappa,Q]$ for fixed $\kappa>0$.
+\begin{theorem}[Conditional transfer]
+Suppose uniformly for $v\in J^+$ that
+\[
+ |1-F_\pi(5/2+iv)|\ll Y^{-1},\qquad
+ \E|1-F_\pi(1/2+u+it)|^2\ll Y^{-u}
+\]
+where the second bound is required for $0<u\le4$, $|t-v|\le2$. For fixed $0<q<1$ and $1/\log Q\le\delta<1/2$, the expected count of nontrivial zeros of real part at least $1/2+\delta$ in $J$, with multiplicities, satisfies
+\[
+ \E N_\pi(\delta,J)\ll_{q,\kappa}(H+1)\delta^{-1}Y^{-q\delta}.
+\]
+\end{theorem}
+\begin{proof}
+Apply Jensen to $1-(1-F_\pi)^2$ about $5/2+iv$ at radius $2-q\delta$. The negative central logarithm is $O(Y^{-2})$. On the boundary the log modulus is at most $|1-F_\pi|^2$. Average in angle with $u=q\delta+(2-q\delta)(1-\cos\phi)$. This costs $O_q(Y^{-q\delta}/\sqrt{\log Y})$. A target zero survives with at least its multiplicity. For $|v-\gamma|\le c_q\sqrt\delta$ the difference of the squared radius and squared distance is at least $(1-q)\delta$ for small enough $c_q>0$. Hence integration in $v$ costs each such zero at least a constant times $\delta^{3/2}$. Use $\delta\log Y\ge\kappa$.
+\end{proof}
+The centered hypothesis is the substantive unresolved estimate. In particular an upper bound on an uncentered second moment alone does not supply it.
+
+\section{Central values and the second piece}
+Write $Z=L(1/2,\pi)M_\pi(1/2)$, $\theta=\log Y/\log Q$. If $\E Z=1+o(1)$ and $\E|Z|^2\le1+1/\theta+o(1)$, Cauchy--Schwarz on the nonvanishing set gives probability at least $\theta/(1+\theta)+o(1)$. If also $\Re\E Z^2\le1+o(1)$, use $Z+\bar Z$ on the same set. Its squared mean is $4+o(1)$ and its second moment is at most $4+2/\theta+o(1)$. This gives $2\theta/(1+2\theta)+o(1)$. At $p\asymp T$ the limiting predictions as the length approaches $Y_*$ are $1/5$ and $1/3$. All these implications assume their moment inputs.
+
+\paragraph{Open estimates in order of dependence.}
+First seek a summable transform estimate with derivatives for regular balls, all moduli and the actual shifted gamma weights. Work initially with $p\asymp T$ and a fixed power saving in $Y$. Next prove a centered moment or evaluate the two moments with the same normalization. A product functional equation can cancel root numbers but cannot freeze the spectral weights. An individual first moment retains a dual phase. Control old vectors after orthonormalization and bound continuous terms before removing them from a signed expression. Positivity permits deletion only in a complete positive sum. Finally the holomorphic mixed moment requires its own off-diagonal analysis using the exact local product above. Neither a scalar smoothing experiment nor endpoint exponent arithmetic proves these estimates.
+
+\section*{Sources}
+[BB] V. Blomer and J. Buttcane, \href{https://arxiv.org/abs/1512.01152}{Global decomposition of GL(3) Kloosterman sums and the spectral large sieve}, Section 5.\par
+[BC] V. Blomer and F. Comtat, \href{https://arxiv.org/abs/2405.10827}{Moments of symmetric square L-functions on GL(3)}.\par
+For level-aspect comparison see H. Wang and S. Wang, \href{https://arxiv.org/abs/2611.17891}{Nonvanishing of central GL(3) L-values}. The hybrid estimates here are questions. IV.D and V contain the centered argument and the one-denominator specialization.
+\end{document}

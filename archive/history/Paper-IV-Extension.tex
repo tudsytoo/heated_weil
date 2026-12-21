@@ -1,0 +1,328 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\definecolor{ink}{RGB}{22,67,88}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\pagestyle{myheadings}
+\newcommand{\heading}[3]{\markright{\small Heated Weil forms \quad / \quad #1 \qquad #2}
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 21 DECEMBER 2026}\par
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries #3\par}\vspace{4pt}
+\noindent{\small Research manuscript for independent review}\par\medskip\hrule\medskip}
+\begin{document}
+\heading{IVa}{Spectral edges and sparse tests}{Near-minimal derivative budgets and\\ family positivity on separated intervals}
+\noindent\textbf{Abstract.}
+We prove two extensions of Paper IV. For a fixed form the $j$th constrained Rayleigh edge detects the $j$th rightmost distinct zero displacement even with derivative budget $C/D$ for any $C>j\pi$. At the exact first threshold a single prescribed sine recovers the exponent through moving diameter windows. The same exponent governs actual eigenvalues of the compact gamma-weighted operator. The detecting subspaces can approach the first $j$ Dirichlet modes in rescaled $H^1$. For varying forms the moment argument of Paper III gives uniform control on the whole derivative ball at sublinear diameter. For tests localized to short intervals we reach diameter $cL$, $c<1/4$, with arbitrary positions and shapes. The two limits have different quantifiers.
+
+\section{Fixed form and sharp budget threshold}
+Use the normalization of Paper IV. For a fixed level-one Hecke--Maass cusp form write $z=\rho-1/2=x+i\gamma$, $z^*=-\bar z$, and $m_z$ for multiplicity. Order the rightward displacements by the thresholds
+\[
+ b_j=\sup\big(\{0\}\cup\{a>0:\#\{z:x\ge a\}\ge j\}\big).
+\]
+Count distinct locations, including conjugates separately. On $I_D=(-D/2,D/2)$ let $T_D$ be the stopped signed translation sum with shifts $\pm a\log p$ and coefficients $(\alpha_p^a+\beta_p^a)(\log p)p^{-a/2}$ for $p^a<e^D$. For $s=\pm1$ define
+\[
+ R_j^s(D,B)=\sup_{V}\ \inf_{\substack{g\in V\\\norm g_2=1}}
+ s\langle T_Dg,g\rangle,
+\]
+where $V$ ranges over complex $j$-planes in $H_0^1(I_D)$ with $\norm{g'}_2\le B\norm g_2$ for every $g\in V$. Thus $R_1^\pm=\Lambda_\pm$. Write $r_+=\max(r,0)$.
+
+\begin{theorem}[Near the Poincar\'e threshold]
+Fix $j\ge1$. If $\liminf DB(D)>j\pi$ and $\log\log(3+B(D))=o(D)$, then
+\[
+ \lim_{D\to\infty}D^{-1}\log(1+(R_j^s(D,B(D)))_+)=b_j
+ \qquad(s=\pm1).
+ \tag{1}
+\]
+No such plane exists when $DB<j\pi$. At $DB=j\pi$ we make no assertion of equality in (1).
+\end{theorem}
+
+The infeasibility is the Dirichlet min--max principle. The lower bound is more delicate. We can impose finitely many prescribed values on bilateral transforms while keeping the rescaled tests close to the first Dirichlet modes. These interpolation conditions depend on zeros. They are used to prove existence, not as an algorithm for finding those zeros.
+
+\section{Upper bounds and actual eigenvalues}
+Put $F_g(z)=\int g(y)e^{zy}\,dy$, $\widehat g(t)=F_g(it)/\sqrt{2\pi}$ and $E(g)=\int\log(2+|t|)|\widehat g(t)|^2dt$. With $p_f$ the real gamma multiplier of Paper IV, $p_f(t)=2\log(2+|t|)+O_f(1)$, the explicit formula reads
+\[
+ Q(g)=\sum_z m_z F_g(z)\overline{F_g(z^*)}
+ =\int p_f(t)|\widehat g(t)|^2dt-\langle T_Dg,g\rangle .
+ \tag{2}
+\]
+For any $0\le a\le1/2$ we have
+\[
+ \sum_{|x|\le a}m_z|F_g(z)|^2\ll_f(1+D)e^{aD}E(g).
+ \tag{3}
+\]
+For clarity, apply the sampling argument of Paper IV only to this strip. Split $g$ by a smooth partition on translates of $[-1,1]$. Translation of each piece costs at most $e^{a(D/2+1)}$. On the centered support multiply by a smooth cutoff times $e^{xy}$. The squared transform is bounded by convolution of the squared Fourier modulus with $C(1+|t|)^{-4}$. Sum using the local count $O_f(\log(2+|t|))$ per unit bin. Cauchy--Schwarz over pieces costs $O(1+D)$. The sum of piece energies is $O(E(g))$ by bounded overlap and the equivalent norm $\norm g_2^2+\int_0^1\norm{g(\cdot+h)-g}_2^2dh/h$, obtained by Plancherel. This also extends (2) to the energy closure of the test space.
+
+For $a>b_j$ fewer than $j$ right-hand nodes have $x>a$. In every $j$-plane impose $F_g(z)=0$ at those nodes. A nonzero vector remains, killing both members of each pair in (2). Equations (2)--(3) and Jensen's bound $E(g)\le\log(2+B)$ for normalized constrained vectors prove the upper bound in (1). If $a>1/2$ just use the full strip.
+
+Choose $C_f$ with $p_f+C_f\ge1$ and let $A_D$ be the operator from the closed form $\int(p_f+C_f)|\widehat g|^2$ with the energy closure just described. Set
+\[
+ K_D=A_D^{-1/2}T_DA_D^{-1/2},\qquad
+ B_D=A_D^{-1/2}(T_D+C_f I)A_D^{-1/2}.
+\]
+Both are compact by the uniform Fourier tail and fixed support of the energy ball for fixed $D$. Write $\lambda_j^+(H)$ for the $j$th positive eigenvalue of $H$, padded by zeros.
+\begin{theorem}[Individual eigenvalue exponents]
+For $H=K_D$ or $B_D$ and $s=\pm1$,
+\[
+ \lim_{D\to\infty}D^{-1}\log(1+\lambda_j^+(sH))=b_j .
+ \tag{4}
+\]
+\end{theorem}
+The same bound holds for quotients with denominator $\langle A_Dg,g\rangle\asymp_f E(g)$ in form notation. The scalar correction adds a bounded quotient. The planes below give the lower bounds for both theorems.
+
+\section{Proof by interpolation on slowly varying packets}
+Suppose $0<r<b_j$. Choose $j$ distinct nodes $z_i$ with $x_i>r$. Fix a constant $C$ strictly between $j\pi$ and $\liminf DB$. Let $\sigma$ be uniform probability on $[-1,1]$, $M(z)=\sinh(z)/z$. Choose $\varepsilon>0$ small, $l=1-4\varepsilon$, so
+\[
+ j\pi/l<C,\qquad l x_i+2\varepsilon\log|M(z_i)|>r\quad(1\le i\le j).
+\]
+This is possible because $M$ has no off-axis zeros. Set $N=\lfloor\varepsilon D\rfloor$, $d=lD$. Choose a fixed $H$ larger than the target heights in absolute value and so large that
+\[
+ l/2+2\varepsilon\log(C_1/(1+H))<0,\qquad
+ |M(z)|\le C_1/(1+|\gamma|)\quad (|x|\le1/2).
+\]
+The low set consists of all distinct nodes with $|\gamma|\le H$, together with $0$ whether or not it is a node.
+
+\paragraph{Step 1. A bounded interpolation operator.}
+For any assignments of modulus at most one on the low set, there is a complex measure $\nu$ on a fixed bounded interval with these transform values and uniformly bounded total variation. Indeed choose $h>0$ small enough that $e^{hz}$ are distinct there. Interpolate by a polynomial in $e^{hz}$ of degree below the set size and use its coefficients as masses at $0,h,2h,\ldots$. The inverse Vandermonde matrix is fixed. Its norm can be enormous. It is independent of $D$.
+
+\paragraph{Step 2. A prescribed sign.}
+Use the $i$th normalized Dirichlet sine $u_i$ on $I_d$, extended by zero. Its transform is
+\[
+ U_i(z)=\sqrt{2/d}\,\frac{(i\pi/d)(e^{-zd/2}-(-1)^i e^{zd/2})}
+ {z^2+(i\pi/d)^2},
+\]
+where $i$ denotes the integer mode index. This follows by integration on $[0,d]$ after translation. In particular both $|U_i(z_i)|$ and $|U_i(z_i^*)|$ are comparable to $D^{-3/2}e^{x_i d/2}$ for large $D$.
+
+Put $W_i(z)=U_i(z)M(z)^N$. Choose $\nu_i$ as above with transform $V_i$ satisfying $V_i(0)=1$, $V_i(z_i)=1$, $V_i(z_i^*)$ of modulus one, and zero at all other nonzero low nodes. Choose the phase so
+\[
+ W_i(z_i)\overline{W_i(z_i^*)V_i(z_i^*)}
+ =-s|W_i(z_i)W_i(z_i^*)|.
+\]
+Define $g_i=u_i*\sigma^{*N}*\nu_i$. Its support is inside $I_D$ for all sufficiently large $D$ since $d/2+N+O(1)<D/2$. Its transform is $W_i V_i$. The phase choices may vary with $D$.
+
+\paragraph{Step 3. Stability of the derivative budget.}
+Rescale by $\mathcal U_D g(y)=\sqrt D\,g(Dy)$. Then
+\[
+ \norm{\mathcal U_D g_i-\mathcal U_D u_i}_{H^1(\R)}\longrightarrow0 .
+\]
+Indeed the rescaled sines are fixed functions of width $l$. The rescaled probability has variance $N/(3D^2)\to0$. The rescaled measures $\nu_i$ have mass one, bounded variation and support shrinking to zero. Translation continuity in $H^1$ proves the claim, including for these varying complex measures. Consequently the two Gram matrices of the rescaled functions and their derivatives converge respectively to $I_j$ and $\operatorname{diag}((i\pi/l)^2)$. The span is admissible with budget $C/D$. Its gamma energy is bounded on the unit sphere. By choosing $\varepsilon$ arbitrarily small the limiting plane is arbitrarily close in $H^1$ to the first $j$ unit-interval sines.
+
+\paragraph{Step 4. Uniform control of the rest of the zeros.}
+Write $g=\sum c_i g_i$, $\sum|c_i|^2=1$. All noncentral low nodes except the selected pairs vanish. A possible central node costs $O_f(D)$ by Cauchy--Schwarz. For $|\gamma|>H$, the transform of the original sine is at most $\sqrt d\,e^{d/4}$. The interpolation factors are bounded uniformly on the strip. Thus the absolute high contribution is at most
+\[
+ C D e^{d/2}\left(\frac{C_1}{1+H}\right)^{2N-4}
+ \sum_z m_z\left(\frac{C_1}{1+|\gamma|}\right)^4=O(e^{-cD})
+\]
+for some $c>0$ by the local count. The selected contribution to $-sQ(g)$ is exactly
+\[
+ 2\sum_i |c_i|^2m_{z_i}|W_i(z_i)W_i(z_i^*)|.
+\]
+Every summand before the coefficient $|c_i|^2$ grows at a rate strictly above $r$, since $|M(z_i^*)|=|M(z_i)|$. The estimates are uniform on the coefficient sphere. By (2) the desired signed translation quotient exceeds $e^{rD}$ eventually, also after division by the gamma energy and the bounded scalar correction. Let $r\uparrow b_j$. For $b_j=0$ the upper bound suffices. This proves both theorems.
+
+\paragraph{A critical caution.}
+As $C\downarrow j\pi$ the theorem still requires fixed positive slack before $D$ tends to infinity. The interpolated packets are close to simple modes in a rescaled norm, but $\norm{T_D}$ grows exponentially. Substituting the limiting sines directly is unjustified.
+
+\section{A uniform family estimate for all translated blocks}
+We now change quantifiers. Use both parities and the harmonic probability of Paper III, with weight proportional to
+\[
+ \frac{(t_f^2+1/4)\big(e^{-(t_f-T)^2/M_0^2}+e^{-(t_f+T)^2/M_0^2}\big)}
+ {T^2 L(1,\operatorname{sym}^2 f)},\quad M_0=T^\vartheta,\quad
+ 0<\vartheta<1,\qquad L=2\log(T/2\pi).
+\]
+Take $1\le w\le D$, $B\ge1$ and integer $m\ge1$. Let $\mathcal G$ be the unit vectors of $H_0^1(I_D)$ with $\norm{g'}_2\le B$ and support covered by at most $m$ intervals of length $w$. Positions, phases and shapes are unrestricted. The symbols $D,w,B,m$ now vary with $T$.
+
+\begin{theorem}[Block estimate]
+Fix $0<\xi<1$. For integers $k\ge1$ satisfying $2kD\le(2-\xi)\log T$, and $t\ge1$, except on a set of harmonic probability at most
+\[
+ C(1+D/w)(1+Bw)
+ \left\{\left(\frac{CkDw}{t^2}\right)^k+O_{A,\xi,\vartheta}(T^{-A})\right\},
+ \tag{5}
+\]
+one has $\sup_{g\in\mathcal G}|\langle T_Dg,g\rangle|\le C m(w+t)$. Here $A$ is arbitrary. For $B$ at most a fixed power of $L$, outside a further set of mass $O_A(T^{-A})$,
+\[
+ \sup_{g\in\mathcal G}|Q(g)-L|\le Cm(w+t)+O(1).
+ \tag{6}
+\]
+The inequalities mean simultaneous bounds on all members of the indicated class.
+\end{theorem}
+
+\begin{proof}
+We give the details because an estimate for each fixed vector would not justify optimization over this class.
+
+\paragraph{Localized scalar moments.}
+For $q\in\mathbb Z$ with $|q|\le D/w+3$ retain positive shifts $v=a\log p<D$ satisfying $|v-qw|\le2w$. Let $Z_q(\omega)$ be the sum of their scalar coefficients times $e^{i\omega v}$. All constants below are uniform in the center and frequency. Squares have deterministic part $-\log p/p$ and fluctuating part $\lambda_f(p^2)\log p/p$. The deterministic cost is $O(w)$ by summing the Chebyshev estimate in unit logarithmic bins. Higher powers cost $O(1)$ by Kim--Sarnak. The retained prime weights satisfy
+\[
+ \sum a_p^2\ll Dw,\qquad a_p=(\log p)/\sqrt p,
+\]
+by the same bin estimate, and the fluctuating square weights have bounded squared sum.
+
+For either fluctuating sum $Z$ (first powers or squares), the positive trace argument of Paper III gives
+\[
+ \E_\mu |Z(\omega)|^{2k}\le (CkDw)^k+O_{A,\xi,\vartheta}(T^{-A}).
+ \tag{7}
+\]
+Here are the precise dependencies. Expand $Z^k\overline Z^k$ in $\lambda_f(n)$ with $n\le e^{2kD}$. The coefficient mass is at most $(C e^{D/2})^{2k}$ by the three-branch Hecke rule and partial summation. This is $T^{O(1)}$ even when $D$ stays bounded since $kD\le\log T$. Paper III, Lemma 3, gives arbitrary power saving uniformly for each index in this range after including the continuous spectrum. The latter evaluates the full polynomial as an absolute even power and can be discarded for an upper bound. The normalized cuspidal mass is $1+O(T^{-1}\log^2T)$. The diagonal is the independent semicircle expectation, with centered bounded variables $X_p$ or $X_p^2-1$. Apply the scalar Hoeffding bound to real and imaginary parts and integrate the tail. This proves (7). The only trace formula input here is the same-sign estimate in Paper III. No independence of the actual Maass coefficients is assumed.
+
+\paragraph{Periodization on one block.}
+Use period $P=16w$ and frequencies $\omega_n=2\pi n/P$. By Markov, (7) and a union bound over the two sums, all $q$ and all $n\in\mathbb Z$, outside (5) one has
+\[
+ |Z_q(\omega_n)|\le C(w+t)(1+\omega_n^2/B^2).
+ \tag{8}
+\]
+Indeed the sum of $(1+\omega_n^2/B^2)^{-2k}$ is $O(1+Bw)$ uniformly. The remainder in (7) receives the same summable weight because $t\ge1$.
+
+Take a smooth unit-scale partition of unity $\chi$ supported in $[-1,1]$ and let $g_j(y)=\chi(y/w-j)g(y)$. Translate each piece to center zero and call it $h_j$. At most $4m$ pieces are nonzero. Put $e_j^2=\norm{h_j}_2^2+B^{-2}\norm{h_j'}_2^2$. Bounded overlap, the product rule and $Bw\ge1$ give $\sum e_j^2\ll1$.
+
+The pairing of a forward shift from piece $j$ against piece $i$ reduces to an inner product with displacement $v-(j-i)w$. It vanishes unless $|v-(j-i)w|\le2w$. For retained shifts, zero extension and periodization of the centered pieces give identical pairings, since all supports and residual shifts fit without wraparound. On the circle the multiplier is $Z_{j-i}(\omega_n)$ times a phase independent of $v$, up to conjugation according to Fourier convention. By (8), Parseval and Cauchy--Schwarz, the whole forward pairing for this ordered pair is $O((w+t)e_i e_j)$. The backward part is its adjoint after summation. Summing costs at most $(\sum e_j)^2\ll m$. There is no union bound over the choices of supports.
+
+Finally, on $|t_f-T|\le M_0\log T$, Stirling gives $p_f(u)=L+O(1)$ for $|u|\le T/2$. The remainder in the gamma integral is $O(B^2\log T/T^2)$ by the derivative constraint. The Gaussian tail has the indicated mass by Paper III. This proves (6).
+\end{proof}
+
+\section{Consequences at two different lengths}
+\begin{corollary}[Entire derivative ball]
+Take $B=L^\beta$, $\beta\ge0$, and
+\[
+ D=cL\frac{\log\log L}{\log L},\qquad 0<c<\frac{1}{2(1+\beta)} .
+\]
+Then in harmonic probability
+\[
+ \sup_{\norm g_2=1,\ g\in H_0^1(I_D),\ \norm{g'}_2\le B}
+ |Q(g)/L-1|\longrightarrow0 .
+\]
+\end{corollary}
+\begin{proof}
+Set $w=D$, $m=1$ and $k=\lfloor d\log L/\log\log L\rfloor$ with $1+\beta<d<1/(2c)$. The product condition holds for some fixed $\xi>0$. For $t=\delta L$ the main exception is $L^{1+\beta-d+o(1)}$ for every fixed $\delta>0$. Since $D=o(L)$ the result follows.
+\end{proof}
+
+\begin{corollary}[Fixed fraction of logarithmic conductor]
+Fix an integer $k\ge2$ and $0<c<1/(2k)$. Put
+\[
+ D=cL,\quad w=L^\alpha,\quad m=\lfloor L^\nu\rfloor,\quad B=L^\beta,
+ \qquad \alpha,\nu,\beta\ge0.
+\]
+If
+\[
+ 2\nu+\alpha+\frac{1+\beta}{k}<1,
+ \tag{9}
+\]
+then $\sup_{\mathcal G}|Q(g)/L-1|\to0$ in harmonic probability. In particular the entire class is positive with probability tending to one.
+\end{corollary}
+\begin{proof}
+Choose $t=L^{(1+\alpha)/2+(1+\beta)/(2k)+\delta}$ for sufficiently small fixed $\delta>0$. Then (5) is $O(L^{-2k\delta})$ up to an arbitrarily small power-of-$T$ remainder, and $m(w+t)=o(L)$ by (9).
+\end{proof}
+
+\paragraph{Examples.}
+For $k=2$, every fixed $c<1/4$ and fixed derivative budget, one may take up to $L^{1/4-\epsilon}$ independently positioned unit intervals, or any fixed number of intervals of width $L^{1/2-\epsilon}$, for small fixed $\epsilon>0$. A fixed budget larger than one is covered by increasing $B$ to $L^\beta$ with arbitrarily small positive $\beta$. The diameter is $D=2R$. These are statements at fixed fractions of $L$ for sparse support, not positivity on the full diameter ball.
+
+\paragraph{Application to the prime statistic of Paper IV.}
+For $h(y)=\sqrt{3/2}(1-|y|)_+$ and $K(u)=\int h(y)h(y+u)\,dy$, write
+\[
+ P_h(u)=\sum_p \lambda_f(p)\frac{\log p}{\sqrt p}K(u-\log p).
+\]
+For $D=cL$, $0<c<1/4$, any $\delta>0$ and $3\le u\le D-3$, the simultaneous bound
+\[
+ \max_{3\le u\le D-3}|P_h(u)|\ll_\delta L^{3/4+\delta}
+ \tag{10}
+\]
+holds except on a set of mass $O_\delta(L^{-4\delta})$. To see this retain just the first powers in (7)--(8) with $k=2$, $w=2$, $B=2$ and $t=L^{3/4+\delta}$. Apply the pairing proof to the two translates of $h$ at $\pm u/2$. They are unit vectors of derivative norm $\sqrt3$, and only the forward direction connecting their supports contributes. No discarded shift can meet the supports. This proves (10) directly for first powers without invoking any fixed-form prime number theorem uniformly in $f$.
+
+\section{At the exact threshold, one prescribed sine suffices}
+For $j=1$ and $B=\pi/D$ the only admissible unit vector up to phase is
+\[
+ g_D(y)=\sqrt{2/D}\cos(\pi y/D)\,1_{I_D}(y).
+\]
+Let $A(D)=\langle T_Dg_D,g_D\rangle/2$. This real number depends only on primes and the chosen diameter. The following result needs neither interpolation at zeros in the test vector nor derivative slack.
+
+\begin{theorem}[Rigid first mode]
+For every fixed $0<\theta<1$,
+\[
+ \lim_{D\to\infty}\frac1D\log\left(1+
+ \max_{(1-\theta)D\le d\le D}|A(d)|\right)=b_1.
+ \tag{11}
+\]
+Consequently $\limsup_{D\to\infty}D^{-1}\log(1+|A(D)|)=b_1$.
+For this form GRH is equivalent to $A(D)=O_f(1+D)$. A subexponential window maximum along a single unbounded sequence also suffices. These are absolute-value statements. No one-sided limit at the threshold is inferred.
+\end{theorem}
+
+\begin{proof}
+Write $\mu_f$ for the signed atomic measure on positive shifts with masses $(\alpha_p^a+\beta_p^a)(\log p)p^{-a/2}$ at $u=a\log p$. Direct integration of the two cosines gives
+\[
+ A(d)=\int_{(0,d]} k(u/d)\,d\mu_f(u),\quad
+ k(v)=(1-v)\cos(\pi v)+\frac{\sin(\pi v)}{\pi}.
+\]
+Equation (3) gives $|A(d)|\ll_f (1+d)e^{b_1d}$ for $d\ge1$. This proves the upper bound and the GRH implication. For the converse we need control of a local statistic from knowledge of this one scalar function.
+
+\paragraph{Volterra inversion.}
+Define the fourth primitive $H(d)=\int_0^d(d-u)^3\,d\mu_f(u)/6$. Then $H^{(4)}=\mu_f$ distributionally. At $v=1$ the first three values $k,k',k''$ vanish and $k'''(1)=-2\pi^2$. Integrating by parts four times gives
+\[
+ A(d)=\frac{2\pi^2}{d^3}H(d)+
+ \frac1{d^4}\int_0^d k^{(4)}(u/d)H(u)\,du.
+\]
+There is no boundary term at zero since the measure starts at $\log 2$. The identity also follows atom by atom, including an atom at $d$. In particular
+\[
+ |H(d)|\le C d^3|A(d)|+\frac{C}{d}\int_0^d |H(u)|\,du .
+\]
+Put $a_0=(\log 2)/2$. Applying the integrating factor $d^{-C}$ to the inequality for the derivative of $\int_0^d|H|$ shows, for some absolute $C'>0$,
+\[
+ \max_{0\le d\le D}|H(d)|\ll(1+D)^{C'}
+ \max_{a_0\le d\le D}|A(d)|.
+ \tag{12}
+\]
+The inversion costs only a polynomial. In particular it cannot hide a positive exponential rate.
+
+\paragraph{Recovering the exponential lower bound.}
+Take $0<r<b_1$. Section 3 with $j=1$ gives unit tests $v_D$ at the rate $r$ with a useful additional property. Their autocorrelations $K_D^0(u)=\int v_D(y+u)\overline{v_D(y)}\,dy$ are supported strictly inside $(-D,D)$ and have uniformly bounded fourth derivatives. Indeed $v_D$ is a normalized convolution of a unit sine, $\sigma^{*N}$ and a measure of bounded variation. For $N\ge4$ distribute four derivatives among four distinct box factors. Each derivative is a signed measure of total variation one. Young's inequality gives a uniform $L^2$ bound for the fourth derivative, since the normalizing norm tends to one. Cauchy--Schwarz gives the claimed autocorrelation bound. Hence
+\[
+ e^{rD}\le |\langle T_Dv_D,v_D\rangle|
+ =2\left|\Re\int K_D^0(u)\,d\mu_f(u)\right|
+ \ll_{f,r} D\max_{0\le u\le D}|H(u)|.
+\]
+Integration by parts here uses the zero extension of $H$ to negative arguments. Combining with (12) forces the running maximum of $|A|$ to have lower exponential rate at least $r$. If $b_1>0$, choose $r>(1-\theta)b_1$. The earlier range $d\le(1-\theta)D$ is exponentially too small by the upper bound. Let $r\uparrow b_1$ to obtain (11). For $b_1=0$ the upper bound alone suffices.
+\end{proof}
+
+The zero-dependent tests serve only in the proof. The observable in (11) uses a fixed explicit kernel and no spectral information. It samples a range of dilations. At any single prescribed diameter cancellation remains possible.
+
+\subsection*{Central multiplicity and the residual oscillation}
+There is a refinement on the critical line. Let $m_0$ be the central multiplicity (zero if absent). Under GRH the same scalar has the expansion
+\[
+ A(D)=-\frac{4m_0}{\pi^2}D+\frac{p_f(0)}2+
+ \frac{\pi^2 p_f''(0)}{4D^2}+O_f(D^{-3}).
+ \tag{13}
+\]
+In particular GRH for $f$ is equivalent to the existence of a finite limit of $A(D)/D$, and then that limit determines $m_0$.
+
+To verify (13), $|F_{g_D}(0)|^2=8D/\pi^2$. At each nonzero ordinate the exact squared transform is
+\[
+ |F_{g_D}(i\gamma)|^2=
+ \frac{4\pi^2(1+\cos(\gamma D))}
+ {D^3(\gamma^2-\pi^2/D^2)^2}
+\]
+with removable values at resonance. The nonzero ordinates are separated from zero for fixed $f$, and $\sum_{\gamma\ne0}m_{i\gamma}/\gamma^4<\infty$. The gamma energy equals $p_f(0)+p_f''(0)\pi^2/(2D^2)+O_f(D^{-3})$. Indeed the symbol is even, the second Fourier moment is $\pi^2/D^2$, and the Taylor remainder is $O_f(t^4)$ on $|t|\le1$ and $O_f(t^2)$ outside. Use the displayed transform bound $O(D^{-3}t^{-4})$ for $|t|\ge2\pi/D$ and the unit mass inside. Substitution in (2) proves (13).
+
+If one keeps the exact gamma integral $G(D)=\int p_f|\widehat g_D|^2$ instead of its Taylor polynomial, the residual
+\[
+ Z(D)=\frac{D^3}{4\pi^2}
+ \left(G(D)-2A(D)-\frac{8m_0D}{\pi^2}\right)
+ =\sum_{\gamma\ne0}\frac{m_{i\gamma}}{\gamma^4}(1+\cos(\gamma D))
+ +O_f(D^{-2})
+\]
+recovers all other multiplicities under GRH. For any $\omega>0$ the average $(X-1)^{-1}\int_1^X Z(D)e^{-i\omega D}\,dD$ tends to $m_{i\omega}/\omega^4$ (zero at a nonordinate). This follows by absolute convergence and the paired ordinates $\pm\omega$. It is an infinite-range identity. It gives no uniform resolution guarantee from finite data.
+
+\section{Interpretation and limitations}
+The gain at fixed fraction comes from the local variance $Dw$ in place of $D^2$. Exploiting this gain costs a factor $m$ when the blocks are summed. For a dense covering $m\asymp D/w$ the present estimate loses the gain. Recovering cancellation among the block pairings is the next problem. In particular (10) is a power saving relative to $L$ but remains weaker than a uniform constant.
+
+For a fixed form, (1) and (4) identify all fixed-index exponential rates. A bound strictly below $1/2$ for the first such rate would give a genuine uniform zero restriction. The family estimate treats $f$ varying with $T$ and does not supply a sequence $D\to\infty$ for any fixed $f$. Neither result proves GRH. No priority claim is made.
+
+\section*{Dependencies}
+\small
+Paper III, \emph{High moments and average positivity of heated Weil forms}, Sections 3--4 (positive Kuznetsov average and Hecke diagonal). Paper IV, \emph{Frequency constraints, prime translations and the rightmost Maass zero}, Sections 3 and 6--7 (normalizations, sampling, gamma weighting and the prime statistic). Both are companion working manuscripts, 21 December 2026. The fixed-form arguments above require the classical explicit formula and local zero count. The family estimates additionally use the Kuznetsov estimate proved in Paper III. For standard background see H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS, 2004, and the references in the companion papers.
+\end{document}

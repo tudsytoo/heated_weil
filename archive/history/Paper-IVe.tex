@@ -1,0 +1,254 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\definecolor{ink}{RGB}{22,67,88}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\pagestyle{myheadings}
+\newcommand{\heading}[3]{\markright{\small Heated Weil forms \quad / \quad #1 \qquad #2}
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 21 DECEMBER 2026}\par
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries #3\par}\vspace{4pt}
+\noindent{\small Research manuscript for independent review}\par\medskip\hrule\medskip}
+\begin{document}
+\heading{IVe}{Heat signs and shrinking strips}{Negative heat mass and shrinking strips\\ for Maass $L$-functions}
+
+\noindent\textbf{Abstract.} For a fixed level-one Maass form we recover the local maximum of the squared horizontal displacement, penalized by squared distance in height, from the growth of the negative part of translated Gaussian sums. We prove a finite detection bound without zero spacing assumptions. A balanced dilation quotient detects displacement $\delta$ at the original center by time $O(W/\delta^2)$, with $W$ logarithmic in the parameters. Separately, we give a logarithmic version of the family argument of IVd. The latter uses Kuznetsov orthogonality and Jensen averaging. Neither argument proves positivity for an individual form.
+
+\section{A sign observable with a local growth law}
+Let $f$ be a real Hecke-normalized level-one Maass cusp form with real spectral parameter $t_f$ and parity $\epsilon_f$. Write $\Xi(s)=\Lambda(1/2+s,f)$, $U=\Xi'/\Xi$, and $z=x+i\gamma$ for its zeros with multiplicity. We use $|x|\le1/2$, reflection in both axes and the standard unit interval bound $O(\log(3+|t_f|+|\gamma|))$ for the number of zeros. Define
+\[
+ \Theta(t,u)=\sum_z e^{t(z-iu)^2},\qquad
+ D(t,u)=\Theta(t/4,u)-\Theta(t,u),\qquad t>0 .
+\]
+These are real for real $u$. Each pair with $x>0$ contributes
+$2e^{t(x^2-(\gamma-u)^2)}\cos(2tx(\gamma-u))$ to $\Theta$, with multiplicity.
+Write $v_+=\max(v,0)$, $v_-=(-v)_+$.
+
+\begin{theorem}[Local growth]
+For any compact interval $I$ of positive length, either sign, and $F=\Theta$ or $D$,
+\[
+ \lim_{t\to\infty}\frac1t\log\left(1+\int_I F(t,u)_\pm\,du\right)
+ =B_I:=\max\{0,\sup_z(x^2-\mathrm{dist}(\gamma,I)^2)\}.
+ \tag{1}
+\]
+One may replace the integral by a maximum or by $t^{-1}$ times the sum on $I\cap t^{-1}\mathbb Z$. For any fixed $\tau$ the Gaussian mass
+\[
+ M(t,\tau)=\int_{\R}e^{-(u-\tau)^2}\Theta(t,u)_-\,du
+\]
+satisfies $\lim t^{-1}\log(1+M(t,\tau))=\sup_z x^2$ as $t\to\infty$.
+\end{theorem}
+\begin{proof}
+On $I$, ordinates at distance greater than two contribute $O_{I,f}(e^{-t})$ for $t\ge 4$ to $\Theta$ and $O_{I,f}(e^{-t/2})$ to $D$ by summing Gaussian tails. The remaining finite sum gives the upper bound. Suppose $B_I>0$. Merge equal $(|x|,\gamma)$ and add $u^2$ to the exponents per unit time of $\Theta$. The resulting distinct affine functions have only finitely many crossings. For any $0<\varepsilon<B_I$ there is a closed subinterval of positive length in the interior with one strictly dominant pair, exponent above $B_I-\varepsilon$ and a uniform positive gap. The quarter-time terms also have a uniform gap there. Each sign of the cosine has magnitude at least $1/2$ on a fixed positive fraction of that interval for all sufficiently large $t$. The same holds on the mesh since the phase increment has magnitude $2|x|\in(0,1]$, and each favorable arc has length $2\pi/3$. This proves all local lower bounds after letting $\varepsilon$ decrease to zero.
+
+For the global assertion take larger fixed intervals for the lower bound. For the upper bound integrate each absolute summand, obtaining
+\[
+ \sqrt{\pi/(1+t)}\ e^{tx^2-t(\gamma-\tau)^2/(1+t)} .
+\]
+The unit interval count finishes the proof.
+\end{proof}
+
+Thus subexponential negative mass along even one unbounded sequence of times is equivalent to GRH for $f$. Equally, one may sample $\Theta$ at $u=m/t$ with $|u|\le H(t)$ for any $H(t)\to\infty$ and test eventual nonnegativity. The forward implication follows termwise, and the reverse follows on one fixed interval. For $D$ on GRH the summands are also nonnegative. The signed mean behaves quite differently. Gaussian integration gives
+\[
+ \int_{\R}e^{-(u-\tau)^2}\Theta(t,u)\,du
+ =\sqrt{\pi/(1+t)}\,\Theta(t/(1+t),\tau).
+ \tag{2}
+\]
+This identity explains why a signed average can miss exponential growth.
+
+\section{A finite deadline independent of spacings}
+Put $W=\log(3+|t_f|+|\tau|)$. All constants below are absolute, with the usual fixed normalization of the level-one family.
+
+\begin{theorem}[Negative mass at integer time]
+There exist constants $K,C>1$ with the following property. If $0<\delta<1/2$ and a zero has $|x|\ge\delta$, $|\gamma-\tau|\le\delta/2$, then for some integer $1\le n\le N=\lceil CW\delta^{-4}\rceil$,
+\[
+ M(n,\tau)>KW e^{n\delta^2/4}. \tag{3}
+\]
+Conversely (3) forces a zero with $|x|>\delta/2$ and $|\gamma-\tau|\le 2\sqrt n$. The integral in (3) may instead be restricted to $|u-\tau|\le 2\sqrt n$, with suitable absolute constants.
+\end{theorem}
+\begin{proof}
+First, (2) is $O(W)$ for $t=n\ge1$. Set $g(v)=e^{-v^2}\Theta(n,\tau+v)$. For $|b|\le1/4$,
+\[
+ \int_\R |g(v+ib)|\,dv\ll W e^{9n/16},
+\]
+by completing the square as in Theorem 1, since $|x+b|\le3/4$. The series is entire in $v$ by local uniform convergence. On shifting the Fourier contour the vertical sides vanish by Gaussian decay of the weight and logarithmic local counts. Hence in angular frequency
+$|\widehat g(\xi)|\ll W e^{9n/16-|\xi|/4}$. Split inversion at $|\xi|=4n$, using $\|g\|_1=\int g+2M(n,\tau)$ at low frequencies. This gives
+\[
+ |\Theta(n,\tau)|\ll n(W+M(n,\tau)). \tag{4}
+\]
+Here and below the omitted mass outside $|v|\le2\sqrt n$ is $O(W)$, by taking out $e^{-2n}$ and bounding the remaining half-Gaussian integral by $O(W e^{n/4})$.
+
+Put $a_z=e^{(z-i\tau)^2}$, $R=\max|a_z|\ge e^{3\delta^2/4}$, $b_z=a_z/R$, and choose $b_*=e^{i\phi}$ of modulus one. Then $\sum |b_z|\ll W$. With
+$p_j=(1-j/(N+1))(1+\cos j\phi)$ we have
+\[
+ \sum_{j=1}^N p_j R^{-j}\Theta(j,\tau)\ge N/4-O(W).
+\]
+Indeed the real part of $\sum_{j=1}^N(1-j/(N+1))v^j$ is at least $-1/2$ on the closed disk by the Fej\'er kernel and harmonic extension, and equals $N/2$ at one. Apply this to $v=b_z,e^{i\phi}b_z,e^{-i\phi}b_z$ with weights $1,1/2,1/2$. Small terms $|b_z|\le1/2$ cost at most $4|b_z|$ by geometric summation. If (3) fails throughout, (4) bounds the same sum above by
+$O((1+K)W\sum_{j\ge1}j e^{-j\delta^2/2})=O((1+K)W\delta^{-4})$.
+Choose $C$ sufficiently large after $K$.
+
+For the converse use the integrated absolute summand in Theorem 1. Nodes within $2\sqrt n$ with $|x|\le\delta/2$ contribute in total $O(W e^{n\delta^2/4})$. Outside, use $n/4-(\gamma-\tau)^2/2\le-(\gamma-\tau)^2/4$ to get $O(W)$. Choose $K$ larger than the resulting constants.
+\end{proof}
+
+The bound is existential in its constants. It is a finite time and height statement, not a numerical certification for an input form. Unlike IVd's first-order disk test, the heat exponent is quadratic in displacement. The extra cost in (4) comes from recovering a value from a mass.
+
+\section{What the regularized product recovers}
+The supplied texts [JL1, JL2] motivate three separate checks. The first concerns the exact dual. For the quotient of IVd the completed pair is
+\[
+ R_\tau(s)=\frac{\Xi(2s+1/2+i\tau)}{\Xi(s+i\tau)},\qquad
+ R_\tau^\circ(s)=\frac{\Xi(2s-1/2-i\tau)}{\Xi(s-i\tau)} .
+\]
+Indeed $R_\tau(s)=R_\tau^\circ(-s)$ since root numbers cancel. The finite parts have numerators $L(1+2s+i\tau,f)$ and $L(2s-i\tau,f)$ and denominators $L(1/2+s\pm i\tau,f)$ respectively. They are meromorphic of finite order and the logarithms have absolutely convergent Euler sums far right with bases $m^2,m$ for prime powers $m$. The archimedean ratios consist of affine gamma factors and exponentials. The reciprocal gamma function is a regularized product up to a constant by Lerch's formula, and the pole progressions of the affine factors eventually lie in a horizontal sector. Finite exceptions are rational factors. This checks [JL2, I, Definition 6.1 and II, Section 1] with reflection parameter zero. It does not require a nonvanishing central gamma factor.
+
+The completed signed divisor has heat sum
+\[
+ \sum_z e^{t(z-1/2-i\tau)^2/4}-\Theta(t,\tau).
+\]
+At $\tau=\gamma$ even a line zero contributes $e^{t/16}$ in the first sum. On GRH the terms at that exact ordinate dominate that sum as $t\to\infty$ by local discreteness. Taking a real part does not fix this. Instead the quotient $\Xi(2s+i\tau)/\Xi(s+i\tau)$ gives exactly $D(t,\tau)$, with the same fundamental-class verification and dual obtained by negating $\tau$. Its dyadic scale difference telescopes,
+\[
+ \Theta(t,\tau)=\Theta(t/4^k,\tau)-\sum_{j=0}^{k-1}D(t/4^j,\tau).
+\]
+No limit of the first term at zero is assumed.
+
+Second, put $w=s^2$ and $P_u(w)=\Xi(s+iu)\Xi(s-iu)$. This is entire of order at most $1/2$ in $w$ by parity and the order-one bound. Its zero list is $(z-iu)^2$ with multiplicity, including at zero where the double multiplicity in $s$ is halved. Genus zero factorization therefore gives, for real $s>1/2$,
+\[
+ \int_0^\infty e^{-s^2t}\Theta(t,u)\,dt
+ =\sum_z\frac1{s^2-(z-iu)^2}
+ =\frac{P_u'(s^2)}{P_u(s^2)}
+ =\frac{U(s+iu)+U(s-iu)}{2s}.
+\]
+Absolute integration follows by comparison with $\sum_z(s^2-x^2+(\gamma-u)^2)^{-1}$. The odd companion has transform
+\[
+ \int_0^\infty e^{-s^2t}\sum_z(z-iu)e^{t(z-iu)^2}\,dt
+ =\frac{U(s+iu)-U(s-iu)}2 .
+\]
+Indeed pair $z,-z$ before integrating. For $0<t\le1$ the difference of $q e^{tq^2}$ at $q=z\pm iu$ is $O_u((1+t\gamma^2)e^{-t\gamma^2/4})$ for large ordinates by differentiation. Its summed bound is integrable at zero. Partial fractions and the paired Hadamard expansion give the formula. Thus the odd test restores orientation as suggested in [JL2, V, Remark 2]. Neither transform supplies an inequality.
+
+Third, write $\psi=\Gamma'/\Gamma$ and
+$p_f(v)=-2\log\pi+\sum_\pm\Re\psi((1/2+\epsilon_f+i(v\pm t_f))/2)$.
+With $\alpha_p,\beta_p$ the local parameters,
+\begin{align*}
+ \Theta(t,u)&=\frac1{2\pi}\int_\R p_f(v)e^{-t(v-u)^2}\,dv\\
+ &\quad-\frac1{\sqrt{\pi t}}\sum_{m=p^a}
+ \frac{(\alpha_p^a+\beta_p^a)\log p}{\sqrt m}
+ e^{-(\log m)^2/(4t)}\cos(u\log m).
+\end{align*}
+To verify the normalization, integrate $U(s)e^{t(s-iu)^2}$ on the lines $\Re s=\pm1$ and subtract, closing along heights avoiding zeros by $\gg_f1/\log(3+|\Im s|)$ using the local count. The paired product gives polynomial bounds there. Reflect the left line, shift only the gamma integrals to zero real part and Fourier transform each absolutely convergent Euler term. This proves the displayed formula directly even at exceptional shifts. For $t\ge1$ truncating at $\log m\le At$ has uniform error $O_A(e^{-c_A t})$ for $A>4(1/2+7/64)$ by Kim--Sarnak and summation in unit logarithmic intervals. This cost is exponential in time.
+
+\section{A uniform version of the family argument}
+Use $L_0=\log T$, $M=T^\vartheta$, $0<\vartheta\le1$ fixed, $Y=TM/L_0^6$, and $\omega_f=L(1,\mathrm{sym}^2 f)^{-1}$. For an interval $J\subset[-T,T]$ of length $H$ let $N_f(\delta,J)$ count zeros with $\gamma\in J$, $x\ge\delta$, including multiplicities.
+
+\begin{theorem}[Shrinking strips]
+For $2/L_0\le\delta<1/2$ and sufficiently large $T$,
+\[
+ \frac1{TM}\sum_{T\le t_f\le T+M}\omega_f N_f(\delta,J)
+ \ll_\vartheta (H+1)
+ \left(L_0^3(1+\log L_0)^2Y^{-\delta}
+       +L_0^7Y^{-2\delta}\right). \tag{5}
+\]
+Both parities are included. In particular the left side is $o(1)$ for bounded $H$ and $\delta=c\log\log T/\log T$ with $c>7/(2(1+\vartheta))$.
+\end{theorem}
+
+\begin{proof}
+We detail the losses because a fixed $T^\epsilon$ in IVd cannot be used here. Let $G=M$ if $\vartheta<1$ and $G=T/L_0^2$ otherwise. Cover the spectral interval by $O(M/G)$ windows of radius $G$ about $K\asymp T$. In each use the nonnegative weight
+\[
+ h(r)=\frac{r^2+1/4}{K^2}
+ \big(e^{-(r-K)^2/G^2}+e^{-(r+K)^2/G^2}\big).
+\]
+It dominates a positive constant on the window. Use $\E$ for the sum with weights $\omega_f h(t_f)/(KG)$, restricted to $|t_f-K|\le G L_0$ for positive $t_f$. This avoids any uniformity issue at remote spectral parameters.
+
+\paragraph{Short orthogonality.}
+For $P_f=\sum_{j\le 2Y}d_j\lambda_f(j)$, Kuznetsov gives
+\[
+ \E |P_f|^2\ll \|d\|_2^2,\qquad
+ |\E P_f|\ll |d_1|+T^{-1/2}L_0\|d\|_2. \tag{6}
+\]
+Here are details of the range. Use [JM, (2.2), (3.8)--(3.15)] with the scalar normalization of $h$ above. The transform at $X=4\pi\sqrt{jk}/\ell$ is negligible to arbitrary power for polynomially bounded moduli $\ell$, since $X\ll KG/L_0^4$. For clarity, in (3.13) truncate $|v|\le L_0^2$ by integration by parts at the ends (the exponential growth of $|\sinh v|$ absorbs polynomial $1/X$). Replace $\tanh(\pi r)$ by its sign on the two Gaussian peaks, with negligible integrated error since $K/G\gg L_0^2$. Fourier transformation gives integrals of a polynomial in $v,K,G,G^{-1}$ times
+\[
+ e^{-G^2v^2}\exp(i(\pm X\cosh v\pm 2Kv)).
+\]
+Truncate at $|v|\le L_0/G$ by Gaussian decay. Shift this finite segment by $\pm i/G$ in the direction damping the linear phase. The cost in the other phase is at most $\exp(O(X L_0/G^2))$, absorbed by $\exp(-2K/G)$. The end segments are negligible by $e^{-L_0^2+1}$ and the same comparison at intermediate shifts. This also treats the logarithmically subdivided dyadic case. For $\ell>T^B$ use [JM, (3.10)] and the trivial Kloosterman bound, summing $\ell^{-2}$ with $B$ arbitrarily large. These are entrywise estimates so no dyadic loss in $j$ occurs.
+
+Consequently the full discrete plus continuous quadratic form is a bounded diagonal multiple of $\|d\|_2^2$ up to negligible errors. For the linear estimate pair with the vector at index one. The continuous norm squared of that vector is $O(L_0^2/T)$ by the usual $1/\zeta(1+2ir)\ll\log(3+|r|)$, so Cauchy--Schwarz gives (6). Removing remote discrete tails costs arbitrary powers by Gaussian decay, polynomial Hecke bounds and polynomial spectral mass. In particular $\E 1\ll1$.
+
+\paragraph{Mollification.}
+Use ordinary coordinates $s=1/2+u+iv$ with $1/L_0\le u\le2$, $|v|\le T+3$. Let $\mu_f$ be the coefficients of $1/L(s,f)$ and $M_Y(s)=\sum_{a\le Y}\mu_f(a)a^{-s}$. Take $0\le V\le1$ smooth, one up to 1 and zero from 2 onward. Split $F_f=L(s,f)M_Y(s)=1+A_f+B_f$, where
+\begin{align*}
+ A_f&=\sum_{a\le Y,n\ge1}\mu_f(a)\lambda_f(n)(an)^{-s}V(an/Y)-1,\\
+ B_f&=-\frac1{2\pi i}\int_{\Re w=-u}
+ \widetilde V(w)Y^w L(s+w,f)M_Y(s+w)\,dw .
+\end{align*}
+This follows by Mellin inversion and the residue at zero. Only $Y<an<2Y$ survive in $A_f$. Write $a=rq^2$ with $r,q$ squarefree coprime, so $\mu_f(a)=\mu(r)\lambda_f(r)$, zero otherwise. In the Hecke product choose $k\mid(r,n)$ and set $j=rn/k^2$, $l=qk$. Thus $an=l^2j$ and the coefficient at $j$ is bounded by
+\[
+ Y^{-u}j^{-1/2}d(j)\sum_{Y<l^2j<2Y}d(l)/l
+ \ll Y^{-u}j^{-1/2}d(j)L_0 ,
+\]
+where $d$ is the divisor function. The count uses $k\mid l$ and $r/k\mid j$. Since $\sum_{j\le2Y}d(j)^2/j\ll L_0^4$ by comparison with the fourfold divisor function, (6) gives
+\[
+ \E |A_f|^2\ll L_0^6 Y^{-2u},\qquad
+ |\E A_f|\ll L_0 Y^{-u}. \tag{7}
+\]
+
+On the middle line $M_Y$ has coefficient sizes $\ll L_0 j^{-1/2}$ by summing $1/q$, so its spectral norm is $O(L_0^{3/2})$. Uniformly for $|b|\le2T+4$,
+\[
+ (\E |L(1/2+ib,f)|^2)^{1/2}\ll L_0^{1/2}(1+\log L_0).
+\]
+Indeed use the two sums of the approximate functional equation with auxiliary $e^{w^2}$. Truncate at $T^{1+\vartheta/2}<2Y$ with arbitrary power saving by moving the weight contour far right, using the polynomial coefficient bound. In each truncated weight move to $\Re w=1/L_0$. Stirling bounds the weight including $1/w$ by $O(e^{-(\Im w)^2/2}/|w|)$ since the two gamma ratios cost at most $O(T^{1/L_0})$ times a polynomial and $e^{O(|\Im w|)}$. This remains uniform when $b\pm t_f$ is small by the positive real gamma arguments. The dual prefactor has modulus one. Apply Minkowski and (6) inside the integral to the Dirichlet polynomial of coefficient norm $O(\sqrt{L_0})$. Integration costs $O(1+\log L_0)$. Cauchy--Schwarz in the formula for $B_f$ now yields
+\[
+ \E|B_f|\ll L_0^2(1+\log L_0)^2Y^{-u}. \tag{8}
+\]
+The Mellin kernel costs $O(1+\log L_0)$ from its simple pole, and the tail beyond $|\Im w|=T$ is negligible by rapid decay and polynomial growth.
+
+\paragraph{Counting multiplicity.}
+For complex $a,b$,
+$\log|1+a+b|\le\Re a+2|a|^2+2|b|$.
+Indeed for $|1+a|\ge1/2$ use $\log y\le(y^2-1)/2$ on $|1+a|$ and the triangle inequality. Otherwise use $\log y\le y-1$ and $|1+a|-1-\Re a\le 2|a|^2$ (by squaring, or the same quadratic bound on $|1+a|$). Thus (7)--(8) control the mean logarithm, preserving linear cancellation.
+
+Center Jensen's formula at $3/2+ib$ with radius $R=1-\delta+1/L_0$. At the center $F_f=1+O(Y^{-3/4})$ by absolute convergence and $|\mu_f(a)|\le d(a)a^{7/64}$. On the circle $u=\delta-1/L_0+R(1-\cos\phi)$ with angle measured from the left. For $j=1,2$ the angular mean of $Y^{-ju}$ is $O(Y^{-j\delta}/\sqrt{L_0})$ by $1-\cos\phi\gg\phi^2$ on $[-\pi,\pi]$. Each counted zero contributes at least a constant times $1/L_0$ to Jensen's sum whenever $|b-\gamma|\le1/(2\sqrt{L_0})$, by the squared distance formula and $1-\delta\ge1/2$. Integrate over $J$ enlarged by one at each end. Each zero costs at least a constant times $L_0^{-3/2}$, including repetitions. Extra zeros of $M_Y$ only increase the sum. Combining gives (5) after summing the windows with their normalizations.
+\end{proof}
+
+\section{Consequences and limits}
+For $|\tau|\le H\le T/2$ set $N_*= \lceil C'\log T\,\delta^{-4}\rceil$ large enough for Theorem 2 throughout the family. The event of (3) somewhere in this range with $n\le N_*$ contains every form with a zero of displacement at least $\delta$ in $[-H,H]$. Its normalized harmonic mass is bounded by (5) with displacement $\delta/2$ and interval $[-H-2\sqrt{N_*},H+2\sqrt{N_*}]$ whenever $\delta\ge4/\log T$ and the enlarged interval fits. This uses reflection and incurs no union over the continuum of centers. IVd's disk detector has a smaller height enlargement.
+
+\begin{corollary}[Finite test on the dilation quotient itself]
+Under the hypotheses of Theorem 2, at the \emph{original center} $\tau$ one has
+\[
+ D(n,\tau)<-KW e^{n\delta^2/4}
+ \quad\text{for some }1\le n\le \lceil C_K W\delta^{-2}\rceil .
+\]
+For a sufficiently large absolute $K$, any such violation forces a node with
+$x^2-(\gamma-\tau)^2>\delta^2/4$. In particular the height enlargement is at most $1/2$.
+\end{corollary}
+\begin{proof}
+With $R$ as above, the local count gives $\sum_z |a_z|^{1/4}\ll W$.
+Since $R\ge1$ under detection, $|\Theta(j/4,\tau)|\ll W R^{j/4}$.
+If the claimed inequality always fails, then
+\[
+ R^{-j}\Theta(j,\tau)
+ \le O(W)R^{-3j/4}+KW e^{-j\delta^2/2}.
+\]
+The weighted sum in the Fej\'er argument is therefore $O((1+K)W\delta^{-2})$, contradicting its lower bound for large enough $C_K$. Conversely, if every exponent is at most $\delta^2/4$, factor out the first quarter unit of time from both sums and bound the rest by $e^{n\delta^2/4}$. This proves the assertion.
+\end{proof}
+
+This comparison improves the deadline because quarter time provides a smaller exponential scale at exactly the same height. It bypasses (4). For a finite grid covering $[-H,H]$ with spacing at most $\delta$ and endpoints included, the event of a violation on the grid is thus sandwiched between the existence of a target zero and the existence of a zero at displacement greater than $\delta/2$ in $[-H-1/2,H+1/2]$. In (5) this saves the entire $\sqrt{N_*}$ enlargement of the mass test. For example, for bounded $H$ the harmonic mass of violations tends to zero at $\delta=c\log\log T/\log T$ for $c>7/(1+\vartheta)$. The grid size causes no additional loss.
+
+At $\delta=c/\log T$ with fixed $c$, (5) is weaker than the local zero count. For bounded height the next useful target is to bound the mean logarithm directly on the left arc of the Jensen circle, reducing the losses in (7) and (8). The short-window estimate here is a refinement in uniformity of IVd's first-moment route. IVd retains the better powers at fixed displacement. No priority claim is made.
+
+The sign problem has a concrete arithmetic form. On any unbounded sequence of integer times it suffices to majorize the cosine sum in Section 3, including its prefactor, by the archimedean integral plus a subexponential error uniformly on each fixed compact interval. By (1) this already implies GRH. The absolute Euler majorant gives exponential loss. The regularized-product identities alone do not furnish the requisite cancellation. In particular the indefinite space of Goldfeld's appendix [JL2, Sections 1,6] allows isotropic states. Nor does positivity of even Schatten moments in III control the negative part in (1) without a further comparison.
+
+\section*{Sources and checks}
+\small
+[JL1] J. Jorgenson and S. Lang, \emph{Basic Analysis of Regularized Series and Products}, LNM 1564, Part I, introductory Example 4, Theorems 2.1 and 4.1. The ladder passage and normalization motivate Section 3.\\
+{[JL2]} J. Jorgenson and S. Lang, \emph{Explicit Formulas for Regularized Products and Series}, LNM 1593, with appendix by D. Goldfeld. See pp. 36, 45--46, Chapters III--V, especially pp. 105--112. The supplied text versions lose mathematical symbols. The transforms above were derived directly.\\
+{[JM]} M. Jutila and Y. Motohashi, \href{https://arxiv.org/abs/math/0505399}{\emph{Uniform Bound for Hecke L-Functions}}, Sections 2--3. The short range in (6) uses the transform argument before their large-sieve conclusion.\\
+H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, Chapter 5, for standard completed functions, local counts and the approximate functional equation. The Kim--Sarnak bound is used for absolute tails. See IVd for comparisons with Liu--Streipel and Blomer--Thorner. Independent checks should focus on (6), the two logarithmic moment losses and the distinction between signed and negative mass.
+\end{document}

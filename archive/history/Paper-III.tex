@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\definecolor{ink}{RGB}{22,67,88}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\pagestyle{myheadings}
+\newcommand{\heading}[3]{\markright{\small Heated Weil forms \quad / \quad #1 \qquad #2}
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 21 DECEMBER 2026}\par
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries #3\par}\vspace{4pt}
+\noindent{\small Research manuscript for independent review}\par\medskip\hrule\medskip}
+\begin{document}
+\heading{III}{Family positivity}{High moments and average positivity\\ of heated Weil forms}
+
+\noindent\textbf{Abstract.}
+We bound both spectral edges of a Hermite compression of the Weil form for level-one Maass forms. At order $2k$ the exceptional mass is controlled by $n(CkR^2/L^2)^k$, where $L$ is the logarithmic conductor and $n\asymp R$. We prove the estimate uniformly in the moment order in a specified product range. Optimizing gives concentration about the identity after division by $L$ at radius $cL\log\log L/\log L$ for every $c<1/4$. The proof retains the Eisenstein spectrum through the even moment and bounds the Hecke expansion by its coefficient mass. A Petersson variant has the same scale.
+
+\section{Normalization and results}
+Use both parities of an orthogonal Hecke basis for $\mathrm{SL}_2(\mathbb Z)$, normalized by $\lambda_f(1)=1$. Write $t_f$ for the nonnegative spectral parameter and $\epsilon_f=0,1$ for parity. Give each form probability proportional to
+\[
+ \frac{h(t_f)}{L(1,\mathrm{sym}^2 f)},\quad
+ h(t)=\frac{t^2+1/4}{T^2}\left(e^{-(t-T)^2/M^2}+e^{-(t+T)^2/M^2}\right),
+ \quad M=T^\vartheta,\quad 0<\vartheta<1.
+\]
+Write $\mu$ for this probability and $L=2\log(T/2\pi)$. The window is specified here independently of earlier drafts. Let $P=P_{n,v}$ project onto the first $n$ normalized eigenfunctions of $-v^2\partial_y^2+y^2$ on $\R$. Use the unitary angular Fourier transform, $D_y=-i\partial_y$, $\tau_u g(y)=g(y+u)$ and $W(u)=P(\tau_u+\tau_{-u})P$. On the range of $P$ define
+\begin{align*}
+ H_f&=Pp_f(D_y)P-\sum_{p,a\ge1}
+ \frac{\log p}{p^{a/2}}(\alpha_p^a+\beta_p^a)W(a\log p),\\
+ p_f(t)&=-2\log\pi+\sum_{\pm}\Re\psi\left(\frac{1/2+\epsilon_f+i(t\pm t_f)}2\right).
+\end{align*}
+Here $p$ runs over primes, $\alpha_p+\beta_p=\lambda_f(p)$, $\alpha_p\beta_p=1$ and $\psi=\Gamma'/\Gamma$. This is the explicit-formula normalization in the physical $L^2$ metric. All norms of matrices below are operator norms unless specified.
+
+Fix $\eta>0$, put $Y=e^{2(1+\eta)R}$, $v=R^2/(2n)$ and round $C_0 R$ up to the next even integer $n$. The constant $C_0=C_0(\eta)$ is sufficiently large as in Section 2. Assume $R\to\infty$ and $R=o(L)$.
+
+\begin{theorem}[The Schatten ladder]
+For fixed integer $k\ge1$, fixed $\rho,\delta>0$ and $R=\rho L^{2k/(2k+1)}$,
+\[
+ \limsup_{T\to\infty}\mu\{\norm{H_f-LI}\ge\delta L\}
+ \le C_0(2k-1)!!\, [8(1+\eta)^2]^k
+ \frac{\rho^{2k+1}}{\delta^{2k}} .
+\]
+At $R=o(L^{2k/(2k+1)})$ the exceptional mass tends to zero. In particular every fixed power $L^\alpha$, $0<\alpha<1$, gives positivity with probability tending to one.
+\end{theorem}
+
+\begin{theorem}[Growing moments]
+Fix $0<\xi<1$. Uniformly for integers $k\ge1$ with $Y^{2k}\le T^{2-\xi}$ and $s\ge1$,
+\begin{equation}
+ \mu\{\norm{H_f-LI}>C_\eta R+s\}
+ \le n(C_\eta k R^2/s^2)^k+O_{\eta,\xi,\vartheta}(T^{-2}).
+ \tag{1}
+\end{equation}
+For $0<c<1/[4(1+\eta)]$ take
+\[
+ R=cL\,\frac{\log\log L}{\log L}.
+\]
+Then $\norm{H_f/L-I}\to0$ in probability. For fixed $\delta>0$ the mass with deviation at least $\delta$ is $O(L^{-a})$ for every $0<a<1/[4c(1+\eta)]-1$. Choosing $\eta$ small permits any $c<1/4$.
+\end{theorem}
+
+The scale is still $o(L)$. The result concerns a moving finite test space and harmonic probability. It implies neither positivity on every test function of that support nor a zero exclusion for an individual form.
+
+\section{Deterministic reduction}
+The oscillator spectrum is $(2j+1)v$. Thus $\norm{g'}_2\le 2n/R$ for unit vectors in the range. On $|t_f-T|\le M\log T$ and $|t|\le T/2$, Stirling gives $p_f(t)=L+O(1)$ uniformly. Outside that frequency interval the difference is $O(\log(2+T+|t|))$. Its quadratic form there is $O((n/R)^2\log T/T^2)$ by the derivative bound. Hence $\norm{Pp_f(D_y)P-LI}=O(1)$.
+
+For $r=e^{-2s_0}$ with $s_0>0$, diagonal Mehler summation gives
+\[
+ P(y,y)\le \frac{\exp(2s_0 n-(\tanh s_0)y^2/v)}
+ {\sqrt{\pi v(1-r^2)}}.
+\]
+Indeed weight mode $j$ by $r^j$ and multiply by $r^{-n}$. Integrate outside $|y|\ge u/2$ and take a square root to bound the tail norm of any unit vector. In the translation pairing one argument has modulus at least $u/2$. Thus for $u\ge u_0=2(1+\eta)R$,
+\[
+ \norm{W(u)}\ll_{s_0}
+ \exp\{n[s_0-\tanh(s_0)(u/2R)^2]\}.
+\]
+Choose $s_0$ small so $d=(1+\eta)^2\tanh s_0-s_0>0$.
+The exponent is at most $-nd-(n/R)(1+\eta)\tanh(s_0)(u-u_0)$.
+Take $C_0d>3(1+\eta)$ and $C_0(1+\eta)\tanh(s_0)>2$.
+Kim--Sarnak gives $|\alpha_p^a+\beta_p^a|\le2p^{7a/64}$. Bounding the total absolute scalar weights on $[u,u+1]$ by $O((1+u)e^u)$ and summing gives an exponentially small discarded tail.
+
+For retained shifts use $\norm{W}\le2$ by unitarity. Powers $a\ge3$ cost $O(1)$ by $3(1/2-7/64)>1$. Since $\alpha_p^2+\beta_p^2=\lambda_f(p^2)-1$, the deterministic square term costs $O(\log Y)$ by the prime number theorem. Put
+\[
+ S_f=\sum_{p\le Y}a_p\lambda_f(p)W(\log p),\quad
+ U_f=\sum_{p\le\sqrt Y}b_p\lambda_f(p^2)W(2\log p),
+ \qquad a_p=\frac{\log p}{\sqrt p},\quad b_p=\frac{\log p}{p}.
+\]
+We have obtained $\norm{H_f-LI+S_f+U_f}\le C_\eta R$. No uniform smallness of the fluctuating squares has been assumed.
+
+\section{A positive trace average}
+Use the same-sign Kuznetsov formula with indices $(1,m)$, including both parities. Denote its spectral side divided by its diagonal mass $\mathcal D\asymp TM$ by $\mathcal A(\lambda(m))$. It consists of a positive constant times the unnormalized cuspidal sum and a positive continuous measure with density proportional to $h(t)/|\zeta(1+2it)|^2$, all divided by $\mathcal D$. The continuous eigenvalues are $\sum_{ab=m}(a/b)^{it}$. They are real and obey the same Hecke rules. The diagonal is normalized to $\mathbf1_{m=1}$.
+
+\begin{lemma}
+For any fixed $A>0$ and $m\le T^{2-\xi}$,
+\[
+ \mathcal A(\lambda(m))=\mathbf1_{m=1}+O_{A,\xi,\vartheta}(T^{-A}).
+\]
+The cuspidal mass in $\mathcal A$ is $1+O(T^{-1}\log^2 T)$. The cuspidal probability of $|t_f-T|>M\log T$ is $O_A(T^{-A})$.
+\end{lemma}
+\begin{proof}
+The geometric remainder before division is an absolute constant times
+\[
+ \sum_{\ell\ge1}\frac{S(1,m;\ell)}{\ell}
+ \int_\R J_{2it}(x)\frac{t h(t)}{\cosh\pi t}\,dt,
+ \qquad x=4\pi\sqrt m/\ell.
+\]
+Shift to $t=u-iN$ for an integer $N\ge1$. The first pole is removed by $h$ and remaining residues contain $J_{2j+1}(x)$ times $O_N(e^{-c(T/M)^2})$ with $j\ge1$. They sum absolutely using $|J_{2j+1}(x)|\ll_j x^{2j+1}$ and the trivial Kloosterman bound. Poisson's integral for $J_\nu$ on $[-1,1]$ and Stirling give
+\[
+ |J_{2N+2iu}(x)/\cosh(\pi(u-iN))|
+ \ll_N x^{2N}(1+|u|)^{-2N}.
+\]
+Indeed the modulus of the integral weight is $(1-y^2)^{2N-1/2}$ and the denominator contains $\Gamma(2N+1/2+2iu)$. The same integral controls the vertical ends of the shift. The Gaussian integral after division by $\mathcal D$ is therefore $O_N((x/T)^{2N})$, including its rapidly small tails. Summation using $|S|\le\ell$ costs $O_N(T^{-\xi N})$. Choose $N$ after $A,\xi$.
+
+At $m=1$ the continuous mass is $O(T^{-1}\log^2 T)$ by the classical reciprocal zeta bound on the one-line. For the window tail compare pointwise with the weight of width $2M$, gaining $e^{-3\log^2 T/4}$ there, and use the same normalizer estimate.
+\end{proof}
+
+\section{Uniform passage to moments}
+Let $V=S$ or $U$. Expand $\Tr V^{2k}=\sum_m c_m\lambda(m)$ by Hecke multiplication. Each new factor produces at most three terms per old term, with multiplicities counted, and $m\le Y^{2k}$. Every matrix word has absolute trace at most $n2^{2k}$. Thus
+\[
+ \sum_m|c_m|\le n(6\sum_p w_p)^{2k}
+ \le n(C\sqrt Y)^{2k}\le T^{2+o(1)}
+\]
+for the corresponding weights $w=a,b$, by partial summation and $k=O(L/R)=o(L)$. In particular the previous lemma, with $A$ chosen large, gives
+\[
+ \E_\mu\Tr V_f^{2k}\le
+ (1+O(T^{-1}\log^2 T))c_1+O(T^{-4}).
+ \tag{2}
+\]
+The continuous spectrum may be dropped here because the entire even trace is nonnegative at each continuous parameter. Dropping it for individual Hecke coefficients would be unjustified.
+
+The coefficient $c_1$ equals the independent semicircle average of the matrix polynomial. For clarity, take independent $X_p=2\cos\theta_p$ with density $(2/\pi)\sin^2\theta_p\,d\theta_p$ on $[0,\pi]$. The local character $\sin((j+1)\theta)/\sin\theta$ represents $\lambda(p^j)$ by the Hecke recurrence and integrates to $\mathbf1_{j=0}$. In particular $X_p^2-1$ represents $\lambda(p^2)$. Every scalar word has nonnegative expectation since the Hecke structure constants are nonnegative. Bounding the matrix trace in absolute value therefore gives
+\[
+ c_1(S)\le n2^{2k}\E(\sum a_pX_p)^{2k},\qquad
+ c_1(U)\le n2^{2k}\E(\sum b_p(X_p^2-1))^{2k}.
+\]
+Odd moments of $X_p$ vanish and its even moments are the Catalan numbers, at most $(2j-1)!!$ at order $2j$. Gaussian comparison in the scalar multinomial expansion yields
+\[
+ c_1(S)\le n4^k(2k-1)!!(\sum a_p^2)^k,\qquad
+ \sum a_p^2\sim\tfrac12\log^2Y.
+\]
+The centered square variables lie in $[-1,3]$ and $\sum b_p^2=O(1)$. Hoeffding's lemma bounds the scalar moment generating function by $\exp(2t^2\sum b_p^2)$. Integration of the two-sided Gaussian tail gives $c_1(U)\le n(Ck)^k$. These bounds involve no comparison of signed noncommuting words with Wick contractions.
+
+earpage
+\section{Optimization and variants}
+By $\norm{V}^{2k}\le\Tr V^{2k}$, the union bound at $s/2$ for each matrix, (2), and the window tail give (1). For the sharp fixed-order constant use threshold $\sqrt L$ for $U$ and $\delta L-C_\eta R-\sqrt L$ for $S$. The square exception is $O(n/L^k)+o(1)=o(1)$. Substituting $n\sim C_0R$ proves Theorem 1.
+
+For Theorem 2 choose $1+a<d<1/[4c(1+\eta)]$ and
+$k=\lfloor d\log L/\log\log L\rfloor$. Then $2k\log Y=(4dc(1+\eta)+o(1))L$, so some fixed $\xi>0$ works. With $s=\delta L/2$, the logarithm of the first term of (1) is
+\[
+ \log n+k\log(C_{\eta,\delta}kR^2/L^2)=(1-d+o(1))\log L.
+\]
+This proves the claimed rate. In fact taking $s=L(\log L)^{-u}$ gives convergence for every $0<u<(1-4c(1+\eta))/2$ by choosing $d(1-2u)>1$ within the same range.
+
+\paragraph{Holomorphic family.}
+For the level-one weight $K$ Hecke basis with Petersson harmonic probability replace $T$ by $K$, $L$ by $2\log((K-1)/(4\pi))$ and the multiplier by $2\Re\psi(K/2+it)-2\log(2\pi)$. Its central value differs from $L$ by $O(1/K)$ and Stirling gives the same compression estimate. Deligne suffices for the tail. The Petersson remainder at $(1,m)$ is a constant of bounded modulus times $\sum_{\ell}S(1,m;\ell)J_{K-1}(4\pi\sqrt m/\ell)/\ell$. Poisson's integral gives $|J_{K-1}(x)|\le(x/2)^{K-1}/\Gamma(K)$, so this sum is $O_A(K^{-A})$ for $m\le K^{2-\xi}$. Normalize at $m=1$. The coefficient argument now applies with no continuous term.
+
+\paragraph{Scope.}
+The Gaussian factor can be replaced by the plain double Gaussian in the probability statement. On the central window the two weights agree to relative $o(1)$. Outside it, for $t_f\ge0$ the plain weight is bounded by $4T^2$ times the modified weight, absorbed by the tail estimate. No claim is made for arbitrary signed windows, separate parities or a fixed positive fraction of $L$.
+
+\section*{Sources and conventions}
+\small
+H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS, 2004 (trace formulas, Hecke relations and explicit formula).
+For the same-sign Kuznetsov convention see also
+\href{https://doi.org/10.1112/plms.70061}{\emph{$L^p$-norm bounds for automorphic forms via spectral reciprocity}}, Eq.~(2.2), plus sign.
+The two parity sectors are added. Only the ratio to the diagonal mass enters.\\
+NIST DLMF, \href{https://dlmf.nist.gov/10.9.E4}{10.9.4} (Poisson integral) and \href{https://dlmf.nist.gov/18.18.E28}{18.18.28} (Mehler formula).\\
+H. Kim, \emph{Functoriality for the exterior square of $\mathrm{GL}_4$ and the symmetric fourth of $\mathrm{GL}_2$}, JAMS 16 (2003), Appendix 2 with P. Sarnak.\\
+W. Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, JASA 58 (1963). P. Deligne, \emph{La conjecture de Weil I}, Publ. Math. IHES 43 (1974).
+\end{document}
