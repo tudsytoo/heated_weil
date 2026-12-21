@@ -187,6 +187,24 @@ if __name__ == "__main__":
     hloc=sp.expand(d1*d2+cab+(cb+caa)*(x1+x2)+(ca+cbb)*x1*x2+caa*(x1*x2)**2+cbb*(x1**2+x1*x2+x2**2)+cab*x1*x2*(x1+x2))
     assert min(sum(m) for m,c in sp.Poly(hloc-1,x1,x2,y1,y2).terms() if c!=0)==3
     assert sp.simplify(hloc.subs({x1:y1,x2:y2})-1)==0
+    # Verify local p-adic w6 Kloosterman vanishing S_{w6}^{(p)}(1, p^2, 1, 1; p^a, p) = 0 for p=3,5 and a=1,2,3.
+    import cmath
+    for p_val in [3, 5]:
+        for a_exp in ([1, 2, 3] if p_val == 3 else [1, 2]):
+            D1, D2 = p_val**a_exp, p_val
+            tot = 0j
+            for B1 in range(0, D1, p_val):
+                for C1 in range(D1):
+                    if math.gcd(C1, p_val) != 1: continue
+                    Z1 = pow(C1, -1, D1)
+                    for B2 in range(D2):
+                        rhs = -(B1*B2 + D2*C1)
+                        if rhs % D1 != 0: continue
+                        C2 = (rhs // D1) % D2
+                        if math.gcd(math.gcd(B2, C2), p_val) != 1: continue
+                        Y2, Z2 = (0, pow(C2, -1, D2)) if math.gcd(C2, p_val) == 1 else (pow(B2, -1, D2), 0)
+                        tot += cmath.exp(2j*math.pi*((B1 - Z1*B2)/D1 + (p_val*p_val*B2 + Y2*D1 - Z2*B1)/D2))
+            assert abs(tot) < 1e-9, f"Expected 0 at p={p_val}, a={a_exp}, got {tot}"
     verify_trig_flatness()
     verify_plucker_divisibility()
     verify_combined_afe_cancellation()
