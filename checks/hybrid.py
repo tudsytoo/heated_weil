@@ -217,6 +217,18 @@ if __name__ == "__main__":
     A1p_conj = sp.conjugate(alpha_p + beta_p)
     Ap1 = alpha_p * beta_p
     assert sp.simplify((A1p_conj - Ap1) - p_s**(-2*sp.I*r_s)) == 0
+    # Verify non-negativity of [BB, (3.2)] h^{e1,e2}(t,r) across all 30 extreme rays for all 4 sign pairs
+    import itertools
+    for e1, e2 in [(1, 1), (1, -1), (-1, 1), (-1, -1)]:
+        for bits in itertools.product((0, 1), repeat=5):
+            if bits == (0, 0, 0, 0, 0) or bits == (1, 1, 1, 1, 1):
+                continue
+            t1, mt2, r1, r2, r3 = bits
+            t2 = -mt2
+            h_val = (-e2*abs(r1-r2) - e1*e2*abs(r1-r3) - e1*abs(r2-r3) - e1*e2*abs(t1+t2)
+                     + e1*e2*abs(t1-r1) + e1*abs(t1-r2) + abs(t1-r3)
+                     + abs(t2+r1) + e2*abs(t2+r2) + e1*e2*abs(t2+r3))
+            assert h_val >= 0, f"Negative h^({e1},{e2}) = {h_val} at {bits}"
     verify_trig_flatness()
     verify_plucker_divisibility()
     verify_combined_afe_cancellation()
