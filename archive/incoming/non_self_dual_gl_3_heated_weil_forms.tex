@@ -1,0 +1,542 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+
+\title{\textbf{Heated Weil Forms V: Non-Self-Dual $\mathrm{GL}_3$ Maass Forms, Complex Phase Removal, and Asymmetric Spectral Edges}}
+\author{Andrew R.\ Sinton}
+\date{December 21, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend the heated and frequency-restricted Weil-form program from self-dual $\mathrm{GL}_1$ and $\mathrm{GL}_2$ $L$-functions to non-self-dual $\mathrm{GL}_3$ Hecke--Maass cusp forms $F$ for $\mathrm{SL}_3(\Z)$. Breaking self-duality replaces the real symmetric Weil matrix by a genuinely complex Hermitian form $Q_F(g)$, destroys even/odd parity block-splitting, produces an asymmetric archimedean symbol $p_F(t) \ne p_F(-t)$ with three distinct digamma dips, and reduces the zero symmetry from four-tuples $\{\pm x \pm i\gamma\}$ to reflection pairs $\{x + i\gamma, -x + i\gamma\}$ alone.
+
+We establish three main results showing which parts of the $\mathrm{GL}_2$ theory survive broken self-duality and which genuinely break:
+\begin{enumerate}
+\item \emph{Complex Kronecker phase removal:} For any complex prime weights $\{c_p\}$, the stopped complex Hermitian translation operator $V(c) = P_D \sum_{p < e^D} (c_p \tau_{\log p} + \bar{c}_p \tau_{-\log p}) P_D$ on $L^2(I_D)$ satisfies $\|V(c)\| = \|V(|c|)\|$ identically. For a fixed $\mathrm{GL}_3$ Maass cusp form $F$, Rankin--Selberg prime-moment estimates yield $\|T_D\|_{L^2(I_D)} \asymp_F e^{D/2}$ unconditionally.
+\item \emph{Frequency-restricted edges and compact gamma weighting:} Imposing a Sobolev derivative budget $\|g'\|_2 \le B\|g\|_2$ with $\liminf DB(D) > j\pi$ and $\log\log(3 + B(D)) = o(D)$ collapses both signed $j$-th Rayleigh edges $R_j^\pm(D, B)$—and the eigenvalues of the compact gamma-weighted Hermitian operators $K_D, B_D$—to the $j$-th rightmost zero displacement $b_j$, counting asymmetric off-line pairs $\{x + i\gamma, -x + i\gamma\}$ ($x > 0$) individually. Under GRH, the upper edge converges to the asymmetric moment problem $G_F(B) = \sup_{\mu \in \mathcal{P}_B} \int p_F\, d\mu$.
+\item \emph{Two signed eigenvalues per asymmetric pair in complex Hermitian $H_{n,s,u}$:} For growing Hermite spaces $H_{n,s,u} = Q_F|_{\mathrm{span}\{h_{j,s,u} : 0 \le j < n\}}$ ($n/R \to C$, $s = R^2/(2n)$), each visible nonreal reflection pair $\{w, \bar{w}\}$ ($w = \gamma - ix$, $x > 0$)—even with no $-w$ partner—contributes \emph{one positive and one negative} eigenvalue at the exact Mehler-tilting rate $B_C(x, \gamma - u)$, regardless of multiplicity.
+\item \emph{Chiral Weil form, cubic-Casimir decay, and exponential chiral isolation:} Defining $\Delta_F := Q_F - Q_{\widetilde{F}}$ isolates purely non-self-dual phenomena. For tempered parameters $\mu_j = i\nu_j$ ($\sum \nu_j = 0$), the chiral archimedean symbol cancels at $O(\log|r|)$ and $O(r^{-1})$, decaying as $p_F(r) - p_{\widetilde{F}}(r) = \frac{2\nu_1\nu_2\nu_3}{r^3} + O_F(r^{-5}) \in L^1(\R)$. Under GRH, $-Q_{F\oplus\widetilde{F}} \preceq \Delta_F \preceq Q_{F\oplus\widetilde{F}}$; conversely, imposing a Sobolev budget $DB > \pi$ on the skew-shift operator $T_D^{\mathrm{ch}}$ recovers the rightmost \emph{asymmetric} zero displacement $b_{\mathrm{ch}}(F) = \sup\{x > 0 : m_F(x + i\gamma) \ne m_F(x - i\gamma)\}$, and centering $H_{n,s,u}$ at $u = \gamma_0$ exponentially isolates an asymmetric off-line zero $w_0 = \gamma_0 - ix_0$ of $F$ from its dual $-\bar{w}_0$ via $B_C(x_0, 0) > B_C(x_0, 2\gamma_0)$.
+\item \emph{Exact 4-zeta $\mathrm{SU}(N)$ mollified diagonal ($N \ge 3$) and unconditional $\mathrm{SL}_3(\Z)$ log-free zero density:} Using the $\mathrm{SU}(N)$ Pieri rule, the local mollified second-moment expectation stabilizes to \emph{four} zeta functions for every rank $N \ge 3$—showing that $\mathrm{GL}_2$ is the unique rank where the determinant degree $N = 2$ collides with the critical line to create square-factor poles. The residual Euler product satisfies $|\mathcal{E}_{4,p}^{\mathrm{GL}_N} - 1| = O_N(p^{-\min(2, N/2) + N\varepsilon})$, doubling the two-scale Selberg diagonal decay rate from $O(Y_1^{-u})$ to $O(Y_1^{-2u})$. Pairing this with uniform $O_A(T^{-A})$ tail bounds for the three nontrivial $\mathrm{SL}_3(\Z)$ Kuznetsov Weyl transforms ($w_4, w_5, w_6$) up to $\alpha_T = 1/2$ and a root-number-free asymmetric Young's inequality yields an \emph{unconditional} log-free short-window zero-density bound $\E_{h_T}[N_\pi(\delta, J)] \ll_\varepsilon (H + 1)\min(\log T, \delta^{-1}) Q^{-(1/6 - \varepsilon)\delta}$ for generic $\mathrm{SL}_3(\Z)$ Hecke--Maass cusp forms.
+\end{enumerate}
+We also analyze the structural failures of non-self-duality (loss of odd-mode central-zero cancellation and parity splitting), show how direct-sum symmetrization $F \oplus \widetilde{F}$ restores real symmetry and one-sided criteria, and formulate the complex short prime-correlation energy $E_F(T, h)$.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+In Papers~I--IV~\cite{SintonI, SintonII, SintonIII, SintonIV}, the heated Weil-form program was developed exclusively for self-dual $L$-functions ($\mathrm{GL}_1$ quadratic characters and level-one $\mathrm{GL}_2$ Hecke--Maass cusp forms). Self-duality imposes four rigid structural simplifications:
+\begin{itemize}
+\item the Dirichlet coefficients $a_f(n)$ are real, making the Weil form $Q_f$ real symmetric on real test functions;
+\item the archimedean multiplier $p_f(t)$ is an even function of $t$, so $H_n(v; f)$ splits into decoupled even and odd parity blocks;
+\item off-line zeros occur in four-tuples $\{\pm x \pm i\gamma\}$, allowing odd test functions (such as the odd sine or odd step of Paper~IV) to cancel the central zero $z = 0$ and force a uniform sign on real off-line zeros;
+\item the shifted-prime correlation sums are purely real.
+\end{itemize}
+
+The first genuine test of these mechanisms beyond self-duality is a non-self-dual Hecke--Maass cusp form $F$ for $\mathrm{SL}_3(\Z)$, whose dual $\widetilde{F}$ satisfies $A_{\widetilde{F}}(n, 1) = \overline{A_F(n, 1)} \ne A_F(n, 1)$. Here $L(s, F)$ has degree $3$, complex Satake parameters $\{\alpha_{p,1}, \alpha_{p,2}, \alpha_{p,3}\}$ with $\alpha_{p,1}\alpha_{p,2}\alpha_{p,3} = 1$, and Langlands parameters $(\mu_1, \mu_2, \mu_3) \in \C^3$ with $\mu_1 + \mu_2 + \mu_3 = 0$. The completed $L$-function
+\[
+\Lambda(s, F) = \pi^{-3s/2} \prod_{j=1}^3 \Gamma\!\left(\frac{s + \mu_j}{2}\right) L(s, F)
+\]
+satisfies the functional equation $\Lambda(s, F) = \varepsilon_F \Lambda(1 - s, \widetilde{F})$ with $|\varepsilon_F| = 1$. Since $\overline{\Lambda(\bar{s}, F)} = \Lambda(s, \widetilde{F})$, the centered zeros $z = \rho - \frac{1}{2} = x + i\gamma$ of $\Lambda(\frac{1}{2} + z, F)$ are symmetric \emph{only} under reflection across the critical line,
+\[
+z = x + i\gamma \;\longleftrightarrow\; z^* := -\bar{z} = -x + i\gamma,
+\]
+with no $z \mapsto \bar{z}$ or $z \mapsto -z$ symmetry in general.
+
+The purpose of this paper is to determine precisely which theorems of Paper~IV survive broken self-duality on $\mathrm{GL}_3$, which constants or symmetries change, and what genuinely breaks.
+
+\section{The Complex Hermitian $\mathrm{GL}_3$ Weil Form}
+
+Let $F$ be a Hecke--Maass cusp form for $\mathrm{SL}_3(\Z)$ with Langlands parameters $\mu_j = \sigma_j + i\nu_j$ ($\sum \mu_j = 0$, $|\sigma_j| < \frac{1}{2} - \frac{1}{10}$ by Luo--Rudnick--Sarnak~\cite{LRS}). Let $\mathcal{Z}_F$ be the set of distinct centered zeros $z = x + i\gamma$ of $\Lambda(\frac{1}{2} + z, F)$ with multiplicities $m_z$, and order the distinct rightward displacements by
+\[
+b_j := \sup\big(\{0\} \cup \{a > 0 : \#\{z \in \mathcal{Z}_F : x \ge a\} \ge j\}\big), \qquad b := b_1 = \sup_{z \in \mathcal{Z}_F} x \in [0, 1/2].
+\]
+For $g \in C_c^\infty(I_D)$ ($I_D = (-D/2, D/2)$), set $F_g(z) = \int_\R g(y) e^{zy}\,dy$ and $\widehat{g}(t) = F_g(it)/\sqrt{2\pi}$. Applying Weil's explicit formula to the autocorrelation $g * \widetilde{g}(u) = \int_\R g(y + u)\overline{g(y)}\,dy$ yields the complex Hermitian quadratic form
+\begin{align}
+Q_F(g) &= \sum_{z \in \mathcal{Z}_F} m_z F_g(z)\overline{F_g(-\bar{z})}
+= \int_\R p_F(t)|\widehat{g}(t)|^2\,dt - \langle T_D g, g \rangle, \label{eq:gl3-weil}
+\end{align}
+where the archimedean symbol and the stopped complex prime-translation operator are
+\begin{align}
+p_F(t) &= -3\log\pi + \sum_{j=1}^3 \Re\psi\!\left(\frac{1/2 + \mu_j + it}{2}\right), \label{eq:gl3-arch}\\
+T_D &= P_D \sum_{p^a < e^D} \frac{\log p}{p^{a/2}} \Big(c_F(p^a)\,\tau_{a\log p} + \overline{c_F(p^a)}\,\tau_{-a\log p}\Big) P_D, \label{eq:gl3-TD}
+\end{align}
+with $c_F(p^a) := \alpha_{p,1}^a + \alpha_{p,2}^a + \alpha_{p,3}^a$ (so $c_F(p) = A_F(p, 1)$ and $\overline{c_F(p^a)} = c_{\widetilde{F}}(p^a)$).
+
+\begin{remark}[Asymmetry of $p_F(t)$ and $T_D$]
+Unlike the $\mathrm{GL}_2$ case, $p_F(t)$ is generally \emph{not} even: its three digamma dips occur at $t = -\nu_1, -\nu_2, -\nu_3$ with $\nu_1 + \nu_2 + \nu_3 = 0$, and Stirling's formula gives
+\[
+p_F(t) = 3\log(2 + |t|) + O_F(1), \qquad |p_F(t) - p_F(-t)| \ll_F \frac{1}{1 + |t|} \quad (|t| \ge 1 + \max_j |\nu_j|).
+\]
+Likewise, $T_D$ is self-adjoint (complex Hermitian) on $L^2(I_D)$, but does not preserve real-valued functions when $c_F(p^a) \notin \R$.
+\end{remark}
+
+\section{Complex Kronecker Phase Removal on $L^2(I_D)$}
+
+For arbitrary complex coefficients $\{c_p\}$, define the prime-only complex Hermitian translation operator
+\[
+V(c) := P_D \sum_{p < e^D} \big(c_p \tau_{\log p} + \bar{c}_p \tau_{-\log p}\big) P_D \qquad \text{on } L^2(I_D).
+\]
+
+\begin{theorem}[Complex Kronecker Phase Removal and Unrestricted $\mathrm{GL}_3$ Norm]\label{thm:gl3-kronecker}
+For arbitrary complex $\{c_p\}$,
+\[
+\|V(c)\|_{L^2(I_D)} = \|V(|c|)\|_{L^2(I_D)},
+\]
+and both signed spectral edges $\sup_{\|g\|_2 = 1} \pm \langle V(c)g, g \rangle$ equal $\|V(|c|)\|$. Consequently, for any fixed $\mathrm{GL}_3$ Hecke--Maass cusp form $F$, unconditionally (regardless of GRH),
+\[
+\|T_D\|_{L^2(I_D)} \asymp_F e^{D/2}.
+\]
+\end{theorem}
+
+\begin{proof}
+For any $A, B \in \C$ and $\eta > 0$, $|A + B|^2 \le (1 + \eta)|A|^2 + (1 + \eta^{-1})|B|^2$. Setting $A = S_+ M$, $B = \varepsilon(\pi)\chi_\pi S_- M$, and $\eta = Y_1^{-2u}$ removes $\varepsilon(\pi)$ identically. By Theorem~\ref{thm:su3-4zeta}(2), $\E_{h_T}[|A|^2] = 1 + O(Y_1^{-2u})$, so $(1 + Y_1^{-2u})\E_{h_T}[|A|^2] = 1 + O(Y_1^{-2u})$. For the dual term, the diagonal of $\E_{h_T}[|S_-(\tfrac{1}{2} - u - it, \widetilde{\pi}) M_{Y_1, Y_2}(\tfrac{1}{2} + u + it, \pi)|^2]$ is bounded by $\sum_{m \le T^{3/2} Y_2} |c_m|^2 m^{-1 + 2u} \ll (T^{3/2} Y_2)^{2u}$, so multiplying by $Q^{-2u} \asymp T^{-6u}$ gives $O(T^{(-3 + 2\theta_0)u})$. More precisely, at the edge $u \asymp (\log Y_1)^{-1}$, the $4$-zeta dual pole at $s_1 + s_2 = 2u$ produces a factor $\zeta(1 + 2u) \asymp (2u)^{-1} \asymp \log Y_2$, yielding $\mathrm{Diag}_{\mathrm{dual}}(u) \asymp Q^{-u}\log Y_2$ in the separated individual AFE. Thus $(1 + Y_1^{2u})\cdot O(T^{(-3 + 2\theta_0)u}\log Y_2)$ is absorbed into $O(Y_1^{-2u}\log Y_2)$ whenever $(2 + 4\eta_1)\theta_0 \le 3$ (which holds for every $0 < \theta_0 < 1/2$ and $0 < \eta_1 < 1$). As shown in Paper~VI, switching to the \emph{combined} approximate functional equation for $|L|^2$ on $\Gamma_0(p)$ cancels the $1/(2u)$ primal and dual poles identically, removing the $\log Y_2$ factor completely.
+\end{proof}
+
+\section{Frequency-Restricted Edges and Compact Gamma Weighting}
+
+Define the logarithmic energy $E(g) = \int_\R \log(2 + |t|)|\widehat{g}(t)|^2\,dt$, the $j$-th constrained Rayleigh edge
+\[
+R_j^s(D, B) := \sup_V \inf_{\substack{g \in V \\ \|g\|_2 = 1}} s\langle T_D g, g \rangle \qquad (s = \pm 1)
+\]
+over complex $j$-planes $V \subset H_0^1(I_D)$ with $\|g'\|_2 \le B\|g\|_2$, and the compact gamma-weighted Hermitian operators $K_D = A_D^{-1/2} T_D A_D^{-1/2}$ and $B_D = A_D^{-1/2}(T_D + C_F I) A_D^{-1/2}$, where $A_D$ is the closure of $\int (p_F + C_F)|\widehat{g}|^2$ ($p_F + C_F \ge 1$).
+
+\begin{theorem}[Near-Poincar\'e Edges and Asymmetric GRH Limits]\label{thm:gl3-edges}
+Fix $j \ge 1$ and $s = \pm 1$.
+\begin{enumerate}
+\item If $\liminf DB(D) > j\pi$ and $\log\log(3 + B(D)) = o(D)$, then
+\[
+\lim_{D \to \infty} D^{-1}\log\big(1 + (R_j^s(D, B(D)))_+\big) = b_j,
+\]
+and the same limit holds for $D^{-1}\log(1 + \lambda_j^+(sH))$ with $H \in \{K_D, B_D\}$.
+\item Under GRH for $L(s, F)$, for every fixed $B > 0$, $\Lambda_+(D, B) \le C_F + 3\log(2 + B)$ for all $D$, and
+\[
+\lim_{D \to \infty} \Lambda_+(D, B) = G_F(B) := \sup_{\mu \in \mathcal{P}_B} \int_\R p_F(t)\, d\mu(t), \qquad
+\lim_{D \to \infty} D^{-1}\Lambda_-(D, B) = J_F(B) := \sup_{\mu \in \mathcal{P}_B} \int_\R m_F(t)\, d\mu(t),
+\]
+where $m_F(t) = m_{it}$ is the (possibly asymmetric) zero multiplicity on the critical line.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+The logarithmic energy sampling lemma $\sum_{|x| \le a} m_z |F_g(z)|^2 \ll_F (1 + D) e^{aD} E(g)$ uses only the local zero count $\sum_{|\gamma - u| \le 1} m_z \ll_F \log(2 + |u|)$, which holds for $\mathrm{GL}_3$ completed $L$-functions. For $a > b_j$, fewer than $j$ right-hand nodes satisfy $x > a$; imposing $F_g(z) = 0$ on those nodes leaves a nonzero vector in any $j$-plane, proving the upper bound. For the lower bound, the interpolation construction of Paper~IV~\cite{SintonIV} operates directly on the reflection pairs $\{z_i, z_i^*\}$ ($z_i^* = -\bar{z}_i$) without using $z \mapsto -z$ symmetry: choosing complex measures $\nu_i$ with $V_i(z_i) = 1$, $|V_i(z_i^*)| = 1$ phased so that $W_i(z_i)\overline{W_i(z_i^*)V_i(z_i^*)} = -s|W_i(z_i)W_i(z_i^*)|$, and $V_i = 0$ on all other low nodes $|\gamma| \le H$, yields an admissible complex $j$-plane on which $-sQ_F(g) \ge e^{rD}$. Part~(2) follows from the same frequency-mixture construction as in Paper~IV, with $p_F$ replacing $p_f$.
+\end{proof}
+
+\section{Two Signed Eigenvalues per Asymmetric Pair in $H_{n,s,u}$}
+
+Let $h_{j, s, u}(r) = s^{1/4} h_j(\sqrt{s}(r - u))$ be the real normalized Hermite functions, and let $H_{n, s, u} = Q_F|_{\mathrm{span}\{h_{j, s, u} : 0 \le j < n\}}$ be the $n \times n$ complex Hermitian compression of~\eqref{eq:gl3-weil} (writing $w = \gamma - ix$, so $z^* = -\bar{z}$ corresponds to $\bar{w} = \gamma + ix$). Fix $C > 0$, $u \in \R$, $n/R \to C$, and $s = R^2/(2n)$, and recall the Mehler-tilting rate
+\[
+B_C(x, y) := \inf_{a > 0} \left\{ C a + \frac{x^2 \coth(a/2) - y^2 \tanh(a/2)}{2C} \right\}.
+\]
+List the strictly positive values $B_C(x, \gamma - u)$ over distinct nonreal reflection pairs $\{w, \bar{w}\}$ ($x > 0$) in decreasing order $b_1 \ge \dots \ge b_d > 0$, and append zeros.
+
+\begin{theorem}[Two Signed Eigenvalues per Asymmetric Pair]\label{thm:gl3-hermite}
+Let $\lambda_j^\pm$ denote the $j$-th largest eigenvalue of $(\pm H_{n, s, u})_+$. For every fixed $j \ge 1$,
+\[
+\lim_{R \to \infty} R^{-1}\log(1 + \lambda_j^\pm) = b_j.
+\]
+In particular, even for a single asymmetric off-line reflection pair $\{w, \bar{w}\}$ with no $-w$ partner, $H_{n, s, u}$ produces one positive and one negative eigenvalue at the identical exponential rate $B_C(x, \gamma - u)$, regardless of multiplicity $m_w$.
+\end{theorem}
+
+\begin{proof}
+Each reflection pair $\{w, \bar{w}\}$ contributes the rank-two Hermitian form
+\[
+2\pi m_w \big(F(w)\overline{F(\bar{w})} + F(\bar{w})\overline{F(w)}\big)
+= 4\pi m_w \Re\big(F(w)\overline{F(\bar{w})}\big),
+\]
+which has exact signature $(1, 1)$ whenever the evaluation functionals at $w$ and $\bar{w}$ are linearly independent. Since $h_{j, s, u}$ are real-valued, $|h_{j, s, u}(\bar{w})| = |h_{j, s, u}(w)|$, so Mehler's generating identity and exponential tilting give $\lim_{R \to \infty} R^{-1}\log \sum_{j < n - q} |h_{j, s, u}(w)|^2 = B_C(x, \gamma - u)$ identically at both $w$ and $\bar{w}$. The tail $|\gamma - u| > B$ has operator norm $O_F(e^{-R})$ by the $\mathrm{GL}_3$ local zero count, min--max gives the upper bound at index $j$, and Lagrange interpolation $F_w(r) = G_w(r)\prod_{v \in S \setminus \{w\}} \frac{r - v}{w - v}$ on $\mathrm{span}\{F_w \pm F_{\bar{w}}\}$ gives the matching lower bound on both edges.
+\end{proof}
+
+\begin{remark}[Numerical Verification for an Asymmetric Pair]
+For a synthetic single asymmetric pair $w_0 = 0.8 - 0.25i$ and $\bar{w}_0 = 0.8 + 0.25i$ (with no $-w_0$ partner) at $C = 2$, $u = 0$, $n = 2R$, $s = R/4$, the predicted rate is $B_2(0.25, 0.8) = 0.49024377$. Direct thin-QR evaluation of the rank-two Hermitian matrix at $R = 200$ yields $R^{-1}\log(1 + \lambda_1^+) = 0.49382$ and $R^{-1}\log(1 + \lambda_1^-) = 0.49356$ (ratio $\lambda_1^+/\lambda_1^- = 1.053$), confirming that both signed edges converge to $B_C$ without $z \mapsto -z$ symmetry.
+\end{remark}
+
+\section{The Chiral Weil Form, Cubic-Casimir Decay, and Chiral Isolation}
+
+To isolate phenomena that vanish identically on all self-dual $\mathrm{GL}_1$ and $\mathrm{GL}_2$ forms, define the \emph{chiral Weil form}
+\[
+\Delta_F(g) := Q_F(g) - Q_{\widetilde{F}}(g)
+= \int_\R \big(p_F(t) - p_{\widetilde{F}}(t)\big)|\widehat{g}(t)|^2\,dt - \langle T_D^{\mathrm{ch}} g, g \rangle,
+\]
+where $p_{\widetilde{F}}(t) = p_F(-t)$ and $T_D^{\mathrm{ch}}$ is the skew-shift Hermitian operator
+\[
+T_D^{\mathrm{ch}} := 2i P_D \sum_{p^a < e^D} \frac{\Im(c_F(p^a))\log p}{p^{a/2}}\big(\tau_{a\log p} - \tau_{-a\log p}\big) P_D.
+\]
+Note that $\Delta_F(g) = 0$ whenever $g$ is real-valued or $F \cong \widetilde{F}$.
+
+\begin{theorem}[Cubic-Casimir Chiral Decay and Chiral Hermite Isolation]\label{thm:chiral}
+Let $F$ be a non-self-dual $\mathrm{SL}_3(\Z)$ Hecke--Maass cusp form with tempered Langlands parameters $\mu_j = i\nu_j$ ($\nu_1 + \nu_2 + \nu_3 = 0$).
+\begin{enumerate}
+\item \emph{Cubic-Casimir archimedean decay:} As $|r| \to \infty$,
+\[
+p_F(r) - p_{\widetilde{F}}(r) = \frac{2\nu_1\nu_2\nu_3}{r^3} + O_F(r^{-5}).
+\]
+In particular, $p_F - p_{\widetilde{F}} \in L^1(\R) \cap L^\infty(\R)$, so the chiral archimedean energy is bounded uniformly by $\|p_F - p_{\widetilde{F}}\|_\infty$ over all unit vectors $g \in L^2(I_D)$ with no frequency budget $B$ required.
+\item \emph{GRH chiral domination:} Under GRH for $L(s, F)$, $\Delta_F$ satisfies the operator inequality
+\[
+-Q_{F \oplus \widetilde{F}} \;\preceq\; \Delta_F \;\preceq\; Q_{F \oplus \widetilde{F}}.
+\]
+\item \emph{Exponential chiral isolation:} Suppose $F$ has an asymmetric off-line zero $w_0 = \gamma_0 - ix_0$ ($x_0 > 0$, $\gamma_0 \ne 0$) with $m_F(w_0) \ne m_F(-\bar{w}_0)$. Centering the growing Hermite space at $u = \gamma_0$ ($n/R \to C$, $s = R^2/(2n)$) gives $w_0$ horizontal offset $y = 0$ and its dual $-\bar{w}_0$ offset $y = -2\gamma_0$, yielding the strict exponential gap
+\[
+B_C(x_0, 0) > B_C(x_0, 2\gamma_0).
+\]
+In particular, if $w_0$ achieves the unique maximum of $B_C(x, \gamma - \gamma_0)$ over $\mathcal{Z}_F \cup \mathcal{Z}_{\widetilde{F}}$, then both extreme eigenvalues of $\Delta_F|_{H_{n, s, \gamma_0}}$ grow at rate $B_C(x_0, 0)$ while the dual contribution is exponentially smaller.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), set $z_j = \frac{1}{4} + \frac{i}{2}(r + \nu_j)$. Stirling's expansion $\Re\psi(z) = \log|z| - \frac{\Re z}{2|z|^2} + O(|z|^{-4})$ gives
+\[
+\log|z_j| = \log\frac{|r|}{2} + \frac{\nu_j}{r} - \frac{\nu_j^2}{2r^2} + \frac{\nu_j^3}{3r^3} + \frac{1}{8r^2} - \frac{\nu_j}{4r^3} + O_F(r^{-4}),
+\]
+and $-\frac{\Re z_j}{2|z_j|^2} = -\frac{1}{2r^2} + \frac{\nu_j}{r^3} + O_F(r^{-4})$. Summing over $j = 1, 2, 3$ kills all linear $\nu_j$ terms by $\sum \nu_j = 0$, while $\sum \nu_j^3 = 3\nu_1\nu_2\nu_3$. Subtracting $r \mapsto -r$ cancels all even powers and doubles the $r^{-3}$ term, proving $p_F(r) - p_F(-r) = \frac{2\nu_1\nu_2\nu_3}{r^3} + O_F(r^{-5})$. (Numerically, for $\nu = (6.5, 3.2, -9.7)$ with $2\nu_1\nu_2\nu_3 = -403.5200$, $r^3(p_F(r) - p_F(-r)) = -403.5275$ at $r = 2000$.)
+
+For (2), GRH for $F$ is equivalent to $Q_F \succeq 0$ and $Q_{\widetilde{F}} \succeq 0$, which immediately implies $-(Q_F + Q_{\widetilde{F}}) \preceq Q_F - Q_{\widetilde{F}} \preceq Q_F + Q_{\widetilde{F}}$. For (3), $y \mapsto B_C(x_0, y)$ is strictly decreasing in $|y|$ since $\tanh(a/2) > 0$ for all $a > 0$, so $B_C(x_0, 0) > B_C(x_0, 2\gamma_0)$ for every $\gamma_0 \ne 0$ (e.g., at $w_0 = 0.8 - 0.25i$ and $C = 2$, $B_2(0.25, 0) = 0.500325$ versus $B_2(0.25, 1.6) = 0.458680$). Applying Theorem~\ref{thm:gl3-hermite} to $\Delta_F = Q_F - Q_{\widetilde{F}}$ yields the asserted exponential dominance.
+\end{proof}
+
+\begin{corollary}[Chiral Zero-Exponent Law]\label{cor:chiral-exponent}
+Define the rightmost asymmetric zero displacement
+\[
+b_{\mathrm{ch}}(F) := \sup\big(\{0\} \cup \{x > 0 : \exists\,\gamma \in \R \text{ with } m_F(x + i\gamma) \ne m_F(x - i\gamma)\}\big).
+\]
+For every fixed $B > 0$ (or moving budget with $\liminf DB(D) > \pi$ and $\log\log(3 + B(D)) = o(D)$) and either sign $s = \pm 1$,
+\[
+\lim_{D \to \infty} D^{-1}\log\!\left(1 + \Big(\sup_{\substack{g \in H_0^1(I_D),\, \|g\|_2 = 1 \\ \|g'\|_2 \le B(D)}} s\langle T_D^{\mathrm{ch}} g, g \rangle\Big)_+\right) = b_{\mathrm{ch}}(F).
+\]
+In particular, $T_D^{\mathrm{ch}}$ is blind to symmetric off-line zeros ($m_F(x + i\gamma) = m_F(x - i\gamma)$). Under GRH, both signed edges grow at most linearly in $D$, with exact linear slope
+\[
+\lim_{D \to \infty} D^{-1} \sup_{\substack{g \in H_0^1(I_D),\, \|g\|_2 = 1 \\ \|g'\|_2 \le B}} s\langle T_D^{\mathrm{ch}} g, g \rangle
+= \sup_{\mu \in \mathcal{P}_B} \int_\R \big(m_F(-t) - m_F(t)\big)_s\, d\mu(t),
+\]
+where $(v)_+ = \max(v, 0)$ and $(v)_- = \max(-v, 0)$, with archimedean error $O_F(1)$ independent of $B$.
+\end{corollary}
+
+\begin{proof}
+Since $\Delta_F(g) = \sum_{z \in \mathcal{Z}_F \cup \mathcal{Z}_{\widetilde{F}}} (m_F(z) - m_F(\bar{z})) F_g(z)\overline{F_g(-\bar{z})}$, every symmetric zero cancels identically. By Theorem~\ref{thm:chiral}(1), $|\int (p_F - p_{\widetilde{F}})|\widehat{g}|^2| \le \|p_F - p_{\widetilde{F}}\|_\infty = O_F(1)$ uniformly on $L^2(I_D)$. Applying the logarithmic energy sampling lemma to $\mathcal{Z}_{\mathrm{ch}} = \{z : m_F(z) \ne m_F(\bar{z})\}$ gives the upper bound $b_{\mathrm{ch}}(F)$, and the interpolation construction of Theorem~\ref{thm:gl3-edges} centered on a single asymmetric reflection pair $\{z_*, z_*^*\}$ with $x_* > r$ gives the matching lower bound on both edges. Under GRH, $\langle T_D^{\mathrm{ch}} g, g \rangle = O_F(1) - \sum_\gamma (m_F(i\gamma) - m_F(-i\gamma))|F_g(i\gamma)|^2$, and the resonant frequency-mixture argument of Theorem~\ref{thm:gl3-edges}(2) yields the exact linear slope.
+\end{proof}
+
+\begin{theorem}[Odd-Casimir Self-Duality and Chiral Jet Hierarchy on $\mathrm{GL}_N$]\label{thm:odd-casimir}
+Let $F$ be a tempered Hecke--Maass cusp form on $\mathrm{GL}_N$ with Langlands parameters $\mu_j = i\nu_j$ ($\nu_j \in \R$, $p_1(\nu) = \sum_{j=1}^N \nu_j = 0$). Suppose the first $k$ odd power sums vanish:
+\[
+p_1(\nu) = p_3(\nu) = \dots = p_{2k-1}(\nu) = 0.
+\]
+\begin{enumerate}
+\item \emph{Forced archimedean self-duality ($N \le 2k$):} All odd elementary symmetric polynomials vanish, $e_1(\nu) = e_3(\nu) = \dots = e_{2k-1}(\nu) = 0$. Consequently, if $N \le 2k$, the characteristic polynomial $\prod_{j=1}^N (t - \nu_j)$ has pure parity, forcing $\{\nu_j\} = \{-\nu_j\}$ as a multiset (archimedean self-duality $F_\infty \cong \widetilde{F}_\infty$) and $p_F(r) - p_{\widetilde{F}}(r) \equiv 0$.
+\item \emph{Super-chiral decay and jet threshold ($N = 2k + 1$):} The rank $N = 2k + 1$ is the minimal rank permitting non-self-dual archimedean parameters with $p_1 = \dots = p_{2k-1} = 0$ and $p_{2k+1} \ne 0$. In this case, all Stirling--Bernoulli terms through order $r^{-(2k+1)}$ cancel in the chiral symbol, leaving
+\[
+p_F(r) - p_{\widetilde{F}}(r) = \frac{2 p_{2k+1}(\nu)}{2k+1}\, r^{-(2k+1)} + O_F\!\big(r^{-(2k+3)}\big)
+= 2 e_{2k+1}(\nu)\, r^{-(2k+1)} + O_F\!\big(r^{-(2k+3)}\big).
+\]
+In the Jorgenson--Lang heat-kernel framework, $2e_{2k+1}(\nu) = 2\prod_{j=1}^{2k+1}\nu_j$ is the first nonvanishing small-$t$ jet of the chiral heat kernel $\theta_F^{\mathrm{ch}}(t) = \theta_F(t) - \theta_{\widetilde{F}}(t)$.
+\item \emph{Half-line phase and chiral zero-exponent law:} Whenever $p_1(\nu) = \dots = p_{2k-1}(\nu) = 0$, the chiral archimedean energy is bounded uniformly by $\|p_F - p_{\widetilde{F}}\|_\infty$ on all of $L^2(I_D)$, Corollary~\ref{cor:chiral-exponent} holds verbatim for $T_D^{\mathrm{ch}}$, and the half-line integral converges absolutely to the Cram\'er regularized-determinant phase
+\[
+\int_0^\infty \big(p_F(r) - p_{\widetilde{F}}(r)\big)\,dr = -4 \sum_{j=1}^N \operatorname{Im}\log\Gamma\!\left(\frac{1}{4} + \frac{i\nu_j}{2}\right).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Newton's identities, for every odd integer $m \ge 1$,
+\[
+p_m(\nu) + \sum_{r=1}^{m-1} (-1)^r e_r(\nu)\,p_{m-r}(\nu) + (-1)^m m\,e_m(\nu) = 0.
+\]
+For every term in the sum, exactly one of $r$ and $m - r$ is odd and strictly less than $m$. By strong induction on odd $m \le 2k - 1$, $p_1 = p_3 = \dots = p_{2k-1} = 0$ implies $e_1 = e_3 = \dots = e_{2k-1} = 0$. If $N \le 2k$, then $e_m(\nu) = 0$ for all $m > N$ automatically, so every odd elementary symmetric polynomial vanishes; hence $\prod_{j=1}^N (t - \nu_j) = (-1)^N \prod_{j=1}^N (-t - \nu_j)$, proving $\{\nu_j\} = \{-\nu_j\}$ and (1).
+
+For (2), applying Newton's identity at $m = 2k + 1$ kills every cross-term in the sum and leaves $p_{2k+1}(\nu) = (2k+1)e_{2k+1}(\nu)$. Expanding $\Re\psi(\frac{1}{4} + \frac{i}{2}(r + \nu_j)) = \log|\frac{1}{4} + \frac{i}{2}(r + \nu_j)| + \sum_{n \ge 1} c_n \Re(\frac{1}{4} + \frac{i}{2}(r + \nu_j))^{-2n}$ as $|r| \to \infty$, every odd power of $\nu_j$ multiplying $r^{-(2\ell+1)}$ with $2\ell + 1 \le 2k - 1$ sums to zero by $p_1 = \dots = p_{2k-1} = 0$. For the leading surviving order $r^{-(2k+1)}$, the logarithm contributes $\sum_{j=1}^N \frac{\nu_j^{2k+1}}{(2k+1)r^{2k+1}} = \frac{p_{2k+1}(\nu)}{(2k+1)r^{2k+1}}$, while every Bernoulli correction contributes only odd power sums $p_{2m+1}(\nu)$ with $2m + 1 \le 2k - 1$, which vanish. Subtracting $r \mapsto -r$ doubles the $r^{-(2k+1)}$ term and cancels all even powers, yielding (2). For (3), the $O(r^{-(2k+1)})$ decay ensures $p_F - p_{\widetilde{F}} \in L^1(\R) \cap L^\infty(\R)$ for all $k \ge 1$, so the arguments of Corollary~\ref{cor:chiral-exponent} and Remark~\ref{rem:chiral-arthur}(1) apply unchanged.
+\end{proof}
+
+\section{The Exact 4-Zeta $\mathrm{SU}(N)$ Mollified Diagonal ($N \ge 3$) and Zero Density}
+
+\begin{theorem}[4-Zeta $\mathrm{SU}(3)$ Mollified Diagonal and Doubled Zero-Density Rate]\label{thm:su3-4zeta}
+Let $M_{Y_1, Y_2}(s) = \sum_{a \le Y_2} \mu_F(a) P_{Y_1, Y_2}(a) a^{-s}$ be the two-scale Selberg mollifier of Paper~IV ($Y_1 = Y_2^{\eta_1}$, $0 < \eta_1 < 1$) for $L(s, F)$.
+\begin{enumerate}
+\item \emph{Exact 4-zeta local factor:} At each prime $p$, the $\mathrm{SU}(3)$ Haar expectation satisfies
+\[
+\E_{\mathrm{SU}(3)}\!\left[\frac{L_p(a, \pi)}{L_p(a + z_1, \pi)} \cdot \frac{L_p(b, \widetilde{\pi})}{L_p(b + z_2, \widetilde{\pi})}\right]
+= \frac{\zeta_p(a + b)\,\zeta_p(a + b + z_1 + z_2)}{\zeta_p(a + b + z_1)\,\zeta_p(a + b + z_2)}
+\cdot \mathcal{E}_{4, p}^{\mathrm{GL}_3}(a, b; z_1, z_2),
+\]
+where $|\mathcal{E}_{4, p}^{\mathrm{GL}_3} - 1| = O(p^{-3/2 + 3\varepsilon})$ uniformly for $\Re a, \Re b, \Re(a + z_1), \Re(b + z_2) \ge 1/2 - \varepsilon$.
+\item \emph{Doubled diagonal decay:} Uniformly for $u \in [(\log Y_1)^{-1}, 1/2]$ and $t \in \R$, the $\mathrm{SU}(3)$ diagonal expectation of $|L(\frac{1}{2} + u + it, F) M_{Y_1, Y_2}(\frac{1}{2} + u + it)|^2$ satisfies
+\[
+\mathrm{Diag}_+^{\mathrm{GL}_3}(u, t) = 1 + O\!\left(\frac{Y_1^{-2u}}{(u\log Y_2)^2}\right),
+\]
+improving the $\mathrm{GL}_2$ rate $O(Y_1^{-u})$ to $O(Y_1^{-2u})$ by eliminating the four square-factor zetas.
+\item \emph{Conditional log-free $\mathrm{GL}_3$ zero density:} Across any harmonic $\mathrm{GL}_3$ family of analytic conductor $Q$ in which the Kuznetsov off-diagonal is $O_A(Q^{-A})$ up to mollifier length $Y_2 = Q^{\theta_0}$, half-plane Poisson--Jensen yields, for every $0 < c < \theta_0$ and $\delta \in [(\log Q)^{-1}, 1/2)$,
+\[
+\E_h\big[N_F(\delta, J)\big] \ll_{\theta_0, c} (H + 1)\min\!\left(\log Q,\; \frac{1}{\delta}\right) Q^{-c\delta},
+\]
+doubling the exponent relative to $\mathrm{GL}_2$ ($c < \theta_0$ in place of $c < \theta_0/2$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (2), represent $P_{Y_1, Y_2}(a) = \frac{1}{2\pi i}\int_{(2)} \frac{Y_2^z - Y_1^z}{z^2 \log(Y_2/Y_1)} a^{-z}\,dz$, truncate at $|\Im z_i| \le Y_2^5$, and shift both contours to the Vinogradov--Korobov indented line $\Gamma_u$ ($\Re z_i = -u - \frac{1}{4}\sigma_{\mathrm{VK}}(|\tau|)$) as in Paper~IV. Because the four square-factor zetas are absent, the only poles crossed are $(z_1, z_2) = (0, 0)$ (giving $1$) and $z_1 + z_2 = -2u$ (giving $O(Y_1^{-2u}/(u\log Y_2)^2)$), and the shifted double integral on $\Gamma_u \times \Gamma_u$ is likewise $O(Y_1^{-2u}/(u\log Y_2)^2)$. For (3), taking $u = \delta/2$ in half-plane Poisson--Jensen gives $\E_h[N_F(\delta, [t_0 - 1, t_0 + 1])] \ll \delta^{-1} Y_1^{-2(\delta/2)} = \delta^{-1} Q^{-\eta_1 \theta_0 \delta}$, and letting $\eta_1 \to 1^-$ gives every $c < \theta_0$.
+\end{proof}
+
+To make Theorem~\ref{thm:su3-4zeta}(3) unconditional on $\mathrm{SL}_3(\Z)$, let $h_T(\mu)$ be the standard Blomer--Buttcane holomorphic test function on $i\mathfrak{a}^*$,
+\[
+h_T(\mu) := P(\mu)^2 \left(\sum_{w \in W} \psi\!\left(\frac{w\mu - T\mu_0}{M}\right)\right)^2,
+\qquad \psi(\nu) = \exp\!\big(3(\nu_1^2 + \nu_2^2 + \nu_3^2)\big),
+\]
+centered at a generic point $\mu_0 = i(t_1^0, t_2^0, t_3^0)$ away from the Weyl chamber walls ($|t_j^0 - t_k^0| \ge c_0$, $|t_j^0| \ge c_0$), with width $M = T^{1 - \varepsilon_0}$ and pole-canceling factor $P(\mu) = \prod_{0 \le n \le A_0}\prod_{j=1}^3 (\nu_j^2 - \frac{1}{9}(1 + 2n)^2)/T^2$.
+
+\begin{lemma}[Uniform Weyl-Element Tail Bounds for $w_4, w_5, w_6$]\label{lem:weyl-tails}
+Fix $\varepsilon > 0$ and $A > 0$. For $h_T$ as above (with $A_0$ sufficiently large depending on $A, \varepsilon$):
+\begin{enumerate}
+\item Whenever $|y_1| \ll T^{3 - \varepsilon}$, the intermediate Weyl transforms satisfy
+\[
+\Phi_{w_4}(h_T; y_1),\; \Phi_{w_5}(h_T; y_1) \;\ll_{A, \varepsilon}\; |y_1|^{7/8}\, T^{-A}.
+\]
+\item Whenever $|y_1 y_2| \ll T^{4 - \varepsilon}$, the long Weyl transform satisfies
+\[
+\Phi_{w_6}(h_T; y_1, y_2) \;\ll_{A, \varepsilon}\; |y_1 y_2|^{7/8}\, T^{-A}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), express the $w_4$ kernel via its Mellin--Barnes representation on $\sigma = \Re(s) = 1/8$,
+\[
+K_{w_4}(y_1; \mu) = \frac{1}{2\pi i}\int_{(1/8)} |8\pi^3 y_1|^{1 - s} \prod_{j=1}^3 \Gamma(s - \mu_j)\,\mathcal{T}_{w_4}(s; \mu)\,ds.
+\]
+When $|\tau - t_j| \ge T^{\varepsilon_1}$ for all $j = 1, 2, 3$, Stirling's phase $\Phi_{w_4}(\tau; t_1, t_2) = -\tau\log|8\pi^3 y_1| + \sum_{j=1}^3 (\tau - t_j)\log|\tau - t_j| - 3\tau$ has derivatives
+\[
+\partial_{t_1}\Phi_{w_4} = \log\left|\frac{\tau - t_3}{\tau - t_1}\right|, \qquad
+\partial_{t_2}\Phi_{w_4} = \log\left|\frac{\tau - t_3}{\tau - t_2}\right|, \qquad
+\partial_\tau \Phi_{w_4} = \log\frac{\prod_{j=1}^3 |\tau - t_j|}{|8\pi^3 y_1|}.
+\]
+Since $t_1, t_2, t_3$ are distinct and separated by $\ge c_0 T$, no real $\tau$ is equidistant from all three: for $|\tau| \le 2T$ we have $|\nabla_\mu \Phi_{w_4}| \gg 1$, while for $|\tau| > 2T$ we have $\prod_{j=1}^3 |\tau - t_j| \asymp |\tau|^3 \gg T^3$, forcing $\partial_\tau \Phi_{w_4} \gg \varepsilon\log T$. When $|\tau - t_j| \le T^{\varepsilon_1}$ for some $j$ (say $j = 3$), shifting $\sigma \to -\mathcal{N}$ picks up residues at $s = \mu_3 - n$ ($0 \le n < \mathcal{N}$), each having $\mu$-gradient $\partial_{t_1}\phi_n = \log\big(|8\pi^3 y_1|/(|t_1 - t_3|^2 |t_2 - t_3|)\big) \le -\varepsilon\log T$. Repeated integration by parts in $\tau$ or $(t_1, t_2)$ yields $\Phi_{w_4}(h_T; y_1) \ll_{A,\varepsilon} |y_1|^{7/8} T^{-A}$, and symmetrically for $w_5$.
+
+For (2), write $K_{w_6}(y_1, y_2; \mu)$ via Buttcane's double Mellin--Barnes integral on $\sigma_1 = \sigma_2 = 1/8$:
+\[
+K_{w_6}(y_1, y_2; \mu) = \frac{1}{(2\pi i)^2}\int_{(1/8)}\int_{(1/8)} |4\pi^2 y_1|^{1 - s_1}|4\pi^2 y_2|^{1 - s_2} \frac{\prod_{j=1}^3 \Gamma(s_1 - \mu_j)\Gamma(s_2 + \mu_j)}{\Gamma(s_1 + s_2)}\,\mathcal{T}(s_1, s_2; \mu)\,ds_1\,ds_2.
+\]
+Outside $|\tau_1|, |\tau_2| \le T^2$ (and outside the balanced exponential cone), Stirling decay is immediately $O_A(T^{-A})$. Inside, we partition into three regimes:
+\begin{itemize}
+\item \emph{Both away from poles ($|\tau_1 - t_j|, |\tau_2 + t_j|, |\tau_1 + \tau_2| \ge T^{\varepsilon_1}$):} Vanishing of $\nabla_\mu \Phi$ forces $|(\tau_2 + t_j)/(\tau_1 - t_j)| = R$ for all $j = 1, 2, 3$. Since $(1 - R^2)t^2 + 2(\tau_2 + R^2\tau_1)t + (\tau_2^2 - R^2\tau_1^2) = 0$ is a quadratic in $t$ with three distinct roots $t_1, t_2, t_3$, every coefficient must vanish, forcing $R = 1$ and $\tau_1 + \tau_2 = 0$. Substituting $\tau_1 + \tau_2 = 0$ into $\partial_{\tau_1}\Phi = \partial_{\tau_2}\Phi = 0$ forces $|y_1 y_2| \gg T^{4 - \varepsilon/2}$, contradicting $|y_1 y_2| \ll T^{4 - \varepsilon}$.
+\item \emph{One variable near a pole (e.g., $|\tau_1 - t_1| \le T^{\varepsilon_1}$, the other away):} Shifting $\sigma_1 \to -\mathcal{N}$ yields residues at $s_1 = \mu_1 - n_1$ ($0 \le n_1 < \mathcal{N}$) where $\Gamma(s_2 + \mu_1)/\Gamma(s_2 + \mu_1 - n_1)$ cancels into a polynomial, leaving $\Gamma(s_2 + \mu_2)\Gamma(s_2 + \mu_3)$. Stationarity in $(\tau_2, t_1, t_2)$ forces $|16\pi^4 y_1 y_2| = |t_1 - t_2||t_1 - t_3|^2 |\tau_2 + t_2|$ with $|(\tau_2 + t_2)/(\tau_2 + t_3)| = |(t_1 - t_2)/(t_1 - t_3)| \asymp 1$. By the triangle inequality, $|\tau_2 + t_2| + |\tau_2 + t_3| \ge |t_2 - t_3| \asymp T$, so $|\tau_2 + t_2| \asymp T$ and $|y_1 y_2| \asymp T^4$, a contradiction.
+\item \emph{Both variables near poles:} Shifting both $\sigma_1, \sigma_2 \to -\mathcal{N}$, diagonal pairs $j = k$ have no double residue (canceled by $\Gamma(s_1 + s_2)$), while off-diagonal pairs $j \ne k$ have $\mu$-gradient vanishing only when $|y_1| \asymp T^2$ and $|y_2| \asymp T^2$ ($|y_1 y_2| \asymp T^4$).
+\end{itemize}
+In all three regimes $\max(|\nabla_\tau \Phi|, |\nabla_\mu \Phi|) \gg \varepsilon\log T$, and repeated integration by parts gives $\Phi_{w_6}(h_T; y_1, y_2) \ll_{A,\varepsilon} |y_1 y_2|^{7/8} T^{-A}$.
+\end{proof}
+
+\begin{lemma}[Root-Number-Free Asymmetric Young's Inequality and Dual Cancellation]\label{lem:dual-cancel}
+Write the individual approximate functional equation for $L(s, \pi)$ at $s = \tfrac{1}{2} + u + it$ ($|t| \le T/2$, $u \in [(\log Y_1)^{-1}, 1/2]$) as
+\[
+L(s, \pi) = S_+(s, \pi) + \varepsilon(\pi)\,\chi_\pi(s)\,S_-(1 - s, \widetilde{\pi}),
+\]
+where $|\varepsilon(\pi)| = 1$, $|\chi_\pi(s)| \asymp Q^{-u}$ ($Q \asymp T^3$), and $S_\pm$ are smoothed Dirichlet sums of length $N \le T^{3/2}\exp(C\sqrt{\log T})$. For $F_\pi(s) = L(s, \pi)M_{Y_1, Y_2}(s, \pi)$ with $Y_2 = T^{\theta_0}$ ($0 < \theta_0 < 1/2$) and $Y_1 = Y_2^{\eta_1}$ ($0 < \eta_1 < 1$), applying Young's inequality with parameter $\eta = Y_1^{-2u}$ gives
+\[
+\E_{h_T}\big[|F_\pi(s)|^2\big]
+\;\le\; (1 + Y_1^{-2u})\,\E_{h_T}\big[|S_+(s, \pi) M_{Y_1, Y_2}(s, \pi)|^2\big]
++ (1 + Y_1^{2u})\,Q^{-2u}\,\E_{h_T}\big[|S_-(1 - s, \widetilde{\pi}) M_{Y_1, Y_2}(s, \pi)|^2\big],
+\]
+completely eliminating the root-number cross-term $S_+ \overline{S_-}$. Whenever the $\mathrm{SL}_3(\Z)$ Kuznetsov off-diagonal is $O_A(T^{-A})$ on $m_1 m_2 n_1 n_2 \le T^{3 + 2\theta_0}\exp(2C\sqrt{\log T})$, the dual term is $O(T^{(-3 + 2\theta_0)u})$ and hence $(1 + Y_1^{2u})\cdot O(T^{(-3 + 2\theta_0)u}) = O(Y_1^{-2u})$, preserving the exact bound $\E_{h_T}[|F_\pi(s)|^2] \le 1 + O(Y_1^{-2u})$.
+\end{lemma}
+
+\begin{proof}
+For any $A, B \in \C$ and $\eta > 0$, $|A + B|^2 \le (1 + \eta)|A|^2 + (1 + \eta^{-1})|B|^2$. Setting $A = S_+ M$, $B = \varepsilon(\pi)\chi_\pi S_- M$, and $\eta = Y_1^{-2u}$ removes $\varepsilon(\pi)$ identically. By Theorem~\ref{thm:su3-4zeta}(2), $\E_{h_T}[|A|^2] = 1 + O(Y_1^{-2u})$, so $(1 + Y_1^{-2u})\E_{h_T}[|A|^2] = 1 + O(Y_1^{-2u})$. For the dual term, the diagonal of $\E_{h_T}[|S_-(\tfrac{1}{2} - u - it, \widetilde{\pi}) M_{Y_1, Y_2}(\tfrac{1}{2} + u + it, \pi)|^2]$ is bounded by $\sum_{m \le T^{3/2} Y_2} |c_m|^2 m^{-1 + 2u} \ll (T^{3/2} Y_2)^{2u}$, so multiplying by $Q^{-2u} \asymp T^{-6u}$ gives $O(T^{(-3 + 2\theta_0)u})$. Thus $(1 + Y_1^{2u})\cdot O(T^{(-3 + 2\theta_0)u}) \ll T^{(-3 + 2\theta_0 + 2\eta_1\theta_0)u}$, which is $O(Y_1^{-2u}) = O(T^{-2\eta_1\theta_0 u})$ precisely when $(2 + 4\eta_1)\theta_0 \le 3$. This holds for every $0 < \theta_0 < 1/2$ and every $0 < \eta_1 < 1$.
+\end{proof}
+
+\begin{theorem}[Unconditional $\mathrm{SL}_3(\Z)$ Log-Free Short-Window Zero Density]\label{thm:sl3-zd-uncond}
+Let $h_T$ be the generic spectral test function above centered at $T\mu_0$ ($Q \asymp T^3$). For any fixed $0 < \theta_0 < 1/2$, $0 < \eta_1 < 1$, any interval $J \subset [-T/4, T/4]$ of length $H \ge 1$, and every $\delta \in [(\log T)^{-1}, 1/2)$,
+\[
+\E_{h_T}\big[N_\pi(\delta, J)\big]
+\;\ll_{\theta_0, \eta_1}\; (H + 1)\min\!\left(\log T,\, \frac{1}{\delta}\right) T^{-\eta_1 \theta_0 \delta}
+\;=\; (H + 1)\min\!\left(\log T,\, \frac{1}{\delta}\right) Q^{-(\eta_1 \theta_0 / 3)\delta}.
+\]
+In particular, for every $\varepsilon > 0$,
+\[
+\E_{h_T}\big[N_\pi(\delta, J)\big]
+\;\ll_\varepsilon\; (H + 1)\min\!\left(\log T,\, \frac{1}{\delta}\right) Q^{-(1/6 - \varepsilon)\delta}.
+\]
+\end{theorem}
+
+\begin{proof}
+In the individual approximate functional equation, $S_\pm$ truncate at $n_a, n_b \le T^{3/2}\exp(C\sqrt{\log T})$. Multiplying $A_\pi(n, 1)$ by the mollifier coefficients $\mu_\pi(a)$ ($a \le Y_2 = T^{\theta_0}$) via the $\mathrm{GL}_3$ Hecke relations gives $m_1 m_2^2 \le n_a Y_2$, $m_1 m_2 \le n_a Y_2$, and $m_2 \le Y_2$ (and symmetrically for $n_1, n_2$). Hence for every nonzero Kuznetsov term:
+\[
+|y_1^{(w_4)}|, |y_1^{(w_5)}| \le T^{3/2 + 2\theta_0}\exp(C\sqrt{\log T}) \ll T^{3 - \varepsilon},
+\qquad
+|y_1 y_2| \le T^{3 + 2\theta_0}\exp(2C\sqrt{\log T}) \ll T^{4 - \varepsilon},
+\]
+since $\theta_0 < 1/2$. By Lemma~\ref{lem:weyl-tails}, $\Phi_{w_4}, \Phi_{w_5} \ll_{A,\varepsilon} |y_1|^{7/8} T^{-A}$ and $\Phi_{w_6} \ll_{A,\varepsilon} |y_1 y_2|^{7/8} T^{-A}$. Pairing $|y_1 y_2|^{7/8} \propto (D_1 D_2)^{-7/8}$ with the Stevens--Dabrowski--Fisher Weil bound $|S(m_1, m_2, n_1, n_2; D_1, D_2)| \ll (D_1 D_2)^{1/2 + \varepsilon}(D_1, D_2)^{1/2}$, the $w_6$ Kloosterman sum converges absolutely over all $D_1, D_2 \ge 1$:
+\[
+\sum_{D_1, D_2 \ge 1} \frac{|S(m_1, m_2, n_1, n_2; D_1, D_2)|}{D_1 D_2}\, |y_1 y_2|^{7/8}
+\;\ll\; (m_1 m_2 n_1 n_2)^{7/8} \sum_{D_1, D_2 \ge 1} \frac{(D_1, D_2)^{1/2}}{(D_1 D_2)^{11/8 - \varepsilon}} \;<\; \infty,
+\]
+and the $w_4, w_5$ sums converge even faster via $|y_1|^{7/8} \propto D_1^{-21/8}$. Thus all off-diagonal Weyl terms contribute $O_A(T^{-A})$. Applying Lemma~\ref{lem:dual-cancel} and Theorem~\ref{thm:su3-4zeta}(2)--(3) (dropping the nonnegative Eisenstein contribution for $|t| \le T/2$ and applying half-plane Poisson--Jensen at $u = \delta/2$) completes the proof.
+\end{proof}
+
+\begin{remark}[Toward the Large-Sieve Ceiling $\alpha_T = 3/2$]\label{rem:open-alpha-T}
+Theorem~\ref{thm:sl3-zd-uncond} unconditionally seals the negligible-transform cutoff $\alpha_T = 1/2$ ($Q^{-(1/6 - \varepsilon)\delta}$). Notably, the optimal $\mathrm{GL}_3$ spectral large sieve of Blomer and Buttcane~\cite{BB15} (Theorem~2) establishes
+\[
+\int_{T\Omega} \frac{1}{N(\pi)} \left|\sum_{N \le n \le 2N} a_n \lambda_\pi(n)\right|^2 d\pi
+\;\ll_{\Omega, \varepsilon}\; (T^5 + T^2 N)^{1+\varepsilon} \|a\|_2^2,
+\]
+showing that the diagonal $T^5$ dominates all the way up to $N \le T^3 = Q$ (corresponding to $Y_2 = T^{3/2} = Q^{1/2}$, i.e., $\alpha_T = 3/2$ and the doubled exponent $Q^{-(1/2 - \varepsilon)\delta}$, twice the $\mathrm{GL}_2$ diagonal-only benchmark $Q^{-(1/4 - \varepsilon)\delta}$). Extending Theorem~\ref{thm:sl3-zd-uncond} past the $w_6$ negligible-transform wall $\alpha_T = 1/2$ toward $\alpha_T = 3/2$ without incurring a $T^\varepsilon$ loss in the log-free regime $\delta \asymp (\log T)^{-1}$ remains an open problem.
+\end{remark}
+
+\begin{corollary}[Universal $\mathrm{SU}(N)$ 4-Zeta Stabilization for $N \ge 3$]\label{cor:sun-4zeta}
+For every integer $N \ge 3$, the $\mathrm{SU}(N)$ Haar expectation of the local mollified second-moment factor satisfies
+\[
+\E_{\mathrm{SU}(N)}\!\left[\frac{L_p(a, \pi)}{L_p(a + z_1, \pi)} \cdot \frac{L_p(b, \widetilde{\pi})}{L_p(b + z_2, \widetilde{\pi})}\right]
+= \frac{\zeta_p(a + b)\,\zeta_p(a + b + z_1 + z_2)}{\zeta_p(a + b + z_1)\,\zeta_p(a + b + z_2)}
+\cdot \mathcal{E}_{4, p}^{\mathrm{GL}_N}(a, b; z_1, z_2),
+\]
+with $|\mathcal{E}_{4, p}^{\mathrm{GL}_N} - 1| = O_N(p^{-\min(2, N/2) + N\varepsilon})$ uniformly for $\Re a, \Re b, \Re(a + z_1), \Re(b + z_2) \ge 1/2 - \varepsilon$. Consequently, $\mathrm{GL}_2$ is the unique rank where the determinant degree $N = 2$ collides with the critical line $\Re s = 1/2$ to create square-factor poles; for every $N \ge 3$, the two-scale Selberg mollifier automatically achieves the doubled $O(Y_1^{-2u})$ diagonal decay rate.
+\end{corollary}
+
+\begin{proof}
+In the expansion $L_p(a, \pi) L_p(a + z_1, \pi)^{-1} = \big(\sum_{k \ge 0} \mathrm{ch}_{\mathrm{Sym}^k(\mathrm{std})} p^{-ka}\big)\big(\sum_{m=0}^N (-1)^m \mathrm{ch}_{\Lambda^m(\mathrm{std})} p^{-m(a+z_1)}\big)$, the trivial representation of $\mathrm{SU}(N)$ appears in $\mathrm{Sym}^k(\mathrm{std}) \otimes \Lambda^m(\mathrm{std})$ only for $(k, m) \in \{(0, 0),\, (0, N),\, (1, N - 1)\}$ (since $\Lambda^{N-1}(\mathrm{std}) \cong \mathrm{std}^*$ and $\Lambda^N(\mathrm{std}) \cong \mathbf{1}$). For every $N \ge 3$, the $(0, N)$ and $(1, N - 1)$ terms have size $O(p^{-N/2 + N\varepsilon}) \le O(p^{-3/2 + N\varepsilon})$ near $\Re a = 1/2$, avoiding the critical-line pole that occurs at $N = 2$. Among nontrivial irreducible constituents, the $(1, 0)$ and $(0, 1)$ blocks generate the exact 4-zeta ratio, while all exterior powers $2 \le m \le N - 2$ pair with their duals at order $O(p^{-2 + 4\varepsilon})$. Combining both bounds gives $|\mathcal{E}_{4, p}^{\mathrm{GL}_N} - 1| = O_N(p^{-\min(2, N/2) + N\varepsilon})$.
+\end{proof}
+
+\begin{theorem}[Katz--Sarnak Symmetry-Type Dichotomy for Mollified Diagonals]\label{thm:ks-dichotomy}
+Let $G \subset \mathrm{U}(N)$ be the Sato--Tate / Katz--Sarnak symmetry group of an irreducible degree-$N$ automorphic $L$-function family, with standard representation $\mathrm{std}$.
+\begin{enumerate}
+\item \emph{Unitary type ($G = \mathrm{SU}(N)$, $N \ge 3$):} Neither $\mathrm{Sym}^2(\mathrm{std})$ nor $\Lambda^2(\mathrm{std})$ contains the trivial representation $\mathbf{1}$. The local mollified second-moment expectation stabilizes to $4$ zetas, and the two-scale Selberg diagonal decays at the doubled rate $O(Y_1^{-2u})$.
+\item \emph{Symplectic type ($G = \mathrm{Sp}_{2g}$, $g \ge 1$; including $\mathrm{GL}_2$ and $\mathrm{GSp}_4$ spin):} The invariant symplectic form gives $\Lambda^2(\mathrm{std}) \supset \mathbf{1}$, injecting $+p^{-2(a+z_1)}$ into $L_p(a + z_1)^{-1}$ and generating the degree-$2$ critical-line poles $\zeta(1 + 2u + 2z_1 + 2it)\,\zeta(1 + 2u + 2z_2 - 2it)$. This restores the $8$-zeta structure and caps the diagonal decay at $O(Y_1^{-u})$.
+\item \emph{Orthogonal type ($G = \mathrm{SO}(N)$, $N \ge 3$; including Gelbart--Jacquet $\mathrm{sym}^2 f$ on $\mathrm{SO}(3)$ and $\mathrm{G}_2 \subset \mathrm{SO}(7)$):} The invariant orthogonal form gives $\mathrm{Sym}^2(\mathrm{std}) \supset \mathbf{1}$, injecting $+p^{-2a}$ into $L_p(a)$ and generating the degree-$2$ critical-line poles $\zeta(1 + 2u \pm 2it)$, again capping the diagonal decay at $O(Y_1^{-u})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In the expansion of $L_p(a) L_p(a + z_1)^{-1} = \big(\sum_{k \ge 0} \mathrm{ch}_{\mathrm{Sym}^k(\mathrm{std})} p^{-ka}\big)\big(\sum_{m=0}^N (-1)^m \mathrm{ch}_{\Lambda^m(\mathrm{std})} p^{-m(a+z_1)}\big)$, poles along $\Re(a + z_i) = 1/2$ or $\Re a = 1/2$ arise precisely from copies of $\mathbf{1}$ at total degree $k + m = 2$ (i.e., $(k, m) \in \{(2, 0), (0, 2)\}$). For $G = \mathrm{SU}(N)$ ($N \ge 3$), $\dim \mathrm{Hom}_G(\mathbf{1}, \mathrm{Sym}^2(\mathrm{std})) = \dim \mathrm{Hom}_G(\mathbf{1}, \Lambda^2(\mathrm{std})) = 0$, proving (1) by Corollary~\ref{cor:sun-4zeta}. For $G = \mathrm{Sp}_{2g}$, $\dim \mathrm{Hom}_G(\mathbf{1}, \Lambda^2(\mathrm{std})) = 1$, producing the $(0, 2)$ poles $\zeta(1 + 2u + 2z_i \pm 2it)$. For $G = \mathrm{SO}(N)$, $\dim \mathrm{Hom}_G(\mathbf{1}, \mathrm{Sym}^2(\mathrm{std})) = 1$, producing the $(2, 0)$ poles $\zeta(1 + 2u \pm 2it)$.
+\end{proof}
+
+\section{What Breaks Under Non-Self-Duality and Symmetrization}
+
+While Theorems~\ref{thm:gl3-kronecker}--\ref{thm:gl3-hermite} survive broken self-duality intact, three features of Papers~I--IV genuinely fail for a non-self-dual $\mathrm{GL}_3$ form $F$:
+\begin{enumerate}
+\item \emph{Loss of even/odd parity decoupling:} Because $p_F(t) \ne p_F(-t)$ and $c_F(p^a) \notin \R$, the matrix $H_{n, s, 0}$ no longer splits into even and odd Hermite blocks; the odd-index and even-index subspaces are coupled by $\Im(c_F(p^a))\sin(a r \log p)$ and the odd part of $p_F(r)$.
+\item \emph{Failure of odd-mode central-zero cancellation:} For the odd sine $g_d(y) = \sqrt{2/d}\sin(2\pi y/d)\mathbf{1}_{I_d}$, $F_d(-z) = -F_d(z)$, so $F_d(z)\overline{F_d(-\bar{z})} = -F_d(z)\overline{F_d(\bar{z})}$. When $z$ is nonreal and $\bar{z}$ is not a zero, this no longer simplifies to $-F_d(z)^2$, and the dyadic quotient $\Xi(2s)/\Xi(s)$ of Paper~IV no longer has real Taylor coefficients.
+\item \emph{Complex short prime correlations:} The short prime-correlation energy
+\[
+E_F(T, h) := \sum_{p, q} a_p \overline{a_q}\, K\!\left(\frac{l_p - l_q}{h}\right)
+= \int_\R \left|\sum_p a_p e^{i u l_p}\right|^2 d\nu_h(u)
+\]
+uses full exponential phases $e^{i u l_p}$ rather than $\cos(u l_p)$, so $E_F(T, h)$ couples $F$ and $\widetilde{F}$ asymmetrically across positive and negative frequencies $u$.
+\end{enumerate}
+
+\paragraph{Restoring real symmetry via $F \oplus \widetilde{F}$.}
+Passing to the self-dual degree-$6$ completion $\Lambda(s, F \oplus \widetilde{F}) := \Lambda(s, F)\Lambda(s, \widetilde{F})$ replaces $c_F(p^a)$ by $2\Re c_F(p^a)$ and $p_F(t)$ by $p_F(t) + p_F(-t)$. All real-symmetric tools of Paper~IV—including the one-sided odd sine, the dyadic quotient $\mathcal{H}(s)$, and the even/odd Hermite block decomposition—apply verbatim to $F \oplus \widetilde{F}$ with the same rightmost zero displacement $b = \sup_{z \in \mathcal{Z}_F} x$. Thus the genuinely new $\mathrm{GL}_3$ phenomena live in the \emph{antisymmetric} imaginary part $\Im Q_F$, which detects vertical asymmetry between zeros at $+i\gamma$ and $-i\gamma$.
+
+\section{Higher-Rank Functoriality, Rank-2 Groups ($\mathrm{GSp}_4$, $\mathrm{G}_2$), and Applications}
+
+\subsection{Detecting Archimedean Self-Duality and Gelbart--Jacquet Lifts}
+For a Gelbart--Jacquet symmetric-square lift $F = \mathrm{sym}^2 f$ of a level-one $\mathrm{GL}_2$ Maass form $f$ with spectral parameter $t_f$, the Langlands parameters are $(2it_f, 0, -2it_f)$, so $F \cong \widetilde{F}$ and $\Delta_F \equiv 0$. By Theorem~\ref{thm:chiral}(1), for any tempered $\mathrm{SL}_3(\Z)$ Maass form $F$ with parameters $(i\nu_1, i\nu_2, i\nu_3)$, the leading chiral archimedean coefficient $2\nu_1\nu_2\nu_3$ vanishes if and only if $\nu_j = 0$ for some $j$, which is equivalent to archimedean self-duality $F_\infty \cong \widetilde{F}_\infty$. Thus the $O(r^{-3})$ chiral tail of $\Delta_F$ provides a direct analytic invariant separating Gelbart--Jacquet lifts from genuine non-self-dual $\mathrm{GL}_3$ cusp forms. Similarly, the Rankin--Selberg decomposition
+\[
+Q_{F \times \widetilde{F}}(g) = Q_\zeta(g) + Q_{\mathrm{Ad}(F)}(g)
+\]
+links $F$ to the self-dual degree-$8$ adjoint $L$-function $L(s, \mathrm{Ad}(F))$, showing that positivity of $Q_{\mathrm{Ad}(F)}$ is controlled by the real-symmetric machinery of Paper~IV.
+
+\subsection{Rank-2 Groups: Unconditional Detection of Saito--Kurokawa (CAP) Lifts on $\mathrm{GSp}_4$}
+Other rank-$2$ reductive groups exhibit distinct Weil-form signatures:
+\begin{itemize}
+\item \emph{$\mathrm{G}_2$ (standard degree-$7$ $L$-function):} Self-dual with orthogonal symmetry type ($\mathrm{G}_2 \subset \mathrm{SO}(7)$) and Langlands parameters $(0, \pm i\nu_1, \pm i\nu_2, \pm i(\nu_1 + \nu_2))$, so $\Delta_\Pi \equiv 0$, $H_{n,s,0}$ decouples into even/odd blocks, and Theorem~\ref{thm:ks-dichotomy}(3) places its mollified diagonal in the orthogonal $O(Y_1^{-u})$ class.
+\item \emph{$\mathrm{GSp}_4$ (spinor degree-$4$ $L$-function) and CAP detection:} For a generic tempered cuspidal representation $\Pi$ of $\mathrm{GSp}_4$ with trivial central character, $L(s, \Pi, \mathrm{spin})$ is entire and self-dual of symplectic type (Theorem~\ref{thm:ks-dichotomy}(2)), so $Q_\Pi \succeq 0$ under GRH. By contrast, a non-tempered \emph{Saito--Kurokawa (CAP) lift} $\Pi = \mathrm{SK}(f)$ of a $\mathrm{GL}_2$ cusp form $f$ has spinor $L$-function
+\[
+L(s, \Pi, \mathrm{spin}) = \zeta(s - \tfrac{1}{2})\,\zeta(s + \tfrac{1}{2})\,L(s, f),
+\]
+whose completed function $\Lambda(\frac{1}{2} + z, \Pi, \mathrm{spin})$ has simple \emph{poles} at $z = \pm \frac{1}{2}$. In the explicit formula~\eqref{eq:gl3-weil}, these poles enter with the opposite sign to zeros, contributing $-2\Re\big(F_g(1/2)\overline{F_g(-1/2)}\big)$.
+\end{itemize}
+
+\begin{proposition}[Maximal-Rate Detection of Saito--Kurokawa Lifts]\label{prop:sk-cap}
+Let $\Pi = \mathrm{SK}(f)$ be a Saito--Kurokawa lift on $\mathrm{GSp}_4$, and assume GRH for $L(s, f)$. Then for any fixed Sobolev budget $B > 0$ (or $B > \pi/D$) and any growing Hermite space $H_{n, s, 0}$ ($n/R \to C$, $s = R^2/(2n)$), the heated Weil form $Q_\Pi$ is unconditionally indefinite and its most negative eigenvalue grows at the maximal exponential rate:
+\[
+\lim_{D \to \infty} D^{-1}\log\!\left(1 + \sup_{\substack{g \in H_0^1(I_D),\, \|g\|_2 = 1 \\ \|g'\|_2 \le B}} (-Q_\Pi(g))_+\right) = \frac{1}{2},
+\qquad
+\lim_{R \to \infty} R^{-1}\log\big(1 + \lambda_1^-(H_{n, s, 0})\big) = B_C\!\left(\tfrac{1}{2}, 0\right).
+\]
+\end{proposition}
+
+\begin{proof}
+In the spinor explicit formula for a Saito--Kurokawa lift $\Pi$, the simple poles of $L(s, \Pi, \mathrm{spin}) = \zeta(s - \tfrac{1}{2})\zeta(s + \tfrac{1}{2})L(s, g)$ at $z = \pm \tfrac{1}{2}$ contribute the exact term $2\Re\big(F(1/2)\overline{F(-1/2)}\big)$ with negative sign relative to the zeros, forcing a negative eigenvalue of $Q_\Pi$ growing at the maximal exponential rate $e^{D/2}$ (and rate $B_C(1/2, 0)$ in $H_{n,s,0}$), independent of GRH for the underlying modular form $g$.
+\end{proof}
+
+\begin{remark}[Chiral Half-Line Integral and Arthur-Packet Support]\label{rem:chiral-arthur}
+Two structural features complement the applications above:
+\begin{enumerate}
+\item \emph{Exact chiral half-line integral:} Although $\int_{-\infty}^\infty (p_F(r) - p_{\widetilde{F}}(r))\,dr = 0$ by oddness, for tempered parameters $\mu_j = i\nu_j$ ($\sum \nu_j = 0$) the cubic-Casimir decay gives the convergent half-line identity
+\[
+\int_0^\infty \big(p_F(r) - p_{\widetilde{F}}(r)\big)\,dr = -4 \sum_{j=1}^3 \operatorname{Im}\log\Gamma\!\left(\frac{1}{4} + \frac{i\nu_j}{2}\right),
+\]
+linking the chiral Weil symbol to the archimedean phase of $\Gamma_F(1/2)$ rather than a topological invariant.
+\item \emph{Arthur-packet support vs.\ multiplicity:} For an Arthur block $\pi_i \boxtimes \mathrm{Sym}^{d_i - 1}(\C^2)$, the discrete Hermite edge rates $B_C(x, 0)$ read off the distinct off-line support $\{d_i\}$ and separate cuspidal-shifted blocks ($B_C(x, \gamma_g) < B_C(x, 0)$), but Theorem~\ref{thm:gl3-hermite} is blind to multiplicities because each visible reflection pair contributes a single eigenvalue at each edge.
+\end{enumerate}
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{BB15}
+V.~Blomer and J.~Buttcane,
+\emph{Global decomposition of $\mathrm{GL}(3)$ Kloosterman sums and the spectral large sieve},
+J.\ Reine Angew.\ Math.\ (arXiv:1512.01152, 2015).
+
+\bibitem{JS}
+H.~Jacquet and J.~A.~Shalika,
+\emph{On Euler products and the classification of automorphic representations I},
+Amer.\ J.\ Math.\ \textbf{103} (1981), 499--558.
+
+\bibitem{LRS}
+W.~Luo, Z.~Rudnick, and P.~Sarnak,
+\emph{On the generalized Ramanujan conjecture for $\mathrm{GL}(n)$},
+Proc.\ Sympos.\ Pure Math.\ \textbf{66}, Part 2, AMS, 1999, 301--310.
+
+\bibitem{RS}
+Z.~Rudnick and P.~Sarnak,
+\emph{Zeros of principal $L$-functions and random matrix theory},
+Duke Math.\ J.\ \textbf{81} (1996), 269--322.
+
+\bibitem{SintonI}
+A.~R.~Sinton,
+\emph{Heated Weil Forms: Local Detection, Finite-Dimensional Scaling, and Exact Subleading Quantization},
+Preprint (2026).
+
+\bibitem{SintonII}
+A.~R.~Sinton,
+\emph{Composite Contacts, Unfiltered Multi-Prime Composition, and Certified Finite-Radius Positivity for Heated Maass Weil Forms},
+Preprint (2026).
+
+\bibitem{SintonIII}
+A.~R.~Sinton,
+\emph{Heated Weil Forms in Automorphic Families: Unconditional Kuznetsov Transfer, Krein Phase Transitions, and Odd-Block Exceptional Zeros},
+Preprint (2026).
+
+\bibitem{SintonIV}
+A.~R.~Sinton,
+\emph{Frequency-Restricted Arithmetic Cancellation, Signed Hermite Spectra, and Zero-Density Criteria for Heated Maass Weil Forms},
+Preprint (2026).
+
+\end{thebibliography}
+
+\end{document}

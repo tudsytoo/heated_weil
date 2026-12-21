@@ -1,0 +1,223 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+
+\usepackage{amsmath, amssymb, amsthm, booktabs}
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+
+\title{\textbf{Heated Weil Forms VI: Hybrid $(p, T)$ $\mathrm{GL}_3$ Log-Free Zero Density\\and Central Non-Vanishing on $\Gamma_0(p)$}}
+\author{Andrew R.\ Sinton}
+\date{December 21, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish unconditional hybrid level-and-spectral log-free short-window zero-density estimates and central non-vanishing proportions for the family $\mathcal{B}(p)$ of spherical cuspidal $\mathrm{GL}_3$ Hecke--Maass newforms of odd prime level $\Gamma_0(p)$ and generic spectral parameter $\|\mu_\pi\| \asymp T$, with analytic conductor $Q = p T^3$. Using exact Pl\"ucker divisibility on $\Gamma_0(p)$ together with uniform Mellin--Barnes tail bounds for the three nontrivial $\mathrm{GL}_3$ Kuznetsov Weyl transforms ($w_4, w_5, w_6$), we show that all off-diagonal terms are $O_A((pT)^{-A})$ up to the hybrid mollifier length $Y_*(p, T) = \min(p,\, p^{1/2}T^{1/2}) = Q^{\theta_*(p, T)}$. Pairing the \emph{combined} approximate functional equation for $|L(\frac{1}{2} + u + it, \pi)|^2$ (which cancels the $1/(2u)$ primal and dual poles identically, avoiding both the root number $\varepsilon(\pi)$ and logarithmic losses) with the exact $4$-zeta $\mathrm{SU}(3)$ two-scale Selberg diagonalization yields an unconditional log-free bound $\E_{p,T}[N_\pi(\delta, J)] \ll_{\alpha,\varepsilon} (H + 1)\min(\log Q, \delta^{-1}) Q^{-(\theta_*(p,T) - \varepsilon)\delta}$, reaching $Q^{-(1/2-\varepsilon)\delta}$ in the prime-level limit. For central values, the full $\mathrm{GL}_3$ M\"obius mollifier produces a positive non-vanishing proportion of at least $\frac{\theta_*(p,T)}{1+\theta_*(p,T)} - \varepsilon$ uniformly across all $p \ge T^\alpha$ ($\alpha > 0$), reaching $\frac{1}{3} - \varepsilon$ as $p \to \infty$ with $T$ fixed and $\frac{1}{5} - \varepsilon$ in the balanced hybrid regime $p = T$.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and Main Results}
+
+In Paper~V of this series~\cite{SintonV}, we introduced the exact $4$-zeta $\mathrm{SU}(N)$ mollified diagonalization ($N \ge 3$) and combined it with uniform Weyl-element tail bounds to study log-free short-window zero density for level-one $\mathrm{SL}_3(\Z)$ Hecke--Maass cusp forms. Recently, Wang and Wang~\cite{WW26} established prime-level central non-vanishing for spherical $\mathrm{GL}_3$ newforms of level $\Gamma_0(p)$ using the prime-level Kuznetsov framework of Blomer and Comtat~\cite{BC24}, and highlighted the \emph{hybrid} regime ($p \to \infty$ and $T \to \infty$ simultaneously) as a natural open problem.
+
+The purpose of this paper is to resolve the hybrid $(p, T)$ problem for both log-free short-window zero density and one-piece central non-vanishing on $\Gamma_0(p)$. Fix an odd prime $p$ and a spectral parameter $T \ge 1$, and set the analytic conductor
+\[
+Q := p T^3, \qquad L := \log Q.
+\]
+Let $\mathcal{B}(p)$ be an orthonormal basis of spherical cuspidal $\mathrm{GL}_3$ Hecke--Maass newforms of level $\Gamma_0(p)$ with index $P := p^2 + p + 1$. Fix a generic point $\mu_0 = i(t_1^0, t_2^0, t_3^0) \in i\mathfrak{a}^*$ away from the Weyl chamber walls ($|t_j^0 - t_k^0| \ge c_0$, $|t_j^0| \ge c_0$), and let $h_T(\mu)$ be the standard Blomer--Buttcane holomorphic test function of width $M = T^{1 - \varepsilon_0}$ centered at $T\mu_0$:
+\[
+h_T(\mu) := P(\mu)^2 \left(\sum_{w \in W} \psi\!\left(\frac{w\mu - T\mu_0}{M}\right)\right)^2,
+\qquad \psi(\nu) = \exp\!\big(3(\nu_1^2 + \nu_2^2 + \nu_3^2)\big),
+\]
+where $P(\mu) = \prod_{0 \le n \le A_0} \prod_{j=1}^3 (\nu_j^2 - \frac{1}{9}(1 + 2n)^2)/T^2$. Write $H_{h_T}$ for the spectral mass integral of $h_T$ against the Plancherel measure, and define the normalized harmonic expectation
+\[
+\E_{p, T}[X_\pi] := \frac{1}{P H_{h_T}} \sum_{\pi \in \mathcal{B}(p)} \frac{h_T(\mu_\pi)}{L(1, \pi, \mathrm{Ad})}\, X_\pi.
+\]
+Define the hybrid mollifier length and conductor exponent by
+\[
+Y_*(p, T) := \min\!\bigl(p,\; p^{1/2} T^{1/2}\bigr) = Q^{\theta_*(p, T)},
+\qquad
+\theta_*(p, T) := \frac{\min\!\bigl(\log p,\; \frac{1}{2}\log(pT)\bigr)}{\log p + 3\log T}.
+\]
+
+\begin{theorem}[Hybrid $(p, T)$ $\mathrm{GL}_3$ Log-Free Short-Window Zero Density]\label{thm:hybrid-zd}
+Fix $\alpha > 0$ and $\varepsilon > 0$. For all sufficiently large $p, T$ with $p \ge T^\alpha$, any interval $J \subset [-T/4, T/4]$ of length $H \ge 1$, and every $\delta \in [(\log Q)^{-1},\, 1/2)$,
+\[
+\E_{p, T}\bigl[N_\pi(\delta, J)\bigr]
+\;\ll_{\alpha, \varepsilon}\; (H + 1)\min\!\left(\log Q,\; \frac{1}{\delta}\right) Y_*(p, T)^{-(1 - \varepsilon)\delta}
+\;=\; (H + 1)\min\!\left(\log Q,\; \frac{1}{\delta}\right) Q^{-(\theta_*(p, T) - \varepsilon)\delta},
+\]
+where $N_\pi(\delta, J)$ counts the zeros $\rho = \beta + i\gamma$ of $L(s, \pi)$ with $\beta \ge \frac{1}{2} + \delta$ and $\gamma \in J$.
+\end{theorem}
+
+\begin{theorem}[Hybrid $(p, T)$ Central Non-Vanishing on $\Gamma_0(p)$]\label{thm:hybrid-nv}
+Fix $\alpha > 0$ and $\varepsilon > 0$. For all sufficiently large $p, T$ with $p \ge T^\alpha$,
+\[
+\frac{1}{P H_{h_T}} \sum_{\substack{\pi \in \mathcal{B}(p) \\ L(1/2, \pi) \ne 0}} \frac{h_T(\mu_\pi)}{L(1, \pi, \mathrm{Ad})}
+\;\ge\; \frac{\theta_*(p, T)}{1 + \theta_*(p, T)} - \varepsilon.
+\]
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Regime ($p = T^\alpha$) & $\theta_*(p, T)$ & Log-Free Zero Density (Thm.~\ref{thm:hybrid-zd}) & Central Non-Vanishing (Thm.~\ref{thm:hybrid-nv}) \\
+\midrule
+Pure prime level ($T = 1$, $p \to \infty$) & $1/2$ & $Q^{-(1/2 - \varepsilon)\delta}$ & $\ge 1/3 - \varepsilon$ \\
+Level-dominant ($p = T^3$, $Q = p^2$) & $1/3$ & $Q^{-(1/3 - \varepsilon)\delta}$ & $\ge 1/4 - \varepsilon$ \\
+Balanced hybrid ($p = T$, $Q = p^4$) & $1/4$ & $Q^{-(1/4 - \varepsilon)\delta}$ & $\ge 1/5 - \varepsilon$ \\
+Spectral-dominant ($p = T^{1/2}$) & $1/7$ & $Q^{-(1/7 - \varepsilon)\delta}$ & $\ge 1/8 - \varepsilon$ \\
+Spectral-dominant ($p = T^{1/4}$) & $1/13$ & $Q^{-(1/13 - \varepsilon)\delta}$ & $\ge 1/14 - \varepsilon$ \\
+\bottomrule
+\end{tabular}
+\caption{Hybrid exponents for Theorem~\ref{thm:hybrid-zd} and Theorem~\ref{thm:hybrid-nv} across regimes of $p = T^\alpha$.}
+\label{tab:hybrid-exponents}
+\end{table}
+
+\section{Exact Pl\"ucker Divisibility and Kuznetsov Off-Diagonal Vanishing}
+
+For a matrix $\gamma = u \operatorname{diag}(D_2^{-1}, D_2/D_1, D_1) w u' \in \Gamma_0(p)$, the bottom row satisfies $p \mid \gamma_{31}, \gamma_{32}$, and therefore $p$ automatically divides the bottom-left $2 \times 2$ minor $M_{12} = \gamma_{21}\gamma_{32} - \gamma_{22}\gamma_{31}$.
+
+\begin{lemma}[Exact Pl\"ucker Divisibility on $\Gamma_0(p)$]\label{lem:plucker}
+Let $m_1, m_2, n_1, n_2 \in \N$ satisfy $(m_1 m_2 n_1 n_2, p) = 1$. For any nonzero Kloosterman term in the prime-level $\Gamma_0(p)$ Kuznetsov formula:
+\begin{enumerate}
+\item For the long Weyl element $w_6$: $p \mid D_1$ and $p \mid D_2$ (hence $D_1 D_2 \ge p^2$).
+\item For $w_5$: $p \mid D_1$ and $p^2 \mid D_2$ (hence $D_1^3 \ge p^3$).
+\item For $w_4$: $p^2 \mid D_1$ and $p \mid D_2$ (hence $D_2^3 \ge p^3$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Direct matrix multiplication of $\operatorname{diag}(D_2^{-1}, D_2/D_1, D_1) w u'$ with upper-triangular unipotent $u'$ yields:
+\begin{itemize}
+\item For $w_6$: $\gamma_{31} = D_1$ and $M_{12} = -D_2$, so $p \mid \gamma_{31}$ and $p \mid M_{12}$ force $p \mid D_1$ and $p \mid D_2$.
+\item For $w_5$: $\gamma_{32} = D_1$ and $M_{12} = D_2$, so $p \mid D_1$ and $p \mid D_2$. Moreover, unipotent conjugation compatibility gives $m_1 D_2 = n_2 D_1^2$; since $(m_1 n_2, p) = 1$ and $p \mid D_1$, we obtain $p^2 \mid D_2$.
+\item For $w_4$: $\gamma_{31} = D_1$, so $p \mid D_1$. Unipotent conjugation compatibility gives $m_2 D_1 = n_1 D_2^2$; since $(m_2 n_1, p) = 1$ and $p \mid D_1$, we must have $p \mid D_2$ and hence $p^2 \mid D_1$.
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Hybrid Weyl-Element Tail Bounds]\label{lem:hybrid-weyl}
+Fix $\varepsilon > 0$ and $A > 0$. Let $Y_2 = Y_*(p, T)^{1 - \varepsilon}$ and suppose $m_1 m_2 n_1 n_2 \le Q Y_2^2 \exp(C\sqrt{\log Q})$ with $(m_1 m_2 n_1 n_2, p) = 1$. Then for every nonzero term in the $\Gamma_0(p)$ Kuznetsov formula (even at the extreme unbalanced corner $n_a = Q, n_b = 1$):
+\begin{enumerate}
+\item For $w_4, w_5$: $|y_1| \le Q Y_2^2 / p^3 = T^3 Y_2^2 / p^2 \ll T^{3 - \varepsilon}$, and $\Phi_{w_4}(h_T; y_1), \Phi_{w_5}(h_T; y_1) \ll_{A,\varepsilon} |y_1|^{7/8} (pT)^{-A}$.
+\item For $w_6$: $|y_1 y_2| \le Q Y_2^2 / p^2 = T^3 Y_2^2 / p \ll T^{4 - \varepsilon}$, and $\Phi_{w_6}(h_T; y_1, y_2) \ll_{A,\varepsilon} |y_1 y_2|^{7/8} (pT)^{-A}$.
+\end{enumerate}
+In particular, the sum of all off-diagonal Weyl terms is $O_A((pT)^{-A})$.
+\end{lemma}
+
+\begin{proof}
+The argument inequalities follow immediately from Lemma~\ref{lem:plucker} and the definition of $Y_*(p, T) = \min(p, p^{1/2}T^{1/2})$. The Mellin--Barnes stationary-phase bounds for $\Phi_{w_4}, \Phi_{w_5}, \Phi_{w_6}$ are established exactly as in Paper~V~\cite{SintonV}, using that on the imaginary axes $s_k = \sigma_k + i\tau_k$, $\mu_j = it_j$, the trigonometric weight factor $\mathcal{T}(s_1, s_2; \mu)$ normalized against Stirling's exponential decay is purely non-oscillatory with derivatives $O_k(e^{-2\pi|x|})$. Absolute convergence of the Kloosterman sums over all $D_1, D_2 \ge 1$ follows from $|y_1 y_2|^{7/8} \propto (D_1 D_2)^{-7/8}$ paired with the Stevens--Dabrowski--Fisher Weil bound.
+\end{proof}
+
+\section{The Ramified Prime $p$ and Combined AFE Cancellation}
+
+By the local classification of spherical $\Gamma_0(p)$ newforms (Blomer--Comtat~\cite{BC24}, Lemma~1), each $\pi \in \mathcal{B}(p)$ has Satake parameters $\alpha_p = p^{-1/2 - \rho}$, $\beta_p = p^{2\rho}$, $\gamma_p = 0$ ($\rho \in i\R$). Passing to the contragredient $\widetilde{\pi}$ (a bijection on $\mathcal{B}(p)$) yields a degree-$1$ local Euler factor
+\[
+L_p(s, \widetilde{\pi}) = (1 - p^{-1/2 + \rho - s})^{-1}, \qquad |A_{\widetilde{\pi}}(1, p^k)| = p^{-k/2},
+\]
+satisfying the Ramanujan bound unconditionally at $p$. We restrict the two-scale Selberg mollifier to integers coprime to $p$:
+\[
+M_{Y_1, Y_2}(s, \pi) := \sum_{\substack{a \le Y_2 \\ (a, p) = 1}} \mu_\pi(a)\, P_{Y_1, Y_2}(a)\, a^{-s},
+\qquad
+P_{Y_1, Y_2}(a) = \begin{cases} 1 & a \le Y_1, \\ \dfrac{\log(Y_2/a)}{\log(Y_2/Y_1)} & Y_1 < a \le Y_2. \end{cases}
+\]
+Because $L_p(s, \widetilde{\pi})^{-1}$ is omitted from the mollifier, the local error at $p$ is $1 + O(p^{-1})$, while every prime $\ell \ne p$ obeys the exact $4$-zeta $\mathrm{SU}(3)$ diagonalization of Paper~V~\cite{SintonV}:
+\[
+\E_{\mathrm{SU}(3)}\!\left[\frac{L_\ell(a, \pi)}{L_\ell(a + z_1, \pi)} \cdot \frac{L_\ell(b, \widetilde{\pi})}{L_\ell(b + z_2, \widetilde{\pi})}\right]
+= \frac{\zeta_\ell(a + b)\,\zeta_\ell(a + b + z_1 + z_2)}{\zeta_\ell(a + b + z_1)\,\zeta_\ell(a + b + z_2)}
+\cdot \mathcal{E}_{4,\ell}^{\mathrm{GL}_3}(a, b; z_1, z_2).
+\]
+
+\paragraph{Exact pole cancellation in the combined AFE.}
+For $|L(\frac{1}{2} + u + it, \pi)|^2$, use the \emph{combined} approximate functional equation with an even holomorphic weight $G(s) = G(-s)$ ($G(0) = 1$, rapid vertical decay):
+\[
+\left|L\!\left(\tfrac{1}{2} + u + it, \pi\right)\right|^2
+= \sum_{n_1, n_2 \ge 1} \frac{A_\pi(n_1, 1) A_{\widetilde{\pi}}(n_2, 1)}{(n_1 n_2)^{1/2 + u}}\left(\frac{n_2}{n_1}\right)^{it} V_u\!\left(\frac{n_1 n_2}{Q}\right)
++ Q^{-2u} \sum_{n_1, n_2 \ge 1} \frac{A_\pi(n_1, 1) A_{\widetilde{\pi}}(n_2, 1)}{(n_1 n_2)^{1/2 - u}}\left(\frac{n_2}{n_1}\right)^{it} V_{-u}\!\left(\frac{n_1 n_2}{Q}\right).
+\]
+This contains \emph{no} root number $\varepsilon(\pi)$ and truncates at $n_1 n_2 \le Q\exp(C\sqrt{\log Q})$ with $O_A(Q^{-A})$ error. When multiplied by $|M_{Y_1, Y_2}|^2$, all indices satisfy $m_1 m_2 n_1 n_2 \le Q Y_2^2 \exp(C\sqrt{\log Q})$, so Lemma~\ref{lem:hybrid-weyl} kills all off-diagonal Weyl terms unconditionally. On the $4$-zeta diagonal, the primal pole at $s = -u$ and the dual pole at $s = +u$ contribute
+\[
+-\frac{G(-u)}{2u}\,Q^{-u}\,I(z_1, z_2; u) + \frac{G(+u)}{2u}\,Q^{-u}\,I(z_1, z_2; u) = 0,
+\]
+canceling identically with zero logarithmic loss.
+
+\section{Proofs of Theorems~\ref{thm:hybrid-zd} and~\ref{thm:hybrid-nv}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hybrid-zd}]
+For $F_\pi(s) = L(s, \pi) M_{Y_1, Y_2}(s, \pi)$ with $Y_2 = Y_*(p, T)^{1 - \varepsilon}$ and $Y_1 = Y_2^{\eta_1}$ ($0 < \eta_1 < 1$), apply the $\Gamma_0(p)$ Kuznetsov formula to $\E_{p, T}[|F_\pi(\frac{1}{2} + u + it)|^2]$. Every oldform and Eisenstein spectral contribution is nonnegative and may be dropped in the upper bound (at $|t| \le T/4$, the Eisenstein $L$-factors stay away from poles). By Lemma~\ref{lem:hybrid-weyl}, all off-diagonal terms are $O_A((pT)^{-A})$. By the exact $4$-zeta diagonalization and combined-AFE pole cancellation above,
+\[
+\E_{p, T}\!\left[\left|F_\pi\!\left(\tfrac{1}{2} + u + it\right)\right|^2\right]
+\;\le\; 1 + C_{\alpha,\varepsilon}\, Y_1^{-2u}
+\qquad \bigl(u \in [(\log Y_1)^{-1},\, 1/2],\; |t| \le T/2\bigr).
+\]
+Applying half-plane Poisson--Jensen to $F_\pi$ on $\Re s > \sigma_0 = \frac{1}{2} + \frac{\delta}{2}$ and Jensen's inequality $\E_{p,T}\log|F_\pi| \le \frac{1}{2}\log\E_{p,T}|F_\pi|^2 \ll Y_1^{-\delta}$ yields the stated bound after covering $J$ by $O(H + 1)$ unit intervals and letting $\eta_1 \to 1^-$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hybrid-nv}]
+Take the full $\mathrm{GL}_3$ M\"obius mollifier $M_Y(s, \pi) = \sum_{a \le Y, (a,p)=1} \mu_\pi(a)\frac{\log(Y/a)}{\log Y} a^{-s}$ of length $Y = Y_*(p, T)^{1 - \varepsilon}$, and define the mollified first and second moments
+\[
+M_1(p, T) := \sum_{\pi \in \mathcal{B}(p)} \frac{h_T(\mu_\pi)}{L(1, \pi, \mathrm{Ad})}\, L\!\left(\tfrac{1}{2}, \pi\right) M_Y\!\left(\tfrac{1}{2}, \pi\right),
+\qquad
+M_2(p, T) := \sum_{\pi \in \mathcal{B}(p)} \frac{h_T(\mu_\pi)}{L(1, \pi, \mathrm{Ad})} \left|L\!\left(\tfrac{1}{2}, \pi\right) M_Y\!\left(\tfrac{1}{2}, \pi\right)\right|^2.
+\]
+For $M_1(p, T)$, by Blomer--Comtat~\cite{BC24} (Proposition~5 and Corollary~4), the two shifted oldform vectors $A_\pi^{(1)}(m, n)$ and $A_\pi^{(2)}(m, n)$ vanish identically whenever $(mn, p) = 1$, leaving only $O(p^{-2 + \varepsilon} T^\varepsilon) P H_{h_T}$ relative oldform mass. The maximal Eisenstein series contribute $\ll p T^{19/6 + \varepsilon}$ by the Deshouillers--Iwaniec $\mathrm{GL}_2$ large sieve and Weyl's bound $\zeta(\frac{1}{2} + it) \ll T^{1/6}$, which is $O(p^{-1+\varepsilon} T^{-11/6 + 2\varepsilon_0 + \varepsilon}) P H_{h_T}$ against $P H_{h_T} \asymp p^2 T^5$. Thus
+\[
+M_1(p, T) = P H_{h_T}\bigl(1 + o(1)\bigr).
+\]
+For $M_2(p, T)$, dropping the nonnegative oldforms and Eisenstein series and applying Lemma~\ref{lem:hybrid-weyl} to the combined AFE at $u = 0$ leaves the exact $4$-zeta Selberg quadratic form (in which the $\zeta(2)$ factor cancels automatically):
+\[
+M_2(p, T) \;\le\; P H_{h_T} \bigl(1 + o(1)\bigr)
+\sum_{\substack{a_1, a_2 \le Y \\ (a_1 a_2, p) = 1}} \frac{\mu(a_1)\mu(a_2)}{\operatorname{lcm}(a_1, a_2)}
+\frac{\log(Y/a_1)\log(Y/a_2)}{(\log Y)^2} \left(\log\frac{Q \gcd(a_1, a_2)^2}{a_1 a_2} + O(1)\right).
+\]
+Standard Selberg evaluation gives $\bigl(1 + \theta_*(p, T)^{-1} + o(1)\bigr) P H_{h_T}$. Applying Cauchy--Schwarz,
+\[
+\frac{1}{P H_{h_T}} \sum_{\substack{\pi \in \mathcal{B}(p) \\ L(1/2, \pi) \ne 0}} \frac{h_T(\mu_\pi)}{L(1, \pi, \mathrm{Ad})}
+\;\ge\; \frac{|M_1(p, T)|^2}{P H_{h_T}\, M_2(p, T)}
+\;\ge\; \frac{\theta_*(p, T)}{1 + \theta_*(p, T)} - \varepsilon. \qedhere
+\]
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{BC24}
+V.~Blomer and F.~Comtat,
+\emph{The Kuznetsov formula for $\mathrm{GL}(3)$ in prime level},
+arXiv:2405.10827 (2024).
+
+\bibitem{SintonV}
+A.~R.~Sinton,
+\emph{Heated Weil Forms V: Non-Self-Dual $\mathrm{GL}_3$ Maass Forms, Complex Phase Removal, and Asymmetric Spectral Edges},
+Preprint (2026).
+
+\bibitem{WW26}
+Z.~Wang and X.~Wang,
+\emph{Non-vanishing of central values of $\mathrm{GL}(3)$ $L$-functions in the level aspect},
+arXiv:2611.17891 (2026).
+
+\end{thebibliography}
+
+\end{document}
