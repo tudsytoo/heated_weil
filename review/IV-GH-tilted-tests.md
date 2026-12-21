@@ -1,5 +1,6 @@
 # IV.G–H · Separate weights for the four channels
 
+See the [later revision](IV-GH-confinement.md) for updated constants and separate coordinate bounds.
 21 December 2026 · Research draft for independent review
 
 ## Significance within the series

@@ -23,7 +23,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \begin{document}
 \heading{IV.G}{Local density}{Vertical density near a Maass edge zero\\ and a limit of positivity arguments}
-\noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass cusp form we obtain the asymptotic zero-free constant $0.191$ using separate weights for the four channels (Section~\ref{sec:tilt}). An edge zero at bounded logarithmic distance would force a nearly constant vertical density on both sides at all but boundedly many intermediate dyadic scales, for each fixed accuracy. For two zeros of comparable positive ordinates at bounded height separation of at least $25/\log T$, the mean scaled depth exceeds $.281$. A limiting formula also forces simultaneous signed biases on several prime intervals. We construct a nonarithmetic entire function exhibiting this density and an edge zero while satisfying a continuum analogue of prime positivity. This identifies a limitation of the local tests. We do not exclude the dense case.
+\noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass cusp form we obtain the asymptotic zero-free constant $0.192$ by feeding auxiliary depth bounds back into separate channel tests (Sections 9--10). An edge zero at bounded logarithmic distance would force a nearly constant vertical density on both sides at all but boundedly many intermediate dyadic scales, for each fixed accuracy. For two zeros of comparable positive ordinates at bounded height separation of at least $25/\log T$, the mean scaled depth exceeds $.281$. A limiting formula also forces simultaneous signed biases on several prime intervals. We construct a nonarithmetic entire function exhibiting this density and an edge zero while satisfying a continuum analogue of prime positivity. This identifies a limitation of the local tests. We do not exclude the dense case.
 
 \section{Statements}
 Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter, in the normalization centered at $1/2$. Put $L=\log|t|$, and for each nontrivial zero set $x=(1-\beta)L$, $y=(\gamma-t)L$, $z=x+iy$. Zeros are counted with multiplicity. For a radius $U$ put
@@ -54,7 +54,7 @@ One can use any fixed finite list of intervals simultaneously.
 \end{theorem}
 For example, for $M=1$, each of $[U,2U]$ and $[-2U,-U]$ in scaled height must contain at least $.012\,U$ zeros of depth at most $\eta U$ on the good scales. The coefficient $d_t(U)$ can vary with the radius. No density prediction for an individual preassigned scale is intended.
 
-Theorem~\ref{th:tilt} below strengthens the first bound to $.191$ and gives the final pair constants. The weaker preliminary bound is retained to show the starting point of the argument.
+Theorem~\ref{th:tilt} below strengthens the first bound to $.191$ and gives the final pair constants. Section 10 gives the final constant $.192$. The weaker preliminary bound is retained to show the starting point of the argument.
 \section{The disk bound}
 Use $L_j$ for the symmetric powers $j=1,2,3$ and $L_0=\zeta$. Put $P_j(\sigma,v)=-\Re(L'_j/L_j)(\sigma+iv)$. We use the level-one lifting, pole and nonvanishing facts detailed in IV.F. At prime powers the symmetric traces are $X_0=1$, $X_1=X$, $X_{j+1}=XX_j-X_{j-1}$ with $X=\alpha_p^r+\beta_p^r$ real. The trace-square sum with weights $(\log p)p^{-r(1+u)}$ is $1/u+O_f(1)$ by Rankin--Selberg. Write
 \[
@@ -408,6 +408,28 @@ For reproducibility, here are the rounding rules of \texttt{verify-tilted.py}. C
  \frac{h^3}{12}e^{du}\bigl(d^2\max(|K(l)|,|K(u)|)+2d|K'|\bigr)
 \]
 by the linear interpolation remainder for $U$. For the retained integral write $K$ on a cell as two endpoint values times linear hats. For a positive endpoint use mass $h/2$ and Jensen at the hat barycenter $l+h/3$ or $l+2h/3$ with exponent $-(Z-d_F)$ for the stated depth bound $Z$. For a negative endpoint bound the multiplying exponential above by $e^{d_F u}$. For $0\le z\le3$ bound $e^z$ between its degree-24 Taylor sum and that sum plus $2z^{25}/25!$ by the term ratio. The script uses rational arithmetic throughout the inequalities. The coefficients were found by numerical optimization. Their optimality is immaterial.
+
+\section{Feeding the auxiliary exclusions back into the standard test}
+\begin{theorem}\label{th:feed}
+The lower limits of $(1-\beta)\log|\gamma|$ for zeros of the standard, symmetric square and symmetric cube functions are strictly greater than $.192,.071,.042$, respectively.
+\end{theorem}
+\begin{proof}
+First consider either auxiliary function. If its lower limit is at most $d$ (respectively $.071,.042$), rescale along a realizing sequence as in Section 9 so that the target has depth $d$ and no limiting zero has smaller depth. The positive square $(X_j+\sqrt2\cos\theta)^2$ divided by $2\sqrt2$ gives $P(v)\ge-1/\sqrt2$ as measures. Here $X_j^2$ has leading moment one and the second zeta harmonic vanishes in the limit. Use the even normalized autocorrelation $F$ of $(1-u^2)_+$, namely
+\[
+ F(u)=1-5u^2/4+5u^3/8-u^5/32\quad(0\le u\le2)
+\]
+and zero beyond two. Put $r=.33$, $K(v)=F(dv/r)$. Formula (11) also holds for this piecewise polynomial by the same two integrations by parts. Since $U=e^{dv}K$ is nonnegative, retaining the target gives
+\[
+ d\mu_j\ge r\int_0^2 F(u)(1-e^{ru}/\sqrt2)\,du>.0428.
+\]
+But $.071\cdot .6=.0426$ and $.042\cdot1=.042$. The strict integral bound follows by the upper Taylor rule of Section 9 and $1/\sqrt2<.707107$.
+
+Now suppose the standard lower limit is at most $.192$. At the rescaled target depth $.192$ both standard channels have this lower bound. The auxiliary bounds just obtained survive rescaling, since the scale has increased. Apply (12) with
+\[
+       d=(.192,.192,.071,.042).
+\]
+The first entry of \texttt{checks/recursive.json} uses $h=.24$. The retained integral exceeds $1.44378$, the pole costs less than $1.00001$, the disk costs less than $.44047$ and the interpolation error is less than $.00283$. The unrounded rational excess exceeds $.00049$. This is a contradiction. The same script \texttt{verify-tilted.py} checks both stages. The argument provides one more iteration, with no assertion of unbounded growth of the constants.
+\end{proof}
 
 \section*{References}
 \small

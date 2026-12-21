@@ -1,4 +1,4 @@
-"""Exact certificates for the six tilted tests of IV.G and IV.H. Python 3."""
+"""Exact certificates for the tilted tests of IV.G and IV.H. Python 3."""
 import json
 from fractions import Fraction as Q
 from pathlib import Path
@@ -9,10 +9,12 @@ def exponential(x):
     lo=sum(x**i/factorial(i) for i in range(25))
     return lo,lo+2*x**25/factorial(25)
 
-def check(case):
+def check(case,recursive=False):
     Z,h=Q(case['Z']),Q(case['h'])
     omit=case['omit']
     d=[Q('.191'),Q('.191'),Q('.065'),Q('.039')]
+    if recursive:
+        d=[Q('.192'),Q('.192'),Q('.071'),Q('.042')]
     costs=[Q(1,3),Q(1,3),Q('.6'),Q(1)]
     pair=case['pair']
     if pair:
@@ -26,6 +28,11 @@ def check(case):
     for i,*row in case['rows']:
         assert 0<=i<n
         a,b,x,c=[Q(v,10**8) for v in row]
+        if pair==3:
+            pole+=h*(a*a+3*(b*b+x*x)/2+c*c)/(1 if i else 2)
+            for col,value in zip(P,[3*(2*a+b+2*c)*x,15*b*x,3*x*x/2+6*b*c,6*c*x,6*x*x]):
+                col[i]+=value
+            continue
         if pair:
             pole+=h*(a*a+b*b+x*x+c*c)/(1 if i else 2)
             z1[i]+=x*x
@@ -41,7 +48,8 @@ def check(case):
         if omit and j==omit:
             p=P[j]; slopes=[(y-x)/h for x,y in zip(p,p[1:])]
             A=h*sum(map(abs,p)); B=abs(slopes[0])+abs(slopes[-1])+sum(abs(y-x) for x,y in zip(slopes,slopes[1:]))
-            print("radius constants",float(A),float(B),float(A*n*h))
+            assert abs(p[0])<=[0,Q('.164'),Q('.25'),Q('.426')][omit]
+            assert B<=[0,Q('.099'),Q('.168'),Q('.3')][omit]
             assert A<=Q("1.01") and B<=Q(".30") and A*n*h<=8
             assert not ints
             continue
@@ -86,3 +94,54 @@ for c,(z,j,p,bound) in zip(cases,expected):
 D=4000000
 s=Q(1,8000)
 assert 8*s+Q(6,2000)*2*(Q('1.01')+Q('.30'))/3+4*Q('.30')/(3*D*s)<Q('.005')
+
+# Auxiliary exclusion via autocorrelation of 1-u^2.
+r=Q('.33')
+def moment(i):
+    return sum(b*Q(2**(i+k+1),i+k+1) for k,b in [(0,1),(2,Q(-5,4)),(3,Q(5,8)),(5,Q(-1,32))])
+integral=sum(r**i*moment(i)/factorial(i) for i in range(25))+2*r**25*moment(25)/factorial(25)
+assert 2*Q('.707107')**2>1
+assert r*(moment(0)-Q('.707107')*integral)>Q('.0428')
+
+single,triple=json.loads(Path(__file__).with_name('recursive.json').read_text())
+for case,z,p,bound in [(single,'.192',0,'.00049'),(triple,'.30',3,'.0011')]:
+    Z,j,pair,margin=check(case,True)
+    assert (Z,j,pair)==(Q(z),0,p) and margin>Q(bound)
+
+# Four repeated frequencies for consecutive scaled gaps <= 1/4.
+def alignment(c):
+    h=Q(c['h'])
+    g=[Q(v,10**8) for v in c['factors'][1]]
+    K=[sum((x*y for x,y in zip(g,g[i:])),Q(0)) for i in range(len(g)+1)]
+    assert min(K)>=0
+    bonus=Q(0)
+    for i in range(1,len(K)):
+        v=i*h
+        cosine=1-v*v/32
+        damp=1/exponential(Q('.327')*v)[1] if cosine>=0 else 1
+        bonus+=h*(K[i-1]+K[i])/2*cosine*damp
+    return bonus*4/15
+bonus=alignment(triple)
+print('alignment credit',float(bonus))
+assert bonus>Q('.003')
+z,j,p,margin=check(dict(triple,Z='.301'),True)
+assert margin+bonus>0
+
+def rectangle(j,z,X,Y,a,m,b):
+    _,omit,_,signal=check(dict(cases[j],Z=z))
+    assert omit==j and m%2==0 and m>=2
+    W=[0,Q('.164'),Q('.25'),Q('.426')][j]
+    B=[0,Q('.099'),Q('.168'),Q('.30')][j]
+    mu=[0,Q(1,3),Q('.6'),Q(1)][j]
+    c=Q('.708')
+    R=max(Q(a,X+a)**(m-2)*Q(a*a,X*(X+a)),
+          Q(a*a,Y*Y+a*a)**((m-2)//2)*Q(a,Y))
+    J=max(Q(1,X)+Q(b,X*X),Q(1,b)+Q(1,Y)+Q(b,Y*Y))
+    upper=W*(m*c/a+(mu+c/a)*R)+B*(mu+c/b)*J
+    print('rectangle',j,z,X,Y,'slack',float(signal-upper))
+    assert signal>upper
+for row in [(1,'.205',180,240,160,8,222),(1,'.20',60,80,52,6,71),
+            (1,'.194',30,40,23,4,37),(2,'.205',18,24,18,6,22),
+            (3,'.205',20,26,17,6,26),(2,'.242',140,186,118,8,174),
+            (3,'.292',350,466,288,10,437)]:
+    rectangle(*row)

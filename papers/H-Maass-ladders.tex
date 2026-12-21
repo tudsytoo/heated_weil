@@ -23,7 +23,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \begin{document}
 \heading{IV.H}{Maass ladders}{Prime scales, companion zeros and\\ Schatten spectra at the Maass edge}
-\noindent\textbf{Abstract.} We study limits obtained by centering standard and symmetric-power functions at heights $t,2t,3t$ and scaling by $\log|t|$. Compact support in the dual variable reduces a necessary prime test to a band strictly below $|t|^{2/3}$ for each fixed depth bound. A family of positive Hecke polynomials forces simultaneous companion zeros across ranks and heights for a sufficiently extreme zero. A target at depth at most $.205$ forces a standard companion near three times the height with depth greater than $.303$. On a remote half-line a trace-class Hankel operator recovers the limiting horizontal depths, including ties. We distinguish these conclusions from an exclusion of all bounded-depth sequences.
+\noindent\textbf{Abstract.} We study limits obtained by centering standard and symmetric-power functions at heights $t,2t,3t$ and scaling by $\log|t|$. Compact support in the dual variable reduces a necessary prime test to a band strictly below $|t|^{2/3}$ for each fixed depth bound. A family of positive Hecke polynomials forces simultaneous companion zeros across ranks and heights for a sufficiently extreme zero. A target at depth at most $.205$ forces a standard companion near three times the height with depth greater than $.303$. We obtain separate bounds on the two coordinates and a mean depth restriction at three successive heights. On a remote half-line a trace-class Hankel operator recovers the limiting horizontal depths, including ties. We distinguish these conclusions from an exclusion of all bounded-depth sequences.
 
 \section{Main implications}
 Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter as in IV.F--G. Let $L=\log|t|$ and write $L_j$ for its finite symmetric power $L$-function of degree $j+1$, $j=1,2,3$. A channel $(j,k)$ uses $L_j$ at height $kt$, $k$ a fixed positive integer. A zero $\beta+i\gamma$ there has coordinate
@@ -47,7 +47,7 @@ Suppose $\beta_0+it$ is a zero of $L_1$. For each row there exist finite constan
 \end{array}                                                     \tag{1}
 \]
 \end{theorem}
-There is no claim that the companions have identical coordinates, that $D$ is small, or that any of the hypotheses are realized. For the first three rows one may take $D=4{,}000{,}000$. The first row is compatible with the improved bound $.191$ of IV.G only in a narrow interval.
+There is no claim that the companions have identical coordinates, that $D$ is small, or that any of the hypotheses are realized. For the first three rows one may take $D=600$ by the rectangle theorem below, and $D=300$ for the first row. The first row is compatible with the improved bound $.192$ of IV.G only in a narrow interval.
 
 \paragraph{A restriction on the forced companion.}
 Let $x_0=(1-\beta_0)L\le .205$. The first row and the general pair inequality of IV.G together give a zero $\beta'+i\gamma'$ of the same standard function with
@@ -289,6 +289,90 @@ The example simultaneously satisfies the right-half-plane prime limits, the enti
 
 \section{What remains}
 The useful extra condition would be a bound that uses the same automorphic form at all scales before passage to the limit. In the short prime matrix one can target the mixed products of cell sums by expanding $\Tr((A_t^*A_t)^2)$. Decay at fixed resolution needs an arithmetic estimate, since the synthetic model has nonvanishing compressions. A different possible input is a global bound on the simultaneous presence of near-edge zeros of the three lifts at $t,2t,3t$. Even exclusion of the first configuration in (1) would improve the constant to $.187$, not change its logarithmic order. We have not derived either extra estimate here.
+
+\section{Separate confinement of depth and ordinate}
+\begin{theorem}
+For a target zero at $t$ with depth at most $Z$, each applicable row forces a zero of the indicated channel with $x<X$ and $|y|<Y$, where $x+iy=w$ in Section 1. The last three columns are proof parameters.
+\[
+\begin{array}{c|c|rr|rrr}
+ &Z& X&Y&a&m&b\\\hline
+ T&.205&180&240&160&8&222\\
+ T&.200&60&80&52&6&71\\
+ T&.194&30&40&23&4&37\\
+ S&.205&18&24&18&6&22\\
+ C&.205&20&26&17&6&26\\
+ S&.242&140&186&118&8&174\\
+ C&.292&350&466&288&10&437
+\end{array}
+\]
+All conclusions are for sufficiently large heights. In particular all three companions for $x_0\le .205$ can be taken within scaled radius $300$.
+\end{theorem}
+
+\begin{proof}
+Use the original omitted-channel weights from IV.G, Section 9, keeping the original tilts there. Suppose a row fails on an unbounded sequence. After extraction every limiting zero of this channel lies in $x\ge X$ or $|y|\ge Y$. Write $P$ here for the real limiting prime density, $\mu$ for the disk cost and $c=.708$. In fact $|P|\le c$ by Cauchy--Schwarz on nonnegative prime tests, using the second moment of the trace and the mean $1/2$ of cosine squared at any of these unbounded heights. Let
+\[
+ p(s)=\int_0^\infty e^{-sv}P(v)\,dv=C-\sum_w\Re(s+w)^{-1},\quad s>0 .
+\]
+Use IV.G (10) with $q=0$. Its right side extends continuously to zero by the depth bound and the inverse-square tail. The notation $p(0)$ denotes that limit.
+
+The important estimate uses high derivatives of the same real function at a positive point $a$. Its Taylor polynomial of degree $m-1$ evaluated at zero has absolute value at most $mc/a$, since each differentiated Laplace term costs at most $c/a$ after normalization. For a single kernel the exact complex remainder before taking real parts is $a^m/(w(a+w)^m)$. Compare its modulus to $\Re(a+w)^{-1}$. In the two allowed regions the ratio is bounded by the respective entries of
+\[
+ R=\max\left\{
+ \left(\frac a{X+a}\right)^{m-2}\frac{a^2}{X(X+a)},\
+ \left(\frac{a^2}{Y^2+a^2}\right)^{(m-2)/2}\frac aY\right\}.
+\]
+Indeed the ratio is $a^m/(|w||w+a|^{m-2}(x+a))$. Termwise differentiation of positive order is justified by the inverse-square bound. Consequently
+\[
+ |p(0)|\le mc/a+(\mu+c/a)R .
+\]
+A separate comparison at $b>0$ gives
+\[
+ \sum_w |w|^{-2}\le(\mu+c/b)J,\qquad
+ J=\max\{1/X+b/X^2,\ 1/b+1/Y+b/Y^2\}.
+\]
+For $x\ge X$ the ratio $|w+b|^2/(|w|^2(x+b))$ is largest at $y=0$. In the other region expand the numerator and use $2x/(x^2+Y^2)\le1/Y$.
+
+Finally, let $W$ be the omitted weight and $B=|W'(0+)|+\operatorname{Var}_{(0,\infty)}W'$. The identity in IV.G (11) before the positivity step applies to $W$ itself by the same summable majorant. Integrating its kernel twice gives
+\[
+ \left|\int_0^\infty W(v)e^{-wv}\,dv-W(0)/w\right|\le B/|w|^2.
+\]
+It follows that
+\[
+ \left|\int WP\right|\le |W(0)|\{mc/a+(\mu+c/a)R\}+B(\mu+c/b)J .
+\]
+For $T,S,C$ use respectively $(|W(0)|,B)\le(.164,.099),(.250,.168),(.426,.300)$ componentwise. The rational script verifies these inequalities and subtracts the last upper bound from the compulsory signal at each indicated $Z$. In table order the differences exceed
+\[
+ .000060,\ .00049,\ .00055,\ .00129,\ .00333,\ .00019,\ .00066 .
+\]
+These positive differences exclude the assumed sequence. The argument controls both coordinates of one zero per row.
+\end{proof}
+
+\section{Three heights with shared prime phases}
+\begin{theorem}
+Suppose three standard zeros have positive ordinates $t_1=t,t_2=3t+O(1),t_3=9t+O(1)$, and let $x_i=(1-\beta_i)\log t$. For sufficiently large $t$ their mean depth exceeds $.300$. If
+\[
+       |t_2-3t_1|\log t\le1/4,\qquad |t_3-3t_2|\log t\le1/4,
+\]
+the mean exceeds $.301$.
+\end{theorem}
+\begin{proof}
+Use IV.G, Sections 9--10, and at each node take the square of
+\[
+ a+b\sum_{i=1}^3\cos(2\theta_i)+rX\sum_{i=1}^3\cos\theta_i+c_0X_2,
+ \qquad \theta_i=t_i\log(p^k).
+\]
+The pole weight is $a^2+3(b^2+r^2)/2+c_0^2$. The five aggregate weights are
+\[
+ 3r(2a+b+2c_0),\quad15br,\quad 3r^2/2+6bc_0,\quad6c_0r,\quad6r^2.
+\]
+In order these cover the three standard targets, the fifteen additional standard terms $3t_i$ and $2t_i\pm t_j$ for $i\ne j$, the three square terms at $2t_i$, the three cubic terms at $t_i$, and the six square terms at $t_i\pm t_j$ for $i<j$. In each group the weight divides equally among the listed terms. All shifted zeta frequencies tend to infinity. Coincidences are counted in the expansion. No hypothesis of independent phases is used.
+
+Use entry two of \texttt{recursive.json} with $h=.32$ and depths $(.192,.192,.071,.042,.071)$. Average the three target exponentials by convexity on positive hat coefficients as in IV.G. At mean depth at most $.300$, the excess exceeds $.0011$. At $.301$ it is greater than $-.00159$ before using any resonance.
+
+For each successive pair the extra standard terms at $3t_i$ and $2t_i-t_{i+1}$ see respectively the next zero and the conjugate of the current zero within scaled distance $1/4$ in ordinate. If the mean is at most $.301$, each limiting depth is at most $.903-2(.192)=.519$. The second aggregate autocorrelation $K$ is nonnegative at every node. Thus each of these four terms gives additional credit. On a cell with right endpoint $u$ put $q=1-u^2/32$. Multiply its trapezoidal integral of $K$ by $q e^{-.327u}$ if $q\ge0$, and by $q$ otherwise. This is a lower bound by the cosine inequality, since the residual depth lies in $[0,.327]$. Summing and multiplying by $4/15$ gives more than $.003$ by the exact verification. This proves the stronger assertion.
+\end{proof}
+
+For instance, if $x_1\le.205$ and $x_2\le.35$, a third zero in the stated height range must have $x_3>.345$, improving to $.348$ under alignment. This is a restriction on a possible third zero. There is a further alternative for the forced standard companion. If its depth is at most $.417$ in the common scale, its depth in its own scale is eventually below $.418$. Applying (1) there forces a square-lift zero near $6t$ or a cube-lift zero near $3t$, in either case within bounded scaled distance since the first offset is bounded. Otherwise the standard companion already has depth greater than $.417$. Neither a standard third zero nor alignment follows from the rectangles above. In particular even the tighter bound $40$ on the first scaled offset is much larger than $1/4$.
 
 \section*{Sources}
 \small

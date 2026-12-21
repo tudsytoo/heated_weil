@@ -6,7 +6,7 @@ Start with the [research audit](review/research-audit.md) and [result index](rev
 
 ## Latest revision
 
-Read the [IV.G–H ranking and verification notes](review/IV-GH-tilted-tests.md). The new signed tests give a proposed asymptotic depth bound of 0.191 and require a companion of depth greater than 0.303 near triple height for a target of depth at most 0.205. Run `python3 checks/verify-tilted.py` for the six exact certificates.
+See the [confinement update](review/IV-GH-confinement.md) and [earlier ranking](review/IV-GH-tilted-tests.md). The latest drafts give a standard depth bound of 0.192, separate companion rectangles and a three-height constraint. Run `python3 checks/verify-tilted.py` to verify the finite inequalities.
 
 ## Current manuscripts
 
