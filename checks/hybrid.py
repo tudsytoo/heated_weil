@@ -217,7 +217,7 @@ if __name__ == "__main__":
     A1p_conj = sp.conjugate(alpha_p + beta_p)
     Ap1 = alpha_p * beta_p
     assert sp.simplify((A1p_conj - Ap1) - p_s**(-2*sp.I*r_s)) == 0
-    # Verify non-negativity of [BB, (3.2)] h^{e1,e2}(t,r) across all 30 extreme rays for all 4 sign pairs
+    # Verify non-negativity of BB (5.7)-(5.8) h^{e1,e2}(t,r) across all 30 extreme rays for all 4 sign pairs
     import itertools
     for e1, e2 in [(1, 1), (1, -1), (-1, 1), (-1, -1)]:
         for bits in itertools.product((0, 1), repeat=5):
@@ -234,3 +234,12 @@ if __name__ == "__main__":
     verify_combined_afe_cancellation()
     verify_central_second_moment()
     print("\nAll finite algebraic, p-adic Kloosterman, and scalar model checks passed.")
+    # Dual Piece 2 permits D1=p,D2=1. Check the actual representative.
+    p=sp.symbols('p',positive=True)
+    g=sp.Matrix([[0,1,0],[-1,0,0],[p,0,1]])
+    assert g.det()==1
+    assert g==sp.Matrix([[1,0,0],[0,1,-1/p],[0,0,1]])*sp.diag(1,1/p,p)*sp.Matrix([[0,1,0],[0,0,1],[1,0,0]])*sp.Matrix([[1,0,1/p],[0,1,0],[0,0,1]])
+    T=sp.symbols('T',positive=True)
+    for X,Y,expected in [(sp.sqrt(p),p**sp.Rational(3,4),T**sp.Rational(3,2)*p**sp.Rational(3,4)),(p/T,sp.sqrt(p*T),T**3)]:
+        assert sp.simplify(sp.sqrt(p*T**3/X)*Y**2/p-expected)==0
+    print("Dual Piece 2 cell and cutoff identities passed.")

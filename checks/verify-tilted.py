@@ -9,12 +9,13 @@ def exponential(x):
     lo=sum(x**i/factorial(i) for i in range(25))
     return lo,lo+2*x**25/factorial(25)
 
-def check(case,recursive=False):
+def check(case,recursive=False,feedback=False):
     Z,h=Q(case['Z']),Q(case['h'])
     omit=case['omit']
     d=[Q('.191'),Q('.191'),Q('.065'),Q('.039')]
     if recursive:
         d=[Q('.192'),Q('.192'),Q('.071'),Q('.042')]
+    if feedback: d=list(map(Q, [".193",".193",".082",".0438"]))
     costs=[Q(1,3),Q(1,3),Q('.6'),Q(1)]
     pair=case['pair']
     if pair:
@@ -192,10 +193,14 @@ def ldlt_positive(G):
             L[j][i]=(G[j][i]-sum(L[j][k]*L[i][k]*D[k] for k in range(i)))/s
 
 def verify_sos_cert(cert):
+    assert len(cert['blocks'])==len(cert['multipliers'])==len(cert['G'])
+    for mult in cert['multipliers']:
+        assert mult in ([[[0,0],1]], [[[0,0],1],[[0,2],-1]])
     poly={}
     for basis,mult,G_str in zip(cert['blocks'],cert['multipliers'],cert['G']):
         G=[[Q(v) for v in row] for row in G_str]
         n=len(G)
+        assert len(basis)==n and all(len(row)==n for row in G)
         for i in range(n):
             for j in range(i+1,n): assert G[i][j]==G[j][i]
         ldlt_positive(G)
@@ -277,3 +282,8 @@ reverse_rect('cube',cube_pole,cube_w,Q(1),'.042',Q(1,3),'.044','.323',8,10,'5.6'
 reverse_rect('cube',cube_pole,cube_w,Q(1),'.042',Q(1,3),'.0444','.320',45,60,30,4,42)
 reverse_rect('square',sq_pole,sq_w,Q('.6'),'.071',Q('.6'),'.085','.339',20,27,14,4,16)
 reverse_rect('square',sq_pole,sq_w,Q('.6'),'.071',Q('.6'),'.095','.304',100,133,50,4,80)
+
+
+feedback=json.loads(Path(__file__).with_name('feedback.json').read_text())
+z,j,p,margin=check(feedback,feedback=True)
+assert (z,j,p)==(Q('.193'),0,0) and margin>Q('.00016')

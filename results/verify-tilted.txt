@@ -36,3 +36,4 @@ reverse cube .044 8 10 req 0.61144 B 0.38035 slack 0.047038
 reverse cube .0444 45 60 req 0.17246 B 0.38247 slack 0.03538
 reverse square .085 20 27 req 0.32618 B 0.62506 slack 0.003493
 reverse square .095 100 133 req 0.11118 B 0.6672 slack 0.015983
+193/1000 0 gain, pole, disk, error, margin (display only) 1.440611648 1.0 0.437682153 0.002754953 0.000174541

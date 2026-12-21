@@ -2,11 +2,11 @@
 
 Research manuscripts · 21 December 2026
 
-Start with the [research audit](review/research-audit.md) and [result index](review/lineage.md). For individual Maass zeros read IV.G and IV.H together. For family density read IV.D. VI records the precise open hypotheses behind the proposed hybrid estimates. These are working proofs and models. Neither GRH nor a zero-free region beyond logarithmic scale is claimed.
+Start with the [research audit](review/research-audit.md) and [result index](review/lineage.md). For individual Maass zeros read IV.G and IV.H together. For family density read IV.D. VI separates the centered density argument from central nonvanishing, which remains conditional on the spectral estimates (S). These are working proofs and models. Neither GRH nor a zero-free region beyond logarithmic scale is claimed.
 
 ## Latest revision
 
-See the [confinement update](review/IV-GH-confinement.md) and [earlier ranking](review/IV-GH-tilted-tests.md). The latest drafts give a standard depth bound of 0.192, separate companion rectangles and a three-height constraint. Run `python3 checks/verify-tilted.py` to verify the finite inequalities.
+See the [confinement update](review/IV-GH-confinement.md) and [earlier ranking](review/IV-GH-tilted-tests.md). IV.H §13 gives lower limiting depths above 0.193, 0.083 and 0.0438 for the standard, square and cube channels. Run `python3 checks/verify-reverse.py` and `python3 checks/verify-tilted.py` to verify the finite inequalities.
 
 ## Current manuscripts
 
@@ -20,9 +20,9 @@ See the [confinement update](review/IV-GH-confinement.md) and [earlier ranking](
 | IV.E | [Maass edge](pdf/E-Maass-edge.pdf) | [TeX](papers/E-Maass-edge.tex) | Earlier individual bound |
 | IV.F | [Maass clusters](pdf/F-Maass-clusters.pdf) | [TeX](papers/F-Maass-clusters.tex) | Multiscale argument |
 | IV.G | [Edge density](pdf/G-Edge-density.pdf) | [TeX](papers/G-Edge-density.tex) | Current pair and multiplicity bounds |
-| IV.H | [Maass ladders](pdf/H-Maass-ladders.pdf) | [TeX](papers/H-Maass-ladders.tex) | Companions, short prime bands and Hankel spectra |
+| IV.H | [Maass ladders](pdf/H-Maass-ladders.pdf) | [TeX](papers/H-Maass-ladders.tex) | Phase minimization, depth bounds, companions and Hankel spectra |
 | V | [Prime phases](pdf/V-Prime-phases.pdf) | [TeX](papers/V-Prime-phases.tex) | Local results and conditional norm estimate |
-| VI | [Hybrid reductions](pdf/VI-Hybrid-reductions.pdf) | [TeX](papers/VI-Hybrid-reductions.tex) | Centered hybrid zero density and 1-piece & 2-piece hybrid central nonvanishing |
+| VI | [Hybrid reductions](pdf/VI-Hybrid-reductions.pdf) | [TeX](papers/VI-Hybrid-reductions.tex) | Centered hybrid zero density and conditional one- and two-piece central nonvanishing |
 
 The earlier [heated Weil forms manuscript](archive/history/originals/Heated-Weil-Forms.pdf) is preserved as a PDF. Its sharp subleading rate needs review in light of the [earlier roadmap](archive/history/Heated-Weil-Forms-Research-Roadmap.md). Separate source files numbered I and II were not identified.
 
