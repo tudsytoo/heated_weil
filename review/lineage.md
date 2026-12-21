@@ -9,7 +9,7 @@ Use the identifier in the first column in issues and commit messages. Keep ident
 | HERMITE | [IV.B](../papers/B-Hermite-inversion.tex) | Signed spectra, recovery and non-self-dual divisor material also submitted in V | [Numerical inversion](../checks/pencil.py) and [matrix checks](../checks/checks.py) |
 | RECIPROCAL | [IV.C](../papers/C-Reciprocal-variance.tex) | Prime variance and reciprocal decomposition | [Local model](../checks/localcheck.py) |
 | CENTER-2 | [IV.D](../papers/D-Centered-density.tex) | Harmonic windows in degree two | Proof draft, see referee response |
-| CENTER-3 | [IV.D](../papers/D-Centered-density.tex) | Degree-three centered transfer | Conditional on UT |
+| CENTER-3 | [IV.D](../papers/D-Centered-density.tex) | Degree-three centered transfer with Mellin--Barnes uniform truncation | Proof draft |
 | BIAS | [IV.D appendix](../papers/D-Centered-density.tex) | Unrestricted-height obstruction to the stronger V claim | Analytic model |
 | EDGE | [IV.E](../papers/E-Maass-edge.tex) | Individual positive polynomial and joint shifts | [Rational tests](../checks/verify-edge.py) |
 | CLUSTER | [IV.F](../papers/F-Maass-clusters.tex) | Companion zeros across scales | [Rational tests](../checks/verify-strip.py) |
@@ -22,6 +22,6 @@ Use the identifier in the first column in issues and commit messages. Keep ident
 | HANKEL | [IV.H](../papers/H-Maass-ladders.tex) | Remote singular values and tied depths | [Finite example](../checks/hankel.py) |
 | ODD | [V](../papers/V-Prime-phases.tex) | Phase removal, odd shifts and translated heat | Local results |
 | RATIO | [V](../papers/V-Prime-phases.tex) and [VI](../papers/VI-Hybrid-reductions.tex) | One and two denominators for the mixed moment | [Torus quadrature](../checks/haar.py) |
-| HYBRID | [VI](../papers/VI-Hybrid-reductions.tex) | Prime-level cells, $w_4,w_5$ wall removal, centered hybrid zero density under $\mathrm{UT}_p$, and conditional central values | [Symbolic and scalar tests](../checks/hybrid.py) |
+| HYBRID | [VI](../papers/VI-Hybrid-reductions.tex) | Prime-level cells, $w_4,w_5$ wall removal, unconditional centered hybrid zero density ($T^{1/3}\le p\le T^\beta$), and conditional central values | [Symbolic and scalar tests](../checks/hybrid.py) |
 
 The [archive](../archive/) contains incoming files, historical variants and related notes. The precursor on arithmetic filtrations is in [maass-spectrum](../archive/history/maass-spectrum/). Its scripts and the historical exploratory scripts are preserved outside the active test suite. Some were written to generate or rewrite specific earlier drafts. Run those only in a disposable copy of the relevant old layout. Private Library links in the historical notes have been reduced to their labels.

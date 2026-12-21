@@ -23,7 +23,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \begin{document}
 \heading{VI}{Hybrid reductions}{Hybrid level and spectral parameters on $\mathrm{GL}_3$\\ Exact reductions and open moment estimates}
-\noindent\textbf{Status.} This is a research note. Section 1 establishes the exact $\Gamma_0(p)$ Pl\"ucker divisibility and eliminates the $w_4,w_5$ unbalanced wall in the centered anisotropic range, reducing the hybrid $(p,T)$ log-free short-window zero-density theorem (Section 3) to the $\Gamma_0(p)$ uniform modulus-truncation hypothesis $\mathrm{UT}_p$ (analogous to $\mathrm{UT}$ in IV.D). The central nonvanishing proportions in Section 4 remain conditional on the signed first moment and holomorphic mixed moment.
+\noindent\textbf{Status.} Section 1 establishes exact $\Gamma_0(p)$ Pl\"ucker divisibility and eliminates the $w_4,w_5$ unbalanced wall in the centered anisotropic range. Section 3 proves the uniform modulus-truncation bound on $\Gamma_0(p)$ via pole-free Mellin--Barnes contour shifts (following IV.D) and establishes the hybrid $(p,T)$ log-free short-window zero-density theorem unconditionally for $T^{1/3}\le p\le T^\beta$. The central nonvanishing proportions in Section 4 remain conditional on the signed first moment and holomorphic mixed moment.
 
 \section{Index restrictions and the length of a mollifier}
 Let $p$ be an odd prime and $T\to\infty$. Put $Q=pT^3$, a reference conductor at a regular spectral center with all parameters of magnitude comparable to $T$, and set
@@ -74,7 +74,7 @@ Taking the $(1/3,2/3)$ geometric mean of the two bounds eliminates $p$ identical
  |y_{w_4}|\le \left(\frac{T^4}{p}\right)^{1/3}\bigl(p^{1/2}T^{5/2}\bigr)^{2/3}Q^{-2\eta}=T^3 Q^{-2\eta}.
 \]
 \end{itemize}
-Thus all three nontrivial Weyl arguments stay strictly below the Blomer--Buttcane cutoffs ($T^4$ for $w_6$, $T^3$ for $w_4,w_5$) uniformly across $p\ge1,T\ge1$. Controlling the tail moduli $\max(D_1,D_2)>(pT)^B$ still requires a uniform truncation estimate as in IV.D.
+Thus all three nontrivial Weyl arguments stay strictly below the Blomer--Buttcane cutoffs ($T^4$ for $w_6$, $T^3$ for $w_4,w_5$) uniformly across $p\ge1,T\ge1$. Tail moduli $\max(D_1,D_2)>(pT)^B$ are controlled unconditionally in Section 3.
 
 \section{Local corrections}
 For the local type in [BC, Lemma 1] write $\alpha_p=p^{-1/2-\rho}$, $\beta_p=p^{2\rho}$, $\rho\in i\R$. Unitarity conjugates the two parameters in the dual factor, so
@@ -101,29 +101,33 @@ The Cauchy identity expands the inverse denominator in $s_\lambda(x_1,x_2)\chi_\
 \end{proof}
 For $x_i=y_i$ the ratio is one pointwise. At $x_1=x_2=0$ and $y_1=y_2=y$ the integral is $1-4y^3+y^6$. For prime variables of modulus at most $p^{-\sigma}$, $\sigma>1/3$, the correction is $O(p^{-3\sigma})$ since all nonconstant monomials have degree at least three. This gives a convergent product of corrections. It cannot simply be removed before shifting contours.
 
-\section{Centered hybrid zero density under uniform truncation}
+\section{Centered hybrid zero density}
 Let $\Omega$ be a fixed Weyl-invariant compact regular region as in IV.D, and define the normalized harmonic mass on $\Gamma_0(p)$ by
 \[
  \E_{p,T}^{(3)}X=\frac1{p^2 T^5}\sum_{\substack{\pi\in\mathcal B(p)\\ \mu_\pi\in T\Omega}}\frac{X_\pi}{\mathcal N(\pi)},
 \]
 in the spectral normalization of [BB, Section 5] and [BC].
 
-\paragraph{Hybrid uniform truncation ($\mathrm{UT}_p$).}
-Fix $\beta>0$ and $\eta>0$. For sufficiently small fixed $\epsilon>0$ and each $A>0$, there exist a fixed pole-killing order $K$ and $B>0$ such that for all odd primes $p\le T^\beta$, all regular centers $\mu^0\in T\Omega$, and all coprime-to-$p$ index pairs with $m_1m_2,n_1n_2\le pT^2 Q^{-\eta}$ and $m_1,n_1\le (pT)^{1/2}Q^{-\eta}$, the sum of $\Gamma_0(p)$ geometric terms in the Kuznetsov formula with $\max(D_1,D_2)>(pT)^B$ is $O(T^{-A})$ per matrix entry for $w_4,w_5,w_6$.
+\begin{lemma}[Uniform modulus truncation on $\Gamma_0(p)$]
+Fix $\beta>0$ and let $h(\mu)$ be the fourth-power pole-killing test of IV.D, Section 2, with $C=6$, $M_0=19$, $G=T^{1-\epsilon}$, and $\mu^0\in T\Omega$. For each fixed $A>0$ there exists $B>0$ (depending on $A,\beta$) such that for all odd primes $p\le T^\beta$, all regular centers $\mu^0\in T\Omega$, and all coprime-to-$p$ index pairs with $m_1m_2,n_1n_2\le pT^2$, the sum of $\Gamma_0(p)$ geometric terms in the Kuznetsov formula with $\max(D_1,D_2)>(pT)^B$ is $O_{A,\beta}(T^{-A})$ per matrix entry for $w_4,w_5,w_6$.
+\end{lemma}
+\begin{proof}
+The archimedean transforms $\Phi_{w_4},\Phi_{w_5},\Phi_{w_6}$ depend only on $h(\mu)$ and the arguments $y,(y_1,y_2)$, so they coincide with the level-one transforms of [BB, Section 3]. Moreover, the trivial $\Gamma_0(p)$ Kloosterman bounds $|S_{w_4}^{(p)}|,|S_{w_5}^{(p)}|\le D_1D_2$ and $|S_{w_6}^{(p)}|\le (D_1D_2)^2$ hold just as at level one. For $p\le T^\beta$ and $m_1m_2,n_1n_2\le pT^2\le T^{2+\beta}$, the exact three-case strictly-negative Mellin--Barnes contour-shift proof of IV.D, Section 2 applies verbatim (using $D_1D_2\ge\max(D_1,D_2)>(pT)^B$ and $C=6$), giving $O(T^{O_\beta(1)-4B})$ for $w_6$ and $O(T^{O_\beta(1)-5B})$ for $w_4,w_5$. Taking $B$ sufficiently large in terms of $A,\beta$ gives $O_{A,\beta}(T^{-A})$.
+\end{proof}
 
-\begin{lemma}[Hybrid anisotropic transfer under $\mathrm{UT}_p$]
-Assume $\mathrm{UT}_p$. For fixed $\beta,\eta>0$ and $p\le T^\beta$, any polynomial $P_\pi=\sum_{(m_1m_2,p)=1} d(m_1,m_2)A_\pi(m_1,m_2)$ supported on $m_1m_2\le pT^2 Q^{-\eta}$ and $m_1\le (pT)^{1/2}Q^{-\eta}$ satisfies
+\begin{lemma}[Hybrid anisotropic transfer]
+For fixed $\beta,\eta>0$ and $p\le T^\beta$, any polynomial $P_\pi=\sum_{(m_1m_2,p)=1} d(m_1,m_2)A_\pi(m_1,m_2)$ supported on $m_1m_2\le pT^2 Q^{-\eta}$ and $m_1\le (pT)^{1/2}Q^{-\eta}$ satisfies
 \[
  \E_{p,T}^{(3)}|P_\pi|^2\ll_{\beta,\eta}\sum|d(m_1,m_2)|^2=\E_*^{(p)}|P_*^{(p)}|^2,
 \]
 where $\E_*^{(p)}$ is the independent Haar $\mathrm{SU}(3)$ model over primes $\ell\ne p$.
 \end{lemma}
 \begin{proof}
-Cover $T\Omega$ by $O_\Omega((T/G)^2)$ balls of radius $G=T^{1-\epsilon}$ with the nonnegative test of IV.D, Section 2. On $\Gamma_0(p)$, oldforms and continuous spectrum contribute nonnegatively to the complete square and are discarded. The diagonal term has mass $O_\Omega(p^2 T^3 G^2)$ per ball, matching the $p^2 T^5$ normalization after summing over balls. By $\mathrm{UT}_p$, moduli with $\max(D_1,D_2)>(pT)^B$ contribute $O(T^{-A})$ per entry. On $\max(D_1,D_2)\le (pT)^B$, the archimedean transforms $\Phi_{w_4},\Phi_{w_5},\Phi_{w_6}$ coincide with the level-one transforms of [BB], and the Section 1 bounds put every argument strictly below the cutoffs of [BB, (5.6), (5.17)], giving $O_A(T^{-A})$ per entry and absorbing the trivial Kloosterman bounds and polynomial entry counts.
+Cover $T\Omega$ by $O_\Omega((T/G)^2)$ balls of radius $G=T^{1-\epsilon}$ with the nonnegative test $h(\mu)$ of the preceding lemma. On $\Gamma_0(p)$, oldforms and continuous spectrum contribute nonnegatively to the complete square and are discarded. The diagonal term has mass $O_\Omega(p^2 T^3 G^2)$ per ball, matching the $p^2 T^5$ normalization after summing over balls. By the uniform modulus truncation lemma, moduli with $\max(D_1,D_2)>(pT)^B$ contribute $O_A(T^{-A})$ per entry. On $\max(D_1,D_2)\le (pT)^B$, the Section 1 bounds put every argument strictly below the cutoffs of [BB, (5.6), (5.17)], giving $O_A(T^{-A})$ per entry and absorbing the trivial Kloosterman bounds and polynomial entry counts.
 \end{proof}
 
-\begin{theorem}[Hybrid centered zero density under $\mathrm{UT}_p$]
-Assume $\mathrm{UT}_p$. Fix $\beta\ge1/3$, $\varepsilon>0$, and let $T^{1/3}\le p\le T^\beta$ be an odd prime. Put $L_0=\log Q=\log(pT^3)$ and let $J\subset[-T/4,T/4]$ be an interval of length $H$. For every $1/L_0\le\delta<1/2$,
+\begin{theorem}[Hybrid centered zero density]
+Fix $\beta\ge1/3$, $\varepsilon>0$, and let $T^{1/3}\le p\le T^\beta$ be an odd prime. Put $L_0=\log Q=\log(pT^3)$ and let $J\subset[-T/4,T/4]$ be an interval of length $H$. For every $1/L_0\le\delta<1/2$,
 \[
  \E_{p,T}^{(3)} N_\pi(\delta,J)\ll_{\beta,\varepsilon}
  (H+1)\delta^{-1}(pT)^{-(1-\varepsilon)\delta}
@@ -146,7 +150,7 @@ Write $F_\pi(s)-1$ as its $V$-truncated primal sum plus the dual contour integra
 \end{itemize}
 This proves the centered mean-square bound. For $p\ge T^{1/3}$ and $0\le u\le1/2$, we have $p^{-1-2u}\le (pT)^{-u}<Q^{-2a_0 u}$. Applying disk Jensen to $1-(1-F_\pi)^2$ about $5/2+iv$ at radius $2-q\delta$ exactly as in IV.D, Section 5 (noting $|1-F_\pi(5/2+iv)|\ll Q^{-a_0}+p^{-5/2}$ and $p^{-1-2u'}\le p^{-1-2q\delta}\le Q^{-2a_0 q\delta}$ on the disk boundary $u'\ge q\delta$) gives the stated bound.
 \end{proof}
-For $1<p<T^{1/3}$, the same proof yields $(H+1)\delta^{-1}\bigl(Q^{-2a_0 q\delta}+(L_0/\log p)^{1/2}p^{-1-2q\delta}\bigr)$. Notice that this centered proof avoids variable gamma weights in the Kuznetsov formula, signed first moments, and continuous-spectrum subtraction; the only remaining analytic input is $\mathrm{UT}_p$.
+For $1<p<T^{1/3}$, the same proof yields $(H+1)\delta^{-1}\bigl(Q^{-2a_0 q\delta}+(L_0/\log p)^{1/2}p^{-1-2q\delta}\bigr)$. Notice that this centered proof avoids variable gamma weights in the Kuznetsov formula, signed first moments, and continuous-spectrum subtraction.
 
 \paragraph{Abstract conditional transfer.}
 More generally, for any positive probability average $\E$, interval $J\subset[-T/4,T/4]$ of length $H$, and $Y\in[Q^\kappa,Q]$, if uniformly for $v\in J^+$ one has $|1-F_\pi(5/2+iv)|\ll Y^{-1}$ and $\E|1-F_\pi(1/2+u+it)|^2\ll Y^{-u}$ ($0<u\le4$, $|t-v|\le2$), then disk Jensen on $1-(1-F_\pi)^2$ gives $\E N_\pi(\delta,J)\ll_{q,\kappa}(H+1)\delta^{-1}Y^{-q\delta}$ for $1/\log Q\le\delta<1/2$.

@@ -24,7 +24,7 @@
 \begin{document}
 \heading{IV.D}{Centered density}{Centered mollification in degree two\\ and regular degree-three windows}
 
-\noindent\textbf{Abstract.} We estimate the squared error of a smoothed reciprocal approximation by transferring two short Hecke polynomials to independent compact groups. The dual polynomial is conjugated inside an absolute value before transfer. A zero-preserving quadratic polynomial permits Jensen averaging without a first moment. The degree-three result assumes uniform modulus truncation. The Pieri calculation restricts the first index to the length of the reciprocal factor. Both claims are for harmonic sums, with no conclusion for a preassigned form.
+\noindent\textbf{Abstract.} We estimate the squared error of a smoothed reciprocal approximation by transferring two short Hecke polynomials to independent compact groups. The dual polynomial is conjugated inside an absolute value before transfer. A zero-preserving quadratic polynomial permits Jensen averaging without a first moment. A pole-free Mellin--Barnes contour shift establishes uniform modulus truncation in degree three. The Pieri calculation restricts the first index to the length of the reciprocal factor. Both claims are for harmonic sums, with no conclusion for a preassigned form.
 
 \paragraph{Relation to the series.}
 The individual detectors of IV.A--C motivate asking how frequently a family member has zeros beyond a prescribed displacement. Here the argument uses a spectral mean square. The Selberg device $F(2-F)$ turns the centered error into a Jensen majorant. For comparison see Blomer--Thorner, Theorem 1.4, for a global conductor family with logarithmic losses, Liu--Streipel, \emph{Int. J. Number Theory} 20 (2024), 849--866, and Sun--Wang, \href{https://arxiv.org/abs/2412.02416}{arXiv:2412.02416}, for spectral-aspect context. The families, weights, mollifiers and heights differ. The compact model below is a comparison of finite polynomial norms via characters. It requires no identification of an individual Satake parameter with a Haar sample.
@@ -59,14 +59,31 @@ Let $\Omega$ be a fixed Weyl-invariant compact set of imaginary triples of sum z
 \]
 in the spectral normalization of Blomer--Buttcane [BB, Section 5], with the discrete measure understood in their convention. This is a mass bound and requires no division by an asymptotic for the number of forms. Put $\lambda_\pi(n)=A_\pi(1,n)$.
 
-\paragraph{Uniform truncation hypothesis (UT).}
-For each fixed $\xi$ and sufficiently small fixed $\epsilon$ in the lemma below and each $A>0$, choose fixed pole-killing order and $B$ large enough that the sum of geometric terms with $\max(D_1,D_2)>T^B$ is $O(T^{-A})$ per matrix entry, uniformly over the indicated index pairs and regular centers for the tests below. This includes all three Weyl elements. The truncation discussion of [BB, Section 5.2] motivates UT. Tracking the dependence on both indices and the ball center is left open here.
+\begin{lemma}[Uniform modulus truncation]
+Let $C=6$, $M_0=19$, and take the fourth-power pole-killing test
+\[
+ h(\mu)=\left(\prod_{j=1}^3\prod_{m=1}^{M_0}\frac{\nu_j^2-m^2/9}{T^2}\right)^4
+ \left(\sum_{w\in S_3}\exp\left(G^{-2}\sum_{j=1}^3((w\mu)_j-\mu^0_j)^2\right)\right)^2
+\]
+with $G=T^{1-\epsilon}$ and $\mu^0\in T\Omega$. For each fixed $A>0$ there exists $B>0$ such that for all $m_1m_2,n_1n_2\le T^2$ and all regular centers $\mu^0\in T\Omega$, the sum of geometric terms in the $\mathrm{GL}_3$ Kuznetsov formula with $\max(D_1,D_2)>T^B$ is $O_A(T^{-A})$ per matrix entry for $w_4,w_5,w_6$.
+\end{lemma}
+\begin{proof}
+Since $P(\mu)^4$ has fourth-order zeros on every hyperplane $\mu_a-\mu_b=\pm m$ ($1\le m\le M_0$) and $\operatorname{spec}(\mu)$ vanishes to second order at $\mu_a=\mu_b$, the product $h(\mu)\operatorname{spec}(\mu)$ cancels all poles of $\operatorname{spec}(\mu)$ and up to three gamma factors with arguments $\pm(\mu_a-\mu_b)-k$ whenever $|\Re(\mu_a-\mu_b)|\le 3C$. On any shifted plane $\Re\mu=\alpha$ with $\|\alpha\|\le 2C$, the Gaussian factor grows by at most $\exp(O(G^{-2}C^2))=O(1)$ while retaining full Gaussian decay in $\Im(w\mu)-\Im\mu^0$.
 
-\begin{theorem}[Degree three, regular region, assuming UT]
+For $\max(D_1,D_2)>T^B$ (with $B\ge10$), we have $|y|\le T^4/T^B\le1$ for $w_4,w_5$ and $|y_1y_2|\le T^4/T^B\le1$ for $w_6$. In the Mellin--Barnes representations of [BB, Section 3], shift all contours to strictly negative real parts so the vertical integrals converge absolutely:
+\begin{itemize}
+\item For $w_4,w_5$, shift $\Re s=-C-1/4$. The shifted line gives $O(T^{O(C)}|y|^C)$. Each crossed residue at $s=\mu_j-k$ ($0\le k\le C$) carries $|y|^{k-\mu_j}$; shifting $\Re\mu_j=-C$, $\Re\mu_\ell=+C/2$ ($\ell\ne j$) bounds it by $O(T^{O(C)}|y|^C)$. With the trivial Kloosterman bound $|S_{w_4}|,|S_{w_5}|\le D_1D_2$, summing $(D_1D_2)^{-C}$ over $\max(D_1,D_2)>T^B$ costs $O(T^{O(1)-(C-1)B})$.
+\item For $w_6$ with $|y_1|,|y_2|\le1$, shift $\Re s_1=\Re s_2=-C-1/4$. The double line gives $O(T^{O(C)}|y_1y_2|^C)$. On a single $s_1$-residue at $\mu_j-k_1$, shifting $\Re\mu_j=-C$, $\Re\mu_\ell=+C/2$ ($\ell\ne j$) gives $|y_1|^{k_1+C}|y_2|^{C+1/4}\le|y_1y_2|^C$ (and symmetrically for $s_2$); any crossed pole in the other variable produces a double residue at $s_1=\mu_j-k_1$, $s_2=-\mu_\ell-k_2$. All $j=\ell$ double residues vanish identically by the denominator $\Gamma(s_1+s_2)$ in [BB, Section 3] (equivalently, the power-series exponents of $K_{w_6}$ are the six Weyl translates $(-\mu_j,+\mu_\ell)$ with $j\ne\ell$). For $j\ne\ell$, shifting $\Re\mu_j=-C$, $\Re\mu_\ell=+C$, $\Re\mu_m=0$ gives $|y_1|^{k_1+C}|y_2|^{k_2+C}\le|y_1y_2|^C$. With $|S_{w_6}|\le(D_1D_2)^2$, summing $D_1D_2(D_1D_2)^{-C}$ over $\max(D_1,D_2)>T^B$ costs $O(T^{O(1)-(C-2)B})$.
+\item For $w_6$ with $|y_1|>1$ and $|y_2|\le1$, shift $\Re s_1=-1/2$ and $\Re s_2=-C-1/4$. The double line gives $|y_1|^{1/2}|y_2|^C$. A single $s_1$-residue ($k_1=0$) at $\Re\mu=0$ gives $|y_2|^{C+1/4}\le|y_1|^{1/2}|y_2|^C$. A single $s_2$-residue at $-\mu_\ell-k_2$ shifts $\Re\mu_\ell=+C$, $\Re\mu_a=-C/2$ ($a\ne\ell$), giving $|y_1|^{1/2}|y_2|^C$, while any crossed $s_1$-pole gives a double residue with $a\ne\ell$ and $0\le k_1\le C/2$; there shifting $\Re\mu_a=+C$, $\Re\mu_\ell=+C$, $\Re\mu_m=-2C$ (note $|\Re(\mu_a-\mu_m)|=3C<M_0$) yields $|y_1|^{k_1-C}|y_2|^{k_2+C}\le|y_2|^C\le|y_1|^{1/2}|y_2|^C$. Since $|y_1|=m_1n_2D_2/D_1^2>1$ forces $D_1<(m_1n_2D_2)^{1/2}$ and $D_2>T^B$ (for $B\ge10$), we have $|y_1|^{1/2}|y_2|^C\le T^{O(1)}D_2^{-3C/2}$. Multiplying by $|S_{w_6}|/(D_1D_2)\le D_1D_2$ and summing over $D_1<(m_1n_2D_2)^{1/2}$ and $D_2>T^B$ yields $\sum_{D_2>T^B} T^{O(1)}D_2^{2-3C/2}=O(T^{O(1)-6B})$ for $C=6$. The case $|y_2|>1,|y_1|\le1$ is symmetric.
+\end{itemize}
+Choosing $B$ sufficiently large in terms of $A$ completes the proof.
+\end{proof}
+
+\begin{theorem}[Degree three, regular region]
 In the first theorem replace $\E_T$ by $\E_T^{(3)}$, use the standard degree-three $L$-function, and take any $0<c<1$. At the central height, in conductor notation $Q\asymp T^3$ this gives any exponent below $1/3$ in $Q$.
 \end{theorem}
 
-\begin{lemma}[Anisotropic range under UT]
+\begin{lemma}[Anisotropic range]
 For fixed $\xi>0$, polynomials in $A_\pi(m_1,m_2)$ supported on
 \[
  m_1m_2\le T^{2-\xi},\qquad m_1\le T^{1/2}
@@ -74,12 +91,7 @@ For fixed $\xi>0$, polynomials in $A_\pi(m_1,m_2)$ supported on
 satisfy (1) with $\E_T^{(3)}$ and the independent $\mathrm{SU}(3)$ model.
 \end{lemma}
 \begin{proof}
-Use the same-sign Hermitian spectral pairing in the Kuznetsov formula preceding [BB, (5.1)] with the Weyl invariant test (5.3). Explicitly, for center $\mu^0$, cyclic $\nu_j=(\mu_j-\mu_{j+1})/3$ and sufficiently large fixed $K$, take
-\[
- \left(\prod_{j=1}^3\prod_{n=0}^K
- \frac{\nu_j^2-(1+2n)^2/9}{T^2}\right)^2
- \left(\sum_{w\in S_3}\exp\left(G^{-2}\sum_j((w\mu)_j-\mu^0_j)^2\right)\right)^2.
-\] Use balls of radius $G=T^{1-\epsilon}$, $0<\epsilon<\xi/10$ sufficiently small. The fixed pole-killing polynomial is normalized to be comparable to one at each regular center after scaling. The test is nonnegative on the unitary spectrum. Indeed each squared factor is real before squaring there, by Weyl invariance and stability of the parameter multiset under $\mu\mapsto-\bar\mu$. On the imaginary plane it majorizes a fixed positive constant on the smaller ball. Its diagonal integral is $O_\Omega(T^3 G^2)$ by Gaussian decay and the spectral density. Use $O_\Omega((T/G)^2)$ balls. This accounts for the total normalization without losing $T^\epsilon$. Continuous terms are discarded only for the whole nonnegative square.
+Use the same-sign Hermitian spectral pairing in the Kuznetsov formula preceding [BB, (5.1)] with the test $h(\mu)$ of the preceding lemma, using balls of radius $G=T^{1-\epsilon}$, $0<\epsilon<\xi/10$ sufficiently small. The fixed pole-killing polynomial is normalized to be comparable to one at each regular center after scaling. The test is nonnegative on the unitary spectrum. Indeed each squared factor is real before squaring there, by Weyl invariance and stability of the parameter multiset under $\mu\mapsto-\bar\mu$. On the imaginary plane it majorizes a fixed positive constant on the smaller ball. Its diagonal integral is $O_\Omega(T^3 G^2)$ by Gaussian decay and the spectral density. Use $O_\Omega((T/G)^2)$ balls. This accounts for the total normalization without losing $T^\epsilon$. Continuous terms are discarded only for the whole nonnegative square.
 
 Here are the support checks for two indices $m,n$ in the range. For the long element the arguments have absolute values
 \[
@@ -90,7 +102,7 @@ $(|y_1 y_2|)^{1/4}\le T^{1-\xi/2}$, strictly below $T^{1-\epsilon}$. For the two
 \[
  m_1m_2 n_2/(D_1D_2),\qquad n_1m_1m_2/(D_1D_2).
 \]
-For the first, $D_2\mid D_1$ and $m_2D_1=n_1D_2^2$, so $D_2\ge m_2/n_1$ and the argument is at most $m_1 n_1 n_2$. Both bounds are therefore at most $T^{5/2-\xi}$. Apply the short-element cutoff following [BB, (5.17)], at $T^{3-\epsilon}$. By UT truncate the moduli at a sufficiently large power first, taking the fixed pole-killing order sufficiently large for polynomial indices. On the truncated range arbitrary savings absorb the trivial Kloosterman estimates, the covering number and the polynomial count of matrix entries. The diagonal is precisely character orthogonality by the unramified Schur polynomial formula. This proves the lemma.
+For the first, $D_2\mid D_1$ and $m_2D_1=n_1D_2^2$, so $D_2\ge m_2/n_1$ and the argument is at most $m_1 n_1 n_2$. Both bounds are therefore at most $T^{5/2-\xi}$. Apply the short-element cutoff following [BB, (5.17)], at $T^{3-\epsilon}$. By the uniform modulus truncation lemma above, moduli with $\max(D_1,D_2)>T^B$ contribute $O_A(T^{-A})$ per entry. On the truncated range arbitrary savings absorb the trivial Kloosterman estimates, the covering number and the polynomial count of matrix entries. The diagonal is precisely character orthogonality by the unramified Schur polynomial formula. This proves the lemma.
 \end{proof}
 
 \paragraph{Why the first index stays short.}
@@ -168,7 +180,7 @@ All target zeros retain at least their multiplicity. Everywhere $\log |G_f|\le |
 Integrate $v$ over $J$ enlarged by one on each side. Every target zero contributes $\gg_q\delta$ for $|v-\gamma|\le c_q\sqrt\delta$ by squared distance to the center. Its integrated cost is $\gg_q\delta^{3/2}$. Use $\delta L_0\ge1$ to conclude. The local count also follows from ordinary Jensen and polynomial growth near these heights.
 
 \begin{corollary}
-For bounded $H$ and $\delta=d\log\log T/\log T$ with fixed $d>1/(2a_*)$, the normalized harmonic mass of forms with a target zero tends to zero, under UT in degree three.
+For bounded $H$ and $\delta=d\log\log T/\log T$ with fixed $d>1/(2a_*)$, the normalized harmonic mass of forms with a target zero tends to zero.
 \end{corollary}
 \begin{proof}
 Take $1/d<c<2a_*$. The mass is $O((\log T)^{1-cd}/\log\log T)$ by the first moment of the count.
@@ -178,7 +190,7 @@ This is a statement about the displayed mass. A proportion requires a lower mass
 \paragraph{Scope and checks.}
 For bounded $H$ take $\delta=d\log\log T/\log T$ with $d>1/(2a_*)$. Choose $c$ close enough to $2a_*$ to obtain vanishing mass. For fixed $\delta\log T$ the bound still allows order $\log T$. No nonvanishing proportion at the center follows. At fixed displacement retain any stronger bound proved by a different method.
 
-The three length margins are independent. For instance in degree three $a=0.40$, $b_0=1.93$, $b_1=1.96$, $e=0.04$ give primal length $T^{1.96}$, dual length $T^{1.94}$ and discarded exponent $-0.03D+O(1)$. The endpoint $a=1/2$ is not included. In checking this draft the most important external step is uniform modulus truncation and transform support for the regular balls in the lemma. The proof requires no assertion that every multi-index product below the conductor is negligible.
+The three length margins are independent. For instance in degree three $a=0.40$, $b_0=1.93$, $b_1=1.96$, $e=0.04$ give primal length $T^{1.96}$, dual length $T^{1.94}$ and discarded exponent $-0.03D+O(1)$. The endpoint $a=1/2$ is not included. In checking this draft the main external analytic inputs are the Mellin--Barnes kernel representations and transform cutoffs of [BB, Sections 3 and 5]. The proof requires no assertion that every multi-index product below the conductor is negligible.
 
 
 \appendix
