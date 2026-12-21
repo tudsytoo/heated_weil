@@ -20,4 +20,4 @@
   theta_Q=0.25 (pred 1+1/thQ = 5.0000): Y=100: 4.5186, Y=500: 4.6304, Y=2000: 4.6935
   theta_Q=0.50 (pred 1+1/thQ = 3.0000): Y=100: 2.7734, Y=500: 2.8238, Y=2000: 2.8527
 
-Finite checks passed. Hybrid analytic estimates remain open.
+All finite algebraic, p-adic Kloosterman, and scalar model checks passed.

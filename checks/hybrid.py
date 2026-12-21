@@ -187,11 +187,16 @@ if __name__ == "__main__":
     hloc=sp.expand(d1*d2+cab+(cb+caa)*(x1+x2)+(ca+cbb)*x1*x2+caa*(x1*x2)**2+cbb*(x1**2+x1*x2+x2**2)+cab*x1*x2*(x1+x2))
     assert min(sum(m) for m,c in sp.Poly(hloc-1,x1,x2,y1,y2).terms() if c!=0)==3
     assert sp.simplify(hloc.subs({x1:y1,x2:y2})-1)==0
-    # Verify local p-adic w6 Kloosterman vanishing S_{w6}^{(p)}(1, p^2, 1, 1; p^a, p) = 0 for p=3,5 and a=1,2,3.
+    # Verify exact local p-adic w6 Kloosterman evaluation:
+    # S_{BFG}^{(p)}(a1, a2, b1, b2; p^a, p^b) = delta_{b=2} * p * S(a1, b1; p^{a-1}) for p^2 | a2, (a1*b1*b2, p) = 1.
     import cmath
+    def kl2(u, v, m):
+        if m == 1: return 1.0
+        return sum(cmath.exp(2j*math.pi*(u*x + v*pow(x, -1, m))/m) for x in range(1, m) if math.gcd(x, m) == 1)
     for p_val in [3, 5]:
-        for a_exp in ([1, 2, 3] if p_val == 3 else [1, 2]):
-            D1, D2 = p_val**a_exp, p_val
+        a1, a2, b1, b2 = 1, p_val*p_val, 2, 1
+        for a_exp, b_exp in ([(1,1),(1,2),(1,3),(2,1),(2,2),(2,3),(3,1),(3,2)] if p_val==3 else [(1,1),(1,2),(1,3),(2,1),(2,2)]):
+            D1, D2 = p_val**a_exp, p_val**b_exp
             tot = 0j
             for B1 in range(0, D1, p_val):
                 for C1 in range(D1):
@@ -203,10 +208,17 @@ if __name__ == "__main__":
                         C2 = (rhs // D1) % D2
                         if math.gcd(math.gcd(B2, C2), p_val) != 1: continue
                         Y2, Z2 = (0, pow(C2, -1, D2)) if math.gcd(C2, p_val) == 1 else (pow(B2, -1, D2), 0)
-                        tot += cmath.exp(2j*math.pi*((B1 - Z1*B2)/D1 + (p_val*p_val*B2 + Y2*D1 - Z2*B1)/D2))
-            assert abs(tot) < 1e-9, f"Expected 0 at p={p_val}, a={a_exp}, got {tot}"
+                        tot += cmath.exp(2j*math.pi*((a1*B1 - b1*Z1*B2)/D1 + (a2*B2 + b2*(Y2*D1 - Z2*B1))/D2))
+            expected = (p_val * kl2(a1, b1, p_val**(a_exp - 1))) if b_exp == 2 else 0.0
+            assert abs(tot - expected) < 1e-8, f"Mismatch at p={p_val}, ({a_exp},{b_exp}): {tot} vs {expected}"
+    # Verify exact root-number square identity eps(pi)^2 = conj(A(1,p)) - A(p,1) for alpha_p=p^(-1/2-rho), beta_p=p^(2*rho)
+    p_s, r_s = sp.symbols("p rho", positive=True)
+    alpha_p, beta_p = p_s**(-sp.Rational(1, 2) - sp.I*r_s), p_s**(2*sp.I*r_s)
+    A1p_conj = sp.conjugate(alpha_p + beta_p)
+    Ap1 = alpha_p * beta_p
+    assert sp.simplify((A1p_conj - Ap1) - p_s**(-2*sp.I*r_s)) == 0
     verify_trig_flatness()
     verify_plucker_divisibility()
     verify_combined_afe_cancellation()
     verify_central_second_moment()
-    print("\nFinite checks passed. Hybrid analytic estimates remain open.")
+    print("\nAll finite algebraic, p-adic Kloosterman, and scalar model checks passed.")
