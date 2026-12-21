@@ -23,7 +23,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \begin{document}
 \heading{IV.H}{Maass ladders}{Prime scales, companion zeros and\\ Schatten spectra at the Maass edge}
-\noindent\textbf{Abstract.} We study limits obtained by centering standard and symmetric-power functions at heights $t,2t,3t$ and scaling by $\log|t|$. Compact support in the dual variable reduces a necessary prime test to a band strictly below $|t|^{2/3}$ for each fixed depth bound. A family of positive Hecke polynomials forces simultaneous companion zeros across ranks and heights for a sufficiently extreme zero. A target at depth at most $.205$ forces a standard companion near three times the height with depth greater than $.303$. We obtain separate bounds on the two coordinates and a mean depth restriction at three successive heights. On a remote half-line a trace-class Hankel operator recovers the limiting horizontal depths, including ties. We distinguish these conclusions from an exclusion of all bounded-depth sequences.
+\noindent\textbf{Abstract.} We study limits obtained by centering standard and symmetric-power functions at heights $t,2t,3t$ and scaling by $\log|t|$. Compact support in the dual variable reduces a necessary prime test to a band strictly below $|t|^{2/3}$ for each fixed depth bound. A family of positive Hecke polynomials forces simultaneous companion zeros across ranks and heights for a sufficiently extreme zero. A target at depth at most $.205$ forces a standard companion near three times the height with depth greater than $.303$. We obtain separate bounds on the two coordinates, an inner exclusion showing that any companion very close to the predicted ordinate must lie much deeper, reverse companion implications from shallow symmetric-cube and symmetric-square zeros valid over all real Hecke traces, and a mean depth restriction at three successive heights. On a remote half-line a trace-class Hankel operator recovers the limiting horizontal depths, including ties. We distinguish these conclusions from an exclusion of all bounded-depth sequences.
 
 \section{Main implications}
 Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter as in IV.F--G. Let $L=\log|t|$ and write $L_j$ for its finite symmetric power $L$-function of degree $j+1$, $j=1,2,3$. A channel $(j,k)$ uses $L_j$ at height $kt$, $k$ a fixed positive integer. A zero $\beta+i\gamma$ there has coordinate
@@ -372,7 +372,61 @@ Use entry two of \texttt{recursive.json} with $h=.32$ and depths $(.192,.192,.07
 For each successive pair the extra standard terms at $3t_i$ and $2t_i-t_{i+1}$ see respectively the next zero and the conjugate of the current zero within scaled distance $1/4$ in ordinate. If the mean is at most $.301$, each limiting depth is at most $.903-2(.192)=.519$. The second aggregate autocorrelation $K$ is nonnegative at every node. Thus each of these four terms gives additional credit. On a cell with right endpoint $u$ put $q=1-u^2/32$. Multiply its trapezoidal integral of $K$ by $q e^{-.327u}$ if $q\ge0$, and by $q$ otherwise. This is a lower bound by the cosine inequality, since the residual depth lies in $[0,.327]$. Summing and multiplying by $4/15$ gives more than $.003$ by the exact verification. This proves the stronger assertion.
 \end{proof}
 
-For instance, if $x_1\le.205$ and $x_2\le.35$, a third zero in the stated height range must have $x_3>.345$, improving to $.348$ under alignment. This is a restriction on a possible third zero. There is a further alternative for the forced standard companion. If its depth is at most $.417$ in the common scale, its depth in its own scale is eventually below $.418$. Applying (1) there forces a square-lift zero near $6t$ or a cube-lift zero near $3t$, in either case within bounded scaled distance since the first offset is bounded. Otherwise the standard companion already has depth greater than $.417$. Neither a standard third zero nor alignment follows from the rectangles above. In particular even the tighter bound $40$ on the first scaled offset is much larger than $1/4$.
+For instance, if $x_1\le.205$ and $x_2\le.35$, a third zero in the stated height range must have $x_3>.345$, improving to $.348$ under alignment. This is a restriction on a possible third zero. There is a further alternative for the forced standard companion. If its depth is at most $.417$ in the common scale, its depth in its own scale is eventually below $.418$. Applying (1) there forces a square-lift zero near $6t$ or a cube-lift zero near $3t$, in either case within bounded scaled distance since the first offset is bounded. Otherwise the standard companion already has depth greater than $.417$. Neither a standard third zero nor alignment follows from the rectangles above. In fact the next section shows that a tightly aligned shallow standard companion is impossible.
+
+\section{Inner exclusion of tightly aligned companions}
+The outer rectangles of Section 9 force companions at bounded scaled distance, whereas a companion very close to the predicted ordinate must lie substantially deeper.
+
+\begin{theorem}[Inner exclusion]
+Suppose $L_1$ has a zero at $t$ with depth $x_0\le.205$. For sufficiently large $|t|$, any zero $w=x+iy$ of the indicated channel satisfying $|y|\le Y_0$ must satisfy $x>D_0$:
+\[
+\begin{array}{c|rr}
+ \text{channel}& Y_0 & D_0\\\hline
+ T & .25 & 3.1\\
+ T & .50 & 1.1\\
+ S & .25 & 5.0\\
+ C & .25 & 3.1
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+Use the first entry of \texttt{checks/recursive.json} from IV.G, Section 10, with $h=.24$ and depth bounds $d=(.192,.192,.071,.042)$. At $Z=.205$ the base excess of IV.G (12) is greater than $-.03108$. Each of the three auxiliary autocorrelations $K_T,K_S,K_C$ is nonnegative at every node. Suppose channel $j\in\{T,S,C\}$ has a limiting zero $w=x+iy$ with $d_j\le x\le D_0$ and $|y|\le Y_0$. Retaining this single zero in IV.G (11) adds
+\[
+ \int_0^\infty K_j(v)e^{-(x-d_j)v}\cos(yv)\,dv
+\]
+to the left side of IV.G (12). On each cell $[l,u]$ we have $\cos(yv)\ge 1-(Y_0 u)^2/2=:q$. Where $q\ge0$, write $K_j$ as two nonnegative linear hat halves and apply Jensen's inequality at the barycenters $l+h/3,l+2h/3$ with exponent $-(D_0-d_j)$. Where $q<0$, bound $\cos(yv)\ge\max(-1,q)$ and $e^{-(x-d_j)v}\le1$, using the trapezoidal integral of $K_j$. In all four rows the exact rational verifier \texttt{verify-tilted.py} confirms that this added credit strictly exceeds the base deficit, with positive slack exceeding $.00037$.
+\end{proof}
+
+In particular, for a target of depth at most $.205$, a standard companion within $.25/\log|t|$ of $3t$ must have depth greater than $3.1$ (and hence greater than $2.6$). This rules out the shallow, tightly aligned configuration ($x_1\le.205$, $|t_2-3t_1|\log t\le.25$, $x_2\le.519$) that would otherwise feed into the aligned three-height bound of Section 10.
+
+\section{Reverse companion implications for the symmetric cube and square}
+We also obtain companion implications starting from a shallow zero of $L_3$ or $L_2$. Because temperedness is not assumed for Maass forms, the underlying trigonometric polynomials are certified nonnegative over the full real line $X\in\R$, including $|X|>2$.
+
+\begin{theorem}[Reverse cube and square doubling]
+For sufficiently large $|t|$:
+\begin{enumerate}
+\item If $L_3$ has a zero at $t$ with depth $x_0\le.044$, then $L_1$ has a zero near $3t$ with scaled coordinates $x<8$, $|y|<10$. If $x_0\le.0444$, then $L_1$ has a zero near $3t$ with $x<45$, $|y|<60$.
+\item If $L_2$ has a zero at $t$ with depth $x_0\le.085$, then $L_2$ has another zero near $2t$ with $x<20$, $|y|<27$. If $x_0\le.095$, then $L_2$ has a zero near $2t$ with $x<100$, $|y|<133$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Write $t_c=\cos\theta\in[-1,1]$. In \texttt{checks/reverse.json} we supply two exact rational sum-of-squares decompositions of the form
+\[
+ Q(X,t_c)=\sum_k v_k(X,t_c)^T G_k v_k(X,t_c)+(1-t_c^2)\sum_\ell w_\ell(X,t_c)^T H_\ell w_\ell(X,t_c),
+\]
+where each rational symmetric matrix $G_k,H_\ell$ is certified strictly positive definite by exact rational $LDL^T$ factorization. Since $1-t_c^2=\sin^2\theta\ge0$, both polynomials are nonnegative for all real $X\in\R$ and all real $\theta$. Expanding in exact rational arithmetic eliminates all forbidden shifted channels identically and gives:
+\begin{itemize}
+\item For the cube certificate, a pole coefficient $\alpha_C<.7012$ (using the unshifted Rankin--Selberg moments $1,1,2,5$ of $1,X^2,X^4,X^6$ from IV.F, Section 2), unit weight on $X_3\cos\theta$, weight $w_T\approx-.02254$ on $X\cos(3\theta)$, and pure zeta harmonics $\cos(2\theta),\cos(4\theta)$.
+\item For the square certificate, a pole coefficient $\alpha_S<.6536$ (using the unshifted moments $1,1,2$ of $1,X^2,X^4$), unit weight on $X_2\cos\theta$, weight $w_{2,2}\approx.3827$ on $X_2\cos(2\theta)$, and pure zeta harmonics $\cos(m\theta)$ ($1\le m\le6$).
+\end{itemize}
+
+In either case let $d$ be the unconditional lower depth bound of IV.G, Section 10 ($d=.042$ for $L_3$ with $\mu=1$, and $d=.071$ for $L_2$ with $\mu=.6$), and set $K(v)=F(dv/r)$ with the autocorrelation $F(u)=1-5u^2/4+5u^3/8-u^5/32$ on $[0,2]$. Since $U(v)=e^{dv}K(v)\ge0$, pairing the limiting prime inequality $0\le\alpha+P_{\mathrm{tgt}}+w_{\mathrm{omit}}P_{\mathrm{omit}}$ with $U$ and applying IV.G (11) to the target channel at depth $x_0\le Z$ yields
+\[
+ |w_{\mathrm{omit}}|\left|\int_0^{2r/d} U(v)P_{\mathrm{omit}}(v)\,dv\right|
+ \ge \frac{r}{d}\int_0^2 F(u)\bigl(e^{-(Z/d-1)ru}-\alpha e^{ru}\bigr)\,du-\mu .
+\]
+For the omitted channel, $U(0)=1$, $U'(0+)=d$, $U'(2r/d-)=0$, and its derivative variation is bounded by $B=d+(d/r)\int_0^2 e^{ru}|r^2 F(u)+2rF'(u)+F''(u)|\,du$. Applying the Taylor-remainder rectangle estimate of Section 9 to the omitted channel (with $\mu_{\mathrm{omit}}=1/3$ for $L_1$ at $3t$ and $\mu_{\mathrm{omit}}=.6$ for $L_2$ at $2t$) yields a contradiction if the stated rectangle is zero-free. The script \texttt{verify-tilted.py} certifies the $LDL^T$ factorizations, exact channel expansions, integral lower bounds (via degree-25 alternating Taylor bounds for $e^{-x}$), upper bounds on $B$, and all four rectangle inequalities with positive slack, using proof parameters $(r,a,m,b)=(.323,5.6,2,6.4)$, $(.320,30,4,42)$ for the cube rows and $(.339,14,4,16)$, $(.304,50,4,80)$ for the square rows.
+\end{proof}
 
 \section*{Sources}
 \small

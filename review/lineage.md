@@ -13,7 +13,7 @@ Use the identifier in the first column in issues and commit messages. Keep ident
 | BIAS | [IV.D appendix](../papers/D-Centered-density.tex) | Unrestricted-height obstruction to the stronger V claim | Analytic model |
 | EDGE | [IV.E](../papers/E-Maass-edge.tex) | Individual positive polynomial and joint shifts | [Rational tests](../checks/verify-edge.py) |
 | CLUSTER | [IV.F](../papers/F-Maass-clusters.tex) | Companion zeros across scales | [Rational tests](../checks/verify-strip.py) |
-| CONFINEMENT | [IV.G §10](../papers/G-Edge-density.tex) and [IV.H](../papers/H-Maass-ladders.tex) | Auxiliary feedback, rectangles and three heights | [New coefficients](../checks/recursive.json) and [review](IV-GH-confinement.md) |
+| CONFINEMENT | [IV.G §10](../papers/G-Edge-density.tex) and [IV.H §§9–12](../papers/H-Maass-ladders.tex) | Auxiliary feedback, outer rectangles, three heights, inner exclusion and reverse cube/square implications | [Recursive](../checks/recursive.json) and [reverse SOS](../checks/reverse.json) certificates, [review](IV-GH-confinement.md) |
 | TILTED | [IV.G §9](../papers/G-Edge-density.tex) and [IV.H §3](../papers/H-Maass-ladders.tex) | Single, pair and companion improvements, finite radius | [Six exact tests](../checks/verify-tilted.py) and [data](../checks/tilted.json) |
 | PAIR | [IV.G](../papers/G-Edge-density.tex) | Vertical-density submission, multiplicities and two heights | [Rational tests](../checks/verify-density.py) |
 | REFLECTION | [IV.G](../papers/G-Edge-density.tex) | Continuous model, reflected family, separate theta transform | [Model](../checks/check-model.py) |

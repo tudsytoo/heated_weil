@@ -145,3 +145,135 @@ for row in [(1,'.205',180,240,160,8,222),(1,'.20',60,80,52,6,71),
             (3,'.205',20,26,17,6,26),(2,'.242',140,186,118,8,174),
             (3,'.292',350,466,288,10,437)]:
     rectangle(*row)
+
+def exp_any(x):
+    lo,hi=Q(1),Q(1)
+    while x>3:
+        l,u=exponential(Q(3))
+        lo*=l; hi*=u; x-=3
+    l,u=exponential(x)
+    return lo*l,hi*u
+
+# Inner exclusion for a shallow standard target (Z=.205) using the recursive single certificate.
+def inner_exclusion(case,Z_str,j,D_str,Y_str):
+    _,_,_,base=check(dict(case,Z=Z_str),True)
+    h=Q(case['h']); D,Y=Q(D_str),Q(Y_str)
+    dj=[Q('.192'),Q('.192'),Q('.071'),Q('.042')][j]
+    g=[Q(v,10**8) for v in case['factors'][j]]
+    n=len(g)
+    K=[sum((g[k]*g[k+i] for k in range(n-i)),Q(0)) for i in range(n+1)]
+    assert min(K)>=0
+    bonus=Q(0)
+    for i in range(1,n+1):
+        l,u=(i-1)*h,i*h
+        q=1-(Y*u)**2/2
+        if q>=0:
+            for side,a in enumerate((K[i-1],K[i])):
+                node=l+h*Q(1 if side==0 else 2,3)
+                bonus+=a*h/2*q/exp_any((D-dj)*node)[1]
+        else:
+            bonus+=h*(K[i-1]+K[i])/2*max(Q(-1),q)
+    print('inner',Z_str,j,D_str,Y_str,'slack',float(base+bonus))
+    assert base+bonus>0
+
+for Z_str,j,D_str,Y_str in [('.205',1,'3.1','.25'),('.205',1,'1.1','.5'),
+                            ('.205',2,'5.0','.25'),('.205',3,'3.1','.25')]:
+    inner_exclusion(single,Z_str,j,D_str,Y_str)
+
+# Reverse cube (L3 at t -> L1 at 3t) and square (L2 at t -> L2 at 2t) SOS certificates over all real X.
+def ldlt_positive(G):
+    n=len(G); D=[]; L=[[Q(0)]*n for _ in range(n)]
+    for i in range(n):
+        L[i][i]=Q(1)
+        s=G[i][i]-sum(L[i][k]**2*D[k] for k in range(i))
+        assert s>0
+        D.append(s)
+        for j in range(i+1,n):
+            L[j][i]=(G[j][i]-sum(L[j][k]*L[i][k]*D[k] for k in range(i)))/s
+
+def verify_sos_cert(cert):
+    poly={}
+    for basis,mult,G_str in zip(cert['blocks'],cert['multipliers'],cert['G']):
+        G=[[Q(v) for v in row] for row in G_str]
+        n=len(G)
+        for i in range(n):
+            for j in range(i+1,n): assert G[i][j]==G[j][i]
+        ldlt_positive(G)
+        for i,(x1,t1) in enumerate(basis):
+            for j,(x2,t2) in enumerate(basis):
+                gij=G[i][j]
+                if gij==0: continue
+                for (mx,mt),mv in mult:
+                    k=(x1+x2+mx,t1+t2+mt)
+                    poly[k]=poly.get(k,Q(0))+gij*mv
+    # Remove zero entries and verify exact decomposition into allowed channels.
+    poly={k:v for k,v in poly.items() if v!=0}
+    w_omit=Q(cert['w_omit'])
+    if cert['mode']=='cube':
+        # Subtract target (X^3 - 2X)*t and omitted w_omit*X*(4t^3 - 3t)
+        for k,v in [((3,1),Q(-1)),((1,1),Q(2)),((1,3),-4*w_omit),((1,1),3*w_omit)]:
+            poly[k]=poly.get(k,Q(0))+v
+        # Remaining polynomial must have ONLY unshifted X^(2k) (k=0..3) and pure zeta t^(2m) (m=1..2)
+        for (dx,dt),v in poly.items():
+            if v==0: continue
+            assert (dt==0 and dx in (0,2,4,6)) or (dx==0 and dt in (2,4)), f'forbidden {(dx,dt)}: {v}'
+        # Convert pure zeta part in t^2, t^4 to Chebyshev T_0, T_2, T_4:
+        # t^2 = (1 + T_2)/2, t^4 = (3 + 4 T_2 + T_4)/8 -> constant (mean) contribution is c2/2 + 3*c4/8
+        c0=poly.get((0,0),Q(0))+poly.get((0,2),Q(0))/2+3*poly.get((0,4),Q(0))/8
+        pole=c0+poly.get((2,0),Q(0))+2*poly.get((4,0),Q(0))+5*poly.get((6,0),Q(0))
+    else:
+        assert cert['mode']=='square'
+        # Subtract target (X^2 - 1)*t and omitted w_omit*(X^2 - 1)*(2t^2 - 1)
+        for k,v in [((2,1),Q(-1)),((0,1),Q(1)),((2,2),-2*w_omit),((2,0),w_omit),((0,2),2*w_omit),((0,0),-w_omit)]:
+            poly[k]=poly.get(k,Q(0))+v
+        for (dx,dt),v in poly.items():
+            if v==0: continue
+            assert (dt==0 and dx in (0,2,4)) or (dx==0 and dt in (1,2,3,4,5,6)), f'forbidden {(dx,dt)}: {v}'
+        # Constant (mean) of t^(2m) is C(2m,m)/4^m: t^2->1/2, t^4->3/8, t^6->5/16; odd powers have mean 0.
+        c0=poly.get((0,0),Q(0))+poly.get((0,2),Q(0))/2+3*poly.get((0,4),Q(0))/8+5*poly.get((0,6),Q(0))/16
+        pole=c0+poly.get((2,0),Q(0))+2*poly.get((4,0),Q(0))
+    assert pole==Q(cert['pole'])
+    print('sos',cert['mode'],'pole',round(float(pole),6),'w_omit',round(float(w_omit),6))
+    return pole,abs(w_omit)
+
+def reverse_rect(mode,pole,w_abs,mu,d_str,mu_omit,Z_str,r_str,X,Y,a,m,b):
+    d,Z,r=Q(d_str),Q(Z_str),Q(r_str)
+    # Exact lower bound on int_0^2 F(u) exp(-(Z/d - 1)*r*u) du using degree-25 Taylor lower bound on exp(-x)
+    # (for x >= 0, sum_{i=0}^{25} (-x)^i/i! is a lower bound; here x = (Z/d - 1)*r*u <= 1)
+    q_exp=(Z/d-1)*r
+    assert 0<=q_exp<=1
+    gain_int=sum((-q_exp)**i*moment(i)/factorial(i) for i in range(26))
+    pole_int=sum(r**i*moment(i)/factorial(i) for i in range(25))+2*r**25*moment(25)/factorial(25)
+    sig_d=r*(gain_int-pole*pole_int)-d*mu
+    assert sig_d>0
+    req=sig_d/(d*w_abs)
+    # Exact upper bound on B = d + (d/r)*int_0^2 e^{r u} |r^2 F(u) + 2r F'(u) + F''(u)| du
+    # Evaluate on 40 uniform cells of [0,2], bounding |P(u)| <= |P(mid)| + (h/2)*max|P'| on each cell
+    def P_val(u):
+        F=1-Q(5,4)*u**2+Q(5,8)*u**3-Q(1,32)*u**5
+        Fp=Q(-5,2)*u+Q(15,8)*u**2-Q(5,32)*u**4
+        Fpp=Q(-5,2)+Q(15,4)*u-Q(5,8)*u**3
+        return r*r*F+2*r*Fp+Fpp
+    # Global bound on |P'(u)| on [0,2]: |r^2 F'| <= 2 r^2, |2r F''| <= 5 r, |F'''| <= 15/4
+    M1=2*r*r+5*r+Q(15,4)
+    N=40; step=Q(2,N); var_int=Q(0)
+    for k in range(N):
+        mid=(k+Q(1,2))*step; u_hi=(k+1)*step
+        var_int+=step*exponential(r*u_hi)[1]*(abs(P_val(mid))+step/2*M1)
+    B=d+(d/r)*var_int
+    c=Q('.708')
+    a,b=Q(a),Q(b)
+    R=max(Q(a,X+a)**(m-2)*Q(a*a,X*(X+a)),
+          Q(a*a,Y*Y+a*a)**((m-2)//2)*Q(a,Y))
+    J=max(Q(1,X)+Q(b,X*X),Q(1,b)+Q(1,Y)+Q(b,Y*Y))
+    upper=m*c/a+(mu_omit+c/a)*R+B*(mu_omit+c/b)*J
+    print('reverse',mode,Z_str,X,Y,'req',round(float(req),5),'B',round(float(B),5),'slack',round(float(req-upper),6))
+    assert req>upper
+
+rev_certs=json.loads(Path(__file__).with_name('reverse.json').read_text())
+cube_pole,cube_w=verify_sos_cert(rev_certs[0])
+sq_pole,sq_w=verify_sos_cert(rev_certs[1])
+reverse_rect('cube',cube_pole,cube_w,Q(1),'.042',Q(1,3),'.044','.323',8,10,'5.6',2,'6.4')
+reverse_rect('cube',cube_pole,cube_w,Q(1),'.042',Q(1,3),'.0444','.320',45,60,30,4,42)
+reverse_rect('square',sq_pole,sq_w,Q('.6'),'.071',Q('.6'),'.085','.339',20,27,14,4,16)
+reverse_rect('square',sq_pole,sq_w,Q('.6'),'.071',Q('.6'),'.095','.304',100,133,50,4,80)
