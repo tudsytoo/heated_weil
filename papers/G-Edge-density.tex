@@ -23,7 +23,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \begin{document}
 \heading{IV.G}{Local density}{Vertical density near a Maass edge zero\\ and a limit of positivity arguments}
-\noindent\textbf{Abstract.} We obtain the asymptotic zero-free constant $0.17285$ for a fixed level-one Hecke--Maass cusp form. An edge zero at bounded logarithmic distance would force a nearly constant vertical density on both sides at all but boundedly many intermediate dyadic scales, for each fixed accuracy. For two zeros at bounded height separation of at least $25/\log T$, the mean scaled depth exceeds $.253$. A limiting formula also forces simultaneous signed biases on several prime intervals. We construct a nonarithmetic entire function exhibiting this density and an edge zero while satisfying a continuum analogue of prime positivity. This identifies a limitation of the local tests. We do not exclude the dense case.
+\noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass cusp form we obtain the asymptotic zero-free constant $0.191$ using separate weights for the four channels (Section~\ref{sec:tilt}). An edge zero at bounded logarithmic distance would force a nearly constant vertical density on both sides at all but boundedly many intermediate dyadic scales, for each fixed accuracy. For two zeros of comparable positive ordinates at bounded height separation of at least $25/\log T$, the mean scaled depth exceeds $.281$. A limiting formula also forces simultaneous signed biases on several prime intervals. We construct a nonarithmetic entire function exhibiting this density and an edge zero while satisfying a continuum analogue of prime positivity. This identifies a limitation of the local tests. We do not exclude the dense case.
 
 \section{Statements}
 Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter, in the normalization centered at $1/2$. Put $L=\log|t|$, and for each nontrivial zero set $x=(1-\beta)L$, $y=(\gamma-t)L$, $z=x+iy$. Zeros are counted with multiplicity. For a radius $U$ put
@@ -32,7 +32,7 @@ Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter, in the 
 \]
 The sum converges at fixed $t$. The following results concern sufficiently large heights depending on the form and fixed parameters.
 
-\begin{theorem}[Unrestricted height-aspect bound]
+\begin{theorem}[Preliminary unrestricted height-aspect bound]
 Every zero at sufficiently large $|\gamma|$ satisfies
 \[
                 (1-\beta)\log|\gamma|>0.17285 .
@@ -54,6 +54,7 @@ One can use any fixed finite list of intervals simultaneously.
 \end{theorem}
 For example, for $M=1$, each of $[U,2U]$ and $[-2U,-U]$ in scaled height must contain at least $.012\,U$ zeros of depth at most $\eta U$ on the good scales. The coefficient $d_t(U)$ can vary with the radius. No density prediction for an individual preassigned scale is intended.
 
+Theorem~\ref{th:tilt} below strengthens the first bound to $.191$ and gives the final pair constants. The weaker preliminary bound is retained to show the starting point of the argument.
 \section{The disk bound}
 Use $L_j$ for the symmetric powers $j=1,2,3$ and $L_0=\zeta$. Put $P_j(\sigma,v)=-\Re(L'_j/L_j)(\sigma+iv)$. We use the level-one lifting, pole and nonvanishing facts detailed in IV.F. At prime powers the symmetric traces are $X_0=1$, $X_1=X$, $X_{j+1}=XX_j-X_{j-1}$ with $X=\alpha_p^r+\beta_p^r$ real. The trace-square sum with weights $(\log p)p^{-r(1+u)}$ is $1/u+O_f(1)$ by Rankin--Selberg. Write
 \[
@@ -318,6 +319,95 @@ Then $\Theta(1/t)=t\Theta(t)$, and Mellin transformation against $t^s dt/t$ give
  D(s)=1-\frac{2q}{bL}\int_1^{T^b}\cos(T\log x)x^{-s}\,dx .
 \]
 All interchanges follow from exponential decay at both ends for fixed parameters and the integral definition of $K$. This entire factor differs from the ordinary meromorphic gamma factor. For real $\sigma\to\infty$ at fixed $T$, substitution $x=e^v$ gives $D(\sigma)-1\sim-2q/(bL\sigma)$. An absolutely convergent discrete Dirichlet expansion of $D-1$ with first base strictly above one would decay exponentially. Thus inversion alone supplies no such expansion. We do not transfer the zero confinement of $\Phi_L$ to this Mellin transform.
+
+\section{Different weights for the four channels}\label{sec:tilt}
+The common weight used in Section 3 imposes more positivity than is needed. A lower bound on zero depth allows us to test the logarithmic derivative against a function whose Fourier transform can change sign. We also let the square at a prime depend on its scaled logarithm.
+
+\begin{theorem}[Tilted tests]\label{th:tilt}
+For the fixed form of Section 1,
+\[
+ \liminf_{|\gamma|\to\infty}(1-\beta)\log|\gamma|>.191 .
+\]
+In the pair theorem of Section 7 one may replace $.2283$ by $.254$ and $.253$ by $.281$, retaining the respective separation conditions.
+\end{theorem}
+
+\subsection{A limiting identity for signed tests}
+Let $L\to\infty$ and $|\tau|\to\infty$ with $\log|\tau|/L$ bounded above by $1+o(1)$. Use $w=x+iy=L(1-\beta+i(\tau-\gamma))$ for the zeros of $L_j$. Suppose all limiting depths are at least $d>0$. In particular a lower bound for the liminf using $\log|\gamma|$ also works on this scale. Take a common subsequence with locally convergent point sets, and let $P(v)\,dv$ be the limiting real prime measure
+\[
+ \frac1L\sum_{p,r}\frac{X_j(\alpha_p^r+\beta_p^r)\log p}{p^r}
+       \cos(r\tau\log p)\,\delta_{r\log p/L}.
+\]
+We have $|P|\le1$. Indeed the untwisted measures with coefficients $1$ and $X_j^2$ each tend to Lebesgue measure by their Laplace transforms and simple poles, and have mass $O(V)$ on $[0,V]$ by testing at $1/V$. Apply Cauchy--Schwarz on nonnegative tests. For bounded $\tau$ the prime limit for $j\ge1$ is zero by one-line regularity, by testing on the exponentials $e^{-sv}$, $s>0$, and using uniqueness. For zeta and unbounded $\tau$ the limit is zero by Section 3 (or by its comparison at the larger shift if $s/L$ is smaller). At bounded frequencies the zeta limit is $\cos(\ell v)$ if $L\tau\to\ell$ and zero if $|L\tau|\to\infty$, by subtracting the pole before taking Laplace transforms.
+
+For $s>0$ and $q\in\R$ let $\mathcal L(s,q)$ be the subsequential limit of $P_j(1+s/L,\tau+q/L)/L$. There is a real constant $C\le\mu_j$ such that
+\[
+ \mathcal L(s,q)=C-\sum_w\Re\frac1{s+iq+w},\qquad
+ |\mathcal L(s,q)|\le1/s .                                      \tag{10}
+\]
+To see this, take a subsequence also for the sine measure and for $\log|\tau|/L$. The Euler series gives convergence and the absolute bound by the same moment comparison. At fixed $s,q$ the full real-part formula bounds the positive kernel sum. As in (6), the number in radius $V$ is $O_f(V)$ for $1\le V\le L/4$ by testing at $s=V,q=0$. Beyond this range use the unit-interval bound. Thus the inverse-square tail outside radius $V$ is $O_f(1/V)$ for $V\le L/4$. On subtracting the formula at $(1,0)$ the distant terms change by $O_{s,q,f}(1/V)$ and the gamma terms change by $o(1)$. The limiting sum of positive real parts at $(1,0)$ is finite by Fatou. This proves the identity with a constant independent of $s,q$. Apply (3) at $(1,0)$ retaining any fixed disk of zeros, then exhaust the plane, to get $C\le\mu_j$. The disk proof uses only the upper bound on $\log|\tau|/L$.
+
+Let $K$ be an even compactly supported piecewise linear autocorrelation and $U(v)=e^{dv}K(v)$ for $v\ge0$. Then
+\[
+ \int_0^\infty U(v)P(v)\,dv
+ =C K(0)-\sum_w\int_0^\infty K(v)e^{-(x-d)v}\cos(yv)\,dv .          \tag{11}
+\]
+Indeed the even extension of $U$ has integrable Fourier transform by piecewise integration by parts. Integrate (10) against $\widehat U(q)dq/(2\pi)$ for $s>0$. The sine part vanishes. Absolute interchange holds because the positive sum is bounded by $\mu_j+1/s$ uniformly in $q$. Every integrated zero term is nonnegative since $K$ and $e^{-(x-d+s)|v|}$ are positive definite. For equality at $s=0$, each integrated term for $0<s\le1$ is $O_U((1+x)/|w|^2)$ for $|w|>1$ by two integrations by parts against $e^{-(s+w)v}$, taking the real part of $U(0)/(s+w)$. This majorant is summable by (10) and the inverse-square bound. This proves (11). In particular any subset of zeros may be retained for an upper bound. The positivity needed here is that of the transform \emph{after} damping by a zero's depth.
+
+\subsection{The certificate inequality}
+At grid nodes $v_i=ih$ use a sum of squares with real coefficients $(a,b,r,c)$, each square being
+\[
+       (a+b\cos(2\theta)+rX\cos\theta+cX_2)^2.
+\]
+Interpolate the \emph{squares} linearly to the next node and terminate with a zero node. This preserves nonnegativity. Sum the following nodal quantities over rows before interpolation:
+\[
+ A=a^2+b^2/2+r^2/2+c^2,\qquad
+ (W_F,W_T,W_S,W_C)=((2a+b+2c)r,br,r^2/2+2bc,2cr).
+\]
+The letters indicate the standard function at $t,3t$, the square lift at $2t$ and the cube lift at $t$. By the moments in Section 3 and the prime measure limits, $0\le\int A+\sum_j\int W_jP_j$, with the subscript now indexing channels. The $P_j$ in this inequality denote real limiting prime densities. For each channel choose $K_j$ as above, put $U_j=e^{d_j v}K_j$ and pay $\int|W_j-U_j|$ using $|P_j|\le1$. With a target at depth $x$ and relative ordinate zero, (11) implies
+\[
+ \int_0^\infty K_F(v)e^{-(x-d_F)v}\,dv
+ \le\int A+\sum_j\left(\mu_j K_j(0)+\int|W_j-U_j|\right).          \tag{12}
+\]
+For an omitted channel remove its cost on the right and add its actual $\int W_j P_j$ instead. All unmarked integrals here are over the positive half-line.
+
+\paragraph{Closing the depth argument.}
+Write $\xi$ for the liminf in the theorem. If $\xi\le .191$, then $.17285\le\xi\le .191$ by Section 3. Along a sequence realizing it set $L=(.191/\xi)\log|t|$. The target tends to $x=.191$. Every limiting standard zero at either $t$ or $3t$ has depth at least $.191$ because $\log|3t|/\log|t|\to1$. The other two lower bounds remain valid since we increased the scale. Thus we may take
+\[
+          (d_F,d_T,d_S,d_C)=(.191,.191,.065,.039).
+\]
+The first certificate below contradicts (12). This rescaling is essential. We did not assume the improved lower bound to prove itself. In the remaining tests we return to $L=\log T$.
+
+\paragraph{Two heights.}
+Use the square of Section 7 with coefficient $r$ on $X(\cos\theta_1+\cos\theta_2)$, interpolating as before. Set $A=a^2+b^2+r^2+c^2$. The five weights, aggregated over frequencies with identical coefficients, are
+\[
+ (2(2a+b+2c)r,\ 6br,\ r^2+4bc,\ 4cr,\ (2-n_0)r^2).
+\]
+The first, third and fourth are divided equally over their two respective frequencies. The second is divided equally over six standard frequencies and the last over the sum and difference in the square lift, with the bounded difference removed for $n_0=1$. Use $n_0=0$ for the general case. The fifth channel uses $d=.065,\ \mu=.6$. All unbounded frequencies are $O(T)$, while any bounded non-zeta frequency contributes zero. Thus (11) applies termwise, including for frequencies that coincide. The two retained target exponentials are averaged. At positive kernel values use convexity in the two depths, and at negative values use that both depths are nonnegative. For the two possible zeta pole terms, interpolate the sums $r^2,b^2$ to give $Z_1,Z_2$. As in Section 7 their scaled frequencies have absolute values at least $25,50$. Add to the right of (12)
+\[
+ \sum_{k=1}^2\frac{|Z_k'(0+)|+\operatorname{Var}_{(0,\infty)} Z_k'}{(25k)^2},
+\]
+by integration by parts twice, including the jump to zero slope at the right endpoint. This covers finite limiting scaled separations and the escaping case.
+
+\subsection{Rational verification}
+The file \texttt{checks/tilted.json} gives rows indexed by node and step-function factors, in units of $10^{-8}$. For a factor $(g_0,\ldots,g_{N-1})$ take $K(ih)=\sum_{k=0}^{N-i-1}g_kg_{k+i}$ and interpolate to zero at $Nh$. This is the autocorrelation of the function with value $g_i/\sqrt h$ on cell $i$. Hence no positivity inference from a sampled Fourier grid is needed.
+\[
+\begin{array}{l|rr|r}
+ \text{test}&h&\text{target bound}&\text{strict lower excess}\\\hline
+ \text{single}&.29&.191&.0004\\
+ T\ \text{omitted}&.35&.205&.007\\
+ S\ \text{omitted}&.29&.242&.016\\
+ C\ \text{omitted}&.28&.292&.014\\
+ \text{pair},\ n_0=0&.30&.254&.005\\
+ \text{pair},\ n_0=1&.265&.281&.004
+\end{array}
+\]
+Excess means the left side of (12) less the upper costs, including approximation and zeta errors, before adding back any omitted contribution. Thus the last two rows prove the pair assertions and the three middle rows force positive prime signals as used in IV.H.
+
+For reproducibility, here are the rounding rules of \texttt{verify-tilted.py}. Charge endpoint discrepancies by the trapezoidal rule on their absolute values, then on each cell $[l,u]$ add
+\[
+ \frac{h^3}{12}e^{du}\bigl(d^2\max(|K(l)|,|K(u)|)+2d|K'|\bigr)
+\]
+by the linear interpolation remainder for $U$. For the retained integral write $K$ on a cell as two endpoint values times linear hats. For a positive endpoint use mass $h/2$ and Jensen at the hat barycenter $l+h/3$ or $l+2h/3$ with exponent $-(Z-d_F)$ for the stated depth bound $Z$. For a negative endpoint bound the multiplying exponential above by $e^{d_F u}$. For $0\le z\le3$ bound $e^z$ between its degree-24 Taylor sum and that sum plus $2z^{25}/25!$ by the term ratio. The script uses rational arithmetic throughout the inequalities. The coefficients were found by numerical optimization. Their optimality is immaterial.
 
 \section*{References}
 \small

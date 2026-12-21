@@ -23,7 +23,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \begin{document}
 \heading{IV.H}{Maass ladders}{Prime scales, companion zeros and\\ Schatten spectra at the Maass edge}
-\noindent\textbf{Abstract.} We study limits obtained by centering standard and symmetric-power functions at heights $t,2t,3t$ and scaling by $\log|t|$. Compact support in the dual variable reduces a necessary prime test to a band strictly below $|t|^{2/3}$ for each fixed depth bound. A family of positive Hecke polynomials forces simultaneous companion zeros across ranks and heights for a sufficiently extreme zero. On a remote half-line a trace-class Hankel operator recovers the limiting horizontal depths, including ties. We distinguish these conclusions from an exclusion of all bounded-depth sequences.
+\noindent\textbf{Abstract.} We study limits obtained by centering standard and symmetric-power functions at heights $t,2t,3t$ and scaling by $\log|t|$. Compact support in the dual variable reduces a necessary prime test to a band strictly below $|t|^{2/3}$ for each fixed depth bound. A family of positive Hecke polynomials forces simultaneous companion zeros across ranks and heights for a sufficiently extreme zero. A target at depth at most $.205$ forces a standard companion near three times the height with depth greater than $.303$. On a remote half-line a trace-class Hankel operator recovers the limiting horizontal depths, including ties. We distinguish these conclusions from an exclusion of all bounded-depth sequences.
 
 \section{Main implications}
 Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter as in IV.F--G. Let $L=\log|t|$ and write $L_j$ for its finite symmetric power $L$-function of degree $j+1$, $j=1,2,3$. A channel $(j,k)$ uses $L_j$ at height $kt$, $k$ a fixed positive integer. A zero $\beta+i\gamma$ there has coordinate
@@ -39,22 +39,22 @@ Suppose $\beta_0+it$ is a zero of $L_1$. For each row there exist finite constan
 \[
 \begin{array}{c|l}
  (1-\beta_0)L\text{ at most}&\text{channels with a zero in }|w|\le D\\\hline
- .187 & T,\ S,\ C\text{ individually}\\
- .225 & S,\ C\text{ individually}\\
- .274 & C\\
+ .205 & T,\ S,\ C\text{ individually}\\
+ .242 & S,\ C\text{ individually}\\
+ .292 & C\\
  .418 & S\text{ or } C\\
  .486 & T\text{ or } S\text{ or } C
 \end{array}                                                     \tag{1}
 \]
 \end{theorem}
-There is no claim that the companions have identical coordinates, that $D$ is small, or that any of the hypotheses are realized. In particular the first row is compatible with IV.G's bound $.17285$ only in a narrow interval.
+There is no claim that the companions have identical coordinates, that $D$ is small, or that any of the hypotheses are realized. For the first three rows one may take $D=4{,}000{,}000$. The first row is compatible with the improved bound $.191$ of IV.G only in a narrow interval.
 
 \paragraph{A restriction on the forced companion.}
-Let $x_0=(1-\beta_0)L\le .187$. The first row and the general pair inequality of IV.G together give a zero $\beta'+i\gamma'$ of the same standard function with
+Let $x_0=(1-\beta_0)L\le .205$. The first row and the general pair inequality of IV.G together give a zero $\beta'+i\gamma'$ of the same standard function with
 \[
- |\gamma'-3t|\le D/L,\qquad .2696\le .4566-x_0 < (1-\beta')L\le D .
+ |\gamma'-3t|\le D/L,\qquad .303\le .508-x_0 < (1-\beta')L\le D .
 \]
-Indeed use the common height parameter $|t|$ for both zeros. Their absolute ordinates differ by $2|t|+O(1/L)$. Thus the forced standard companion lies strictly deeper than the original. This prevents immediate iteration of the first row along the heights $3^jt$. Locally every other standard zero at bounded separation and at least $25/L$ away must have depth greater than $.506-x_0$, by the second pair test.
+Indeed use the common height parameter $|t|$ for both zeros. Their absolute ordinates differ by $2|t|+O(1/L)$. Thus the forced standard companion lies strictly deeper than the original. This prevents immediate iteration of the first row along the heights $3^jt$. Locally every other standard zero at bounded separation and at least $25/L$ away must have depth greater than $.562-x_0$, by the second pair test.
 
 \begin{theorem}[Prime test below the conductor]
 Let $M>0$. There are constants $0<\delta<B<2/3$, $c>0$ and a finite set $\mathcal T\subset\R$ such that at all sufficiently large zero ordinates of $L_1$ with depth at most $M$,
@@ -103,6 +103,35 @@ Indeed for fixed $s$ the left boundary constant and powers of $L$ disappear befo
 If a channel has no zero in any fixed scaled disk eventually, all its limiting prime measures vanish. Conversely a bounded scaled zero persists in a subsequential limit and that limit has nonzero prime measure by (3). This uses the normalized full function rather than only its logarithmic derivative. In particular escaping zeros cannot leave a nonzero constant logarithmic derivative.
 
 \section{Proof of the companion theorem}
+\subsection{Tilted companion tests and a finite radius}
+For the first three rows of (1), use the three omitted-channel certificates of IV.G, Section 9, with ordinary scale $L=\log|t|$. For each row omit just the indicated channel, respectively $T,S,C$. The integral of its piecewise linear weight $W$ against its limiting real prime density must exceed $.007,.016,.014$, respectively. This follows directly by keeping the omitted channel on the right of IV.G (12). The argument applies along every convergent subsequence with the specified target bound.
+
+Here is quantitative control of how far the companion can escape. In all three cases the rational data give
+\[
+ A=\int_0^\infty|W|\le1.01,\quad
+ B=|W'(0+)|+\operatorname{Var}_{(0,\infty)}W'\le.30,\quad
+ \int_0^\infty v|W(v)|\,dv\le8 .
+\]
+Indeed the script bounds the first integral by $h$ times the sum of absolute nodal values, and multiplies this by the support length for the third. Suppose there is a sequence with no zero in the indicated channel in the scaled disk of radius $D=4\,000\,000$. The limiting points in IV.G (10) satisfy $|w|\ge D$. For $|q|\le D/2$, set $R=D/2$ so $|w+iq|\ge R$. Then
+\[
+ \sum_w |w+iq|^{-2}
+ \le \frac4R\sum_w\Re\frac1{R+iq+w}
+ \le \frac4R(1+1/R).
+\]
+The first inequality uses $|R+iq+w|\le2|iq+w|$ and $\Re w\ge0$. The same bound controls the absolute derivative of $\mathcal L(s,q)$ in $s>0$ by (10). Comparing with $s'=\sqrt D/3$ gives, for $s=1/8000$,
+\[
+ |\mathcal L(s,q)|\le 1/s'+(4s'/R)(1+1/R)<6/\sqrt D .
+\]
+For larger $|q|$ use $1/s$. The Fourier transform of the even extension of $W$ is bounded by $2\min(A,B/q^2)$ by integration by parts. Fourier averaging as in IV.G (11), with removal of the factor $e^{-sv}$ at cost at most $8s$, gives
+\[
+ \left|\int_0^\infty W(v)\Re P(v)\,dv\right|
+ \le 8s+\frac6{\sqrt D}\frac{2(A+B)}{\pi}
+             +\frac{4B}{\pi Ds}<.005.
+\]
+This contradicts each mandatory signal. The radius is deliberately coarse. No starting height follows from the limiting argument. Combining the three single-channel implications proves the first three rows. The earlier common-weight calculation below proves the remaining alternatives and gives a comparison for the separate channels.
+
+\subsection{Common weights and the two alternatives}
+
 For $a,b,c_0>0$ use the square of IV.G,
 \[
         (a+b\cos(2\theta)+X\cos\theta+c_0 X_2(X))^2.
@@ -131,7 +160,7 @@ Here are rational countertests, with the last column a strict lower bound for le
  T,S,C&.486&1.795&.447&.447&.447&.404&.053&.00079
 \end{array}
 \]
-The script \texttt{verify-ladders.py} integrates the polynomial autocorrelation against the degree-31 Taylor lower bound for the exponential. If no finite common radius worked for a row, one could choose heights tending to infinity with every listed channel empty in disks of radii tending to infinity, contradicting (4). For individual conclusions combine the separate radii. This proves Theorem 1. More quantitatively the omitted channels together must contribute positively by at least the tabulated excess in the lower limit, with their indicated coefficients. Such a signal is stronger than a mere factorization of a larger $L$-function.
+The script \texttt{verify-ladders.py} integrates the polynomial autocorrelation against the degree-31 Taylor lower bound for the exponential. If no finite common radius worked for a row, one could choose heights tending to infinity with every listed channel empty in disks of radii tending to infinity, contradicting (4). For individual conclusions combine the separate radii. This proves the last two rows of Theorem 1. The first three common-weight tests give weaker thresholds than the tilted ones above, and the first is now vacuous. More quantitatively the omitted channels together must contribute positively by at least the tabulated excess in the lower limit, with their indicated coefficients. Such a signal is stronger than a mere factorization of a larger $L$-function.
 
 \section{Descent from remote prime scales}
 Let $b_*=b_j$ in this section. If $P$ vanishes on $(0,b_*)$, (3) becomes

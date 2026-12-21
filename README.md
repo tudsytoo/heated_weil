@@ -4,6 +4,10 @@ Research manuscripts · 21 December 2026
 
 Start with the [research audit](review/research-audit.md) and [result index](review/lineage.md). For individual Maass zeros read IV.G and IV.H together. For family density read IV.D. VI records the precise open hypotheses behind the proposed hybrid estimates. These are working proofs and models. Neither GRH nor a zero-free region beyond logarithmic scale is claimed.
 
+## Latest revision
+
+Read the [IV.G–H ranking and verification notes](review/IV-GH-tilted-tests.md). The new signed tests give a proposed asymptotic depth bound of 0.191 and require a companion of depth greater than 0.303 near triple height for a target of depth at most 0.205. Run `python3 checks/verify-tilted.py` for the six exact certificates.
+
 ## Current manuscripts
 
 | Paper | PDF | Source | Scope |

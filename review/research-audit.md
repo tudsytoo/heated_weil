@@ -6,7 +6,9 @@
 
 I would send IV.G and IV.H together for independent analytic review first. Their most interesting interaction is that a forced standard companion at three times the height must lie deeper. This constrains a proposed iteration. IV.D is the strongest family project if the spectral estimates survive review. V contains reusable local calculations. VI is now a research note with explicit hypotheses. None of the drafts has been independently certified for publication or priority.
 
-## IV.G and IV.H · Individual zeros
+## IV.G and IV.H · Earlier individual bounds
+
+**Revision.** The [separate-weight tests](IV-GH-tilted-tests.md) supersede the single, pair and companion constants below. The earlier calculations remain useful as the starting point for the new argument.
 
 Use a fixed level-one Hecke–Maass form as in IV.G. For comparable heights use the same $L=\log T$ and write $x=(1-\beta)L$. These are asymptotic tests with no effective starting height here.
 
