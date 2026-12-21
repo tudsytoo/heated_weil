@@ -179,6 +179,14 @@ if __name__ == "__main__":
     a,b,y=sp.symbols("a b y")
     poly=sp.Poly((1-a*y+b*y**2-y**3)**2,a,b)
     assert sp.expand(poly.coeff_monomial(1)+poly.coeff_monomial(a*b))==1-4*y**3+y**6
+    # Verify Proposition 2: E[D(y1)D(y2)/(D(x1)D(x2))] - 1 has minimum total degree 3 and vanishes at x_i=y_i.
+    x1,x2,y1,y2=sp.symbols("x1 x2 y1 y2")
+    d1,d2=1-y1**3,1-y2**3
+    ca,cb=-y1*d2-y2*d1,y1**2*d2+y2**2*d1
+    caa,cab,cbb=y1*y2,-y1*y2*(y1+y2),y1**2*y2**2
+    hloc=sp.expand(d1*d2+cab+(cb+caa)*(x1+x2)+(ca+cbb)*x1*x2+caa*(x1*x2)**2+cbb*(x1**2+x1*x2+x2**2)+cab*x1*x2*(x1+x2))
+    assert min(sum(m) for m,c in sp.Poly(hloc-1,x1,x2,y1,y2).terms() if c!=0)==3
+    assert sp.simplify(hloc.subs({x1:y1,x2:y2})-1)==0
     verify_trig_flatness()
     verify_plucker_divisibility()
     verify_combined_afe_cancellation()
