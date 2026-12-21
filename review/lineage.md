@@ -22,6 +22,6 @@ Use the identifier in the first column in issues and commit messages. Keep ident
 | HANKEL | [IV.H](../papers/H-Maass-ladders.tex) | Remote singular values and tied depths | [Finite example](../checks/hankel.py) |
 | ODD | [V](../papers/V-Prime-phases.tex) | Phase removal, odd shifts and translated heat | Local results |
 | RATIO | [V](../papers/V-Prime-phases.tex) and [VI](../papers/VI-Hybrid-reductions.tex) | One and two denominators for the mixed moment | [Torus quadrature](../checks/haar.py) |
-| HYBRID | [VI](../papers/VI-Hybrid-reductions.tex) | Prime-level cells, conditional density and central values | [Symbolic and scalar tests](../checks/hybrid.py) |
+| HYBRID | [VI](../papers/VI-Hybrid-reductions.tex) | Prime-level cells, $w_4,w_5$ wall removal, centered hybrid zero density under $\mathrm{UT}_p$, and conditional central values | [Symbolic and scalar tests](../checks/hybrid.py) |
 
 The [archive](../archive/) contains incoming files, historical variants and related notes. The precursor on arithmetic filtrations is in [maass-spectrum](../archive/history/maass-spectrum/). Its scripts and the historical exploratory scripts are preserved outside the active test suite. Some were written to generate or rewrite specific earlier drafts. Run those only in a disposable copy of the relevant old layout. Private Library links in the historical notes have been reduced to their labels.

@@ -46,9 +46,18 @@ def verify_plucker_divisibility():
     u_c2 = sp.Matrix([[1, c, 0], [0, 1, 0], [0, 0, 1]])
     c_w4 = sp.simplify(((C * w4) * u_c1 * (C * w4).inv())[0, 1])
     c_w5 = sp.simplify(((C * w5) * u_c2 * (C * w5).inv())[1, 2])
-    print(f"  w_4 compatibility: m_2 * ({c_w4}/c) = n_1  =>  m_2 D_1 = n_1 D_2^2  =>  p^2|D_1, p|D_2")
-    print(f"  w_5 compatibility: m_1 * ({c_w5}/c) = n_2  =>  m_1 D_2 = n_2 D_1^2  =>  p|D_1, p^2|D_2")
+    print("  w_4 compatibility: m_2 * ({c_w4}/c) = n_1  =>  m_2 D_1 = n_1 D_2^2  =>  p^2|D_1, p|D_2".format(c_w4=c_w4))
+    print("  w_5 compatibility: m_1 * ({c_w5}/c) = n_2  =>  m_1 D_2 = n_2 D_1^2  =>  p|D_1, p^2|D_2".format(c_w5=c_w5))
     assert c_w4 == c * D1 / D2**2 and c_w5 == c * D2 / D1**2
+    # Symbolic check of the centered anisotropic w4 geometric-mean bound and ramified-prime comparison:
+    p_s, T_s, u_s = sp.symbols("p T u", positive=True)
+    w4_A = T_s**4 / p_s
+    w4_B = sp.sqrt(p_s) * T_s**sp.Rational(5, 2)
+    assert sp.simplify(w4_A**sp.Rational(1, 3) * w4_B**sp.Rational(2, 3) - T_s**3) == 0
+    # At p = T^(1/3), p^(-1 - 2u) / (p T)^(-u) = T^(-1/3 + 2u/3) <= 1 for u <= 1/2
+    ratio_ram = sp.simplify((T_s**sp.Rational(1, 3))**(-1 - 2*u_s) / (T_s**sp.Rational(4, 3))**(-u_s))
+    assert sp.simplify(ratio_ram - T_s**(sp.Rational(2, 3)*u_s - sp.Rational(1, 3))) == 0
+    print("  Centered anisotropic w4 geometric mean = T^3 identically; ramified prime ratio at p=T^(1/3) is T^((2u-1)/3) <= 1 for u<=1/2.")
 
 
 def mobius_upto(N):
