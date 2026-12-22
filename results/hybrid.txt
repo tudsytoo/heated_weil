@@ -22,3 +22,4 @@
 
 All finite algebraic, p-adic Kloosterman, and scalar model checks passed.
 Dual Piece 2 cell and cutoff identities passed.
+GL(3) Cauchy identity term-by-term positivity passed.

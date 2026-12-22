@@ -487,6 +487,39 @@ where $Z$ is the source cap, $(C,b)=(1+.201517/3,.046548)$ for the cube, and $(.
 \end{proof}
 
 The destination depths still exceed the triggering thresholds. The implications alone do not produce an infinite ladder.
+
+\section{Recursive multichannel phase-minimization}
+The single-kernel phase-minimization tests of Section 13 can be upgraded into a genuinely recursive multichannel optimization by allowing independent positive-definite test profiles $K_r(v)=(g_r*\tilde g_r)(v)$ across all coupled channels $(j_r,k_r)$ and optimizing the centered moment weights $(A_2(v),A_4(v),A_6(v))$ independently at every grid node $v_i=ih$.
+
+\begin{theorem}[Recursive multichannel depth bounds]
+The standard, symmetric-square, and symmetric-cube lower limiting depths exceed $.195$, $.087$, and $.0477$, respectively. Consequently, at sufficiently large $|t|$ (in the common scale $\log|t|$):
+\begin{enumerate}
+\item No $L_3$ zero exists with $x_0\le.0477$ (ruling out the previous reverse cube regimes $x_0\le.044,.045$ altogether).
+\item If $L_2$ has a zero at $t$ with $x_0\le.090$ (resp.\ $x_0\le.10$), then $L_2$ has a zero near $2t$ with $x<25,|y|<33$ (resp.\ $x<66,|y|<86$). If $x_0\le.13$, then $L_2$ has a zero near $2t$ or $3t$ with $x<135,|y|<176$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Fix a target channel $(j_0,1)$ and a finite list of coupled channels $\{(j_r,k_r)\}_{r=0}^{m-1}$ with $j_r\in\{1,2,3\}$, $k_r\ge1$, and known lower limiting depths $d_{j_r}$ (taking $d_{j_0}$ as the putative lower limiting depth of $L_{j_0}$ at a realizing sequence, and noting that every channel $(j_r,k_r)$ with $j_r=j_0$ also has limiting depth at least $d_{j_0}$ since $\log|k_r t|/\log|t|\to1$). On a uniform grid $v_i=ih$ ($0\le i\le n$), choose piecewise-linear nodal weights $w_r(v)$ approximating $e^{d_{j_r}v}K_r(v)$ (with $w_r(nh)=0$) and piecewise-linear moment coefficients $A_2(v),A_4(v),A_6(v)$ (vanishing at $nh$), and define
+\[
+ f_v(X,\theta)=\sum_{r=0}^{m-1}w_r(v)X_{j_r}(X)\cos(k_r\theta)+A_2(v)(X^2-1)+A_4(v)(X^4-2)+A_6(v)(X^6-5),
+\]
+\[
+ c(v)=-\frac1\pi\int_0^\pi\min_{X\in\R}f_v(X,\theta)\,d\theta .
+\]
+Because $f_v(X,\theta)$ is affine in $v$ on each cell $[v_{i-1},v_i]$, the pointwise minimum $\min_{X\in\R}f_v(X,\theta)$ is concave in $v$, so $v\mapsto c(v)$ is convex on every cell $[v_{i-1},v_i]$ (with $c(nh)=0$). Hence $\int_0^{nh}c(v)\,dv$ is rigorously upper-bounded by the trapezoidal sum $h\sum_{i=0}^{n-1}c(v_i)/(1\text{ if }i>0\text{ else }2)$ with zero $v$-interpolation error. Replacing $w_r(v)$ by $e^{d_{j_r}v}K_r(v)$ incurs the standard piecewise-linear interpolation error (using exact degree-25 Taylor enclosures for $e^{d_{j_r}ih}$), and applying IV.G (11) to every channel $r=0,\dots,m-1$ (positive definiteness of $K_r=g_r*\tilde g_r$ gives nonnegative zero sums for all $r\ge1$ regardless of the sign of $K_r(v)$) contradicts the putative depth $d_{j_0}$ whenever
+\[
+ \int_0^{nh}K_0(v)\,dv-\int_0^{nh}c(v)\,dv-\sum_{r=0}^{m-1}\mu_{j_r}K_r(0)-\operatorname{err}>0.
+\]
+
+The exact rational verifier \texttt{checks/verify-multichannel.py} certifies four certificates in \texttt{checks/multichannel.json} in recursion order, starting from the Section 13 baseline $(.193,.083,.0438)$:
+\begin{enumerate}
+\item \emph{Round 1 ($L_3$, $h=.32,n=52$, channels $(3,1),(1,1),(1,3),(2,2),(3,3)$):} using $(.193,.083)$ certifies $d_3>.0472$ (margin $>.00222$).
+\item \emph{Round 1 ($L_2$, $h=.20,n=64$, channels $(2,1),(2,2),(2,3),(2,4)$, $A_6\equiv0$):} certifies $d_2>.0870$ (margin $>.00017$). Since $f_v(X,\theta)$ is an even quartic in $X$ with $A_4(v_i)>0$, $\min_{X\in\R}f_{v_i}(X,\theta)$ is evaluated in closed form over all $X\in\R$ with zero trace-grid or tail error.
+\item \emph{Round 1 ($L_1$, $h=.14,n=62$, channels $(1,1),(1,3),(2,2),(3,1),(3,3),(2,4)$):} using $(.0870,.0472)$ certifies $d_1>.1950$ (positive exact rational margin).
+\item \emph{Round 2 ($L_3$, $h=.30,n=56$, same five channels):} feeding the upgraded $(.1950,.0870)$ back into $L_3$ certifies $d_3>.0477$ (margin $>.00064$).
+\end{enumerate}
+For $L_1$ and $L_3$, at every node $v_i$ the verifier checks nonnegativity of the outward $X$-derivative for $|X|\ge3$ in exact rational arithmetic (expanding in powers of $|X|-3$) and bounds $c(v_i)$ on $[0,3]\times[0,\pi]$ using $N_X=1800$, $N_\theta=512$, exact Machin $\pi$, and rigorous $B_{XX}$ and $B_{\theta\theta}$ interpolation bounds. Finally, substituting $d_2=.087$ into the Section 13 reverse-rectangle inequalities (using proof parameters $(a,m,b_{\rm rect})=(18,4,28),(48,6,78),(105,8,160)$ at $R=4.4,4.2,3.85$) yields the three upgraded $L_2$ companion rectangles with strict positive slack.
+\end{proof}
 \section*{Sources}
 \small
 [1] M. Jutila and Y. Motohashi, \href{https://arxiv.org/abs/math/0505399}{Uniform Bound for Hecke $L$-Functions}, (1.1).\\[3pt]

@@ -243,3 +243,22 @@ if __name__ == "__main__":
     for X,Y,expected in [(sp.sqrt(p),p**sp.Rational(3,4),T**sp.Rational(3,2)*p**sp.Rational(3,4)),(p/T,sp.sqrt(p*T),T**3)]:
         assert sp.simplify(sp.sqrt(p*T**3/X)*Y**2/p-expected)==0
     print("Dual Piece 2 cell and cutoff identities passed.")
+    # Verify GL(3) Cauchy identity term-by-term inequality c_pi(l^k) >= |A_pi(1, l^k)|^2 (used in Proposition 9(3))
+    a1,a2,a3,b1,b2,b3,X_s=sp.symbols('a1 a2 a3 b1 b2 b3 X')
+    # Compute truncated product prod_{i,j} (1 + a_i b_j X + (a_i b_j X)^2 + (a_i b_j X)^3) mod X^4
+    c0, c1, c2, c3 = sp.Integer(1), sp.Integer(0), sp.Integer(0), sp.Integer(0)
+    for ai in (a1,a2,a3):
+        for bj in (b1,b2,b3):
+            u = ai*bj
+            c3 = sp.expand(c3 + c2*u + c1*u**2 + c0*u**3)
+            c2 = sp.expand(c2 + c1*u + c0*u**2)
+            c1 = sp.expand(c1 + c0*u)
+    def h_poly(k, xs):
+        return sum(xs[0]**i * xs[1]**j * xs[2]**(k-i-j) for i in range(k+1) for j in range(k+1-i))
+    assert sp.expand(c1 - h_poly(1,(a1,a2,a3))*h_poly(1,(b1,b2,b3))) == 0
+    e2a, e2b = a1*a2+a1*a3+a2*a3, b1*b2+b1*b3+b2*b3
+    assert sp.expand(c2 - h_poly(2,(a1,a2,a3))*h_poly(2,(b1,b2,b3)) - e2a*e2b) == 0
+    s21a = sp.expand(h_poly(1,(a1,a2,a3))*e2a - a1*a2*a3)
+    s21b = sp.expand(h_poly(1,(b1,b2,b3))*e2b - b1*b2*b3)
+    assert sp.expand(c3 - h_poly(3,(a1,a2,a3))*h_poly(3,(b1,b2,b3)) - s21a*s21b - a1*a2*a3*b1*b2*b3) == 0
+    print("GL(3) Cauchy identity term-by-term positivity passed.")

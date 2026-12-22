@@ -1,0 +1,8 @@
+L3_round1  L_3 > 0.0472: gain=1.000000 pole=0.828432 disk=0.168861 err=0.000485 margin=+0.002222
+L2_round1  L_2 > 0.0870: gain=1.000000 pole=0.788938 disk=0.210514 err=0.000369 margin=+0.000179
+L1_round1  L_1 > 0.1950: gain=1.000000 pole=0.762171 disk=0.237167 err=0.000655 margin=+0.000007
+L3_round2  L_3 > 0.0477: gain=1.000000 pole=0.829920 disk=0.168995 err=0.000437 margin=+0.000648
+FINAL CERTIFIED DEPTHS: {1: '39/200', 2: '87/1000', 3: '477/10000'}
+reverse L2 z=.090 box=(25, 33) sig=0.33416 bnd=0.32802 slack=+0.00614
+reverse L2 z=.10 box=(66, 86) sig=0.14201 bnd=0.14131 slack=+0.00070
+reverse L2 z=.13 box=(135, 176) sig=0.07846 bnd=0.07657 slack=+0.00189
