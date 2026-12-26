@@ -25,10 +25,10 @@
 \renewcommand{\labelitemii}{$\circ$}
 \begin{document}
 \heading{IV.H}{Maass ladders}{Edge density, companion zeros and\\ Schatten spectra at the Maass edge}
-\noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass form we derive asymptotic lower bounds $.347,.200,.111$ for $(1-\beta)\log|\gamma|$ at zeros of the standard, symmetric-square and symmetric-cube functions. At most one positive-ordinate standard zero of depth at most $.420$ occurs between $T$ and $T^2$ for sufficiently large $T$. We divide out a proposed zero from a paired entire limit and compare its compact Laplace support with a positive convolution. A weighted phase constraint treats two zeros at bounded scaled separation. We also derive cross-rank companion conditions, growing-strip zero counts and the unconditional Schatten convergence threshold of the limiting zero expansion. The results permit isolated bounded-depth sequences.
+\noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass form we derive asymptotic lower bounds $.348,.200,.111$ for $(1-\beta)\log|\gamma|$ at zeros of the standard, symmetric-square and symmetric-cube functions. At most one positive-ordinate standard zero of depth at most $.420$ occurs between $T$ and $T^2$ for sufficiently large $T$. We divide out a proposed zero from a paired entire limit and compare its compact Laplace support with a positive convolution. A weighted phase constraint treats two zeros at bounded scaled separation. A surviving zero requires local reflection asymmetry and a sine bias at primes below the square-root scale. We also derive cross-rank companion conditions, growing-strip zero counts and the unconditional Schatten convergence threshold of the limiting zero expansion. The results permit isolated bounded-depth sequences.
 
 \paragraph{Reading guide.}
-For the strongest individual results read Section 2, the phase inputs of Sections 7 and 13, then Sections 18--19. Earlier companion calculations are retained for their explicit radii and methods. In (1) below the first three rows are now vacuous, as are the shallow triggers of Sections 9 and 15. Section 18 gives new, nonvacuous ranges in the sense that the individual bounds alone do not rule out their hypotheses. The existence of such zeros is unknown.
+For the strongest individual results read Section 2, the phase inputs of Sections 7 and 13, then Sections 18--20. Earlier companion calculations are retained for their explicit radii and methods. In (1) below the first three rows are now vacuous, as are the shallow triggers of Sections 9 and 15. Section 18 gives new, nonvacuous ranges in the sense that the individual bounds alone do not rule out their hypotheses. The existence of such zeros is unknown.
 
 \section{Main implications}
 Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter as in IV.F--G. Let $L=\log|t|$ and write $L_j$ for its finite symmetric power $L$-function of degree $j+1$, $j=1,2,3$. A channel $(j,k)$ uses $L_j$ at height $kt$, $k$ a fixed positive integer. A zero $\beta+i\gamma$ there has coordinate
@@ -828,6 +828,107 @@ $A(288(.005)^2/24+.825\cdot.005)$ by the second derivative in $u$ and first deri
 
 \paragraph{Limitation.}
 An infinite sequence of single exceptional zeros with $t_{n+1}>t_n^2$ is not excluded by the isolation statement. The companion near $3t$ is already forced deeper than the triggering range. The arguments increase the logarithmic constant and impose spacing, but give no divergence of the scaled depth.
+\section{Asymmetry required of a single exceptional zero}
+
+The reflection in Section 18 doubles the support length. Here we keep the original support and estimate the cost of the imaginary part of the prime density. Throughout this section only, put $b=2/3$, $u=v/b$, and $c=.696222$. The first row of the phase calculation in Section 18 gives this slightly smaller value, including all interpolation errors. By phase translation as in Section 19, $|P|\le c$.
+
+\begin{theorem}[Single-zero test]\label{th:asym}
+The lower limiting standard depth exceeds $.348$. Suppose a sequence of positive standard zero ordinates has limiting depth at most $.420$. In every corresponding limit of Section 2 let $I(u)=\Im P(bu)$ and
+\[
+ F_\tau(u)=\frac{e^{-i\tau u}-1}{\tau u},\qquad F_0(u)=-i .
+\]
+Then both bounds hold:
+\[
+ \max_{0\le\tau\le10^4}\left|\int_0^U I(u) F_\tau(u)\,du\right|>\eta,
+ \qquad (U,\eta)=(1.46,.006),\ (.73,.0008).                    \tag{13}
+\]
+In particular a profile real on the shorter interval is impossible.
+\end{theorem}
+
+\begin{corollary}[A prime test below the square-root scale]
+At every sufficiently high such zero $\beta+it$ of depth at most $.420$, put $L=\log t$, $u_p=\log p/(bL)$. Then
+\[
+ \max_{\tau\in\{0,.0005,\ldots,10^4\}}
+ \left|\frac1L\sum_{.0001\le u_p\le .73}
+ \frac{\lambda_f(p)\log p}{p}\sin(t\log p)F_\tau(u_p)\right|>.00044.
+\]
+\end{corollary}
+\begin{proof}
+In (13) shortening the interval at zero costs at most $.0001c$. Rounding the frequency costs at most $.00025cU^2/4$ since $F_\tau=-i\int_0^1 e^{-i\tau u r}dr$. Multiply the remaining lower bound by $b$ to return to the original variable. The finite tests pass to the limit by Section 2, since endpoints carry no limiting variation mass and higher prime powers disappear. A countersequence is therefore impossible.
+\end{proof}
+
+\subsection{A comparison before reflection}
+Use $H(s/b)/H(1/b)$, denoted by $J(s)$, and write $x$ for $b$ times the limiting depth. The inverse of $J(s)/(s+x)$ has support in $[0,1]$. On an interval $[0,A]$ with $1<A<2$ put $R(u)=c+\Re P(bu)$. Thus
+\[
+ 0\le R\le2c,\qquad I^2\le 2cR.
+\]
+Let $\mu$ be the probability law of a sum of Poisson jumps of intensity $R(u)du/u$ on $(0,A]$. Let
+\[
+ D(s)=\int_0^U I(u)(e^{-su}-1)\frac{du}{u},\qquad
+ B(s)=\int_U^A I(u)e^{-su}\frac{du}{u},
+\]
+where $U=A$ or $A/2$. Up to a nonzero constant the inverse transform on $(0,A)$ of
+\[
+ \frac{s^c}{s+x}\widehat\mu(s)\exp(iD(s))\big(1+iB(s)\big)     \tag{14}
+\]
+equals that of the quotient above, with $\widehat\mu$ denoting the Laplace transform. Indeed split the logarithm as in Lemma~\ref{lem:positive}. Terms with jumps above $A$ contribute only a constant on this interval. The same applies to the normalization of the large imaginary jumps. Two such jumps already have sum at least $A$, so their exponential truncates exactly at first order. These statements follow first for jumps bounded away from zero by convolution expansion. For the small jumps use the compensated exponent as written. Its exponentials with either sign on $\Re s\ge0$ have polynomial growth uniformly in the lower cutoff, by integrating $c\min(2,|s|u)/u$. Thus truncated inverses converge as distributions on a right line and remain supported on the positive half-line. For jumps above $A$ the expansion converges absolutely after any positive exponential damping. This justifies the local identity.
+
+Use the same normalization before taking the conjugate reflection of (14). The real part of the inverse vanishes on $(1,A)$, and its last two factors become
+\[
+ \cos D(s)-B(s)\sin D(s).
+\]
+We compare this multiplier to one. Test against the probability density $\phi$ of one plus the sum of $n$ independent uniform variables on $[0,(A-1)/n]$. Its Fourier modulus is $|\sin(ht)/(ht)|^n$, $h=(A-1)/(2n)$. Below $n\ge4$. One may first shrink the test into $(1,A)$ and mollify there, then pass to the limit. The inverses can be paired on the imaginary axis by letting the real part tend to zero. Indeed $|s^c/(s+x)|\le |s|^{c-1}$ for $\Re s\ge0$, and the preceding growth bound costs at most $O((1+|s|)^{2c})$ on bounded vertical strips. The shrunken tests have uniform Fourier decay $O((1+|t|)^{-n})$ there.
+
+Suppose $x\le z$ and $M(-c;1-c;zA)>0$. By (9) the main term, from multiplier one, has a positive decreasing kernel on $(0,A]$. More precisely it dominates
+\[
+ (1-c)y^{-c}e^{-zy}\left(1+\frac{y}{A}(M(-c;1-c;zA)-1)\right).
+\]
+Use $\Gamma(2-c)\le1$ by log convexity and the chord bound from the negative nonconstant coefficients of $M$. The displayed product is decreasing and convex because each factor is nonnegative, decreasing and convex. Retaining $\mu$ on $[0,1]$ and applying Jensen to $\phi$, the main pairing is at least the displayed bound at $y=(1+A)/2$ times $\mu[0,1]$. Alternatively truncate $\mu$ to $[0,A]$ and renormalize in (14), which leaves the vanishing unchanged. In this case the retained probability is at least $A^{-2c}$. Indeed differentiating the Laplace transform gives $y\mu(dy)=(R\,du)*\mu$ on this interval, so $y(\mu[0,y])'\le 2c\mu[0,y]$ for positive $y\le A$, almost everywhere, with absolute continuity away from zero.
+
+If $d(t)\ge |D(it)|$, the absolute error is at most
+\[
+ \frac1\pi\int_0^\infty t^{c-1}\left|\frac{\sin ht}{ht}\right|^n
+ \left(\cosh d(t)-1+\lambda\sinh d(t)\right)dt,              \tag{15}
+\]
+where $\lambda=0$ for $U=A$ and $\lambda=.49>c\log 2$ otherwise. This uses the power series and $|\widehat\mu(it)|\le1$. For $t\ge1$ one can always replace the parenthesis by $8t^{1.4}$, since $|D(it)|\le2c(1+\log t)$ by splitting at $2/t$ and using $A<2$.
+
+\subsection{Applying the comparison}
+For (13) take $z=.28$, $A=1.46$, $n=5$ and the renormalized measure. Failure of either row gives $d(t)=\eta t$ through $10^4$. The bottom two rows of the table below contradict vanishing.
+
+For the depth improvement suppose the limiting depth is at most $.348$. Take $z=.232$, $A=U=1.77$, $n=4$. Apply the one-jump argument of Section 19, now at twice the support length and depth cap $.464$ in its unit coordinates. With
+\[
+ K(y)=y^{1-2c}e^{-.464y}M(-2c;2-2c;.464y),\qquad
+ W(u)=K(1-u/2)/u,\quad l=.003,
+\]
+it gives
+\[
+ \int_l^A R(u)W(u)\,du\le .000289.                           \tag{16}
+\]
+Indeed $K$ is positive decreasing through $.999$ and exceeds $-.000578$ from there through one. Monotonicity follows as in Section 19 by bounding the differentiated series. A jump in $[l/2,A/2]$ leaves argument at most $.9985$ and on $[.999,1]$ the full one-jump interval is available. The surplus is $2R(2v)$ in the paired variable $v$, giving (16) on changing variables. Since $W>.09$ there, the expected total jump size for the original probability is at most $2cl+.000289/.09<.01$. Thus $\mu[0,1]>.99$. By Cauchy--Schwarz one can use
+\[
+ d(t)=clt+\left(2c\cdot.000289\int_l^A
+           \frac{\min(t,2/u)^2}{W(u)}\,du\right)^{1/2}.
+\]
+The first row below again contradicts vanishing. This proves Theorem~\ref{th:asym}.
+
+\[
+\begin{array}{c|ccc|cc}
+ & A&U&n&\text{main lower bound}&\text{error upper bound}\\\hline
+ \text{depth}&1.77&1.77&4&.0391&.0350\\
+ \text{longer test}&1.46&1.46&5&.0183&.0129\\
+ \text{shorter test}&1.46&.73&5&.0183&.0147
+\end{array}
+\]
+The interval calculation in \texttt{checks/asymmetry.py} uses 30 decimal digits. It encloses $M$ through degree 18 with twice the last absolute term for the tail. For (16) use cells $[p,q]$ with ratio at most $1.01$ and lower bound $K(1-p/2)/q$. In (15) take frequency cells of length $.05$ to 120, then ratio at most $1.01$ to $10^4$. Use upper endpoints for $d$, interval sine bounds divided by the lower argument and capped at one, and integrate the singular power exactly on the first cell. The tail from $T=10^4$ costs at most $8h^{-n}T^{2.1-n}/(\pi(n-2.1))$.
+
+\begin{corollary}[Local failure of reflection symmetry]
+There is a finite $D$ such that for every sufficiently high standard zero of depth at most $.420$ the scaled standard divisor within $|w|\le D$ of its ordinate cannot be invariant under $w\mapsto\bar w$, counting orders. There must be another standard zero in this disk, deeper than $.420$ on its own scale.
+\end{corollary}
+\begin{proof}
+Otherwise take a sequence with reflection symmetry on disks of radii tending to infinity. Local convergence preserves symmetry of the limiting divisor, by using small disks with zero-free boundaries. Then $H/H^\#$ is an exponential of an affine function by Hadamard factorization. Its logarithmic derivative tends to zero on the positive real ray by (3), and normalization at one gives $H=H^\#$. Laplace uniqueness forces $I=0$, contrary to (13). The final depth assertion uses Theorem~\ref{th:one} on a power interval containing both ordinates.
+\end{proof}
+
+This does not rule out a genuinely asymmetric profile. In particular the extra local zero need not itself meet the isolation threshold, and the prime tests are necessary conditions whose failure has not been established for the fixed form.
 \section*{Sources}
 \small
 [1] M. Jutila and Y. Motohashi, \href{https://arxiv.org/abs/math/0505399}{Uniform Bound for Hecke $L$-Functions}, (1.1).\\[3pt]
