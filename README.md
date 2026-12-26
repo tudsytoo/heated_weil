@@ -1,12 +1,16 @@
 # Heated Weil forms
 
-Research manuscripts · 21 December 2026
+Research manuscripts · 26 December 2026
 
 Start with the [research audit](review/research-audit.md) and [result index](review/lineage.md). For individual Maass zeros read IV.G and IV.H together. For family density read IV.D. VI establishes centered hybrid zero density and unconditional one- and two-piece central nonvanishing after verifying the spectral inputs (S). These are working proofs and models. Neither GRH nor a zero-free region beyond logarithmic scale is claimed.
 
 ## Latest revision
 
-See the [confinement update](review/IV-GH-confinement.md) and [earlier ranking](review/IV-GH-tilted-tests.md). IV.H §14 upgrades phase-minimization into a recursive multichannel optimization giving lower limiting depths above 0.195, 0.087 and 0.0477 for the standard, square and cube channels, and Paper VI closes the spectral inputs (S) unconditionally. Run `python3 checks/verify-multichannel.py`, `python3 checks/verify-reverse.py`, `python3 checks/verify-tilted.py`, and `python3 checks/hybrid.py` to verify the finite inequalities.
+[VI §§4–6](papers/VI-Hybrid-reductions.tex) pairs the two root-number terms before bounding the short Weyl cell. The proposed harmonic proportion is $2\theta_*/(1+2\theta_*)-\eta$ with $\theta_*=\log\min(p,\sqrt{pT})/\log(pT^3)$. The same proportion has a zero-free central disk of radius $r/\log(pT^3)$, also under prescribed local trace conditions. See [Wang and Wang](https://arxiv.org/abs/2611.17891) for the fixed-test level result and the hybrid question.
+
+[IV.H §§14–15](papers/H-Maass-ladders.tex) gives lower limiting depths above 0.195, 0.087 and 0.0477, with positive lower bounds on the scaled ordinate displacement of forced companions. Earlier notes retain the constants of their respective drafts.
+
+Run `python3 checks/short-swap.py` for the local identity examples. Run `python3 checks/verify-multichannel.py` followed by `python3 checks/repulsion.py` for the recursive certificates and exclusion inequalities. The analytic arguments require independent review.
 
 ## Current manuscripts
 
@@ -22,7 +26,7 @@ See the [confinement update](review/IV-GH-confinement.md) and [earlier ranking](
 | IV.G | [Edge density](pdf/G-Edge-density.pdf) | [TeX](papers/G-Edge-density.tex) | Current pair and multiplicity bounds |
 | IV.H | [Maass ladders](pdf/H-Maass-ladders.pdf) | [TeX](papers/H-Maass-ladders.tex) | Phase minimization, depth bounds, companions and Hankel spectra |
 | V | [Prime phases](pdf/V-Prime-phases.pdf) | [TeX](papers/V-Prime-phases.tex) | Local results and conditional norm estimate |
-| VI | [Hybrid reductions](pdf/VI-Hybrid-reductions.pdf) | [TeX](papers/VI-Hybrid-reductions.tex) | Centered hybrid zero density and unconditional one- and two-piece central nonvanishing |
+| VI | [Hybrid reductions](pdf/VI-Hybrid-reductions.pdf) | [TeX](papers/VI-Hybrid-reductions.tex) | Hybrid density, central zero-free disks and local Hecke conditions |
 
 The earlier [heated Weil forms manuscript](archive/history/originals/Heated-Weil-Forms.pdf) is preserved as a PDF. Its sharp subleading rate needs review in light of the [earlier roadmap](archive/history/Heated-Weil-Forms-Research-Roadmap.md). Separate source files numbered I and II were not identified.
 

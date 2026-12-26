@@ -16,7 +16,7 @@
 \raggedbottom
 \pagestyle{myheadings}
 \newcommand{\heading}[3]{\markright{\small Heated Weil forms \quad / \quad #1 \qquad #2}
-\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 21 DECEMBER 2026}\par
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 26 DECEMBER 2026}\par
 \vspace{8pt}\noindent{\color{ink}\LARGE\bfseries #3\par}\vspace{4pt}
 \noindent{\small Andrew R. Sinton \quad / \quad Revised research draft for independent review}\par\medskip\hrule\medskip}
 \setlength{\emergencystretch}{2em}
@@ -24,10 +24,10 @@
 \renewcommand{\labelitemi}{$\bullet$}
 \renewcommand{\labelitemii}{$\circ$}
 \begin{document}
-\heading{VI}{Hybrid reductions}{Hybrid level and spectral parameters on $\mathrm{GL}_3$\\ Centered zero density and central nonvanishing}
-\noindent\textbf{Status.} We standardize on the Goldfeld--[BB] indexing $\psi_{m_1,m_2}(u)=e(m_2u_{12}+m_1u_{23})$ and $L(s,\pi)=\sum_{n\ge1}A_\pi(1,n)n^{-s}$. Section 1 establishes $\Gamma_0(p)$ Pl\"ucker divisibility, eliminates the $w_4,w_5$ unbalanced wall in the centered anisotropic range, and proves exact local $p$-adic $w_4$ and $w_6$ evaluations. Section 3 proves uniform modulus truncation on $\Gamma_0(p)$ via tested Mellin--Barnes shifts (following IV.D) and establishes the hybrid $(p,T)$ log-free short-window zero-density theorem for \emph{all} odd primes $1<p\le T^\beta$. Section 4 verifies the spectral normalization and uniform bounds (S) unconditionally and proves hybrid one-piece and two-piece central nonvanishing proportions for $T^\alpha\le p\le T^\beta$, reaching $2/5-\varepsilon$ at $p\asymp T^3$, $3/8-\varepsilon$ at $p\asymp T^2$, $1/3-\varepsilon$ at $p\asymp T^{3/2}$, and $3/11-\varepsilon$ at $p\asymp T$.
+\heading{VI}{Hybrid reductions}{Hybrid level and spectral parameters on $\mathrm{GL}_3$\\ Central disks and prescribed local traces}
+\noindent\textbf{Status.} We standardize on the Goldfeld--[BB] indexing $\psi_{m_1,m_2}(u)=e(m_2u_{12}+m_1u_{23})$ and $L(s,\pi)=\sum_{n\ge1}A_\pi(1,n)n^{-s}$. Section 1 establishes $\Gamma_0(p)$ Pl\"ucker divisibility, eliminates the $w_4,w_5$ unbalanced wall in the centered anisotropic range, and evaluates a local $w_6$ sum. Section 3 proves uniform modulus truncation on $\Gamma_0(p)$ via tested Mellin--Barnes shifts (following IV.D) and establishes the hybrid $(p,T)$ log-free short-window zero-density theorem for \emph{all} odd primes $1<p\le T^\beta$. Section 4 verifies the spectral normalization and uniform bounds (S) unconditionally and proves hybrid one-piece and two-piece central nonvanishing proportions for $T^\alpha\le p\le T^\beta$, reaching $2/5-\varepsilon$ at $p\asymp T^3$, $3/8-\varepsilon$ at $p\asymp T^2$, $5/14-\varepsilon$ at $p\asymp T^{3/2}$, and $1/3-\varepsilon$ at $p\asymp T$. Sections 5 and 6 give the same proportions on a disk of radius $r/\log Q$ and under local trace conditions at moving primes.
 
-\section{Index restrictions, Pl\"ucker divisibility, and local $p$-adic sums}
+\section[Local sums and index restrictions]{Index restrictions, Pl\"ucker divisibility, and local $p$-adic sums}
 Let $p$ be an odd prime and $T\to\infty$. Put $Q=pT^3$, $L_0=\log Q$, a reference conductor at a regular spectral center with all parameters of magnitude comparable to $T$, and set
 \[
  Y_*=\min(p,\sqrt{pT}),\quad \theta_*=\frac{\log Y_*}{\log Q},\quad
@@ -83,7 +83,7 @@ Write $B_1=p\beta_1$ ($\beta_1\bmod p^{a-1}$), so $p\nmid C_1$ and $Y_1=0,Z_1\eq
 \item On $S_{\mathrm{cop}}$ ($p\nmid B_2$, $Y_2\equiv B_2^{-1},Z_2=0$): for $(a,b)=(1,1)$ we get $-(p-1)$; for $(1,2)$ we get $p$ (lifting $B_2\bmod p$ to $\bmod p^2$ and evaluating two Ramanujan sums); for $(1,b)$ ($b\ge3$) shifting $B_2\mapsto B_2+p^{b-1}t$ gives $0$ since $p\nmid b_2$; for $a\ge2,b\in\{1,2\}$ or $a>b\ge3$, shifting $(C_2,C_1)\mapsto(C_2+p^{b-1}t,C_1-p^{a-1}t)$ shifts $-b_1C_1^{-1}B_2/p^a$ by $-b_1B_2C_1^{-2}t/p$, giving $0$ since $p\nmid b_1$; for $2\le a\le b,b\ge3$, $\beta_1=0$ leaves a vanishing Ramanujan sum over $C_1\bmod p^a$.
 \item On $S_{\mathrm{div}}$ ($B_2=p\beta_2$, $Y_2=0,Z_2\equiv C_2^{-1}$): for $(1,1)$ we get $p-1$ (canceling $S_{\mathrm{cop}}$ to $0$); for $a=1,b\ge2$ or $a\ge2,b=1$ the congruence forces $p\mid C_1C_2$, giving $0$; for $(2,2)$ substituting $u=\beta_1\beta_2C_1^{-1}\in\mathbb F_p\setminus\{-1\}$ yields $p\,S(a_1,b_1;p)$; for $a\ge3,b=2$ expanding $-C_1^{-1}\beta_2\equiv\beta_1^{-1}-p^{a-2}C_2\beta_1^{-2}\beta_2^{-1}\pmod{p^{a-1}}$ and summing over $\beta_2,C_2$ yields $p\,S(a_1,b_1;p^{a-1})$; for $a=2,b\ge3$ shifting $(C_1,C_2)\mapsto(C_1+pt,C_2-p^{b-1}t)$ gives $0$ since $p\nmid b_2$; for $a,b\ge3$, $p\mid\beta_1\beta_2$: on $p\mid\beta_1$ the orbit $(\beta_2,C_1)\mapsto(\beta_2+p^{b-2}k',C_1-\beta_1k')$ multiplies the summand by $e(b_1C_2C_1^{-2}k/p)$, and on $p\nmid\beta_1$ shifting $(C_1,C_2)\mapsto(C_1-p^{a-2}s,C_2+p^{b-2}s)$ multiplies it by $e(b_2C_2^{-2}\beta_1s/p)$, giving $0$ in both cases.
 \end{itemize}
-For the Goldfeld--[BB] orientation, $\gamma\mapsto\gamma^{-1}$ preserves $\Gamma_0(p)$ and gives $S_{\mathrm{BFG}}^{(p)}(r_2,r_1,m_1,m_2;D_1,D_2)=S_{\mathrm{BFG}}^{(p)}(m_2,m_1,r_1,r_2;D_2,D_1)$, yielding $\delta_{a=2}\,p\,S(r_1,m_2;p^{b-1})$ when $p^2\mid m_1$ and $(m_2r_1r_2,p)=1$.
+For this orientation, $\gamma\mapsto\gamma^{-1}$ preserves $\Gamma_0(p)$ and gives $S_{\mathrm{BFG}}^{(p)}(r_2,r_1,m_1,m_2;D_1,D_2)=S_{\mathrm{BFG}}^{(p)}(m_2,m_1,r_1,r_2;D_2,D_1)$, yielding $\delta_{a=2}\,p\,S(r_1,m_2;p^{b-1})$ when $p^2\mid m_1$ and $(m_2r_1r_2,p)=1$.
 \end{proof}
 
 \section{Local corrections}
@@ -92,7 +92,7 @@ By [BC, Lemma 1], each $\pi\in\mathcal B(p)$ has Satake parameters $\alpha_p=p^{
  L_p(s,\pi)=\bigl[(1-\alpha_p p^{-s})(1-\beta_p p^{-s})\bigr]^{-1},
  \qquad L_p(s,\widetilde\pi)=\bigl[(1-\overline{\alpha_p}p^{-s})(1-\overline{\beta_p}p^{-s})\bigr]^{-1}.
 \]
-The root number of $\pi\in\mathcal B(p)$ is $\varepsilon(\pi)=\varepsilon_p(\pi)=-p^{-\rho}=-p^{1/2}\overline{A_\pi(p,1)}$, which obeys the exact linear identity
+By [WW, Lemma 2.3] the root number of $\pi\in\mathcal B(p)$ is $\varepsilon(\pi)=\varepsilon_p(\pi)=-p^{-\rho}=-p^{1/2}\overline{A_\pi(p,1)}$, which obeys the exact linear identity
 \begin{equation}\label{eq:eps-sq}
  \varepsilon(\pi)^2=p^{-2\rho}=\overline{A_\pi(1,p)}-A_\pi(p,1).
 \end{equation}
@@ -110,7 +110,7 @@ The Cauchy identity expands $D(x_1)^{-1}D(x_2)^{-1}$ in $s_\lambda(x_1,x_2)\chi_
 \end{proof}
 For $x_i=y_i$ the ratio is $1$ pointwise; at $x_1=x_2=0,y_1=y_2=y$ it is $1-4y^3+y^6$. Every nonconstant monomial in $\E[D(y_1)D(y_2)/(D(x_1)D(x_2))]-1$ has total degree at least $3$, so for prime variables of modulus $\le p^{-\sigma}$ ($\sigma>1/3$) the Euler product is holomorphic and absolutely convergent.
 
-\section{Centered hybrid zero density for all odd primes $1<p\le T^\beta$}
+\section[Centered hybrid zero density]{Centered hybrid zero density for all odd primes $1<p\le T^\beta$}
 Let $\Omega$ be a fixed Weyl-invariant compact regular region as in IV.D, and define the normalized harmonic mass on $\Gamma_0(p)$ by
 \[
  \E_{p,T}^{(3)}X=\frac1{p^2 T^5}\sum_{\substack{\pi\in\mathcal B(p)\\ \mu_\pi\in T\Omega}}\frac{X_\pi}{\mathcal N(\pi)}.
@@ -255,15 +255,15 @@ In the probability-normalized $\Gamma_0(p)$ Kuznetsov formula of [BC] (where the
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-(1) Equip $L^2(\Gamma_0(p)\backslash\mathrm{SL}_3(\R)/\mathrm{SO}(3))$ with the probability-normalized inner product $\langle F,G\rangle_{\mathrm{prob}}=P^{-1}\langle F,G\rangle_{\Gamma_0(p)}$. Because $\Gamma_\infty\subset\Gamma_0(p)$ has index $1$, the unnormalized $\Gamma_0(p)$ Kuznetsov formula has diagonal $\delta_{m,r}H_h$; multiplying both sides by $P$ puts $PH_h\delta_{m,r}$ on the diagonal while replacing $\|F\|_{\Gamma_0(p)}^2$ by $\|F\|_{\mathrm{prob}}^2$. Any level-one vector $f$ satisfies $\|f\|_{\mathrm{prob}}^2=P^{-1}\cdot P\|f\|_{\mathrm{SL}_3(\mathbb Z)}^2=\|f\|_{\mathrm{SL}_3(\mathbb Z)}^2$, so the oldspace of [BC, (1.7)--(1.8)] carries exactly its level-one harmonic measure (and thus the level-one cusp measure coincides with [BB, Theorem 2] up to an absolute constant). For a level-$p$ maximal Eisenstein series induced from $f\in\mathcal B_2(p)$ (whose local component at $p$ is an unramified quadratic twist of $\mathrm{St}_2$) and $u\in i\R$, Mackey theory on $P_{2,1}(\mathbb Q_p)\backslash\mathrm{GL}_3(\mathbb Q_p)/K_0(p)$ shows that the $K_0(p)$-fixed space is one-dimensional and supported on the open double coset of probability volume $(p^2+p)/(p^2+p+1)=1-O(p^{-2})$ in $\mathrm{GL}_3(\mathbb Z_p)$, giving the stated probability-normalized Maass--Selberg density.
+(1) Apply [BC, Lemma 16, (5.8)] directly. In its notation take $1/\mathcal N(\pi)=c_{\rm cusp}/L(1,\pi,\mathrm{Ad})$ and $H_h=\int h\,\mathrm{spec}$. The diagonal is $PH_h$, and the old cusp sum carries exactly $c_{\rm cusp}/L(1,\pi,\mathrm{Ad})$ before summing the three vectors. Probability normalization preserves inner products under the level-one embedding. The old coefficient formulas are [BC, Proposition 5, Corollary 4 and Propositions 6--7]. In particular the new maximal density is $c_{\max}\,du/(L(1,f,\mathrm{Ad})|L(1+3iu,f)|^2)$ in those conventions. We absorb fixed measure constants and use the adjoint convention of [BC] throughout.
 
-(2) For level-one cusp forms, the level-one Kuznetsov formula [BB, Section 2] (or [BB, Theorem 2] with $N=1$) with nonnegative localized test $h(\mu)$ at $m=r=(1,1)$ bounds the mass on $\|\mu\|_2\le R$ by $\ll R^{5+\varepsilon}$ (and $\ll T^5$ on $T\Omega$). For the minimal spectrum, the level-one density is $c_{\min}|\zeta(1+\mu_1-\mu_2)\zeta(1+\mu_2-\mu_3)\zeta(1+\mu_1-\mu_3)|^{-2}\,d\mu_1\,d\mu_2$; since $|\zeta(1+it)|^{-1}\ll\log(2+|t|)$ uniformly for all $t\in\R$ (vanishing at $t=0$), integrating over $\|\mu\|_2\le R$ gives $\ll R^2(\log(2+R))^6$. For maximal Eisenstein series of level $q\in\{1,p\}$, Hoffstein--Lockhart [HL] gives $L(1,\operatorname{Sym}^2 f)^{-1}\ll\log(q(2+|t_f|))$ unconditionally. On the regular region $T\Omega$ we have $|3u|\asymp T\gg1$, so the $\mathrm{GL}_2\times\mathrm{GL}_2$ Rankin--Selberg zero-free region away from the real axis [IK, Theorem 5.44] yields $|L(1+3iu,f)|^{-1}\ll\log(q(2+|t_f|+|u|))\ll\log Q$; on arbitrary dyadic enlargements $\|\mu\|_2\le R$ (where $u$ may approach $0$), Brumley's polynomial lower bound [Br] gives $|L(1+3iu,f)|^{-1}\ll(q(2+|t_f|+|u|))^{A_0}$. Combining with Weyl's law $\#\{f\in\mathcal B_2(q):|t_f|\le R\}\ll qR^2$ and $\int_{|u|\le R}du=2R$ yields mass $\ll qT^3(\log Q)^3$ on $T\Omega$ and polynomial growth in $(q,R)$ on $\|\mu\|_2\le R$.
+(2) For level-one cusp forms, the level-one Kuznetsov formula [BB, Section 2] (or [BB, Theorem 2] with $N=1$) with nonnegative localized test $h(\mu)$ at $m=r=(1,1)$ bounds the mass on $\|\mu\|_2\le R$ by $\ll R^{5+\varepsilon}$ (and $\ll T^5$ on $T\Omega$). For the minimal spectrum, the level-one density is $c_{\min}|\zeta(1+\mu_1-\mu_2)\zeta(1+\mu_2-\mu_3)\zeta(1+\mu_1-\mu_3)|^{-2}\,d\mu_1\,d\mu_2$; since $|\zeta(1+it)|^{-1}\ll\log(2+|t|)$ uniformly for all $t\in\R$ (vanishing at $t=0$), integrating over $\|\mu\|_2\le R$ gives $\ll R^2(\log(2+R))^6$. For maximal Eisenstein series of level $q\in\{1,p\}$, Hoffstein--Lockhart [HL] gives $L(1,\operatorname{Sym}^2 f)^{-1}\ll\log(q(2+|t_f|))$ unconditionally. On the regular region $T\Omega$ we have $|3u|\asymp T\gg1$, so the standard degree-two lower bound used in [BC, Section 6.3] gives $|L(1+3iu,f)|^{-1}\ll_\delta Q^\delta$; on arbitrary dyadic enlargements $\|\mu\|_2\le R$ (where $u$ may approach $0$), Brumley's polynomial lower bound [Br] gives $|L(1+3iu,f)|^{-1}\ll(q(2+|t_f|+|u|))^{A_0}$. Combining with Weyl's law $\#\{f\in\mathcal B_2(q):|t_f|\le R\}\ll qR^2$ and $\int_{|u|\le R}du=2R$ yields mass $\ll qT^3 Q^{o(1)}$ on $T\Omega$ and polynomial growth in $(q,R)$ on $\|\mu\|_2\le R$.
 
 (3) Fix $\delta>0$ and $U\le Q^{K_1}$, and set $\sigma=1+\delta/(2K_1)$. For the minimal spectrum, $|A_{\min}(1,n;\mu)|\le d_3(n)$ pointwise on $\Re\mu=0$, giving $\sum_{n\le U}d_3(n)^2\ll U(\log(2U))^8\ll_\delta UQ^\delta$. For level-one cusp forms $\pi\in\mathcal B(1)$, the $\mathrm{GL}_3$ Cauchy identity $\prod_{i,j=1}^3(1-\alpha_i\overline{\alpha_j}X)^{-1}=\sum_{\ell(\lambda)\le3}|s_\lambda(\alpha)|^2 X^{|\lambda|}$ shows that the Dirichlet coefficients $c_\pi(n)$ of $L(s,\pi\times\widetilde\pi)=\sum_{n\ge1}c_\pi(n)n^{-s}$ satisfy $c_\pi(n)\ge|A_\pi(1,n)|^2$ term-by-term (restricting to $\lambda=(k,0,0)$). By positivity and Li's unconditional upper bound [Li, Theorem 2] (valid without the Ramanujan conjecture),
 \[
  \sum_{n\le U}|A_\pi(1,n)|^2\le U^\sigma L(\sigma,\pi\times\widetilde\pi)\ll_{\delta,K_1} UQ^{\delta/2}\exp\!\left(c\frac{\log C(\pi)}{\log\log C(\pi)}\right)\ll_\delta UQ^\delta.
 \]
-For maximal Eisenstein series ($q\in\{1,p\}$), $A_{\max}(1,n;f,u)=\sum_{d_1d_2=n}\lambda_f(d_1)d_1^{iu}d_2^{-2iu}$ for $(n,p)=1$, so Cauchy--Schwarz gives $\sum_{n\le U,(n,p)=1}|A_{\max}(1,n;f,u)|^2\le(\max_{n\le U}d(n))\,U\sum_{d_1\le U,(d_1,p)=1}|\lambda_f(d_1)|^2/d_1$. By the $\mathrm{GL}_2$ Cauchy identity $|\lambda_f(d_1)|^2\le c_f(d_1)$ and [Li, Theorem 2] applied to $L(\sigma,f\times f)=\zeta(\sigma)L(\sigma,\operatorname{Sym}^2 f)$, this is $\ll_\delta UQ^\delta$.
+For maximal Eisenstein series ($q\in\{1,p\}$), $A_{\max}(1,n;f,u)=\sum_{d_1d_2=n}\lambda_f(d_1)d_1^{iu}d_2^{-2iu}$ for $(n,p)=1$, so Cauchy--Schwarz gives \[\sum_{n\le U,(n,p)=1}|A_{\max}(1,n;f,u)|^2\le(\max_{n\le U}d(n))\,U\sum_{d_1\le U,(d_1,p)=1}|\lambda_f(d_1)|^2/d_1.\] By the $\mathrm{GL}_2$ Cauchy identity $|\lambda_f(d_1)|^2\le c_f(d_1)$ and [Li, Theorem 2] applied to $L(\sigma,f\times f)=\zeta(\sigma)L(\sigma,\operatorname{Sym}^2 f)$, this is $\ll_\delta UQ^\delta$.
 \end{proof}
 
 \begin{lemma}[Unconditional projection onto newforms]
@@ -286,9 +286,34 @@ Consequently for degree two in the central value the four ratios to $PH_h$ are b
 For the first three use $Y\le p$, for the last $Y\le\sqrt{pT}$. For degree one replace $Y$ times each squared size by $\sqrt{pY}$ times its square root. In the first three cases $\sqrt{pY}\le p$ suffices. In the last case the ratio is at most $T^{2\epsilon-13/12}Q^{o(1)}$ using $Y\le\sqrt{pT}$. The mass alone follows directly from Proposition~\ref{prop:S}(2). These are all power savings.
 \end{proof}
 
+\subsection{Cancellation in the short cell}
+\begin{lemma}[Transfer of the ramified insertion]\label{lem:swap}
+Let $p\mid D$, $D_2=DE$ and $bE=r_2 D$, with $p\nmid abr_2c$. In the notation of [BC, Sections 5.2--5.3],
+\[
+ \widetilde S(a,b,pc;D,DE)=\widetilde S(pa,b,c;D,DE).
+\]
+Here $a$ may have either sign.
+\end{lemma}
+\begin{proof}
+Write $e(x)=\exp(2\pi i x)$. The summand on the left is
+\[
+ e\left(\frac{a C_1+b\bar C_1 C_2}{D}+
+          \frac{pc\bar C_2}{E}\right)
+\]
+with $C_1$ a unit modulo $D$ and $C_2$ modulo $DE$ prime to $E$. By compatibility $v_p(D)=v_p(E)=k\ge1$. At every prime other than $p$ multiply $C_1,C_2$ by $p^{-1}$ in the right-hand sum. This preserves the middle term and reproduces the two outer terms on the left. At $p$ write $u=C_1$, $v=C_2^{-1}$ modulo $p^k$. With $\lambda=a(D/p^k)^{-1}$ and $\nu=c(E/p^k)^{-1}$ modulo $p^k$, the local phase numerator on the left is
+$\lambda u+b(D/p^k)^{-1}(uv)^{-1}+p\nu v$.
+In the right-hand sum substitute
+\[
+ u'=\nu\lambda^{-1}v,\qquad v'=\lambda\nu^{-1}u.
+\]
+The product is unchanged and the two outer terms exchange places. Lift the bijection arbitrarily on the unused $p^k$ lifts of $C_2$ and combine by the Chinese remainder theorem.
+\end{proof}
+
+In the dual mixed moment the two terms of \eqref{eq:eps-sq} have opposite signs. Before insertion denote the coprime indices by $(b,c;r_1,r_2)$. The $w_5$ compatibility $bD_2=r_2D^2$ and the argument $\pm p r_1bc/(DD_2)$ agree for the two insertions. So do all archimedean weights and all coefficients outside $p$. With $a=\pm r_1$ the lemma cancels the entire $w_5$ contribution for each fixed pair of moduli, even before estimating the transform. This requires the combined root-number identity and the restriction to units proved above. No cancellation between unrelated Dirichlet coefficients is used.
+
 \begin{theorem}[Hybrid central nonvanishing]
 Use a sufficiently small positive internal length loss $\varepsilon$ depending on $\alpha,\beta$, with the localization exponent sufficiently small in terms of that loss. In the proportion statements the final loss can be prescribed independently by shrinking the internal loss.
-Fix $0<\alpha\le\beta$. Set $Y_{1,1}^{\mathrm{new}}(p,T)=\min(p^{3/4},\sqrt{pT})$ and $\theta_{1,1}^{\mathrm{new}}(p,T)=\log Y_{1,1}^{\mathrm{new}}(p,T)/\log Q$. For all sufficiently large $T$ and every odd prime $p\in[T^\alpha,T^\beta]$:
+Fix $0<\alpha\le\beta$. Set $Y_{1,1}^{\mathrm{new}}(p,T)=Y_*$ and $\theta_{1,1}^{\mathrm{new}}=\theta_*$. For all sufficiently large $T$ and every odd prime $p\in[T^\alpha,T^\beta]$:
 \begin{enumerate}
 \item At $Y=Y_*^{1-\varepsilon}$, $\mathcal M_0=PH_h(1+o(1))$, $M_1=PH_h(1+o(1))$, and $M_2=PH_h(1+\theta^{-1}+o(1))$ ($\theta=(1-\varepsilon)\theta_*$), giving the one-piece proportion $\ge\frac{\theta_*(p,T)}{1+\theta_*(p,T)}-\varepsilon$.
 \item At $Y=Y_{1,1}^{\mathrm{new}}(p,T)Q^{-\varepsilon}=Q^{\theta_2}$, we also have $M_{1,1}=PH_h(1+o(1))$, giving the two-piece proportion
@@ -296,37 +321,125 @@ Fix $0<\alpha\le\beta$. Set $Y_{1,1}^{\mathrm{new}}(p,T)=\min(p^{3/4},\sqrt{pT})
  \frac1{\mathcal M_0}\sum_{\substack{\pi\in\mathcal B(p)\\ L(1/2,\pi)\ne0}}\frac{h(\mu_\pi)}{\mathcal N(\pi)}
  \;\ge\;\frac{2\theta_{1,1}^{\mathrm{new}}(p,T)}{1+2\theta_{1,1}^{\mathrm{new}}(p,T)}-\varepsilon.
 \]
-In particular, for every $p\asymp T^\gamma$ with $\gamma\ge2$ this attains the full $Y_*=\sqrt{pT}$ benchmark $\frac{\gamma+1}{2\gamma+4}-\varepsilon$ (yielding $2/5-\varepsilon$ at $p\asymp T^3$ and $3/8-\varepsilon$ at $p\asymp T^2$), while for $\gamma\in[\alpha,2]$ it yields $\frac{3\gamma}{5\gamma+6}-\varepsilon$ (yielding $1/3-\varepsilon$ at $p\asymp T^{3/2}$, $3/11-\varepsilon$ at $p\asymp T$, and $3/17-\varepsilon$ at $p\asymp T^{1/2}$).
+For $p\asymp T^\gamma$ the resulting proportion is at least
+\[
+ \begin{cases}
+  2\gamma/(3\gamma+3),&0<\gamma\le1,\\
+  (\gamma+1)/(2\gamma+4),&\gamma\ge1
+ \end{cases}
+ \quad-\varepsilon.
+\]
+The values before the loss at $\gamma=1/2,1,3/2,2,3$ are $2/9,1/3,5/14,3/8,2/5$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-By the two preceding lemmas, all oldform, Eisenstein, and $p\mid n_1n_2$ terms in $\mathcal M_0,M_1,M_2,M_{1,1}$ are $o(PH_h)$. For $\mathcal M_0$, the $(1,1;1,1)$ diagonal gives $PH_h$ and off-diagonals are $O_A(T^{-A})$. For $M_1^{(+)}$, off-diagonals are $O_A(T^{-A})$ and the exact $\mathrm{SU}(3)$ factor $\E[D(y)/D(x)]=1-y^3+xy^2$ of V, Section 3 gives $PH_h(1+O_\Omega(1/\log Y))$. For $M_1^{(-)}$, substituting $\varepsilon(\pi)=-p^{1/2}\overline{A_\pi(p,1)}$ puts $p\parallel r_1$, killing the $(n,p)=1$ diagonal while keeping all Weyl arguments $\ll T^{2+\varepsilon}$. For $M_2$, the combined AFE at $Y=Y_*^{1-\varepsilon}$ has off-diagonals $O_A(T^{-A})$ since the product of all four indices is $\le Q^{1+\varepsilon'}Y^2$, so the long product is $\le Q^{1+\varepsilon'}Y^2/p^2$ and both short arguments are $\le Q^{1+\varepsilon'}Y^2/p^3$ by the coprime cell bounds (use $Y_*\le\sqrt{pT},p$ respectively), and diagonal $PH_h(1+\theta^{-1}+o(1))$ by the diagonal lemma.
+By the ramified-factor and projection lemmas, all oldform, Eisenstein, and $p\mid n_1n_2$ terms in $\mathcal M_0,M_1,M_2,M_{1,1}$ are $o(PH_h)$. For $\mathcal M_0$, the $(1,1;1,1)$ diagonal gives $PH_h$ and off-diagonals are $O_A(T^{-A})$. For $M_1^{(+)}$, off-diagonals are $O_A(T^{-A})$ and the exact $\mathrm{SU}(3)$ factor $\E[D(y)/D(x)]=1-y^3+xy^2$ of V, Section 3 gives $PH_h(1+O_\Omega(1/\log Y))$. For $M_1^{(-)}$, substituting $\varepsilon(\pi)=-p^{1/2}\overline{A_\pi(p,1)}$ puts $p\parallel r_1$, killing the $(n,p)=1$ diagonal while keeping all Weyl arguments $\ll T^{2+\varepsilon}$. For $M_2$, the combined AFE at $Y=Y_*^{1-\varepsilon}$ has off-diagonals $O_A(T^{-A})$ since the product of all four indices is $\le Q^{1+\varepsilon'}Y^2$, so the long product is $\le Q^{1+\varepsilon'}Y^2/p^2$ and both short arguments are $\le Q^{1+\varepsilon'}Y^2/p^3$ by the coprime cell bounds (use $Y_*\le\sqrt{pT},p$ respectively), and diagonal $PH_h(1+\theta^{-1}+o(1))$ by the diagonal lemma.
 
 Cauchy--Schwarz gives part (1).
 
-For part (2), note $Y_{1,1}^{\mathrm{new}}\le Y_*$, so $\mathcal M_0,M_1,M_2$ hold at $Y=Y_{1,1}^{\mathrm{new}}Q^{-\varepsilon}$. Insert the asymmetric AFE for $L(\frac12,\pi)^2$ with optimal balance $X=\max(p^{1/2},p/T)$, giving truncation lengths $N_+=pXT^3Q^{\varepsilon'}$ and $N_-=(p/X)T^3Q^{\varepsilon'}$. Write both $L$-functions on the left and both mollifiers on the right of the Kuznetsov pairing:
+For part (2), note $Y_{1,1}^{\mathrm{new}}\le Y_*$, so $\mathcal M_0,M_1,M_2$ hold at $Y=Y_{1,1}^{\mathrm{new}}Q^{-\varepsilon}$. Insert the asymmetric AFE for $L(\frac12,\pi)^2$ with balance $X=p^2/Y_*^2=\max(1,p/T)$, giving truncation lengths $N_+=pXT^3Q^{\varepsilon'}$ and $N_-=(p/X)T^3Q^{\varepsilon'}$. Write both $L$-functions on the left and both mollifiers on the right of the Kuznetsov pairing:
 \begin{itemize}
 \item \emph{Primal $M_{1,1}^{(+)}=\langle A_\pi(1,n_1)A_\pi(1,n_2),\,\mu_{\widetilde\pi}(d_1)\mu_{\widetilde\pi}(d_2)\rangle$.} By $\mathrm{GL}_3$ Schur weights ($|\lambda|=2k_1+k_2$, $|\lambda^*|=k_1+2k_2$), every constituent pair satisfies $m_1^2m_2\le N_+$, $m_1m_2\le N_+$, $r_1r_2^2\le Y^2$, $r_1r_2\le Y^2$. On the $(n_1n_2,p)=1$ diagonal, Proposition~\ref{prop:shifts} gives a holomorphic Euler product $\mathcal H(w;z_1,z_2)$ on $\Re w,\Re z_1,\Re z_2>-\frac16$ with $\mathcal H(0;0,0)=1$; shifting to $-\frac{1}{10}$ yields $PH_h(1+O_\Omega(1/\log Y))$. For off-diagonals ($\max(D_1,D_2)\le(pT)^B$): $w_6$ gives $|y_1|^2|y_2|=m_1^2m_2r_1r_2^2/D_1^3\le N_+Y^2/p^3=(T^3XY^2/p^2)Q^{\varepsilon'}\le T^3Q^{-\varepsilon}\ll T^6$; $w_5$ gives $|y_{w_5}|\le N_+Y^2/p^3\le T^3Q^{-\varepsilon}$; $w_4$ gives $p^2\mid D_1$ and $D_1D_2\ge p^3m_2^{1/2}r_1^{-1/2}$, so $|y_{w_4}|\le N_+^{1/2}Y/p^3=T^{3/2}X^{1/2}Yp^{-5/2}Q^{\varepsilon'}\le T^{3/2}p^{-3/2}Q^{-\varepsilon}\ll T^3$.
 \item \emph{Dual $\overline{M_{1,1}^{(-)}}$.} Substitute the coefficient-free identity \eqref{eq:eps-sq}, $\overline{\varepsilon(\pi)^2}=A_\pi(1,p)-\overline{A_\pi(p,1)}$, into the coprime-to-$p$ sum. The diagonal vanishes identically. In Piece 1 ($A_\pi(1,p)$ in the left slot, pairing against $\mu_\pi(d_1)\mu_\pi(d_2)$) we have $p\parallel m_2$, $m_1^2m_2\le pN_-$, $m_1m_2\le pN_-$, $r_1r_2\le Y^2$, $r_1r_2^2\le Y^4$; in Piece 2 ($-\overline{A_\pi(p,1)}$ in the right slot) we have $p\parallel r_1$, $m_1^2m_2\le N_-$, $r_1r_2\le pY^2$, $r_1r_2^2\le pY^4$. In both pieces:
   \begin{itemize}
   \item $w_6$: $p\mid D_1$ gives $|y_1|^2|y_2|\le pN_-Y^4/p^3=(T^3Y^4/(pX))Q^{\varepsilon'}\le T^6Q^{-3\varepsilon}$, so $|y_1|^{1/3}|y_2|^{1/6}\le TQ^{-\varepsilon/2}\ll T^{1-\varepsilon}$.
-  \item $w_5$: $p^3\mid D_1D_2$ gives $|y_{w_5}|\le pN_-Y^2/p^3=(T^3Y^2/(pX))Q^{\varepsilon'}\le T^3Q^{-\varepsilon}$.
+  \item $w_5$: the two pieces cancel by Lemma~\ref{lem:swap}.
   \item $w_4$: in Piece 1 Lemma~\ref{lem:plucker}(2) gives $p^5\mid D_1D_2$ ($p^3\mid D_1$), so $|y_{w_4}|\le\sqrt{pN_-}Y^2/p^{9/2}$. In Piece 2 write $r_1=pR$. The relation $m_2D_1=pRD_2^2$ permits $D_2=1,D_1=p$ when $m_2=R=1$. Use only $p\mid D_1$. Then
 \[
  |y_{w_4}|=\frac{m_1\sqrt{m_2}\sqrt{pR}\,r_2}{D_1^{3/2}}
  \le\frac{\sqrt{N_-}Y^2}{p}
  \le Q^{-2\varepsilon+\varepsilon'/2}
  \begin{cases}
- T^{3/2}p^{3/4},&p\le T^2,\\
- T^3,&p\ge T^2.
+ T^{3/2}p^{3/2},&p\le T,\\
+ T^3,&p\ge T.
  \end{cases}
 \]
-Both ranges suffice with $\varepsilon'<\varepsilon$.
+In the long-element estimate we used $Y_*^4/(pX)=Y_*^6/p^3\le T^3$. Both ranges suffice with $\varepsilon'<\varepsilon$.
   \end{itemize}
 \end{itemize}
 By [BB, (5.6), (5.17)] and Lemma~\ref{lem:UT}, all off-diagonals are $O_A(T^{-A})$, so $M_{1,1}=PH_h(1+o(1))$. Applying Cauchy--Schwarz to $Z+\bar Z$ with $Z=L(\frac12,\pi)M_Y(\frac12,\pi)$ gives $2\theta_2/(1+2\theta_2)+o(1)$, proving part (2) after taking the internal loss less than one third of the desired final loss, since the derivative of $2u/(1+2u)$ is at most two for $u\ge0$.
 \end{proof}
 
+\section{A central disk for the same proportion}
+Hui Wang and Shilun Wang [WW, Theorem 1.1] obtain $1/2-\varepsilon$ for a fixed spectral test as the prime level tends to infinity. The discussion after their theorem asks for simultaneous spectral and level growth. Here the center and width both move. We give an additional conclusion on the scale of the inverse logarithm of the conductor.
+
+\begin{theorem}[Uniform lower bound in a disk]
+In the range and harmonic probability measure of the preceding theorem, fix $\eta>0$ and take the localization exponent sufficiently small in terms of $\alpha,\beta,\eta$. There exist $c,r>0$ independent of $p,T$ and of the regular center in $T\Omega$ such that a proportion at least
+\[
+ \frac{2\theta_*}{1+2\theta_*}-\eta
+\]
+of the forms satisfy simultaneously
+\[
+ \min_{|s-1/2|\le r/\log Q}|L(s,\pi)|\ge c(\log Q)^{-1/2},
+ \qquad |L'(1/2,\pi)|\ge c\sqrt{\log Q}.
+\]
+The radius may decrease as $\eta$ decreases.
+\end{theorem}
+\begin{proof}
+Write $\ell=\log Q$ and $\mathbb E$ for expectation divided by $\mathcal M_0$. Take a small fixed $\kappa>0$ with $3\kappa<\inf\theta_*$ in the indicated range. Average the linear mollifiers at lengths $Q^a$ over a smooth probability density supported in $(\theta_*-2\kappa,\theta_*-\kappa)$ obtained by translating a fixed bump. Write $M$ for the resulting polynomial at $1/2$. Its cutoff $P(v)$ is the average of $(1-v/a)_+$, smooth for $v\ge0$ with uniformly bounded derivatives of each fixed order. Extend it smoothly and compactly to negative $v$. Set
+\[
+ Z(z)=M L(1/2+z/\ell,\pi),\qquad V=\Re Z(0).
+\]
+The preceding moment proof holds uniformly throughout this range of lengths by the fixed power margins. Jensen's inequality applied to the square of the real part gives
+\[
+ \mathbb EV=1+o(1),\qquad
+ \mathbb EV^2\le 1+\frac1{2(\theta_*-2\kappa)}+o(1).
+\]
+In particular, for $0<\lambda<1$,
+$\Pr(V>\lambda)\ge(\mathbb EV-\lambda)^2/\mathbb EV^2$.
+Choose $\kappa,\lambda$ sufficiently small to lose at most $\eta/2$ in the required proportion.
+
+We record the uniform estimate
+\begin{equation}\label{eq:diskL2}
+ \mathbb E|M|^2\ll\ell,\qquad
+ \sup_{|z|\le2}\mathbb E|Z(z)|^2\ll_{\kappa,\Omega}1.
+\end{equation}
+The first follows by the single-ball transfer. In the independent model a majorant for the absolute double sum, inserting a shift $1/\ell$ in both variables at bounded cost, has Euler factors $1+q^{-1-2/\ell}+O(q^{-3/2})$ at primes $q\ne p$. This follows from Haar mean zero and unit variance of the trace. The product is $O(\ell)$.
+
+For the second estimate use the smooth truncation argument of Section 3 with $s=1/2+z/\ell$. Take a smooth cutoff $W$ equal to one up to $1/2+\kappa/8$ and zero from $1/2+\kappa/4$ onwards in the variable $\log n/\ell$. Mellin inversion with transform
+$\widehat W_Q(w)=-w^{-1}\int W'(v)Q^{vw}\,dv$
+gives the direct sum with weight $W$ minus the integral on $\Re w=-5/\ell$ of
+$\widehat W_Q(w)\chi_\pi(s+w)L(1-s-w,\widetilde\pi)$ with measure $dw/(2\pi i)$.
+Insert the same cutoff into the latter series. For the complementary integral move to $\Re w=-D$, initially defining the complement by the entire function minus the finite sum. No numerator gamma pole intervenes. There the weight costs $Q^{-(1/2+\kappa/8)D}$ up to logarithms and rapid vertical decay, the functional equation costs $Q^{D+O(1/\ell)}$ times polynomial vertical growth, and the tail costs $Q^{-(1/2+\kappa/8)(D-2)}$ by the trivial coefficient bound. Thus the error is arbitrarily small with $D$ large, even after multiplication by $M$. Gaussian spectral tails are removed as in the ramified-factor lemma.
+
+On the original lines split off $p^k$ as in Section 3, with summable cost $O(p^{-k/2})$. Conjugate the dual polynomial alone inside the modulus and take the gamma multiplier outside by supremum. The product length is at most $Q^{1/2+\theta_*-3\kappa/4}$ and the first index at most $Q^{\theta_*-\kappa}$, so transfer applies. In the compact model take all primes other than $p$ through the larger cutoff. Mellin-invert the two finite weights on $\Re u=4/\ell$ for the direct polynomial (also for the conjugated dual) and $\Re v=4/\ell$ for $M$. For the $W$ factor shifted by $k\log p/\ell$ the extra multiplier is $p^{-ku}$ of modulus at most one. Each integration kernel is bounded by $C_N\ell(1+\ell|\Im u|)^{-N}$ or its analogue, as is the outer kernel on $-5/\ell$. The resulting ratio of finite Euler products has both real parts at least $1/2+1/\ell$. By IV.D (2) its norm is polynomial in
+$2+\ell(|\Im u|+|\Im v|+|\Im w|)$, omitting $w$ for the direct sum. The outer gamma cost is bounded by a fixed polynomial in $1+|\Im w|$. Integrating with sufficiently large $N$ proves \eqref{eq:diskL2}. Smoothing the length is useful precisely for these integrals.
+
+By Cauchy's formula on $|z|=2$ and Cauchy--Schwarz,
+$\mathbb E\sup_{|z|\le1}|Z'(z)|^2\ll1$.
+Outside a set of probability at most $\eta/2$, both this supremum of $|Z'|$ and $|M|/\sqrt\ell$ are bounded by a fixed $B$. On the intersection with $V>\lambda$, take $r=\min(1,\lambda/(2B))$. Then $|Z(z)|\ge\lambda/2$ throughout the disk. Finally the logarithmic derivative of the completed function at the center has real part zero by the functional equation. On the regular neighborhoods Stirling gives
+$\Re(L'/L)(1/2,\pi)=-\ell/2+O_\Omega(1)$.
+The complement has negligible mass and can be included in the exceptional set by slightly enlarging $B$ and leaving strict slack above. Decreasing $c$ proves both assertions.
+\end{proof}
+\section{Prescribing local traces}
+Let $\nu$ be the law of the trace of a Haar matrix in $\mathrm{SU}(3)$. The following refinement uses harmonic weights throughout. It does not require temperedness at any specified prime.
+
+\begin{theorem}[Local conditions at moving primes]
+Fix $m$ and a Borel set $E\subset\mathbb C^m$ with $\nu^{\otimes m}(\partial E)=0$ and $\omega=\nu^{\otimes m}(E)>0$. For any fixed loss $\eta>0$ there exist $\delta,r,c>0$ such that the preceding disk and derivative conclusion holds with proportion at least
+$2\theta_* /(1+2\theta_*)-\eta$
+\emph{within} the forms satisfying
+\[
+ (A_\pi(1,q_1),\ldots,A_\pi(1,q_m))\in E
+\]
+for every choice of distinct primes $q_i\ne p$ with $\prod_i q_i\le Q^\delta$, uniformly for sufficiently large $T$. The conditioning event has harmonic probability at least $\omega/2$. The constants may depend on $E$ and the other fixed data.
+\end{theorem}
+
+\begin{proof}
+First work along an arbitrary sequence with $\prod_i q_i=Q^{o(1)}$. Let $B$ be a fixed polynomial in the traces and their complex conjugates, and write $\nu_m(B)$ for its mean under the product law. For $Z_a=L(1/2,\pi)M_{Q^a}(1/2,\pi)$ and $a$ in the smoothing interval of Section 5, we claim
+\[
+ \mathbb E[B\cdot(1,Z_a,|Z_a|^2,Z_a^2)]
+ =\nu_m(B)(1,1,1+1/a,1)+o(1),
+\]
+where the left side denotes componentwise multiplication by the scalar $B$.
+
+Here are the uniformity details. Attach $B$ to the left slot after any conjugation, conjugating the insertion too if the moment has been conjugated. At each of the $m$ primes its Schur expansion involves bounded highest weights. Tensoring changes each index by a factor between $q_i^{-C_B}$ and $q_i^{C_B}$ and produces boundedly many terms with bounded multiplicities, by iterating Pieri for the trace and dual trace. Thus all the cutoff inequalities survive the fixed power margins. In particular the same coprime constituent occurs in both pieces of the dual mixed moment, so Lemma~\ref{lem:swap} still applies. The old and continuous projections and the removal of the ramified Euler factor cost at most an extra $Q^{o(1)}$ by the local parameter bounds. Their savings are fixed powers. For the mass alone the diagonal selects the trivial character at each prime.
+
+For the other diagonals insert $B$ inside the local Haar integrals at the marked primes, by linearity treating monomials separately. At the origin of the Mellin shifts the numerator determinants cancel the denominators pointwise, so the combined analytic factor has value $\nu_m(B)$. For the four-zeta calculation keep the zeta factors as before and multiply the new local integrals by the inverse of the local zeta ratio, which equals one at the origin. This replaces factors directly, without dividing by a possibly vanishing Haar integral. In the strip of real parts at least $-1/10$ the determinant arguments have modulus at most $q_i^{-2/5}$, giving uniform bounds also for any fixed number of derivatives since $(\log q)^j q^{-2/5}$ is bounded. The contour estimates therefore hold with constants depending on $B$. In the absolute second moment the marked factor need not be symmetric in the two shifts. Symmetrize it by averaging with its transpose under the double integral before taking residues. Only its value at zero multiplies the leading term. This proves the claim.
+
+To justify passing from polynomials to the event, take a subsequence on which $a$ converges. For each of the nonnegative weights $1,|Z_a|^2,|1+Z_a|^2,|1-Z_a|^2,(\Re Z_a)^2$ all trace moments converge to the moments of the corresponding scalar multiple of $\nu^{\otimes m}$. Here conjugated moments follow by applying the claim to $\bar B$. Second moments give tightness and higher moments give uniform integrability of every polynomial. Every limiting measure is supported on $|z_i|\le3$ by its even moments of arbitrarily high order, and hence determined by polynomials. Weak convergence now permits the indicator of $E$. Taking differences gives the first real moment as well. The subsequence argument proves uniformity in $a$.
+
+After division by the mass of $E$ the conditional real moments used in Section 5 are unchanged up to $o(1)$. The two bounds in \eqref{eq:diskL2} cost at most $2/\omega$ by positivity. Hence the same proof works with constants independent of the sequence and the primes. Finally, fix these constants with strict slack in the loss. If no fixed $\delta>0$ worked eventually, choose failing examples at arbitrarily large $T$ with $\prod q_i\le Q^{1/n}$ for successive $n$. This contradicts the sequence result.
+\end{proof}
 \section*{Sources}
 [BB] V. Blomer and J. Buttcane, \href{https://arxiv.org/abs/1512.01152}{Global decomposition of GL(3) Kloosterman sums and the spectral large sieve}, Sections 3 and 5.\par
 [BC] V. Blomer and F. Comtat, \href{https://arxiv.org/abs/2405.10827}{Moments of symmetric square L-functions on GL(3)}.\par
@@ -334,5 +447,5 @@ By [BB, (5.6), (5.17)] and Lemma~\ref{lem:UT}, all off-diagonals are $O_A(T^{-A}
 [HL] J. Hoffstein and P. Lockhart, \emph{Coefficients of Maass forms and the Siegel zero} (with an appendix by D. Goldfeld, J. Hoffstein and D. Lieman), Ann. of Math. 140 (1994), 161--181.\par
 [IK] H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications 53 (2004), Theorem 5.44.\par
 [Li] X. Li, \emph{Upper bounds on $L$-functions at the edge of the critical strip}, Int. Math. Res. Not. IMRN 2010, no. 4, 727--755, Theorem 2.\par
-For level-aspect comparison see H. Wang and S. Wang, \href{https://arxiv.org/abs/2611.17891}{Nonvanishing of central GL(3) L-values}. IV.D and V contain the centered argument and the one-denominator specialization.
+{[WW]} H. Wang and S. Wang, \href{https://arxiv.org/abs/2611.17891}{Nonvanishing of central GL(3) L-values}. IV.D and V contain the centered argument and the one-denominator specialization.
 \end{document}

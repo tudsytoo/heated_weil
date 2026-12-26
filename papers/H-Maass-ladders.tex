@@ -16,7 +16,7 @@
 \raggedbottom
 \pagestyle{myheadings}
 \newcommand{\heading}[3]{\markright{\small Heated Weil forms \quad / \quad #1 \qquad #2}
-\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 21 DECEMBER 2026}\par
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 26 DECEMBER 2026}\par
 \vspace{8pt}\noindent{\color{ink}\LARGE\bfseries #3\par}\vspace{4pt}
 \noindent{\small Andrew R. Sinton \quad / \quad Revised research draft for independent review}\par\medskip\hrule\medskip}
 \setlength{\emergencystretch}{2em}
@@ -25,7 +25,7 @@
 \renewcommand{\labelitemii}{$\circ$}
 \begin{document}
 \heading{IV.H}{Maass ladders}{Prime scales, companion zeros and\\ Schatten spectra at the Maass edge}
-\noindent\textbf{Abstract.} We study limits obtained by centering standard and symmetric-power functions at heights $t,2t,3t$ and scaling by $\log|t|$. Compact support in the dual variable reduces a necessary prime test to a band strictly below $|t|^{2/3}$ for each fixed depth bound. A family of positive Hecke polynomials forces simultaneous companion zeros across ranks and heights for a sufficiently extreme zero. A target at depth at most $.205$ forces a standard companion near three times the height with depth greater than $.303$. We obtain separate bounds on the two coordinates, an inner exclusion showing that any companion very close to the predicted ordinate must lie much deeper, reverse companion implications from shallow symmetric-cube and symmetric-square zeros valid over all real Hecke traces, and a mean depth restriction at three successive heights. Minimizing over real traces at each prime phase raises the three lower limiting depths to $.193,.083,.0438$. On a remote half-line a trace-class Hankel operator recovers the limiting horizontal depths, including ties. We distinguish these conclusions from an exclusion of all bounded-depth sequences.
+\noindent\textbf{Abstract.} We study limits obtained by centering standard and symmetric-power functions at heights $t,2t,3t$ and scaling by $\log|t|$. Compact support in the dual variable reduces a necessary prime test to a band strictly below $|t|^{2/3}$ for each fixed depth bound. A family of positive Hecke polynomials forces simultaneous companion zeros across ranks and heights for a sufficiently extreme zero. A target at depth at most $.205$ forces a standard companion near three times the height with depth greater than $.303$. We obtain separate bounds on the two coordinates, an inner exclusion showing that any companion very close to the predicted ordinate must lie much deeper, reverse companion implications from shallow symmetric-cube and symmetric-square zeros valid over all real Hecke traces, and a mean depth restriction at three successive heights. Recursive phase minimization raises the three lower limiting depths to $.195,.087,.0477$. For sufficiently shallow targets, both the square and standard companions must have a nonzero scaled ordinate displacement bounded away from zero. On a remote half-line a trace-class Hankel operator recovers the limiting horizontal depths, including ties. We distinguish these conclusions from an exclusion of all bounded-depth sequences.
 
 \section{Main implications}
 Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter as in IV.F--G. Let $L=\log|t|$ and write $L_j$ for its finite symmetric power $L$-function of degree $j+1$, $j=1,2,3$. A channel $(j,k)$ uses $L_j$ at height $kt$, $k$ a fixed positive integer. A zero $\beta+i\gamma$ there has coordinate
@@ -483,7 +483,7 @@ Return to the original scale. Use $U=e^{dv}F(v/R)$ with $d=.0438$ or $.083$ and 
 \[
  \frac{R\int_0^2F(u)(e^{-(Z-d)Ru}-ce^{dRu})\,du-C}{b},
 \]
-where $Z$ is the source cap, $(C,b)=(1+.201517/3,.046548)$ for the cube, and $(.6,.410368),(.6,.844335)$ for rows four and five. This follows by the triangle inequality even for the negative coefficient. Since $F$ decreases from one to zero and $F'$ has a single interior minimum greater than $-1$ (at $\sqrt3-1$), $\int|F''|\le2$. The variation cost is at most $d+e^{2dR}(2/R+2d+2Rd^2)$. The rectangle estimate of Section 9 with $(a,m,b_{\rm rect})=(7,4,6),\allowbreak(16,4,21),\allowbreak(60,6,96),\allowbreak(130,8,196)$ gives upper bounds $.707,.291,.118,.064$ if all destinations are empty, against lower bounds $.908,.330,.135,.075$. The script uses the preceding Taylor bounds. Strict margins permit passage back from limits.
+where $Z$ is the source cap. Use $(C,b)=(1+.201517/3,.046548)$ for the cube. For rows four and five take $(.6,.410368)$ and $(.6,.844335)$ respectively. This follows by the triangle inequality even for the negative coefficient. Since $F$ decreases from one to zero and $F'$ has a single interior minimum greater than $-1$ (at $\sqrt3-1$), $\int|F''|\le2$. The variation cost is at most $d+e^{2dR}(2/R+2d+2Rd^2)$. Apply the rectangle estimate of Section 9 with $(a,m,b_{\rm rect})=(7,4,6),\allowbreak(16,4,21),\allowbreak(60,6,96),\allowbreak(130,8,196)$. It gives upper bounds $.707,.291,.118,.064$ if all destinations are empty, against lower bounds $.908,.330,.135,.075$. The script uses the preceding Taylor bounds. Strict margins permit passage back from limits.
 \end{proof}
 
 The destination depths still exceed the triggering thresholds. The implications alone do not produce an infinite ladder.
@@ -511,7 +511,7 @@ Because $f_v(X,\theta)$ is affine in $v$ on each cell $[v_{i-1},v_i]$, the point
  \int_0^{nh}K_0(v)\,dv-\int_0^{nh}c(v)\,dv-\sum_{r=0}^{m-1}\mu_{j_r}K_r(0)-\operatorname{err}>0.
 \]
 
-The exact rational verifier \texttt{checks/verify-multichannel.py} certifies four certificates in \texttt{checks/multichannel.json} in recursion order, starting from the Section 13 baseline $(.193,.083,.0438)$:
+The script \texttt{verify-multichannel.py} checks four rows of \texttt{multichannel.json} in order, starting from the Section 13 baseline $(.193,.083,.0438)$:
 \begin{enumerate}
 \item \emph{Round 1 ($L_3$, $h=.32,n=52$, channels $(3,1),(1,1),(1,3),(2,2),(3,3)$):} using $(.193,.083)$ certifies $d_3>.0472$ (margin $>.00222$).
 \item \emph{Round 1 ($L_2$, $h=.20,n=64$, channels $(2,1),(2,2),(2,3),(2,4)$, $A_6\equiv0$):} certifies $d_2>.0870$ (margin $>.00017$). Since $f_v(X,\theta)$ is an even quartic in $X$ with $A_4(v_i)>0$, $\min_{X\in\R}f_{v_i}(X,\theta)$ is evaluated in closed form over all $X\in\R$ with zero trace-grid or tail error.
@@ -519,6 +519,48 @@ The exact rational verifier \texttt{checks/verify-multichannel.py} certifies fou
 \item \emph{Round 2 ($L_3$, $h=.30,n=56$, same five channels):} feeding the upgraded $(.1950,.0870)$ back into $L_3$ certifies $d_3>.0477$ (margin $>.00064$).
 \end{enumerate}
 For $L_1$ and $L_3$, at every node $v_i$ the verifier checks nonnegativity of the outward $X$-derivative for $|X|\ge3$ in exact rational arithmetic (expanding in powers of $|X|-3$) and bounds $c(v_i)$ on $[0,3]\times[0,\pi]$ using $N_X=1800$, $N_\theta=512$, exact Machin $\pi$, and rigorous $B_{XX}$ and $B_{\theta\theta}$ interpolation bounds. Finally, substituting $d_2=.087$ into the Section 13 reverse-rectangle inequalities (using proof parameters $(a,m,b_{\rm rect})=(18,4,28),(48,6,78),(105,8,160)$ at $R=4.4,4.2,3.85$) yields the three upgraded $L_2$ companion rectangles with strict positive slack.
+\end{proof}
+\section{Forced separation in ordinate}
+\begin{theorem}
+For sufficiently large $|t|$, a standard zero at $t$ of scaled depth at most $.199$ forces a square zero with
+\[
+ (1-\beta_2)\log|t|<18,\qquad .85<|\gamma_2-2t|\log|t|<24.
+\]
+If the original depth is at most $.19545$, it also forces a standard zero with
+\[
+ (1-\beta_1)\log|t|<60,\qquad .85<|\gamma_1-3t|\log|t|<80.
+\]
+Every zero satisfying the corresponding depth cap obeys the indicated lower separation. Moreover standard, square and cube zeros of depths at most $.205,.090,.050$ respectively are simple at sufficiently large heights.
+\end{theorem}
+
+\begin{proof}
+Use the certificates of Section 14 on the original scale. Their tilts are now justified by the depth theorem for all channels. For a certificate let $K_i$ be the unweighted autocorrelation in channel $i$ and $d_i$ its tilt. With $0$ denoting the source channel and $x_0\le Z$, retain the source and any finite collection of further marked zeros, counting multiplicities. Section 14 gives the strict inequality
+\[
+ \sum_{(i,x,y)\ {\rm marked}}\int_0^\infty K_i(v)e^{-(x-d_i)v}\cos(yv)\,dv
+ < (Z-d_0)\int_0^\infty v(K_0(v))_+\,dv.
+\]
+Indeed the right side bounds the loss against the source integral at depth $d_0$, since $1-e^{-u}\le u$ for $u\ge0$. Negative portions only help. The strict slack is the certificate margin. All unmarked contributions have nonnegative integrals. Here the inequality is on subsequential limits. Failure at arbitrarily large heights in any closed box below would give such a limit with the marked zero present.
+
+The following rows exclude the indicated additional zero in $x\le X$, $|y|\le Y$. The labels $(j,k)$ mean the $j$-th channel at $kt$. Use the last certificate for each source rank.
+\[
+\begin{array}{cc|crr}
+ \text{source}&Z&(j,k)&X&Y\\\hline
+ 1&.19545&(1,3)&60&.85\\
+ 1&.199&(2,2)&18&.85\\
+ 1&.205&(1,1)&32&.95\\
+ 1&.205&(1,3)&3&.65\\
+ 1&.205&(2,2)&7&.75\\
+ 2&.090&(2,1)&24&.45\\
+ 2&.090&(2,2)&10&.40\\
+ 2&.090&(2,3)&3&.35\\
+ 3&.050&(3,1)&15&.25\\
+ 3&.050&(1,1)&1&.25\\
+ 3&.050&(2,2)&.8&.25
+\end{array}
+\]
+Here are the exact bounds in \texttt{checks/repulsion.py}. For the source use linear interpolation of the positive parts of the nodes, so that the first moment is bounded by
+$h^2(K_0(0)/6+\sum_{k\ge1} k(K_0(kh))_+)$.
+For a marked channel subdivide each cell into eight. On $[l,u]$ write the linear function as its two nodal values times nonnegative hats. Multiply positive values by $\max(-1,1-Y^2u^2/2)$ and leave negative ones unchanged. For $x-d_i\in[a,b]$ multiply each resulting positive hat mass by $e^{-b v_*}$ at its barycenter by Jensen, and each negative one by $e^{-al}$. Start at $a=0$, use $b=\min(X-d_i,3a/2+1/16)$, and continue from $b$. Bound exponentials by alternating Taylor sums of degrees 17 and 16 after halving to $[0,1]$, with outward rounding on squaring. The lower estimates exceed the source loss in every row. Combine the first two rows with Section 9. In a same-channel box a second copy of the source counts as an additional zero.
 \end{proof}
 \section*{Sources}
 \small
