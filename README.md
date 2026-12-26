@@ -6,6 +6,8 @@ Start with the [research audit](review/research-audit.md) and [result index](rev
 
 ## Latest revision
 
+[IV.H §§18–19](pdf/H-Maass-ladders.pdf) pairs the limiting entire function with its conjugate and divides out a proposed zero. A positive convolution would extend beyond the permitted support at depths up to $0.347$ for the standard function, $0.200$ for the symmetric square and $0.111$ for the cube. For sufficiently large $T$ the draft also proves at most one positive-ordinate standard zero with $(1-\beta)\log\gamma\le 0.420$ in $[T,T^2]$, counted with multiplicity. The arguments use §2 and the phase inputs directly. They supersede the numerical depth bounds below. Section 18 gives the replacement companion ranges. Run `python3 checks/support.py` to reproduce the rational inequalities. The analytic proof awaits independent review.
+
 [VI §7](papers/VI-Hybrid-reductions.tex) derives a positive proportion in ordinary counting measure in a sharp spectral ball. The disk and derivative conclusions hold simultaneously, including under the local conditions of §6. The numerical proportions below remain harmonic. The argument uses a two-sided residue comparison outside a small exceptional set and depends on the hybrid moment estimates in the preceding sections.
 
 [IV.H §§16–17](papers/H-Maass-ladders.tex) bounds zero counts up to scaled depth $(\log T)^\kappa$ for $0<\kappa<1/6$. The exponential constants for the standard, square and cube channels are $4/3,12/5,4$ before an arbitrarily small loss. This permits isolated zeros at bounded scaled depth. For a limiting divisor of depth growth rate $d$, the infimum of positive shifts for unconditional convergence of its zero expansion in Schatten class $S_p$ is $d/p$. The endpoint is open.
@@ -30,7 +32,7 @@ Run `python3 checks/short-swap.py` for the local identity examples. Run `python3
 | IV.E | [Maass edge](pdf/E-Maass-edge.pdf) | [TeX](papers/E-Maass-edge.tex) | Earlier individual bound |
 | IV.F | [Maass clusters](pdf/F-Maass-clusters.pdf) | [TeX](papers/F-Maass-clusters.tex) | Multiscale argument |
 | IV.G | [Edge density](pdf/G-Edge-density.pdf) | [TeX](papers/G-Edge-density.tex) | Current pair and multiplicity bounds |
-| IV.H | [Maass ladders](pdf/H-Maass-ladders.pdf) | [TeX](papers/H-Maass-ladders.tex) | Depth bounds, companions, growing-strip density and Schatten convergence |
+| IV.H | [Maass ladders](pdf/H-Maass-ladders.pdf) | [TeX](papers/H-Maass-ladders.tex) | Individual isolation, multiplicity, companions, density and Schatten convergence |
 | V | [Prime phases](pdf/V-Prime-phases.pdf) | [TeX](papers/V-Prime-phases.tex) | Local results and conditional norm estimate |
 | VI | [Hybrid reductions](pdf/VI-Hybrid-reductions.pdf) | [TeX](papers/VI-Hybrid-reductions.tex) | Hybrid density, central disks and local conditions in harmonic and ordinary counts |
 

@@ -25,7 +25,10 @@
 \renewcommand{\labelitemii}{$\circ$}
 \begin{document}
 \heading{IV.H}{Maass ladders}{Edge density, companion zeros and\\ Schatten spectra at the Maass edge}
-\noindent\textbf{Abstract.} We study limits obtained by centering standard and symmetric-power functions at heights $t,2t,3t$ and scaling by $\log|t|$. Compact support in the dual variable reduces a necessary prime test to a band strictly below $|t|^{2/3}$ for each fixed depth bound. A family of positive Hecke polynomials forces simultaneous companion zeros across ranks and heights for a sufficiently extreme zero. A target at depth at most $.205$ forces a standard companion near three times the height with depth greater than $.303$. We obtain separate bounds on the two coordinates, an inner exclusion showing that any companion very close to the predicted ordinate must lie much deeper, reverse companion implications from shallow symmetric-cube and symmetric-square zeros valid over all real Hecke traces, and a mean depth restriction at three successive heights. Recursive phase minimization raises the three lower limiting depths to $.195,.087,.0477$. For sufficiently shallow targets, both the square and standard companions must have a nonzero scaled ordinate displacement bounded away from zero. On a remote half-line a trace-class Hankel operator recovers the limiting horizontal depths, including ties. Section 16 bounds the number of standard zeros of depth at most $M$ through height $T$ by $O_\varepsilon(e^{(4/3+\varepsilon)M})$ for $1\le M\le(\log T)^\kappa$, $0<\kappa<1/6$. Section 17 identifies the unconditional Schatten convergence threshold as the depth growth rate divided by the Schatten exponent. The bounds still allow isolated bounded-depth sequences.
+\noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass form we derive asymptotic lower bounds $.347,.200,.111$ for $(1-\beta)\log|\gamma|$ at zeros of the standard, symmetric-square and symmetric-cube functions. At most one positive-ordinate standard zero of depth at most $.420$ occurs between $T$ and $T^2$ for sufficiently large $T$. We divide out a proposed zero from a paired entire limit and compare its compact Laplace support with a positive convolution. A weighted phase constraint treats two zeros at bounded scaled separation. We also derive cross-rank companion conditions, growing-strip zero counts and the unconditional Schatten convergence threshold of the limiting zero expansion. The results permit isolated bounded-depth sequences.
+
+\paragraph{Reading guide.}
+For the strongest individual results read Section 2, the phase inputs of Sections 7 and 13, then Sections 18--19. Earlier companion calculations are retained for their explicit radii and methods. In (1) below the first three rows are now vacuous, as are the shallow triggers of Sections 9 and 15. Section 18 gives new, nonvacuous ranges in the sense that the individual bounds alone do not rule out their hypotheses. The existence of such zeros is unknown.
 
 \section{Main implications}
 Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter as in IV.F--G. Let $L=\log|t|$ and write $L_j$ for its finite symmetric power $L$-function of degree $j+1$, $j=1,2,3$. A channel $(j,k)$ uses $L_j$ at height $kt$, $k$ a fixed positive integer. A zero $\beta+i\gamma$ there has coordinate
@@ -690,6 +693,141 @@ Finally IV.G (8) gives the exponential expansion as distributions on every open 
 \end{proof}
 
 For the standard channel the sufficient range is $V>4/(3p)$. In particular the Hilbert--Schmidt expansion holds already for $V>2/3$. The threshold concerns the specified series. The kernel itself is Hilbert--Schmidt even at $V=0$, since $P$ is bounded and decays exponentially on a remote half-line by (5). The distinction matters because cancellations in the ordered kernel need not persist on arbitrary sublists.
+\section{Removing a zero and comparing supports}
+
+We now give a different argument for individual zeros. It uses Section 2 and the phase moments of Section 13 directly. Sections 14--17 are unnecessary for the proof. In particular several very shallow hypotheses of the earlier companion tests are now excluded.
+
+\begin{theorem}[Individual depths and multiplicities]\label{th:single}
+In each row the lower limit of $(1-\beta)\log|\gamma|$ as $|\gamma|\to\infty$ through zeros of multiplicity at least $r$ strictly exceeds the indicated entry.
+\[
+\begin{array}{c|ccc}
+ &r=1&r=2&r=3\\\hline
+ L_1&.347&1.61&2.94\\
+ L_2&.200&.909&1.65\\
+ L_3&.111&.531&.974
+\end{array}
+\]
+\end{theorem}
+
+Write $H^\#(s)=\overline{H(\bar s)}$. This reflection pairs zeros while leaving the direction of Laplace support unchanged. Put $M(A;D;z)=\sum_{n\ge0}(A)_nz^n/((D)_n n!)$, with rising factorials.
+
+\begin{lemma}[Positive comparison]\label{lem:positive}
+Suppose $E$ is a product of functions as in Section 2, with total support length at most $B$, normalized at one, and its summed logarithmic density $p$ is real and bounded with $p\ge-a$. Let $D$ be a monic polynomial of degree $m>a>0$ dividing $E$ as an entire function, with all roots in $\Re s\le0$. The inverse Laplace transform $k$ of $s^a/D(s)$ cannot be strictly positive on $(0,B+\epsilon)$ for any $\epsilon>0$. More generally one can first convolve $k$ with a positive factor extracted from any part of the surplus $p+a$, and the same prohibition holds.
+\end{lemma}
+\begin{proof}
+Polynomial division preserves support in $[0,B]$ by the Paley--Wiener bound outside a disk and removability inside. For $s>0$,
+\[
+ \frac{E(s)}{D(s)}=\frac{s^a}{D(s)}
+ \exp\int_0^\infty(p(v)+a)(e^{-sv}-e^{-v})\frac{dv}{v}.
+\]
+The second factor is the Laplace transform of a positive locally finite measure $\nu$ on $[0,\infty)$ with $0$ in its support. Indeed at $s=1+u$ it is the transform in $u$ of a sum of independent Poisson jumps with intensity $(p+a)e^{-v}dv/v$. Construct it on disjoint dyadic intervals and $(1,\infty)$. The expected total jump size is finite, and the arbitrarily small jumps have arbitrarily small expected total. With positive probability all larger jumps are absent, independently of the smaller ones. This proves the support assertion after untilting by $e^v$. The argument applies separately to any splitting of the nonnegative intensity.
+
+The kernel $k$ is locally integrable, by expansion at infinity in powers of $1/s$ with leading inverse $v^{m-a-1}/\Gamma(m-a)$ and an exponentially bounded series after removing this power. Uniqueness on a sufficiently far right line gives the convolution $k*\nu$. Strict positivity up to $B+\epsilon$ would give positive mass strictly beyond $B$, by integrating against a nonnegative test there and using mass of $\nu$ arbitrarily near zero. The same proof works after a partial convolution.
+\end{proof}
+
+For $D=(s+x)^m$ the kernel is
+\[
+ k_{m,a,x}(v)=\frac{v^{m-a-1}}{\Gamma(m-a)} e^{-xv}M(-a;m-a;xv).       \tag{9}
+\]
+This follows by expanding $s^a=(s+x)^a(1-x/(s+x))^a$ for large $s$. One can replace some or all real depths $x_i$ in the denominator by larger values $X_i$ when testing for positivity. The correction factors $(s+X_i)/(s+x_i)$ have positive inverses $\delta_0+(X_i-x_i)e^{-x_iv}dv$.
+
+\begin{proof}[Proof of Theorem~\ref{th:single}]
+Take a sequence with limiting depth $x$ at most the entry in question. Center at its ordinates, so $H$ has a zero at $-x$ of order at least $r$. In the lemma use
+\[
+ E=HH^\#,\quad B=2b_j,\quad p=2\Re P,\quad a=2c_j,\quad m=2r,
+ \qquad (c_1,c_2,c_3)=(.6964,.688,.70405).
+\]
+The last two bounds $\Re P\ge-c_j$ follow from Section 13. The first is given below. For all nine entries the rational tests below give $M(-a;m-a;z)>0$ throughout $0\le z\le Bx$. Continuity gives the strict extension past $B$ required by the lemma. This contradicts the existence of the sequence.
+\end{proof}
+
+\paragraph{Phase certificates and stronger companion implications.}
+For a standard zero use the notation $T,S,C$ of Section 1. Each nonempty row of the following table forces a zero in at least one listed channel within bounded scaled distance of its center, at all sufficiently large heights of the target with depth at most $Z$. The radius can depend on the row and the form. No specific radius is asserted here.
+\[
+\begin{array}{c|rrr|rrr|cc}
+ & A_2&A_4&A_6&T&S&C&c&Z\\\hline
+ \varnothing&495200&-47255&2796&0&0&0&.6964&.347\\
+ T&631358&-121713&13115&-151192&0&0&.6828&.369\\
+ S&619405&-162812&22447&0&185184&0&.6102&.501\\
+ C&106629&220042&100&0&0&511801&.649&.428\\
+ T,S&596376&-193887&30726&243309&282240&0&.5637&.598\\
+ T,C&153901&223421&100&-131549&0&595070&.621&.480\\
+ S,C&249451&117217&100&0&260686&471399&.4992&.752\\
+ T,S,C&\multicolumn{6}{c|}{\text{square in Section 3}}&.447214&.895
+\end{array}
+\]
+Divide the six integer columns by $10^6$. Add their multiples of
+\[
+ X^2-1,\ X^4-2,\ X^6-5,\ X\cos3\theta,\ (X^2-1)\cos2\theta,
+ \ (X^3-2X)\cos\theta
+\]
+to $X\cos\theta$. The mean of the minimum over real $X$ is at least $-c$ by the check below. The unshifted moments follow directly by integrating $X_1^2,X_2^2,X_3^2$ as in Section 2, using all prime powers. Phase equidistribution is as in Section 7. In the last row use the square of Section 3 with $(a,b,c_0)=(1,1,1)/\sqrt5$, giving $A/D=1/\sqrt5$. If all listed channels escaped along a sequence, their limiting densities would vanish by Section 2. Thus $\Re P\ge-c$ for the target. Apply (9) with $m=2$, $a=2c$, $B=4/3$ as before. This also proves the first row without any escape assumption.
+
+\paragraph{Details of the finite checks.}
+The script \texttt{checks/support.py} follows the interpolation argument of Section 13, reducing to $[0,\pi/2]$ by trace reflection. It uses a trace mesh $.001$ up to absolute trace $3$ ($4$ in the last integer row) and angle mesh $\pi/512$. The outward derivative beyond the trace cutoff is bounded below by replacing every oscillating derivative by minus its absolute coefficient bound, then checking all coefficients in powers of the excess radius. Both pure second derivatives are bounded by summing absolute monomial bounds on the box. The interpolation costs are the corresponding bounds times squared mesh divided by eight. Cosines use the degree 30 series after reflection to $[0,\pi]$, with a total allowance $10^{-7}$ including truncation to ten decimals. For $1<a<2$ all hypergeometric terms from degree two on are positive. The degree 12 truncation is decreasing up to the required endpoint by checking its derivative there. For $0<a<1$ all nonconstant terms are negative, and beyond degree 17 the successive absolute ratios are below $1/2$. These checks prove positivity on whole intervals.
+
+\section{At most one shallow zero over a power interval}
+
+\begin{theorem}[Isolation]\label{th:one}
+For sufficiently large $T$ there is at most one zero, counted with multiplicity, of the standard function satisfying
+\[
+ T\le\gamma\le T^2,\qquad (1-\beta)\log\gamma\le .420.
+\]
+Also among $0<\gamma\le T$ there is at most one with $(1-\beta)\log T\le .420$. Conjugate zeros are counted on one side only.
+\end{theorem}
+
+\subsection{Ordinates separating on the logarithmic scale}
+Consider two positive ordinates $t_i\to\infty$ with $L_i=\log t_i$, $L_1\le L_2$, $L_2/L_1\to q<\infty$ and $(t_2-t_1)L_1\to\infty$. Suppose their own-scale depths tend to finite $d_i$. Then
+\[
+ \frac23(1+q)(d_1+d_2/q)\ \ge\ 3-\sqrt3.                    \tag{10}
+\]
+Indeed use the two centered functions on scale $L_1$ and both reflections. Rescaling Section 2 gives total support at most $B=\frac43(1+q)$. The sum of the four real-part contributions to the logarithmic density is at least $-2$. To see this, the mean square of $\cos(t_1\log n)+\cos(t_2\log n)$ in the scaled von Mangoldt measure tends locally to one. Every nonconstant phase disappears by the zeta estimate of Section 7 for frequencies tending to infinity with logarithm $O(L_1)$. For a bounded difference use the simple pole, which costs $O(1/(1+L_1|t_2-t_1|))$ after scaling near zero, and nonvanishing elsewhere on the one-line. These Laplace estimates imply vague convergence by exponential tilting. Apply Cauchy--Schwarz with the trace-square measure of Section 2.
+
+Use Lemma~\ref{lem:positive} with $a=2$ and $D=(s+d_1)^2(s+d_2/q)^2$. The reciprocal denominator is an average of $(s+U)^{-4}$, with $U=h d_1+(1-h)d_2/q$ and density $6h(1-h)dh$ on $[0,1]$, by convolution of the two inverse squares. Thus (9) gives kernel
+\[
+ v\,\E g(vU),\qquad g(z)=e^{-z}(1-z+z^2/6).
+\]
+On $z\ge0$ the tangent at $z_0=3-\sqrt3$ minorizes $g$. Indeed $g''$ is positive up to $5-\sqrt5$, and after that $g$ stays above its tangent since $g'$ there is nonnegative until $6$ and $g$ is positive thereafter. Hence $B\E U<z_0$ would give strict positivity beyond $B$, proving (10).
+
+In the first assertion of Theorem~\ref{th:one}, $q\le2$, so the left side is at most $.28(2+q+1/q)\le1.26<3-\sqrt3$. For the second, bounded heights are excluded by ordinary nonvanishing on the one-line and discreteness. Theorem~\ref{th:single} gives $L_i/\log T\ge .347/.420$, so the same argument applies. In particular (10) also forces the standard companion near $3t$ of a target of depth at most $.369$ to have limiting depth at least $\frac34(3-\sqrt3)-.369>.581$ on the original scale.
+
+\subsection{Bounded scaled separation}
+It remains to contradict two zeros of limiting depths at most $.420$ and bounded scaled separation, possibly coincident. Use the common scale $L_1$, write $B=4/3$ and divide the Laplace variable by $B$ in the paired product, normalizing again at one. Support is now in $[0,1]$. Zero coordinates are multiplied by $B$, so both depths are at most $Z=.56$. Let $Y$ be half the limiting separation in these new coordinates. Put $c=.6964$, $a=2c$. The first phase certificate actually gives $|P|\le c$ almost everywhere. Replace the angle by any constant translate in that test, take a countable dense set of translates and use continuity. Changing the centering by a bounded scaled shift multiplies the complex prime density by the corresponding phase. These assertions persist under the common dilation of the prime variable.
+
+\paragraph{Small gaps, $0\le Y\le1.57$.}
+Center at the midpoint and form $HH^\#$ in the new coordinates. Divide out the four roots at depths $z_i\le Z$, each with offsets $\pm Y$ for $i=1,2$. We may test with both depths increased to $Z$. In fact the correction for each conjugate pair has logarithmic density
+$2(e^{-z_i v}-e^{-Zv})\cos(Yv)$, nonnegative on an interval extending strictly past one. The associated factor has a positive atom at zero and a nonnegative remainder there, by expanding its convolution exponential (the density divided by $v$ is locally bounded). Terms involving arguments farther out cannot affect this interval.
+
+For the equal depths expand $s^a/((s+Z)^2+Y^2)^2$ at large positive $s$. After dividing the inverse by $e^{-Zv}v^{3-a}/\Gamma(4-a)$ the result is
+\[
+ \sum_{n\ge0}\frac{(-1)^n(n+1)(Yv)^{2n}}{(4-a)_{2n}}
+             M(-a;4+2n-a;Zv).
+\]
+These series converge locally uniformly by the factorial bounds. For $0\le v\le1$ the hypergeometric factors lie in $(0,1]$. Indeed the negative linear term has magnitude below one and the positive tail starting at degree two is smaller than that magnitude by the successive ratios. The script bounds the initial term from below as in Section 18 and subtracts all odd terms using the upper bound one. After $n=10$ even the full absolute majorant has tail at most twice its tenth term by successive ratios. The resulting lower bound exceeds $.18$. Continuity and Lemma~\ref{lem:positive} exclude this case.
+
+\paragraph{Larger bounded gaps, $Y\ge1.57$.}
+Use a separate centered product for each zero. Write $P_i(u)$ for the dilated complex densities. Thus $P_2(u)=e^{-2iYu}P_1(u)$, choosing the ordinates in increasing order. Let
+\[
+ R_i(u)=2(c+\Re P_i(u)),\quad
+ K(y)=y^{1-a}e^{-Zy}M(-a;2-a;Zy),\qquad I=[.18,.825].
+\]
+Use depth $Z$ for each denominator, with the positive real correction after (9). On $(0,.826]$ the kernel $K$ is positive and decreasing. On $[.826,1]$ it exceeds $-.111$. For monotonicity, the derivative of $M(-a;2-a;z)$ is negative here since its positive differentiated tail is smaller than the constant derivative term (successive ratios at most $.56/1.6072$ after the first, with first ratio at most $.56(a-1)/(3-a)$). The script checks the lower bounds by Section 18 and outward bounds on the two prefactors.
+
+Each zero necessarily satisfies
+\[
+ \int_I R_i(u)K(1-u)\frac{du}{u}\le .111.                    \tag{11}
+\]
+Indeed split off the intensity $\mathbf1_I R_i(u)du/u$ in Lemma~\ref{lem:positive}. Up to a positive scalar the convolution exponential starts with the unit mass and this one-jump measure. For $.826\le y\le1$, every term with at least one jump has remaining argument at most $.82$ when positive, and the one-jump term contributes at least the integral in (11) by monotonicity. For smaller $y$ all terms are nonnegative and the initial one is positive. If (11) fails, strict positivity persists past one, since the one-jump integral is continuous there and the other jump terms still have small remaining argument. This contradicts the lemma.
+
+But $R_1+R_2\ge4c(1-|\cos(Yu)|)\ge2c\sin^2(Yu)$. The two inequalities (11) contradict
+\[
+ \int_I W(u)\sin^2(Yu)\,du>.111,\qquad
+ W(u)=c K(1-u)/u,\quad Y\ge1.57.                             \tag{12}
+\]
+Here are reproducible details for (12). On each interval $[l,r]$ of length $.005$ use $cK(1-l)/r$ rounded down after lower estimation to millionths. The resulting positive increasing steps have mass $A$ and final height $H_*$ with $A/2-H_*/24>.126$. Integration against $\cos(2Yu)$ by parts thus proves (12) for $Y\ge12$. For $1.57\le Y\le12$ use midpoint integration on the same cells and a frequency grid of spacing $.01$. The total error is at most
+$A(288(.005)^2/24+.825\cdot.005)$ by the second derivative in $u$ and first derivative in $Y$. The lower bound after losses exceeds $.120$. The script uses the binomial series through degree 40 in $1-y$ for $y^{1-a}$ with a geometric tail, alternating exponential bounds through degrees 10 and 11, and the cosine procedure of Section 18 after reduction modulo $2\pi$. This proves (12) and finishes Theorem~\ref{th:one}.
+
+\paragraph{Limitation.}
+An infinite sequence of single exceptional zeros with $t_{n+1}>t_n^2$ is not excluded by the isolation statement. The companion near $3t$ is already forced deeper than the triggering range. The arguments increase the logarithmic constant and impose spacing, but give no divergence of the scaled depth.
 \section*{Sources}
 \small
 [1] M. Jutila and Y. Motohashi, \href{https://arxiv.org/abs/math/0505399}{Uniform Bound for Hecke $L$-Functions}, (1.1).\\[3pt]

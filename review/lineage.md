@@ -24,6 +24,8 @@ Use the identifier in the first column in issues and commit messages. Keep ident
 | ODD | [V](../papers/V-Prime-phases.tex) | Phase removal, odd shifts and translated heat | Local results |
 | RATIO | [V](../papers/V-Prime-phases.tex) and [VI](../papers/VI-Hybrid-reductions.tex) | One and two denominators for the mixed moment | [Torus quadrature](../checks/haar.py) |
 | ORDINARY | [VI §7](../papers/VI-Hybrid-reductions.tex) | Positive proportion in a sharp ball via residue comparison | Depends on hybrid moments, numerical fraction lost |
+| SUPPORT | [IV.H §18](../papers/H-Maass-ladders.tex) | Individual and multiple zero bounds by positive convolution, revised companion thresholds | [Rational checks](../checks/support.py) |
+| ISOLATION | [IV.H §19](../papers/H-Maass-ladders.tex) | At most one standard zero of depth at most 0.420 across a power interval | [Oscillatory integral bounds](../results/support.txt) |
 | EDGE COUNT | [IV.H §16](../papers/H-Maass-ladders.tex) | Uniform density for growing scaled depths | Analytic detector and Gram estimate |
 | SCHATTEN THRESHOLD | [IV.H §17](../papers/H-Maass-ladders.tex) | Unconditional series abscissa, endpoint undecided | [Finite examples](../checks/edge-counting.py) |
 | HYBRID | [VI §§1–4](../papers/VI-Hybrid-reductions.tex) | Hybrid density and short-cell cancellation. Two-piece bounds before losses at $p\asymp T,T^{3/2},T^2,T^3$ are $1/3,5/14,3/8,2/5$ | [Local check](../checks/short-swap.py) |
