@@ -1,0 +1,8 @@
+density exponent 4/3 HS sufficient threshold 2/3
+density exponent 12/5 HS sufficient threshold 6/5
+density exponent 4 HS sufficient threshold 2
+multiplicities 30 24
+Cauchy dimensions through degree 9 passed
+separated slab 4 Gram spectrum 0.95937 1.04166
+separated slab 8 Gram spectrum 0.99268 1.00736
+separated slab 12 Gram spectrum 0.99753 1.00248

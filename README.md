@@ -6,6 +6,12 @@ Start with the [research audit](review/research-audit.md) and [result index](rev
 
 ## Latest revision
 
+[VI §7](papers/VI-Hybrid-reductions.tex) derives a positive proportion in ordinary counting measure in a sharp spectral ball. The disk and derivative conclusions hold simultaneously, including under the local conditions of §6. The numerical proportions below remain harmonic. The argument uses a two-sided residue comparison outside a small exceptional set and depends on the hybrid moment estimates in the preceding sections.
+
+[IV.H §§16–17](papers/H-Maass-ladders.tex) bounds zero counts up to scaled depth $(\log T)^\kappa$ for $0<\kappa<1/6$. The exponential constants for the standard, square and cube channels are $4/3,12/5,4$ before an arbitrarily small loss. This permits isolated zeros at bounded scaled depth. For a limiting divisor of depth growth rate $d$, the infimum of positive shifts for unconditional convergence of its zero expansion in Schatten class $S_p$ is $d/p$. The endpoint is open.
+
+Both proofs are research drafts awaiting independent review. Run `python3 checks/edge-counting.py` for finite examples and exponent checks.
+
 [VI §§4–6](papers/VI-Hybrid-reductions.tex) pairs the two root-number terms before bounding the short Weyl cell. The proposed harmonic proportion is $2\theta_*/(1+2\theta_*)-\eta$ with $\theta_*=\log\min(p,\sqrt{pT})/\log(pT^3)$. The same proportion has a zero-free central disk of radius $r/\log(pT^3)$, also under prescribed local trace conditions. See [Wang and Wang](https://arxiv.org/abs/2611.17891) for the fixed-test level result and the hybrid question.
 
 [IV.H §§14–15](papers/H-Maass-ladders.tex) gives lower limiting depths above 0.195, 0.087 and 0.0477, with positive lower bounds on the scaled ordinate displacement of forced companions. Earlier notes retain the constants of their respective drafts.
@@ -24,9 +30,9 @@ Run `python3 checks/short-swap.py` for the local identity examples. Run `python3
 | IV.E | [Maass edge](pdf/E-Maass-edge.pdf) | [TeX](papers/E-Maass-edge.tex) | Earlier individual bound |
 | IV.F | [Maass clusters](pdf/F-Maass-clusters.pdf) | [TeX](papers/F-Maass-clusters.tex) | Multiscale argument |
 | IV.G | [Edge density](pdf/G-Edge-density.pdf) | [TeX](papers/G-Edge-density.tex) | Current pair and multiplicity bounds |
-| IV.H | [Maass ladders](pdf/H-Maass-ladders.pdf) | [TeX](papers/H-Maass-ladders.tex) | Phase minimization, depth bounds, companions and Hankel spectra |
+| IV.H | [Maass ladders](pdf/H-Maass-ladders.pdf) | [TeX](papers/H-Maass-ladders.tex) | Depth bounds, companions, growing-strip density and Schatten convergence |
 | V | [Prime phases](pdf/V-Prime-phases.pdf) | [TeX](papers/V-Prime-phases.tex) | Local results and conditional norm estimate |
-| VI | [Hybrid reductions](pdf/VI-Hybrid-reductions.pdf) | [TeX](papers/VI-Hybrid-reductions.tex) | Hybrid density, central zero-free disks and local Hecke conditions |
+| VI | [Hybrid reductions](pdf/VI-Hybrid-reductions.pdf) | [TeX](papers/VI-Hybrid-reductions.tex) | Hybrid density, central disks and local conditions in harmonic and ordinary counts |
 
 The earlier [heated Weil forms manuscript](archive/history/originals/Heated-Weil-Forms.pdf) is preserved as a PDF. Its sharp subleading rate needs review in light of the [earlier roadmap](archive/history/Heated-Weil-Forms-Research-Roadmap.md). Separate source files numbered I and II were not identified.
 

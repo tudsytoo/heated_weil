@@ -24,8 +24,8 @@
 \renewcommand{\labelitemi}{$\bullet$}
 \renewcommand{\labelitemii}{$\circ$}
 \begin{document}
-\heading{VI}{Hybrid reductions}{Hybrid level and spectral parameters on $\mathrm{GL}_3$\\ Central disks and prescribed local traces}
-\noindent\textbf{Status.} We standardize on the Goldfeld--[BB] indexing $\psi_{m_1,m_2}(u)=e(m_2u_{12}+m_1u_{23})$ and $L(s,\pi)=\sum_{n\ge1}A_\pi(1,n)n^{-s}$. Section 1 establishes $\Gamma_0(p)$ Pl\"ucker divisibility, eliminates the $w_4,w_5$ unbalanced wall in the centered anisotropic range, and evaluates a local $w_6$ sum. Section 3 proves uniform modulus truncation on $\Gamma_0(p)$ via tested Mellin--Barnes shifts (following IV.D) and establishes the hybrid $(p,T)$ log-free short-window zero-density theorem for \emph{all} odd primes $1<p\le T^\beta$. Section 4 verifies the spectral normalization and uniform bounds (S) unconditionally and proves hybrid one-piece and two-piece central nonvanishing proportions for $T^\alpha\le p\le T^\beta$, reaching $2/5-\varepsilon$ at $p\asymp T^3$, $3/8-\varepsilon$ at $p\asymp T^2$, $5/14-\varepsilon$ at $p\asymp T^{3/2}$, and $1/3-\varepsilon$ at $p\asymp T$. Sections 5 and 6 give the same proportions on a disk of radius $r/\log Q$ and under local trace conditions at moving primes.
+\heading{VI}{Hybrid reductions}{Hybrid level and spectral parameters on $\mathrm{GL}_3$\\ Central disks and ordinary counting}
+\noindent\textbf{Status.} We standardize on the Goldfeld--[BB] indexing $\psi_{m_1,m_2}(u)=e(m_2u_{12}+m_1u_{23})$ and $L(s,\pi)=\sum_{n\ge1}A_\pi(1,n)n^{-s}$. Section 1 establishes $\Gamma_0(p)$ Pl\"ucker divisibility, eliminates the $w_4,w_5$ unbalanced wall in the centered anisotropic range, and evaluates a local $w_6$ sum. Section 3 proves uniform modulus truncation on $\Gamma_0(p)$ via tested Mellin--Barnes shifts (following IV.D) and establishes the hybrid $(p,T)$ log-free short-window zero-density theorem for \emph{all} odd primes $1<p\le T^\beta$. Section 4 verifies the spectral normalization and uniform bounds (S) unconditionally and proves hybrid one-piece and two-piece central nonvanishing proportions for $T^\alpha\le p\le T^\beta$, reaching $2/5-\varepsilon$ at $p\asymp T^3$, $3/8-\varepsilon$ at $p\asymp T^2$, $5/14-\varepsilon$ at $p\asymp T^{3/2}$, and $1/3-\varepsilon$ at $p\asymp T$. Sections 5 and 6 give the same proportions on a disk of radius $r/\log Q$ and under local trace conditions at moving primes. Section 7 transfers positive proportions to ordinary counting in a sharp spectral ball. The numerical fractions above are harmonic.
 
 \section[Local sums and index restrictions]{Index restrictions, Pl\"ucker divisibility, and local $p$-adic sums}
 Let $p$ be an odd prime and $T\to\infty$. Put $Q=pT^3$, $L_0=\log Q$, a reference conductor at a regular spectral center with all parameters of magnitude comparable to $T$, and set
@@ -440,7 +440,129 @@ To justify passing from polynomials to the event, take a subsequence on which $a
 
 After division by the mass of $E$ the conditional real moments used in Section 5 are unchanged up to $o(1)$. The two bounds in \eqref{eq:diskL2} cost at most $2/\omega$ by positivity. Hence the same proof works with constants independent of the sequence and the primes. Finally, fix these constants with strict slack in the loss. If no fixed $\delta>0$ worked eventually, choose failing examples at arbitrarily large $T$ with $\prod q_i\le Q^{1/n}$ for successive $n$. This contradicts the sequence result.
 \end{proof}
+\section{Removing the harmonic measure by positive products}
+
+Here we keep a positive proportion, with a loss in its size. For related weight removal at level one see [BZ, Section 3]. Our argument uses a lower bound from long products of primes on a set of large harmonic probability. No zero-free region for the adjoint function is assumed. Write $\ell=\log Q$, and let $R_\pi$ be the residue at one of $D_\pi(s)=L(s,\pi\times\widetilde\pi)$, equivalently $L(1,\pi,\mathrm{Ad})$ in the finite Euler product convention. Harmless bounded factors at $p$ from omitting the local factor do not affect any comparison below.
+
+\begin{theorem}[Ordinary counting]\label{th:ordinary}
+Fix the hybrid range $T^\alpha\le p\le T^\beta$, a regular center as above and $G=T^{1-\epsilon}$ with $\epsilon>0$ sufficiently small. Count spectral orbits with $\mu_\pi$ within Euclidean distance $G$ of the Weyl orbit of the center. For some constants $c,r>0$, at least
+\[
+ \gg p^2 T^3G^2
+\]
+distinct newforms in this ball satisfy
+\[
+ \min_{|s-1/2|\le r/\ell}|L(s,\pi)|\ge c/\sqrt\ell,\qquad
+ |L'(1/2,\pi)|\ge c\sqrt\ell.
+\]
+One may impose the local conditions of Section 6 with sufficiently small $\delta>0$. The entire ball has $\ll p^2 T^3 G^2$ forms. All counts have weight one. Constants may depend on the fixed data, including the local event.
+\end{theorem}
+
+\subsection{A comparison on a large set}
+Use the harmonic probability of Section 5. We restrict throughout to the regular neighborhoods within $G\log Q$ of the chosen orbit, denoted by $\mathcal U$. The discarded harmonic mass is negligible by the Gaussian tails. In these neighborhoods the parameters are imaginary by unitarity and separation of imaginary parts. Let $D_\pi^{(p)}(s)=\sum c_\pi(n)n^{-s}$ omit $p$. Its coefficients are nonnegative by the Cauchy identity. In particular $c_\pi(q)=|A_\pi(1,q)|^2$ for primes $q\ne p$. For $y=Q^b$ set
+\[
+ P_\pi(y)=\prod_{q\le y,\ q\ne p}D_{\pi,q}(1).
+\]
+We prove that for a sufficiently small fixed $b>0$, on $\mathcal U$ apart from harmonic probability $O(Q^{-\xi})$ for some $\xi>0$,
+\begin{equation}\label{eq:compare}
+ R_\pi\asymp P_\pi(y)/\ell.
+\end{equation}
+Moreover, on this good set $\mathcal G$,
+\begin{equation}\label{eq:both}
+ \mathbb E[\mathbf1_{\mathcal G} R_\pi^2]\ll1,\qquad
+ \mathbb E[\mathbf1_{\mathcal G} R_\pi^{-2}]\ll1.
+\end{equation}
+We will use only the upper bound $R_\pi\le Q^{o(1)}$ on the exceptional part of $\mathcal U$.
+
+\paragraph{Analytic estimates.}
+The standard analytic properties of the Rankin--Selberg product [TZ, Section 2] give, for $1<s\le2$ real,
+\[
+ -D_\pi'/D_\pi(s)\le (s-1)^{-1}+C\ell.
+\]
+Indeed the conductor is $Q^{O(1)}$, the archimedean logarithmic derivatives are $O(\ell)$, and the zero terms in the completed logarithmic derivative have the favorable sign. The finite factor at $p$ has bounded logarithmic derivative here, by the unitary Steinberg and character parameters of Section 2 (tensoring gives two character factors of modulus one, two parameters of modulus $p^{-1/2}$ and one of modulus $p^{-1}$). Put $\sigma=1+1/\ell$. Integrating the inequality after subtracting the pole, and then using positivity of the unramified logarithmic coefficients above $y$, gives
+\[
+ R_\pi\ll D_\pi^{(p)}(\sigma)/\ell\ll_b P_\pi(y)/\ell.
+\]
+Indeed the logarithmic tail is at most $(\log y)^{-1}(-{D_\pi^{(p)}}'/D_\pi^{(p)})(\sigma)\ll 1/b$. Splitting instead at $\ell$ gives $R_\pi\le Q^{o(1)}$, since the small-prime logarithm is $O(\sum_{q\le\ell}q^{-2/7})$ by the exponent $5/14$.
+
+Fix $W\ge0$ smooth with compact support in $(0,\infty)$ and $W\ge1$ on $[1,4]$. For $X=Q^B$ with fixed $B$ sufficiently large,
+\begin{equation}\label{eq:longmass}
+ \sum_n c_\pi(n)W(n/X)\ll X R_\pi+1 .
+\end{equation}
+Shift its Mellin integral from two to $-1$, crossing just the pole at one. Polynomial vertical bounds $Q^{C_0}(1+|t|)^{C_0}$ on that line follow by the functional equation and convexity, starting for example at three with absolute uniform convergence by $5/14$. Removing the local factor costs at most a fixed power. Take $B>C_0+2$, so the error is $O(X^{-1}Q^{C_0})$. No assumption about zeros is involved.
+
+\paragraph{Uniform supply of primes.}
+Choose $a>0$ very small, say $a=1/1000$. For $Q$ large and a polynomial whose constituent indices are both $\le Q^{10a}$ the single-ball transfer gives $\mathbb E|F|^2\ll\mathbb E_*|F_*|^2$. In products of traces and their conjugates, indices are bounded by the product of the underlying primes counted with multiplicity, by Pieri. Put $z=\ell^{6/5}$. Except on a set of harmonic probability $O(Q^{-\xi})$, simultaneously for powers of two $z/2\le N\le Q^{6a}$,
+\begin{equation}\label{eq:supply}
+ \sum_{N<q\le2N,\ q\ne p} c_\pi(q)\asymp N/\log N .
+\end{equation}
+In fact let $J$ denote the number of primes in that sum and take $k=\lfloor4a\ell/\log(2N)\rfloor$ when positive, and $k=1$ otherwise. The $k$-th power of the centered sum has indices at most $(2N)^{2k}$ by Pieri. For the case $k=1$ the individual indices are at most $2N$, and for $k>1$ the cruder bound is sufficient. The independent centered summands are bounded by eight. Their $2k$-th moment after summation is at most $(C k J)^k$ by the bounded independent variable exponential inequality and integration of its tail. Explicitly, for a centered variable $|U|\le8$, convexity gives $\mathbb E e^{uU}\le\cosh(8u)\le e^{32u^2}$. Multiply over primes and optimize in $u$ to obtain the two-sided tail $2e^{-v^2/(128J)}$ at $v>0$. Thus failure of the interval $[J/2,3J/2]$ costs $\ll(C'k/J)^k$. Since $J\asymp N/\log N$, $C'k/J\ll \ell/N\le N^{-1/7}$ for large $Q$ and $k\log N\gg a\ell$. Summing over the dyadic intervals proves \eqref{eq:supply}. Define $\mathcal G$ by these tests inside $\mathcal U$.
+
+\paragraph{Short positive products.}
+From now on take $0<b<a/4$ so small that $Q^b<p$ (it suffices that $b<\alpha/(\alpha+3)$). On $\mathcal G$ the logarithmic derivative at one of the finite product over $q\le y$ has absolute value at most $C_1 b\ell+o(\ell)$. For $q\le z$ the bound is $O(z^{5/7}\log z)=o(\ell)$. At larger primes write $t_q=A_\pi(1,q)$. The largest absolute Satake parameter is $\ll 1+|t_q|$ by the root bound for $x^3-t_q x^2+\bar t_q x-1$. Therefore
+\[
+ \sum_{j\ge1}|\mathrm{tr}(U_q^j)|^2 q^{-j}\ll (1+|t_q|^2)/q
+\]
+by using the root bound once and $q^{5/14}$ on the remaining factors, where $U_q$ denotes the Satake matrix. Apply \eqref{eq:supply} on dyadic intervals including the endpoints. Choose $0<b<a/4$ sufficiently small that this derivative is below $a\ell/2$ for large $Q$. View the terms $c_\pi(n)/n$ supported on these primes, divided by $P_\pi(y)$, as a probability distribution. Its expected $\log n$ is the negative logarithmic derivative. Markov's inequality yields
+\[
+ P_\pi(y)\le 2\sum_{\substack{n\le Q^a\\q\mid n\Rightarrow q\le y}}c_\pi(n)/n.
+\]
+
+\paragraph{Long positive products.}
+Increase $B$ in \eqref{eq:longmass} to $(7k_0/2+4)a$ with a fixed integer $k_0\ge2$. For each $n$ in the preceding short sum multiply by $k_0$ distinct primes $q_i$ in
+\[
+ Q^{(7/2-1/(4k_0))a}<q_i<Q^{(7/2+1/(4k_0))a}
+\]
+and a final prime $q$ in $[V,4V]$, where $V=X/(n\prod_i q_i)$. Exclude $p$ and repetitions. We have $Q^{2.75a}\le V\le Q^{4.25a}$. By \eqref{eq:supply} each intermediate interval has $\sum c_\pi(q_i)/q_i\gg_{k_0}1$ by summing complete dyadic blocks. The last interval contains a complete dyadic block and supplies $\sum c_\pi(q)\gg V/\ell$. Removing finitely many primes preserves both bounds by $c_\pi(q)\ll q^{5/7}$. The product determines its small part $n$ uniquely, and there are at most $(k_0+1)!$ orders for its large primes. Multiplicativity and nonnegativity now give
+\[
+ XR_\pi+1\gg \sum_m c_\pi(m)W(m/X)
+ \gg \frac X\ell\sum_{\substack{n\le Q^a\\q\mid n\Rightarrow q\le y}}\frac{c_\pi(n)}n
+ \gg XP_\pi(y)/\ell .
+\]
+This proves \eqref{eq:compare}. The constant can be very small. The short part is essential to avoid a logarithmic loss.
+
+\paragraph{Second moments in both directions.}
+For the upper moment apply transfer to the short positive sum. Each local coefficient $c_\pi(q^j)$ is a sum of products of degree-$j$ Schur characters and their conjugates, so indices are at most $Q^{2a}$. In the compact model coefficients are nonnegative and extending to the full finite Euler product bounds the squared norm by
+\[
+ \prod_{q\le y,\ q\ne p}(1+2/q+O(q^{-2}))\ll\ell^2.
+\]
+Here $c_*(q)$ has mean one and higher coefficients are bounded by the degree-nine divisor coefficients. This proves the first bound in \eqref{eq:both}.
+
+For the inverse, positivity of the logarithmic coefficients and Mertens' theorem give
+\[
+ \ell/P_\pi(y)\ll_b \exp S,\qquad
+ S=\sum_{q\le y,\ q\ne p}(1-|t_q|^2)/q .
+\]
+For $t$ sufficiently large with $t\le\log\ell+O(1)$ take $k=\lfloor c t^2\rfloor$ for a small absolute $c>0$. Truncate $S$ at $Y=\min(y,Q^{a/k})$. The omitted part is bounded \emph{above} by $\sum_{Y<q\le y}1/q\le\log(2+k)+O(1)<t/2$. Transfer the $k$-th power of the truncated sum. Its independent $2k$-th moment is $\le(Ck)^k$ since $\sum_q q^{-2}<\infty$ and compact traces have modulus at most three. Thus $\Pr(S>t)\ll(4Ck/t^2)^k\ll e^{-c't^2}$. Larger $t$ above the Mertens bound are impossible. Integrating proves the second bound of \eqref{eq:both}.
+
+\subsection{Consequences for counting and exceptional zeros}
+For an event $A\subset\mathcal U$ put $\mathcal C(A)=(PH_h)^{-1}\sum_{\pi\in A}h(\mu_\pi)$. This is the smooth count without adjoint weights. Since $\mathcal M_0\sim PH_h$, it is comparable to $\mathbb E[\mathbf1_A R_\pi]$. By \eqref{eq:both}, the subpower upper bound and H\"older,
+\[
+ (\Pr(A)-O(Q^{-\xi}))_+^{3/2}\ll \mathcal C(A)
+ \ll \Pr(A)^{1/2}+O(Q^{-\xi/2}).
+\]
+In the lower bound apply H\"older with exponents $3/2,3$ to $R_\pi^{2/3}R_\pi^{-2/3}$ on $A\cap\mathcal G$. In particular the losses here do not tend to one.
+
+\begin{proof}[Proof of Theorem~\ref{th:ordinary}]
+The upper bound follows by majorization on the ball using $h$ at width $G$. Apply the disk result with a loss smaller than half the infimum of $2\theta_* /(1+2\theta_*)$ and, if required, the local theorem. This gives harmonic probability bounded below independently of the center. Use width $G/D$ for a sufficiently large fixed $D$ in this lower bound. All preceding estimates are uniform for widths between $T^{1-2\epsilon}$ and $T^{1-\epsilon}$ on choosing $2\epsilon$ within the allowed range. Within the regular neighborhoods but outside the original ball the narrower Gaussian is bounded by $e^{-2(D^2-1)}$ times the wider test, since the parameters are imaginary. The ratio of the diagonal masses is $\asymp D^{-2}$. Thus the harmonic probability of the desired event inside the ball is still bounded below for the narrower test. Apply the lower comparison there, intersecting also with its regular neighborhoods. As the narrower test is bounded above, this gives the required ordinary count.
+\end{proof}
+
+\begin{corollary}[A residue obstruction to exceptional zeros]
+There is a fixed $c_0>0$ such that, apart from $O(p^2T^3G^2 Q^{-\xi/2})$ forms in the ball, $D_\pi$ has no zero in $|s-1|\le c_0/\ell$.
+\end{corollary}
+\begin{proof}
+If $\rho$ is such a zero, retain its term $-\Re(s-\rho)^{-1}$ in the real logarithmic derivative upper bound. Integration from one to $\sigma$ now gives
+\[
+ R_\pi\ll_b \frac{P_\pi(y)}{\ell}\frac{|1-\rho|}{|\sigma-\rho|}
+ \le c_0\,O_b(P_\pi(y)/\ell).
+\]
+This contradicts the lower half of \eqref{eq:compare} for sufficiently small $c_0$. The exceptional set has harmonic probability $O(Q^{-\xi})$, so its ordinary count in the ball follows by majorization and the subpower bound.
+\end{proof}
+
+\paragraph{Extent of removal.}
+This argument transfers positive probability and yields a power saving for one exceptional set. It does not claim the same numerical proportion after removing the weights. A sufficient stronger input would be an approximation of $R_\pi$ in harmonic $L^1$ by continuous functions of finitely many prime traces with negligible tails, so that Section 6 could be used before taking the approximation limit.
 \section*{Sources}
+[BZ] J. Buttcane and F. Zhou, \href{https://arxiv.org/abs/1611.01253}{Plancherel distribution of Satake parameters of Maass cusp forms on $\mathrm{GL}_3$}.\par
+[TZ] J. Thorner and A. Zaman, \href{https://arxiv.org/abs/1906.07717}{An unconditional GL(n) large sieve}, Section 2, for Rankin--Selberg conventions and analytic properties.\par
 [BB] V. Blomer and J. Buttcane, \href{https://arxiv.org/abs/1512.01152}{Global decomposition of GL(3) Kloosterman sums and the spectral large sieve}, Sections 3 and 5.\par
 [BC] V. Blomer and F. Comtat, \href{https://arxiv.org/abs/2405.10827}{Moments of symmetric square L-functions on GL(3)}.\par
 [Br] F. Brumley, \emph{Effective multiplicity one on $\mathrm{GL}_N$ and narrow zero-free regions for Rankin--Selberg $L$-functions}, Amer. J. Math. 128 (2006), 1455--1474.\par

@@ -23,6 +23,9 @@ Use the identifier in the first column in issues and commit messages. Keep ident
 | HANKEL | [IV.H](../papers/H-Maass-ladders.tex) | Remote singular values and tied depths | [Finite example](../checks/hankel.py) |
 | ODD | [V](../papers/V-Prime-phases.tex) | Phase removal, odd shifts and translated heat | Local results |
 | RATIO | [V](../papers/V-Prime-phases.tex) and [VI](../papers/VI-Hybrid-reductions.tex) | One and two denominators for the mixed moment | [Torus quadrature](../checks/haar.py) |
+| ORDINARY | [VI §7](../papers/VI-Hybrid-reductions.tex) | Positive proportion in a sharp ball via residue comparison | Depends on hybrid moments, numerical fraction lost |
+| EDGE COUNT | [IV.H §16](../papers/H-Maass-ladders.tex) | Uniform density for growing scaled depths | Analytic detector and Gram estimate |
+| SCHATTEN THRESHOLD | [IV.H §17](../papers/H-Maass-ladders.tex) | Unconditional series abscissa, endpoint undecided | [Finite examples](../checks/edge-counting.py) |
 | HYBRID | [VI §§1–4](../papers/VI-Hybrid-reductions.tex) | Hybrid density and short-cell cancellation. Two-piece bounds before losses at $p\asymp T,T^{3/2},T^2,T^3$ are $1/3,5/14,3/8,2/5$ | [Local check](../checks/short-swap.py) |
 | CENTRAL DISK | [VI §§5–6](../papers/VI-Hybrid-reductions.tex) | Quantitative disk and derivative bounds under local trace conditions | Analytic deduction from the moments |
 | SEPARATION | [IV.H §15](../papers/H-Maass-ladders.tex) | Two-sided ordinate confinement and simplicity | [Exact checks](../checks/repulsion.py) |

@@ -24,8 +24,8 @@
 \renewcommand{\labelitemi}{$\bullet$}
 \renewcommand{\labelitemii}{$\circ$}
 \begin{document}
-\heading{IV.H}{Maass ladders}{Prime scales, companion zeros and\\ Schatten spectra at the Maass edge}
-\noindent\textbf{Abstract.} We study limits obtained by centering standard and symmetric-power functions at heights $t,2t,3t$ and scaling by $\log|t|$. Compact support in the dual variable reduces a necessary prime test to a band strictly below $|t|^{2/3}$ for each fixed depth bound. A family of positive Hecke polynomials forces simultaneous companion zeros across ranks and heights for a sufficiently extreme zero. A target at depth at most $.205$ forces a standard companion near three times the height with depth greater than $.303$. We obtain separate bounds on the two coordinates, an inner exclusion showing that any companion very close to the predicted ordinate must lie much deeper, reverse companion implications from shallow symmetric-cube and symmetric-square zeros valid over all real Hecke traces, and a mean depth restriction at three successive heights. Recursive phase minimization raises the three lower limiting depths to $.195,.087,.0477$. For sufficiently shallow targets, both the square and standard companions must have a nonzero scaled ordinate displacement bounded away from zero. On a remote half-line a trace-class Hankel operator recovers the limiting horizontal depths, including ties. We distinguish these conclusions from an exclusion of all bounded-depth sequences.
+\heading{IV.H}{Maass ladders}{Edge density, companion zeros and\\ Schatten spectra at the Maass edge}
+\noindent\textbf{Abstract.} We study limits obtained by centering standard and symmetric-power functions at heights $t,2t,3t$ and scaling by $\log|t|$. Compact support in the dual variable reduces a necessary prime test to a band strictly below $|t|^{2/3}$ for each fixed depth bound. A family of positive Hecke polynomials forces simultaneous companion zeros across ranks and heights for a sufficiently extreme zero. A target at depth at most $.205$ forces a standard companion near three times the height with depth greater than $.303$. We obtain separate bounds on the two coordinates, an inner exclusion showing that any companion very close to the predicted ordinate must lie much deeper, reverse companion implications from shallow symmetric-cube and symmetric-square zeros valid over all real Hecke traces, and a mean depth restriction at three successive heights. Recursive phase minimization raises the three lower limiting depths to $.195,.087,.0477$. For sufficiently shallow targets, both the square and standard companions must have a nonzero scaled ordinate displacement bounded away from zero. On a remote half-line a trace-class Hankel operator recovers the limiting horizontal depths, including ties. Section 16 bounds the number of standard zeros of depth at most $M$ through height $T$ by $O_\varepsilon(e^{(4/3+\varepsilon)M})$ for $1\le M\le(\log T)^\kappa$, $0<\kappa<1/6$. Section 17 identifies the unconditional Schatten convergence threshold as the depth growth rate divided by the Schatten exponent. The bounds still allow isolated bounded-depth sequences.
 
 \section{Main implications}
 Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter as in IV.F--G. Let $L=\log|t|$ and write $L_j$ for its finite symmetric power $L$-function of degree $j+1$, $j=1,2,3$. A channel $(j,k)$ uses $L_j$ at height $kt$, $k$ a fixed positive integer. A zero $\beta+i\gamma$ there has coordinate
@@ -562,6 +562,134 @@ Here are the exact bounds in \texttt{checks/repulsion.py}. For the source use li
 $h^2(K_0(0)/6+\sum_{k\ge1} k(K_0(kh))_+)$.
 For a marked channel subdivide each cell into eight. On $[l,u]$ write the linear function as its two nodal values times nonnegative hats. Multiply positive values by $\max(-1,1-Y^2u^2/2)$ and leave negative ones unchanged. For $x-d_i\in[a,b]$ multiply each resulting positive hat mass by $e^{-b v_*}$ at its barycenter by Jensen, and each negative one by $e^{-al}$. Start at $a=0$, use $b=\min(X-d_i,3a/2+1/16)$, and continue from $b$. Bound exponentials by alternating Taylor sums of degrees 17 and 16 after halving to $[0,1]$, with outward rounding on squaring. The lower estimates exceed the source loss in every row. Combine the first two rows with Section 9. In a same-channel box a second copy of the source counts as an additional zero.
 \end{proof}
+\section{A density bound in a growing edge strip}
+
+\begin{theorem}[Density from the critical-line exponent]\label{th:thin}
+Write $L=\log T$ and let $N_j(M,T)$ count the zeros of $L_j$ with multiplicity in $|\gamma|\le T$ and $(1-\beta)L\le M$. For every fixed $0<\kappa<1/6$ and $\varepsilon>0$,
+\[
+ N_j(M,T)\ll_{f,\kappa,\varepsilon}\exp((2b_j+\varepsilon)M),
+ \qquad 1\le M\le L^\kappa .
+\]
+In particular the three exponential constants before the loss are $4/3,12/5,4$. The implied constant is independent of $M,T$.
+\end{theorem}
+Here $b_j=2\mu_j$ as in Section 2. The proof uses only the corresponding critical-line bound, the pole and prime moment inputs there, and the classical zero-free region for zeta. It does not take a point-set limit.
+
+\begin{proof}
+Fix $j$, abbreviate $b=b_j$, and take a small fixed $\eta>0$. Set $h=L^{-1/6}$. Use a smooth real cutoff $0\le\theta\le1$, zero on $(-\infty,1]$ and one on $[2,\infty)$. For $n=p^r$ put $a_n=X_j(\alpha_p^r+\beta_p^r)$, $v_n=\log n/L$, and use the positive measure on prime powers
+\[
+ d\nu(n)=\Lambda(n)/(Ln).
+\]
+The pushforwards to $v$ of $\nu$, $|a|^2\nu$ and $|a|\nu$ have mass $O_f(V)$ on $[0,V]$ by Section 2. Put $F_t(s)=L_j(1+it+s/L)/L_j(1+it+1/L)$ for $|t|\le T$. Define
+\[
+ D_t(s)=\log F_t(s)=
+ \int a_n n^{-it}(e^{-sv_n}-e^{-v_n})\,d\nu(n)/v_n
+ \quad(\Re s>0).
+\]
+Let $D_t^0$ insert $1-\theta(v_n/h)$, and $F_t^0=\exp D_t^0$. The latter is entire and zero-free. The mass bounds give
+\[
+ |D_t(1+iu)|+|D_t^0(1+iu)|\ll_f 1+\log(2+|u|).
+\]
+For $-1/h\le\Re s\le1$ the small-prime logarithm satisfies the same estimate with $|s|$ in place of $|u|$, since $v_n\le2h$ there. For $0\le x\le M$, $|D_t^0(-x)|\ll_f (1+x)h=o(1)$ uniformly. This is why small prime powers are separated before testing for a zero.
+
+\paragraph{A finite-scale detector.}
+Choose a smooth compactly supported function $\phi$ equal to one on $[0,b+\eta/2]$, supported in $[-1,b+\eta]$. Define
+\[
+ I_x(F)=\frac1{2\pi}\int_{\R} F(1+iu)
+             \int_{\R}\phi(v)e^{(1+x+iu)v}\,dv\,du .
+\]
+We claim that $I_x(F)=F(-x)+o(1)$ for both functions above. To see this, use the complementary weight $1-\phi$ on $v\ge0$, zero on $v<0$. Its transform $K_x(s)$ with kernel $e^{(s+x)v}$ is initially defined for $\Re s<-x$. Integration by parts continues it as
+\[
+ K_x(s)=-\frac1{s+x}\int_0^\infty (-\phi'(v)) e^{(s+x)v}\,dv.
+\]
+On the line $\Re s=1$ this is the transform of $-\phi$ on $v>0$ and $-1$ on $v<0$, by integration by parts. The Dirichlet expansions of both functions on that line are absolutely convergent with frequencies $v\ge0$ (for $F_t^0$ expand the finite exponential). Hence the integral of $F K_x$ on the right line is $-I_x(F)$, including the atom at zero. Move the line to $-A$ across the single kernel pole of residue $-1$. The left integral is bounded by a polynomial in $1+A+M$ times
+\[
+ e^{-(A-x)(b+\eta/2)}
+ \sup_u |F(-A+iu)|(1+|u|)^{-C}
+\]
+for sufficiently large fixed $C$, by repeated integration by parts. For $F_t^0$ take $A=1/h$ and use its polynomial bound. For $F_t$ take $A=L/2$ and use the critical-line bound of Section 2, giving a supremum $\ll_f L^{O_f(1)}T^{\mu_j+\eta/8}$. Both errors tend to zero. Polynomial strip growth justifies the moves.
+
+If $t$ is a counted zero ordinate with depth $x$, the two detector integrals consequently differ by at least $1/2$ in modulus. Put
+\[
+ S_t(u)=\int a_n n^{-it} e^{-(1+iu)v_n}\theta(v_n/h)\,d\nu(n).
+\]
+The logarithm difference on the right line is $-i\int_0^u S_t(r)\,dr$. Integrating the exponential along the segment between the two logarithms costs at most a fixed power of $2+|u|$. Integrating by parts in the compact transform and changing order thus gives, for some fixed $C_1$,
+\[
+ 1\ll (1+M)^{C_1} e^{(b+\eta)M}
+ \int_{\R}|S_t(r)|(1+|r|)^{-2}\,dr.                 \tag{7}
+\]
+Indeed choose the number of integrations by parts larger than that polynomial degree plus four. The constants may depend on $\eta$.
+
+\paragraph{The common Gram matrix.}
+For $1/L$-separated ordinates $t_1,\ldots,t_J$ in $[-T,T]$, represent $S_{t_i}(r)$ in $L^2(\nu)$ by the vector $a_n e^{-(1/2+ir)v_n}$ of bounded norm and test vectors $n^{it_i}e^{-v_n/2}\theta(v_n/h)$. Their Gram entries, up to conjugation, are
+\[
+ \int n^{-i\Delta}g(v_n)\,d\nu(n)
+ =\int_0^\infty e^{-iL\Delta v}g(v)\,dv+O(e^{-L^{\kappa'}}),
+ \qquad g(v)=e^{-v}\theta(v/h)^2,                   \tag{8}
+\]
+where $\Delta=t_i-t_k$ and $\kappa<\kappa'<1/6$.
+
+For details put $G(z)=\int_0^\infty g(v)e^{Lzv}\,dv$. Mellin inversion gives the left side as the vertical integral of $G(z)(-\zeta'/\zeta)(1+i\Delta+z)$ with measure $dz/(2\pi i)$ on $\Re z=1/(2L)$. The factor $L$ from inversion cancels that in $\nu$. Truncate at height $T^2$ and move to $\Re z=-d$, $d=cL^{-2/3}(\log L)^{-1/3}$ with $c$ sufficiently small. The region [6] leaves only the pole at $-i\Delta$. On the three new segments the logarithmic derivative is polynomial in $L$ by the local partial fraction formula, since nearby zeros have horizontal distance $\gg d$ and the pole is at least $d$ away. The right-line tails use absolute convergence. For $\Re z\le1/(2L)$ integration by parts $N$ times gives
+\[
+ |G(z)|\ll_N (1+h^{-1})^N(1+L|z|)^{-N}
+          \exp(-Lh\max(0,-\Re z)).
+\]
+This yields negligible horizontal and truncation errors and a polynomial times $\exp(-dLh)$ on the new line, proving (8). The first derivative of $g$ has bounded integral in absolute value, uniformly in $h$, so the main term is $\ll(1+L|\Delta|)^{-1}$.
+
+Ordering the ordinates and using absolute row sums now bounds the Gram norm by $O(\log(2+J)+Je^{-L^{\kappa'}})$. By Cauchy--Schwarz in (7), followed by the Gram estimate at each common $r$,
+\[
+ J\ll (1+M)^{2C_1}e^{2(b+\eta)M}
+             \big(\log(2+J)+Je^{-L^{\kappa'}}\big).
+\]
+The last term is absorbed uniformly since $M\le L^\kappa$. Solving the remaining inequality costs only a polynomial in $1+M$.
+
+Finally each interval of radius $1/L$ contains $O_f(1+M)$ counted zeros, with multiplicities. Evaluate the positive real-part formula at $1+(1+M)/L$ at its center. Each such zero contributes $\gg L/(1+M)$ while the gamma and Euler terms together are $O_f(L)$ by the mass bound. Take a maximal separated subset and absorb polynomial factors into the stated loss, choosing $2\eta<\varepsilon$.
+\end{proof}
+
+\begin{corollary}
+In every limiting divisor of Section 2 the sum $\sum_w e^{-v\Re w}$ converges for $v>2b_j$. In particular in the remote prime expansion one can take the open range $v>4/3$ for the standard channel.
+\end{corollary}
+\begin{proof}
+Apply the theorem at twice the relevant height for each fixed depth cap, first restricting the scaled ordinates to any fixed compact interval. Enlarge the cap by an arbitrarily small constant to allow for the change of logarithm and then exhaust the ordinate line. Summation over integer depth strips proves the assertion. The Fourier inversion in IV.G for the remote expansion now applies on every compact subinterval of this range.
+\end{proof}
+This controls the number of edge zeros. It is consistent with isolated bounded-depth sequences and does not give a zero-free strip wider than logarithmic.
+\section{The Schatten threshold of the zero expansion}
+
+Fix one limiting divisor in channel $j$, with distinct points $w_i=x_i+iy_i$ and orders $m_i$. Define its depth growth rate
+\[
+ d=\limsup_{X\to\infty}\frac{\log(1+\sum_{x_i\le X}m_i)}{X}
+ \le 2b_j .
+\]
+The estimate in Section 16 makes this an explicit bound independent of the subsequence. The growth rate itself has an operator interpretation.
+
+\begin{theorem}[Unconditional Schatten convergence]\label{th:abscissa}
+Let $1\le p<\infty$, $V>0$, $u_i(t)=e^{-w_it}$ on $t>0$. The series
+\[
+ \sum_i m_i e^{-Vw_i}u_i\otimes\overline{u_i}
+\]
+converges unconditionally in $\mathcal S_p$ if $pV>d$, and fails to converge unconditionally there if $pV<d$. In the convergent range it represents the operator with kernel $-P(V+s+t)$. Thus the infimum over positive $V$ is $d/p$. No endpoint assertion is needed. For the scalar series $\sum_i m_i e^{-w_i v}$ in $L^2(V,\infty)$ the infimum is $d/2$.
+\end{theorem}
+\begin{proof}
+Consider the slab $n\le x_i<n+1$, $n\ge1$, of total multiplicity $M_n$. The finitely many shallower terms are harmless. Every ordinate interval of length one contains $O_f(n+1)$ terms of the slab with multiplicity, by the local count in Section 16, passed to the limit at each fixed interval. This is uniform even though its center may be arbitrary, since one first fixes the center and takes the original height to infinity.
+
+Normalize the columns to $v_i=\sqrt{2x_i}u_i$. Their Gram entries off the diagonal have modulus at most
+$\min(1,2(n+1)/|y_i-y_k|)$.
+Since $\log(2+M_n)=O_f(n+1)$, absolute row sums are polynomial in $n+1$. Indeed ordering neighbors by distance, after $O_f(n+1)$ terms the $r$th distance is $\gg_f r/(n+1)$. The conjugate columns have the same bound. Hence for any subset of this slab the Schatten norm of the sum is
+\[
+ \ll_f (n+1)^{C}e^{-nV} M_n^{1/p}.
+\]
+To see this, sandwich the diagonal $m_i e^{-Vw_i}/(2x_i)$ between the two column maps, using $m_i\ll_f n+1$ and the ideal inequality. For the scalar $L^2$ assertion translate the interval to zero and use one column map with coefficients $m_i e^{-Vw_i}/\sqrt{2x_i}$. These estimates are summable over slabs when $pV>d$, proving unconditional convergence by the finite-subset criterion.
+
+Conversely if $pV<d$, choose $pV<d'<d$. Infinitely many slabs have $M_n\ge e^{d'n}$, since otherwise summing the slab bounds would contradict the definition of $d$. Greedily select ordinates separated by $(n+1)^4$, retaining at least $M_n/O_f((n+1)^5)$ distinct nodes by the local count. On this sublist each off-diagonal row sum is $O((n+1)^{-3}\log(2+M_n))=o(1)$. Both column maps therefore have bounded left inverses on their ranges, extended by zero on the orthogonal complements. Recovering the diagonal by those inverses gives a lower bound for the norm of the selected sum of
+\[
+ \gg_f \frac{e^{-(n+1)V}}{n+1}
+ \left(\frac{M_n}{(n+1)^5}\right)^{1/p}.
+\]
+This diverges on the selected slabs. The same argument with one column map proves scalar necessity for $p=2$.
+
+Finally IV.G (8) gives the exponential expansion as distributions on every open interval in $v>0$, without its subsequent absolute convergence step. In the convention here the denominators are $(s+w_i)^2$. Fourier inversion on $\Re s=1$ against smooth compactly supported tests away from zero is legitimate by the linear radial count, then one divides by $ve^{-v}$. For the other channels the same differentiated Hadamard identity follows from Section 2 and the fixed-degree local count. Pairing with compactly supported smooth functions in the two operator variables pushes forward to such a test under $(s,t)\mapsto V+s+t$. Schatten convergence implies operator-norm convergence and identifies the matrix elements on this dense class, proving the representation.
+\end{proof}
+
+For the standard channel the sufficient range is $V>4/(3p)$. In particular the Hilbert--Schmidt expansion holds already for $V>2/3$. The threshold concerns the specified series. The kernel itself is Hilbert--Schmidt even at $V=0$, since $P$ is bounded and decays exponentially on a remote half-line by (5). The distinction matters because cancellations in the ordered kernel need not persist on arbitrary sublists.
 \section*{Sources}
 \small
 [1] M. Jutila and Y. Motohashi, \href{https://arxiv.org/abs/math/0505399}{Uniform Bound for Hecke $L$-Functions}, (1.1).\\[3pt]
