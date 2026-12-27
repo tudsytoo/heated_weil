@@ -1,0 +1,26 @@
+=== Part 1: Exact harmonic factorization & Laplacian check ===
+word 0: ell_ren =   3.906931, factor_err = 4.441e-16, |Delta ell_ren| = 1.776e-07
+word 1: ell_ren =   3.912983, factor_err = 0.000e+00, |Delta ell_ren| = 1.776e-07
+word 2: ell_ren =   7.533259, factor_err = 0.000e+00, |Delta ell_ren| = 0.000e+00
+word 3: ell_ren =  11.471962, factor_err = 0.000e+00, |Delta ell_ren| = 7.105e-07
+
+=== Part 2: Exponential convergence ell_ren(z, a^k z) - k ell(a) ===
+k=1: ell_ren - k*ell(a) =   0.4619879042
+k=2: ell_ren - k*ell(a) =   0.4602892656
+k=3: ell_ren - k*ell(a) =   0.4602907076
+k=4: ell_ren - k*ell(a) =   0.4602907064
+k=5: ell_ren - k*ell(a) =   0.4602907064
+k=6: ell_ren - k*ell(a) =   0.4602907064
+k=7: ell_ren - k*ell(a) =   0.4602907064
+k=8: ell_ren - k*ell(a) =   0.4602907064
+Final increment |C_8 - C_7| = 0.000e+00
+
+=== Part 3: Algebraic Mobius recovery from 2 matched pairs ===
+Mobius recovery at z_test=(-0.22+0.53j): |F_rec - F_true| = 5.551e-16
+
+=== Part 4: Boundary Jacobian of W_M(z; Delta) at 2 scaling dimensions ===
+Words summed: 484, Delta = (1.5, 2.5)
+W(z0; D1) = 0.01150145, W(z0; D2) = 0.00022757
+Log-Jacobian singular values: 6.391737e-01, 5.289527e-03, cond = 120.838
+
+ALL CHECKS PASSED.
