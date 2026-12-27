@@ -4,6 +4,8 @@ Use the identifier in the first column in issues and commit messages. Keep ident
 
 | ID | Current home | Origin and scope | Evidence |
 |---|---|---|---|
+| HIGHER RANK | [XII](../papers/XII-Higher-rank.tex) | Scalar return rigidity, product obstruction and two-site recovery, cusps and split factors | [Working proof](../pdf/XII-Higher-rank.pdf) · [Checks](../results/higher-rank.txt) |
+| POTENTIAL | [Scalar potentials](../brainstorm/XI-potential-proof.md) | Generic transfer on known smooth negatively curved metrics and return on analytic ones | [Origin and questions](../brainstorm/XI-one-point-directions.md) |
 | ECHO | [XI](../papers/XI-One-point.tex) | Generic pointed rigidity from unmarked loop sets, sharp hyperbolic samples and spectral discrepancy | [Working proof](../pdf/XI-One-point.pdf) |
 | PRIME | [Working proof](../correlation-ladders/research/prime-arity.md) | Primitive phase hierarchy and fixed-determinant even trace hierarchy | [Checks](../correlation-ladders/results/prime-arity.txt) |
 | PAIR | [Working proof](../correlation-ladders/research/flat-tori.md) | Generic single-pair reconstruction and local conditioning | [Checks](../correlation-ladders/results/flat-tori.txt) |

@@ -1,5 +1,9 @@
 # Heated Weil forms
 
+**[XII. Return heat in higher rank](pdf/XII-Higher-rank.pdf)** · [Proof source](papers/XII-Higher-rank.tex) · [Matrix checks](checks/higher-rank.py) · [Output](results/higher-rank.txt) · [Scalar potentials](brainstorm/XI-potential-proof.md)
+
+Working proof for review. A generic return curve recovers a pointed closed locally symmetric quotient with irreducible cover of noncompact type. Opposite cyclic gluings obstruct this on products. A return curve and a transfer curve sharing one site give ordered recovery throughout the class. Section 10 treats fixed countable finite-volume lists, including the standard SL(3) quotient.
+
 [Beyond Paper XI — graphs, function fields and higher rank](brainstorm/XI-analogues.md) · [Exact genus-two curve check](checks/curve-echo.py) · [Counts](results/curve-echo.txt)
 
 **[XI. Hearing a negatively curved manifold from one generic point](pdf/XI-One-point.pdf)** · [Proof source](papers/XI-One-point.tex)

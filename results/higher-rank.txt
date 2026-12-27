@@ -1,0 +1,9 @@
+t 1 twist (1, 1, 1) half Hessian 0.46211716 0.46211716 1.52318831
+t 1 twist (-1, -1, 1) half Hessian 0.46211716 2.16395341 2.62607057
+t 4 twist (1, 1, 1) half Hessian 3.85611032 3.85611032 7.99463440
+t 4 twist (-1, -1, 1) half Hessian 3.85611032 4.14925888 8.00536920
+t 10 twist (1, 1, 1) half Hessian 9.99909204 9.99909204 19.99999992
+t 10 twist (-1, -1, 1) half Hessian 9.99909204 10.00090804 20.00000008
+cyclic model t 0.1 all 1296 swapped lift pairs agree; fixed-pair max gap 0.22167037
+cyclic model t 0.7 all 1296 swapped lift pairs agree; fixed-pair max gap 0.00031194238
+cyclic model t 2 all 1296 swapped lift pairs agree; fixed-pair max gap 8.4042236e-10

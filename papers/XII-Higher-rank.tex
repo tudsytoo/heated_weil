@@ -1,0 +1,848 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\La}{\Lambda}
+\newcommand{\Isom}{\mathrm{Isom}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\aA}{\mathfrak a}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Min}{\operatorname{Min}}
+\title{XII. Return heat in higher rank\\
+\large Recovering the metric, the lattice and the information lost on products}
+\author{Heated Weil research program --- working proof for review}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study one-point return heat on closed locally symmetric manifolds
+of noncompact type. A generic point determines the universal cover
+and a common finite cover with any matching competitor. For an
+irreducible universal cover, in arbitrary rank, the proposed rigidity
+argument recovers the pointed quotient itself. On products, a pair
+of cyclic gluings has identical return data at corresponding lifts
+and even identical sets of two-point transfer curves. A return
+curve and a transfer curve sharing one endpoint recover the ordered
+pair and manifold generically throughout the class. The main steps
+are an ellipsoid extracted from first variations and an estimate of
+absolute restricted roots from the transverse Hessian of displacement.
+\end{abstract}
+
+\section{Questions and results}
+
+Write $M=\Gamma\backslash X$, with $X$ a simply connected Riemannian
+symmetric space of noncompact type. Until the finite-volume extension, groups act freely,
+discretely and cocompactly, and full isometry groups are allowed.
+There are no Euclidean or compact factors. The irreducible factors
+may have independent metric scales. A rival $N=\Lambda\backslash Y$
+has the same dimension $d$. Irreducibility below refers to $X$ as a
+Riemannian space, not to the lattice. Use Riemannian volume, the
+nonnegative Laplacian and the two scalar functions
+\[
+ D_x(t)=K_t(x,x),\qquad T_{xy}(t)=K_t(x,y).
+\]
+A point or pair stays fixed while time varies. Equality on any open
+positive time interval suffices.
+
+\begin{theorem}\label{main}
+On every fixed source the following conclusions hold outside a null,
+meagre set of source configurations. The exceptional set works
+simultaneously against every rival and every rival configuration.
+\begin{enumerate}
+\item A match of $D_x$ gives an isometry of the covers carrying the
+chosen lifts to one another and making the two groups commensurable.
+In particular there is a common finite Riemannian cover with a point
+above both observations.
+\item If $X$ is irreducible, a match of $D_x$ gives a pointed isometry.
+A match of $T_{xy}$ alone gives an isometry of the pairs up to exchange.
+\item For arbitrary products, matching $(D_x,T_{xy})$ gives an
+isometry of ordered pairs. Two distinct observation sites are
+necessary in the worst case for the full class.
+\end{enumerate}
+For all the positive implications one may replace each curve by the
+set of corresponding lift distances, omitting any bounded initial
+interval and forgetting multiplicities.
+\end{theorem}
+
+The hypotheses are important. A closed quotient of
+$\mathrm{SL}_3(\R)/\mathrm{SO}(3)$ is included, whereas the standard
+nonuniform arithmetic quotient is treated separately in Section~\ref{cusps}.
+Section~\ref{counter} proves the lower bound by a pair of closed
+four-manifolds. Section~\ref{finite} addresses finite sampling.
+Section~\ref{split} also gives one-point rigidity for irreducible lattices on products with a split factor under an identity-component hypothesis. The argument uses no marked directions, joint invariant operators
+or control potentials.
+
+\section{From scalar data to persistent equalities}\label{persistent}
+
+For lifts use the functions
+\[
+ f_a(x)=d(x,ax),\qquad h_a(x,y)=d(x,ay).
+\]
+In diagonal sets omit the identity. Tail equality means equality of
+sets above a finite threshold. We recall the parts of Paper XI
+that apply without strictly negative curvature and supply the
+replacement for its metric deformation argument.
+
+\paragraph{Arrivals.}
+The heat series determines the signed measure of spectral projector
+entries by peeling successive exponents at large time. Absolute
+convergence follows by diagonal Cauchy--Schwarz. Hence the cosine
+wave distributions agree. At positive time the singular support
+is exactly the positive lift distances. Indeed finite propagation
+gives locally finite sums on the Hadamard cover. There is a unique
+geodesic for each pair of lifts and no conjugate point. At distance
+$r>0$ the leading sine-kernel term for
+$\sin(s\sqrt\Delta)/\sqrt\Delta$ is a universal nonzero constant
+times the positive inverse square root of the normal volume density
+times $\chi_+^{(1-d)/2}(s^2-r^2)$, with
+$\chi_+^b(u)=u_+^b/\Gamma(b+1)$ by continuation
+\cite{berard,jp}. Differentiation in s gives the cosine kernel.
+All leading coefficients at the same arrival have a common sign.
+Terms of lower singular order cannot cancel them. This argument
+also works for nontrivial multiplicities and for products.
+
+\paragraph{Countable reduction.}
+For countably many analytic functions on a second countable analytic
+manifold of finite dimension there is a countable collection of
+connected analytic patches with this property: through each point
+there is a patch on which all functions vanishing there vanish
+identically. Start with connected components. For each function
+not identically zero cover its zeros by regular hypersurface patches
+of derivatives of that function. In coordinates use a derivative of
+order one below its finite vanishing order, with nonzero gradient.
+Take all derivative choices and countably many charts, and repeat
+on the patches with all restrictions. Whenever the property fails
+at the selected point, descend one dimension. This ends in finitely
+many steps. The hypersurfaces need not be contained in the original
+zero set.
+
+For fixed metrics apply this observation to all differences of
+squared distances between source and target branches, in both
+channels if present. They are analytic by Cartan--Hadamard and
+analyticity of the metrics. At a tail match, each branch except
+finitely many has a match on the other side, in both directions.
+Choose the equalities at this configuration. All persist on a patch
+through it with the same labels. No enumeration of infinite
+matchings is needed. Remove the critical values of the projections
+of all patches to the source variables. These are null by Sard and
+meagre by compact exhaustion of the critical loci. The projection
+at every remaining match has a local smooth section through the
+actual configuration. Thus on an open neighborhood there is a
+smooth map $F$ of the source variables to the target variables
+preserving the chosen cofinite lists of identities. The argument
+works at once for countably many fixed targets.
+
+\paragraph{Why the rival metrics reduce to a countable list.}
+We give details since rank-one surface factors can deform. Use the
+standard finite-index decomposition of lattices in adjoint semisimple
+groups into products of irreducible lattices \cite{rag,mostow}.
+First intersect the target lattice with the identity component,
+then pass to a finite-index product subgroup. Use countably many
+abstract finitely presented marked groups with a specified such
+subgroup and its block factors, recording generating words.
+The symmetric models up to scaling form a countable list.
+By strong rigidity, a marked irreducible block except a single
+hyperbolic plane has fixed action up to conjugacy in the normalized
+model, allowing also permutations of factors. Choose the markings
+accordingly. A plane block can vary. Scales on all factors can vary.
+
+For precision, perform the countable reduction first in ambient
+charts for the images of finitely many target generators in the
+full isometry group of the normalized model, the positive metric
+scales, and lifted source and target points. Use canonical
+Killing metrics before scaling, so factor permutations are included.
+Squared distances are analytic functions of these variables for
+each fixed word, even off the representation locus. Use one word
+per abstract element. Only compare configurations on the resulting
+patch which represent valid marked quotients in the specified
+decomposition. No smoothness of the valid locus is required.
+
+Any two such configurations on a patch carrying the same persistent
+tail equalities have identical marked target translation lengths.
+For a nonidentity target element $b$ the labels $b^k$ are distinct.
+Match them, for all large k, to fixed source labels $a_k$. The two
+target distances differ by at most
+$d_X(x,x')+d_X(y,y')$ from the triangle inequality on the fixed
+source, using $y=x$ on the diagonal. Division by k and passage to
+the limit give the assertion. It suffices here to use a single
+channel. The limit is translation length since all elements in a
+uniform lattice are semisimple.
+
+On a surface block the marked lengths determine the scaled metric:
+orbit growth in translation length of primitive conjugacy classes
+has exponential rate $1/c$ for curvature $-1/c^2$ by the prime
+geodesic theorem, and marked length rigidity applies after
+normalization \cite{otal}. Equivalently apply surface marked length
+rigidity directly to the scaled metrics with the given marking.
+On every other block write the squared marked lengths as
+$\sum_i c_i^2\ell_i(b)^2$ with fixed normalized actions.
+The vectors $(\ell_i(b)^2)_i$ span the whole coordinate space:
+Lemma~\ref{regular} below gives translation vectors asymptotic
+to every regular ray in the positive chamber of the product.
+Vary the positive component magnitudes independently. This fixes
+each scale. The product cover is therefore fixed up to isometry.
+There are only countably many possibilities for the original finite
+quotient: take the normal core of the product subgroup, hence a
+finite cover of this fixed product, and divide by a finite group of
+isometries. There are countably many finite covers and their
+isometry groups are finite by negative Ricci curvature and Bochner's
+theorem. We now run the fixed-target reduction again. No smooth
+choice of the conjugacies is needed.
+
+\section{Deep translations in a prescribed coset}\label{deep}
+
+Here $G=\Isom(X)^0$, $o\in X$, $K=G_o$, $A=\exp\aA$ defines a
+maximal flat through o, and $\aA^+$ is an open Weyl chamber.
+We use the standard Cartan and restricted-root descriptions of
+symmetric spaces \cite{hel,bgs}. An isometry component has a
+representative $\theta$ fixing o and the chosen chamber, by
+transitivity of G on based chambers. Its action $S$ on $\aA$ has
+finite order. A regular vector fixed by S in $\aA^+$ exists by
+averaging an interior vector.
+
+\begin{lemma}\label{regular}
+Let $L<G$ be a lattice of finite covolume and $b\in G\theta$. For any
+$H\in\aA^+$ fixed by S, there exist $t_j\to\infty$ and
+$g_j\in Lb$ preserving maximal flats $F_j$ with points $p_j\to o$
+such that in frames tending to the original frame their actions on
+$F_j$ are
+\[
+ z\longmapsto S z+B_j,\qquad SB_j=B_j,\qquad B_j=t_jH+o(1),
+\]
+with origin $p_j$. In particular $p_j$ minimizes displacement.
+\end{lemma}
+\begin{proof}
+Right translation by $a_t=\exp(tH)$ on $L\backslash G$ is mixing
+by Howe--Moore \cite{hm}, since the sequence escapes in every
+simple factor. For a reducible lattice this follows also by going
+to a finite product cover, applying mixing on each irreducible
+block and descending. For every shrinking identity neighborhood
+one can therefore choose $t_j$ arbitrarily large and
+\[
+ g_j=u_j a_{t_j} v_j\theta\in Lb,\qquad u_j,v_j\longrightarrow 1 .
+\]
+Indeed intersect the translate of the small neighborhood of $L$
+with a small neighborhood of $Lb\theta^{-1}$ in $L\backslash G$.
+
+Here are details ensuring that a near return gives a nearby flat.
+Let $\xi_+,\xi_-$ be the two standard opposite chambers at infinity.
+In the opposite unipotent chart $N^-\xi_+$ around $\xi_+$,
+$a_t$ acts by conjugation, contracting in all negative root
+directions. The map $v_j\theta$ takes a small closed coordinate ball
+into a fixed bounded part of the chart. Thus $g_j$ maps the ball
+strictly inside itself with derivative tending uniformly to zero.
+The inverse has the same property at $\xi_-$ in the positive
+unipotent chart. The two fixed chambers tend to the standard pair
+and are opposite by openness. A local section of the open G-orbit
+of opposite pairs gives $c_j\to1$ carrying the standard pair to them.
+The conjugate $c_j^{-1}g_j c_j$ preserves the standard flat and
+acts by $z\mapsto S z+D_j$: after removing $\theta$ the stabilizer
+of the ordered chamber pair in G is $MA$, $M=Z_K(A)$.
+
+In fact $D_j=t_jH+o(1)$. Use the local Gauss decomposition
+$N^- A M N^+$ near the identity and its open cell. In
+\[
+ a_{t_j}(v_j\theta c_j\theta^{-1})
+   =(u_j^{-1}c_j)\exp(D_j)m_j,\qquad m_j\in M,
+\]
+compare the logarithms of the A-components. Left multiplication
+by A and right multiplication by $AM$ add the indicated logarithm,
+since they normalize the unipotents. Both parenthesized factors
+tend to the identity. Shift the origin by the solution in
+$\ker(I-S)^\perp$ of $(I-S)z_j=D_j-\operatorname{proj}_{\ker(I-S)}D_j$.
+Then $z_j=o(1)$ and the asserted B is the projection. The line in
+direction $B_j$ through the new origin is an axis, as required.
+\end{proof}
+
+\section{First variations and a canonical ellipsoid}\label{john}
+
+After the reduction in Section~\ref{persistent} take at the given
+configuration the supremum of the absolute first variations over the
+branches of a channel, ignoring zero distances. A cofinite list
+suffices for the argument. Write $v_x(z)$ for the direction from x
+to z. Using tangent and cotangent identifications the gradients are
+\[
+ -v_x(ax)-v_x(a^{-1}x),\qquad
+ -(v_x(ay),v_y(a^{-1}x))
+\]
+for D and T respectively. Their Euclidean lengths are at most
+$2$ and $\sqrt2$ in the Riemannian and product metrics.
+
+\begin{lemma}\label{ball}
+In either channel let B be the unit ball for this supremum norm
+on its own variables. Its unique maximum-volume inscribed ellipsoid
+is the Riemannian ball of radius $1/2$ for D and the product
+Riemannian ball of radius $1/\sqrt2$ for T.
+\end{lemma}
+\begin{proof}
+Use just the identity-component finite-index sublattice for the
+following lower bounds. At x and y the closure of the pairs of
+directions contains
+\[
+ (kH,l(-H)),\qquad k,l\in K,
+\]
+in independent frames, for every unit chamber vector H, including
+wall limits. For regular H, write $x=g_xo,y=g_yo$. Mixing as in
+Lemma~\ref{regular} gives $g_x^{-1}a_jg_y=u_j\exp(t_j H)v_j$
+with $a_j$ in the lattice, $u_j\to k$, $v_j\to l^{-1}$.
+Indeed use neighborhoods of the cosets of $g_x k$ and $g_y l$
+for right translation. The two endpoint directions converge as
+claimed since a bounded change at the far endpoint changes the
+direction by $o(1)$ on a Hadamard space. The same proof works
+for $y=x$. The labels escape every finite set.
+
+In each irreducible tangent factor $V_i$ choose a unit vector $H_i$
+fixed by opposition $-w_0$ in its chamber and zero in the other
+factors. Such a vector exists by averaging with opposition.
+Then $-H_i$ is K-conjugate to $H_i$. Thus the D gradients contain
+in their closure twice every vector on its $K_i$-orbit, up to sign.
+For T one gets every pair of independently rotated copies on that
+factor. These collections span by irreducibility. Hence B is bounded,
+and the triangle bound supplies the claimed inscribed ball.
+
+For clarity, normalize these contact gradients to length one and
+average their outer products. Use Haar rotations independently,
+choosing factor i with probability $\dim V_i/d$. Irreducibility
+makes each marginal covariance scalar on its factor and the means
+zero. The covariance is therefore $I/d$ for D and $I/(2d)$ for T.
+This isotropy already proves maximality. If a centered ellipsoid
+with shape matrix Q (image of the unit ball under $Q^{1/2}$)
+fits B, its squared support in each contact direction is at most
+the proposed squared radius. Averaging bounds $\operatorname{tr}Q$
+by the ambient dimension times that radius squared. The determinant
+bound follows by arithmetic--geometric mean, with equality only for
+the stated ball. Central symmetry permits centering by averaging
+opposite translates. In the equality case the contact directions
+span and force zero translation.
+\end{proof}
+
+At a local section, retain only the chosen matched identities.
+The labels participating on each side form cofinite sets and each
+participating branch has a mate. Taking suprema on those sets gives
+exact equality of norms under the differential. At a fixed point
+one may discard zero lengths on both sides. Invertibility follows
+from equal dimension. Linear equivalence takes maximum-volume
+ellipsoids to maximum-volume ellipsoids by change of variables.
+By Lemma~\ref{ball} the map is a local Riemannian isometry, on the
+cover X for D or on $X^2$ for T. This bypasses the false assertion
+that all pairs of directions are dense in higher rank.
+
+Each such map extends to a global isometry of the simply connected
+covers by $\exp_{F(p)}DF_p\exp_p^{-1}$, using Cartan--Hadamard and
+analytic continuation of the metric identity. Matched squared
+distance identities now hold everywhere.
+
+\paragraph{The two-channel conclusion.}
+When both channels are supplied, the local map of pairs is a product
+isometry at the differential level for the product metric by T.
+The zero subspace of the D seminorm consists precisely of variations
+in the second slot alone. It is preserved, and so is its orthogonal
+complement. Locally the map has the form $(A(x),B(y))$. The same
+conclusion, up to exchanging slots, holds with T alone for irreducible
+X by de Rham uniqueness on $X^2$ and $Y^2$. In that case Y is also
+irreducible. Swapping the slots inverts the target labels.
+
+For the extended A and B, a matched identity
+$d(x,ay)^2=d(Ax,bBy)^2$ gives $Aa=bB$ by setting $x=ay$.
+The coset $A\Ga B^{-1}$ and $\La$ therefore agree up to finitely
+many elements. They are equal: every element of $A\Ga A^{-1}$
+takes some common coset element to another common element by finite
+avoidance and hence lies in $\La$. The reverse inclusion follows by
+the same argument with the roles reversed. The coset intersects
+this common subgroup and so equals it. Since $AB^{-1}\in\La$, A and
+B descend to the same quotient isometry.
+
+\section{A common group from just the diagonal}\label{common}
+
+Use the extended isometry from D to put both lattices on X.
+Their sets of displacement functions agree after finitely many
+omissions. Choose L above the infimum displacement of each omitted
+element. The collection
+\[
+ \mathcal C=\{ f_a:\ a\in\Ga,\ \inf_X f_a>L\}
+            =\{ f_b:\ b\in\La,\ \inf_X f_b>L\}
+\]
+is therefore common. Let P be its stabilizer under precomposition
+in $\Isom(X)$. Both lattices lie in P. At any fixed origin only
+finitely many functions in this collection take values below a
+given bound by properness. Thus P is closed: a converging sequence
+takes each function into a finite list on evaluating at the origin,
+and one applies the same argument to inverses. Its identity component
+fixes each function.
+
+The Lie algebra of $P^0$ is invariant under the adjoint action of
+$\Ga\cap G$, hence under G by Borel density \cite{rag}. It is an
+ideal and is a sum of simple factors. None can occur. Indeed apply
+Lemma~\ref{regular} in the identity component with H regular in
+all factors. The resulting elements lie in the direct product group,
+and in each factor have positive translation length and nonconstant
+displacement. To see the latter, take a point off the minimum flat
+of a regular translation with compact twist. Any other minimizing
+axis must be parallel to its regular axis and hence in its unique
+maximal flat. Here we used that parallel regular lines lie in the
+same maximal flat, by the parallel-set description of the centralizer
+of a regular tangent vector \cite{hel,bgs}. Thus the whole function
+varies in every factor. This contradicts invariance by a transitive
+simple factor. Consequently P is discrete. Both lattices have finite
+index in P by finite covolume. This proves the common-cover assertion.
+
+\section{How the transverse Hessian resolves the flat}\label{hess}
+
+Assume now that X is irreducible. Let $p$ be a point with trivial
+P-stabilizer, which exists by discreteness, properness and the
+empty interior of each nonidentity fixed set. Use p as origin.
+Let $L_0$ be a finite-index normal subgroup of P contained in
+$\Ga\cap\La\cap G$, obtained by taking the normal core.
+
+Fix $b\in\Ga$. Apply Lemma~\ref{regular} to $L_0 b$ with a regular
+H fixed by the component representative. Obtain $g_j,p_j,F_j,B_j$
+as there. For large j, choose $h_j\in\La$ with $f_{h_j}=f_{g_j}$.
+The function identity is global. In particular $p_j$ minimizes
+both, and the whole regular axis through $p_j$ for $g_j$ consists
+of minimizers for $h_j$. Its image by $h_j$ is a parallel line,
+since corresponding points stay at bounded distance. Both lines
+lie in $F_j$, the unique maximal flat of either regular line.
+Hence $h_j$ preserves $F_j$. Write $C_j$ for its displacement
+vector at $p_j$ in that flat. It has the length of $B_j$.
+For an affine Euclidean isometry at a minimum, its orthogonal part
+fixes the displacement vector. This holds for both elements.
+
+\begin{lemma}[Transverse measurement]\label{trans}
+Suppose g preserves a maximal flat through a minimizing point p,
+with displacement B there. For a unit vector U in a restricted root
+space $\pp_\alpha$ normal to the flat at p, set $b=|\alpha(B)|$.
+Then
+\[
+ \operatorname{Hess}_p(\tfrac12 f_g^2)(U,U)
+ =2b\coth b-2\frac{b}{\sinh b}\langle U,W\rangle ,
+ \qquad W=\text{parallel transport of }Dg_pU\text{ back to p}.
+\]
+Use the continuous values at zero. In particular the difference
+from $2b$ tends to zero uniformly in the compact twist as
+$b\to\infty$.
+\end{lemma}
+\begin{proof}
+The geodesic from p to gp has initial velocity B on the unit
+parameter interval. The linear part of g on the flat fixes B.
+After transport back, $Dg$ preserves B and the curvature tensor,
+so W is in the same eigenspace of $-R(\cdot,B)B$ as U, with
+eigenvalue $b^2$. It need not lie in the very same root space.
+In a parallel frame the Jacobi field with these endpoints is
+\[
+ J(s)=\frac{\sinh(b(1-s))}{\sinh b}U+
+       \frac{\sinh(bs)}{\sinh b}W .
+\]
+Vary the two endpoints along the geodesics with velocities U and
+$Dg_pU$. Their accelerations vanish. The second variation of energy
+is the boundary term $\langle J',J\rangle|_0^1$ giving the formula,
+since both endpoints have unit norm. Curvature is parallel and
+the restricted-root eigenvalue formula uses the actual geodesic
+parameter, so no further length factor appears.
+\end{proof}
+
+Identify the root systems by the frames in Lemma~\ref{regular}.
+For each positive root $\alpha$, $\alpha(B_j)\to+\infty$.
+Equality of the Hessians first forces $|\alpha(C_j)|\to\infty$,
+since the formula is bounded for bounded argument. Subtracting
+its two asymptotic expressions then gives
+\[
+ |\alpha(C_j)|=\alpha(B_j)+o(1)
+ \quad\text{for every positive root.}
+\]
+If adjacent simple roots $\alpha,\beta$ have opposite signs on
+$C_j$, their sum, also a root, contradicts this estimate by
+$2\min(\alpha(B_j),\beta(B_j))+o(1)$. The simple diagram is
+connected by irreducibility, including for nonreduced systems
+(use indivisible simple roots). Hence $C_j=\pm B_j+o(1)$
+in the flat. Invert $h_j$ if needed, which negates its displacement
+vector there. Now
+\[
+ d(p_j,h_j^{-1}g_j p_j)=|B_j-C_j|\longrightarrow0.
+\]
+Since $p_j\to p$, properness and trivial stabilizer force
+$h_j^{-1}g_j=1$ eventually. Thus the coset $L_0 b$ meets $\La$,
+so $b\in\La$. Reverse the groups to get equality. This proves
+pointed rigidity without assuming that a rotation about a flat is
+determined by the lengths along that flat.
+
+\paragraph{The first higher-rank example.}
+For $\mathrm{SL}_3(\R)/\mathrm{SO}(3)$, take the diagonal
+$H=(1,0,-1)$. The three positive-root evaluations are $1,1,2$.
+The two simple magnitudes alone allow a sign reversal of just one
+of them. The third magnitude would then approach zero after division
+by $t_j$, instead of two. This is the precise role of the extra root.
+The Hessians are consequences of persistent identities on an open
+patch, not extra derivatives measured by the observer.
+
+\section{An irreducible lattice on a product with a split factor}\label{split}
+
+There is a second way to synchronize the signs. We record it separately
+because the hypotheses on the lattices now matter.
+
+\begin{theorem}\label{linked}
+Assume the cover X has at least two irreducible factors. Suppose
+$\Ga$ is an irreducible lattice in $G=\Isom(X)^0$, one simple
+factor of G is split over $\R$, and the rival group also lies in
+its own identity component. Then the one-point conclusion of
+Theorem~\ref{main}(2) for D holds. This includes the corresponding
+fixed-list finite-volume setting of Section~\ref{cusps}.
+\end{theorem}
+\begin{proof}
+After the common-cover step, $P'=P\cap G$ contains both groups
+with finite index. Its projection to the specified split simple
+factor is injective. Indeed the kernel lies in the complementary
+product, where it is discrete and normalized by the dense projection
+of the irreducible lattice. It is thus normal in that connected
+product, hence central and trivial since the factors are adjoint.
+Here we use irreducibility in the standard dense-projection sense
+for every proper subproduct.
+
+Repeat the coset construction of Section~\ref{hess}, now with
+$S=I$. The whole flat $F_j$ minimizes displacement of $g_j$, hence
+also of its partner $h_j$. Both act by translations on the flat.
+We show that in the split factor the two translation vectors agree
+\emph{exactly} up to sign.
+
+Fix a positive root $\alpha$ of the split factor. Its root tangent
+line together with the coroot direction gives the hyperbolic plane
+of the root $\mathfrak{sl}_2$ triple. The plane has curvature
+$-\kappa^2$, $\kappa=\|\alpha\|$, by the curvature formula.
+Together with the flat directions in $\ker\alpha$ (including the
+other factors) it gives a totally geodesic product: these directions
+commute with the triple. An element acting by translation B on the
+flat is its transvection times an element fixing the flat pointwise.
+The latter preserves the root tangent line and acts there by a sign
+$\epsilon$, since the split root multiplicity is one. It acts on
+the plane by identity or reflection in the flat geodesic.
+At distance s along the unit root normal through the origin, the
+squared displacement is therefore
+\[
+ |B_{\perp}|^2+\kappa^{-2}
+ \operatorname{arcosh}^2\!\left(
+ \cosh(\alpha(B))\cosh^2(\kappa s)
+       -\epsilon\sinh^2(\kappa s)\right),
+\]
+where $B_{\perp}$ is the projection onto $\ker\alpha$.
+This follows by taking the Lorentz inner product in hyperbolic
+Fermi coordinates. For large j the root evaluation is nonzero for
+both translations by Lemma~\ref{trans}. As $s\to\infty$ the
+expression is
+\[
+ |B_{\perp}|^2+(2s+c)^2+o(1),\qquad
+ c=\kappa^{-1}\log\big((\cosh(\alpha(B))-\epsilon)/2\big).
+\]
+Compare first the linear and then the constant coefficients in s.
+The functions agree, so the perpendicular squared lengths agree.
+Their values at zero give equal total squared lengths. Hence
+$|\alpha(B_j)|=|\alpha(C_j)|$ exactly. Connectedness of the simple
+diagram within the selected factor now gives a single sign there.
+
+After possibly inverting $h_j$, the element $h_j^{-1}g_j$ projects
+to the pointwise flat stabilizer in the split factor. That compact
+group is finite: its Lie algebra centralizes a split Cartan and
+has zero intersection with it. By injectivity the element has
+finite order globally. It acts on $F_j$ by a translation, which
+must therefore be zero. It fixes $p_j$, so discreteness and the
+choice of p force identity for all large j. This works in every
+coset in either direction since the same $P'$ and injection serve
+both groups.
+\end{proof}
+
+For example the Hilbert modular lattice of a totally real field of
+degree $k\ge2$ in $\mathrm{PSL}_2(\R)^k$ satisfies the projection
+hypothesis. The image of its ring of integers in any proper
+subcollection of the real embeddings is dense: a nonzero integral
+linear character annihilating the projection would give a member
+of the trace-dual lattice with a zero embedding, which is impossible.
+Upper and lower elementary unipotents then give density in the
+subproduct. Finite-index subgroups retain density by connectedness.
+For a fixed countable list of these quotients with normalized metrics
+the return bound is $2k+1$ times.
+
+\section{Opposite cyclic gluings}\label{counter}
+
+Here is a reason the simple-root diagram must be connected in the
+last step. Choose two closed hyperbolic surfaces $S_i$ with free
+isometries $s_i$ of order three such that their full isometry groups
+are exactly $\langle s_i\rangle$. Give the factors distinct curvature
+scales to prevent interchange. Put
+\[
+ M_+=(S_1\times S_2)/\langle(s_1,s_2)\rangle,\qquad
+ M_-=(S_1\times S_2)/\langle(s_1,s_2^{-1})\rangle .
+\]
+
+\paragraph{Explicit choice of surfaces.}
+Use four pairs of pants arranged along the vertices of the complete
+graph on four vertices. Assign each of the six edges a distinct
+sufficiently short positive cuff length, and take a connected cyclic
+three-fold graph cover (give one edge voltage one, its reverse minus
+one, all others zero). Glue copies of the pants according to this
+cover, repeating identical gluings above each edge of the base.
+Choose orientable gluings. By the collar lemma every intersecting
+simple closed geodesic is longer than all cuffs if the lengths are
+small enough \cite{buser}. Any essential simple closed curve disjoint
+from the cuffs is peripheral in a pair of pants. Therefore isometries
+preserve the cuff system. The triples of lengths distinguish all
+four base pants, and lengths distinguish base edges, so every
+isometry acts by a graph cover automorphism. A connected degree-three
+cover has at most three such automorphisms, realized here by shifts.
+The kernel fixes each pant and its three boundary circles setwise.
+On a pant with distinct lengths it is either the identity or the
+reflection in the seams, by the unique common perpendiculars.
+A reflection must occur on every pant if it occurs anywhere,
+by the global orientation sign. On one base edge choose the
+gluing translation off the finite set aligning the seam reflection
+axes on its boundary. This rules out that possibility. Thus the
+full isometry group is cyclic of order three, acting freely since
+no nontrivial shift fixes a pant or a lifted edge.
+
+\paragraph{Nonisometry.}
+In the universal product cover the subgroup of either deck group
+acting trivially on the second factor is exactly the surface group
+of $S_1$, and conversely for $S_2$. An isometry between the quotients
+would lift and split by curvature scales. It would preserve these two
+subgroups and hence induce a product isometry of $S_1\times S_2$
+conjugating the indicated cyclic groups. All such product isometries
+commute with both shifts and the two groups are different.
+
+\paragraph{Matching curves.}
+Let $A_t,B_t$ be the heat kernels of the two surfaces. At product
+lifts the two quotient kernels are
+\[
+ K_t^\pm((x,y),(u,v))=
+ \sum_{k=0}^2 A_t(x,s_1^k u) B_t(y,s_2^{\pm k}v).
+\]
+Symmetry and invariance of $B_t$ give
+\[
+ K_t^+((x,y),(u,v))=K_t^-((x,v),(u,y)).
+\]
+In particular diagonal curves agree at every common lift. Transfer
+curves also have the same attainable set and the same law under
+independent uniform sampling of the two endpoints. Taking independent
+times on the two factors cannot break this identity. The exchange
+moves the first endpoint in general, so a return observation anchored
+there constrains precisely the freedom used here.
+This is an equality on lifts, not a proposed isometry or even a
+canonical point map between the quotients.
+
+\section{Finite times and local sensitivity}\label{finite}
+
+\begin{theorem}\label{samples}
+For a countable list of fixed closed quotients in dimension d, almost
+every common schedule of $d+1$ positive times works simultaneously
+on every source against every rival in the list, outside a null set
+of source configurations, with these data:
+\begin{enumerate}
+\item one return reading at each time for pointed recovery on an
+irreducible cover, or commensurability in general;
+\item a return and a transfer reading sharing their first point at
+each time for ordered recovery on any product.
+\end{enumerate}
+For transfer alone on an irreducible cover, $2d+1$ times suffice
+up to exchange. The interval of possible sample times may be
+arbitrarily short. No uniform noise margin is asserted.
+\end{theorem}
+
+\begin{proof}
+First recall the finite incidence argument. For two configurations
+in r variables each, take the difference $Q(z,t)$ of their readings,
+smooth jointly in the variables z and time, analytic in positive time.
+When curves differ, at a collision of m samples each zero has finite
+multiplicity $k_i$. Equations $\partial_t^{k_i-1}Q(z,t_i)=0$
+have invertible diagonal time Jacobian at that point. The collision
+strata lie on countably many smooth local graphs over z. Sard applied
+to their time projections leaves, for almost every schedule, fibers
+of dimension at most $2r-m$. When $m>r$ their projection to the
+source variables is null. Countably many charts, targets and sources
+do not change the conclusion. This proves the statements for a
+single channel via Theorem~\ref{main}.
+
+For the two-channel improvement first apply this to D. For a good
+source x, any remaining target first point has an identical return
+curve. The list of possible target first points is countable:
+the lift is carried by an isometry conjugating the groups up to
+finite index by Section~\ref{common}. Such isometries form a countable
+set. Indeed the lattices are finitely generated, so there are
+countably many isomorphisms between finite-index subgroups.
+For any one of these the ambiguity is a centralizer, which is
+discrete by Borel density (its Lie algebra is zero) and hence
+countable. Work in lifts for both variables. For each candidate
+isometry A, impose $x'=Ax$ and apply the incidence argument to
+T with variables $x,y,y'$ of total dimension $3d$.
+When $m=d+1$ the projected exceptional set in $(x,y)$ has
+dimension at most $2d-1$. Outside it the transfer curves agree
+identically as well. The two generic time conditions can use the
+same schedule by intersection. Apply Theorem~\ref{main}.
+\end{proof}
+
+\paragraph{Varying the metric.}
+For a fixed source, if competitors occupy countably many smooth
+metric families of dimension at most q within the closed class,
+the direct graph argument gives $q+d+1$ times for D and
+$q+2d+1$ for T or for the simultaneous channels. For the latter
+use either differing channel to bound collisions. Add the source
+family dimension for a universal schedule. Here the heat kernels
+depend smoothly on the family by standard parabolic regularity on
+compact manifolds, as detailed in XI. The sharper shared-schedule
+argument in Theorem~\ref{samples} was stated for countable lists.
+
+\paragraph{Sensitivity.}
+For a fixed compact source, outside a countable union of proper
+analytic zero sets, coincident positive arrivals in one channel
+have equal length differentials. Indeed discard the coincidences
+of any two nonidentical analytic squared branches. Also avoid
+coincident endpoints. If a tangent vector annihilates all heat
+readings of this channel, it annihilates the wave distribution by
+differentiating the spectral coefficients. Elliptic estimates give
+polynomial growth. At an arrival of length r the most singular
+term in the differentiated wave expansion is proportional to
+$-2r$ times the common length derivative times a positive amplitude
+sum. Derivatives of amplitudes have lower singular order. Every
+length derivative must vanish. Lemma~\ref{ball} gives a zero tangent
+vector. Thus on a known manifold d generic return times, or $2d$
+generic transfer times, give local invertibility at almost every
+configuration by analyticity of an evaluation determinant in times
+and Fubini. For the two channels, first invert the d return rows
+in x. With x fixed the transfer differentials span the y cotangent
+space, so d generic common times give an invertible block triangular
+Jacobian. These statements concern local conditioning at a regular
+point, not metric variations.
+
+\paragraph{Another quantitative consequence.}
+At an inequivalent configuration in any of the recovery conclusions
+a positive arrival must be present on only one side in at least one
+channel. Localize the cosine wave there as in XI, Corollary 9. The
+leading Fourier term has absolute size asymptotic to a nonzero
+constant times $\xi^{(d-1)/2}$. For the difference of local projector
+measures in square-root frequency, its total variation on $[R,2R]$
+is therefore at least $cR^{(d+1)/2}$ for all sufficiently large R.
+Indeed integrate the absolute localized transform on
+$[5R/4,7R/4]$, bound the convolution from the octave by the cutoff
+transform's $L^1$ norm times that variation, and use rapid decay
+off the octave with polynomial spectral growth. The constant and
+threshold depend on the observations.
+
+\section{Cusps, torsion and the arithmetic example}\label{cusps}
+
+\begin{corollary}
+For a prescribed countable list of fixed effective finite-volume
+locally symmetric quotients of noncompact type, allowing lattices
+with torsion, the positive implications of Theorem~\ref{main} and
+the sample bounds of Theorem~\ref{samples} remain valid. The additional
+pointed recovery of Theorem~\ref{linked} also holds under its stated
+hypotheses, using the same $d+1$ return times. Use orbifold
+isometries, the natural quotient volume and the full heat kernel.
+\end{corollary}
+\begin{proof}
+We spell out the changes. With fixed metrics one omits the
+deformation argument in Section~\ref{persistent}. Work upstairs
+in countably many charts, allowing stabilizers even at target
+points. The heat kernel downstairs is the lattice sum with each
+element counted, including stabilizer multiplicities. For the wave
+kernel this formula is local in bounded time by finite propagation,
+using uniqueness for invariant solutions. Equivalently pass to a
+finite torsion-free normal cover by the linear lattice version of
+Selberg's lemma and sum over the finite quotient. The local leading
+terms still add. At zero distance omit the finitely many zero
+branches, which have no positive arrival. Critical values of
+projections in lifted charts remain null downstairs and singular
+source strata are null.
+
+For continuous spectrum use the local spectral measure of the
+self-adjoint Laplacian. For example, the spectral measure of
+$e^{-\epsilon\Delta/2}\delta_x$ paired with
+$e^{-\epsilon\Delta/2}\delta_y$ is finite since the heat vectors
+have squared norms $K_\epsilon(x,x)$ and $K_\epsilon(y,y)$.
+Its Laplace transform is $K_{t+\epsilon}(x,y)$.
+Uniqueness of the Laplace transform and removal of the known
+exponential weight identify the local spectral measure. Local
+small-time diagonal bounds give polynomial growth by positivity
+and spectral Cauchy--Schwarz. The cosine transform is the wave
+kernel distribution by spectral calculus (or first heat-regularize
+and pass to the limit against a smooth compact time test).
+This includes the continuous and residual spectrum. Smoothness in
+space and analyticity in time at positive times follow by splitting
+off heat vectors at both ends.
+
+Mixing, Borel density and finite generation hold for the lattices
+in question \cite{hm,rag}. Lemma~\ref{regular} requires only
+finite covolume, and the point of trivial stabilizer for P is chosen
+independently of the observation. In Section~\ref{common} parabolics
+may occur, but only elements with infimum displacement above L enter
+the collection. The elements constructed in Lemma~\ref{regular}
+are axial. Their partners attain the same minimum by the function
+identity. The argument that a discrete overgroup of a lattice has
+finite index uses finite covolume alone. All remaining arguments
+are local in the parameter charts or on the symmetric cover.
+\end{proof}
+
+In particular take the quotients of
+$X=\mathrm{SL}_3(\R)/\mathrm{SO}(3)$ by
+$\mathrm{SL}_3(\mathbb Z)$ and all its finite-index subgroups,
+with one fixed metric normalization. This is a countable list and
+$\dim X=5$. Six generic return times suffice for a generic point
+against any point of any quotient on this list. The pointwise heat
+kernel is essential here. Neither a cuspidal sum in isolation nor a
+regularized heat trace supplies the stated data. No zero restriction
+for automorphic L-functions is inferred.
+
+\section{Checks and remaining questions}
+
+The companion script \texttt{checks/higher-rank.py} computes the
+second derivative of half the squared distance independently in
+$\mathrm{SL}_3/\mathrm{SO}(3)$ from log singular values, for a
+diagonal translation with and without a commuting sign twist.
+For $t=4$ the two half-Hessian values at a simple root are
+approximately $3.85611$ and $4.14926$, both approaching t in
+absolute error as t grows. A finite three-sheet network checks the
+swapped-endpoint identity on all 1296 ordered lift pairs at three
+times. The network tests the kernel algebra only. The surface
+construction supplies nonisometry.
+
+Three issues remain. First, for a reducible cover with an irreducible
+lattice, when does one channel suffice beyond Section~\ref{split}? Commensurability
+reduces the question to finite extensions but the independent signs
+on root components are a real obstacle. Second, can the time counts
+be sharpened in families with a prescribed topology or known
+symmetry? Third, determine effective stability for separated compact
+families and probes in thick parts. The analytic matching argument
+does not give a reconstruction algorithm for noisy data.
+
+\begin{thebibliography}{99}
+\bibitem{bgs} W. Ballmann, M. Gromov and V. Schroeder,
+\emph{Manifolds of Nonpositive Curvature}, Birkh\"auser, 1985.
+\bibitem{berard} P. B\'erard, On the wave equation on a compact
+Riemannian manifold without conjugate points, Math. Z. 155 (1977),
+249--276.
+\bibitem{buser} P. Buser, \emph{Geometry and Spectra of Compact
+Riemann Surfaces}, Birkh\"auser, 1992.
+\bibitem{hel} S. Helgason, \emph{Differential Geometry, Lie Groups,
+and Symmetric Spaces}, Academic Press, 1978.
+\bibitem{hm} R. Howe and C. C. Moore, Asymptotic properties of
+unitary representations, J. Funct. Anal. 32 (1979), 72--96.
+\bibitem{jp} D. Jakobson and I. Polterovich,
+\href{https://www.math.mcgill.ca/jakobson/papers/weyl.pdf}{Estimates
+from below for the spectral function and for the remainder in local
+Weyl's law}, Section 3.
+\bibitem{mostow} G. D. Mostow, \emph{Strong Rigidity of Locally
+Symmetric Spaces}, Annals of Mathematics Studies 78, 1973.
+\bibitem{otal} J.-P. Otal, Le spectre marqu\'e des longueurs des
+surfaces \`a courbure n\'egative, Ann. of Math. 131 (1990), 151--162.
+\bibitem{rag} M. S. Raghunathan, \emph{Discrete Subgroups of Lie
+Groups}, Springer, 1972.
+\bibitem{wx} E. L. Wyman and Y. Xi,
+\href{https://arxiv.org/abs/2304.04659}{Can you hear your location on a manifold?}
+\bibitem{xi} Heated Weil research program,
+\href{https://github.com/tudsytoo/heated_weil/blob/main/papers/XI-One-point.tex}{XI. Hearing a negatively curved manifold from one generic point},
+working paper.
+\end{thebibliography}
+\end{document}
