@@ -2,7 +2,7 @@
 
 21 December 2026 · Revision for independent review
 
-> **27 December 2026 addendum:** See the [adversarial ANT core audit](ant-core-audit.md). The unconditional core of IV.H (§§1–4, 7, 13–14, 16, 18–20, 30) passed line-by-line review with no fatal gaps (12 minor fixes applied). In Paper VI, Theorem 6 (hybrid centered zero density), Lemmas 7–11, §7.1, Corollary 16, and §8 Proposition 17 are unconditionally solid; however, **Theorems 12–15** are now explicitly marked conditional on hypothesis **(D-Arch)** because the dual AFEs $M_1^{(-)}$ and $M_{1,1}^{(-)}$ carry the oscillating phase $\kappa_\infty(\mu)^k = (G_{-\mu}(\frac12)/G_\mu(\frac12))^k$ outside Lemma 4(2) (finding **C1**), and unused Lemma 2 has been removed (finding **C2**).
+> **27 December 2026 update.** The [ANT audit](ant-core-audit.md) isolated a missing phase in Paper VI. The revised manuscript supplies Proposition 6 and additional estimates for its application. Theorems 12–15 are presented as unconditional in the working proof. The [reading note](d-arch-reading.md) records the review scope. Independent verification remains important.
 
 ## Editorial assessment
 
@@ -58,4 +58,3 @@ The roadmap's identically-one holomorphic diagonal fails at independent shifts. 
 The first target should be $p\asymp T$, $Y\le Y_*^{1-\epsilon}$, regular centers and a power margin. Seek a centered square before optimizing the endpoint. For nonvanishing, evaluate the signed first moment and positive second moment with a common normalization. A further upper bound on the real holomorphic second moment gives a two-piece improvement. The balanced 1/5 and 1/3 figures are conditional predictions. Fixed spectral parameter is outside the proposed growing-$T$ argument.
 
 The incoming Python file checks a normalized sine, symbolic cells and scalar smoothing and Möbius models. The revised script asserts the minors explicitly. No script evaluates a hybrid automorphic moment. See the [result index](lineage.md) for the division between computations and proofs.
-

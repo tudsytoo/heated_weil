@@ -4,6 +4,7 @@ Use the identifier in the first column in issues and commit messages. Keep ident
 
 | ID | Current home | Origin and scope | Evidence |
 |---|---|---|---|
+| TRINE | [Continuous-time witness](../correlation-ladders/research/trine.md) | Six outcomes, single-lag threshold and joint two-lag obstruction | [Exact and numerical checks](../correlation-ladders/results/trine.txt) |
 | X.A.1–3 | [X.A commuting probes](../correlation-ladders/research/commuting.md) | General-$p$ $\mathcal{CP}/\mathcal{CPSD}/\mathcal{DNN}$ cones, exact $p=3$ transport and frustrated-triangle ($\le 15/4$) bounds, 28× tighter exact rational PSD $p=2$ two-lag certificate ($\epsilon<0.0104$), and non-extensive local-rate chain locality bound | [Rational & 64×64 check](../correlation-ladders/checks/xa-extensions.py), [output](../correlation-ladders/results/xa-extensions.txt) |
 | X.A–B | [Correlation Ladders](../correlation-ladders/) | Commuting-probe tests and archived thermal baseline under calibration drift | [Checks](../correlation-ladders/checks/) |
 | CORRELATION PROGRAM | [X](../brainstorm/X-correlation-program.md) | Refocused roadmap decoupling inverse spectral geometry (VII–VIII), commuting/local correlation algebras (X.A), and increment identifiability (IX) | [Quantum test](../results/quantum-ladder.txt) |
@@ -17,7 +18,7 @@ Use the identifier in the first column in issues and commit messages. Keep ident
 | HEAT DECK | [Heat ladder note](../brainstorm/heat-ladders.md) | Four-point correlations for strongly regular graphs | [Enumeration](../checks/heat-deck.py) |
 | FINITE POLE | [Conductor note](../brainstorm/conductor-ladder.md) | Cancel integral poles before contour shift and account for phase losses | [Kummer signs](../checks/phase-rungs.py) |
 | NEWTON | [IV.H §35](../papers/H-Maass-ladders.tex) | Finite obstruction to the §34 continuous example | [Interval test](../checks/newton.py) |
-| RARE EVENTS | [VI §8](../papers/VI-Hybrid-reductions.tex) | Transfer of decay rates under harmonic weight removal (unconditional) | Depends on §3 (Lemma 4), §4 ($\mathcal M_0\sim PH_h$), and §7.1; independent of §§5--6 and (D-Arch) |
+| RARE EVENTS | [VI §8](../papers/VI-Hybrid-reductions.tex) | Transfer of decay rates under harmonic weight removal (unconditional) | Depends on §3 (Lemma 4), §4 ($\mathcal M_0\sim PH_h$), and §7.1 |
 | SCHATTEN | [III](../papers/III-Schatten-ladder.tex) | First-passage proposal and earlier III. High moments and family positivity | Analytic draft |
 | DETECT | [IV.A](../papers/A-Frequency-and-detectors.tex) | Frequency manuscript and earlier IV chapters. Includes lower-case internal chapter numbers | Reference volume |
 | HERMITE | [IV.B](../papers/B-Hermite-inversion.tex) | Signed spectra, recovery and non-self-dual divisor material also submitted in V | [Numerical inversion](../checks/pencil.py) and [matrix checks](../checks/checks.py) |
@@ -37,7 +38,7 @@ Use the identifier in the first column in issues and commit messages. Keep ident
 | HANKEL | [IV.H](../papers/H-Maass-ladders.tex) | Remote singular values and tied depths | [Finite example](../checks/hankel.py) |
 | ODD | [V](../papers/V-Prime-phases.tex) | Phase removal, odd shifts and translated heat | Local results |
 | RATIO | [V](../papers/V-Prime-phases.tex) and [VI](../papers/VI-Hybrid-reductions.tex) | One and two denominators for the mixed moment | [Torus quadrature](../checks/haar.py) |
-| ORDINARY | [VI §7](../papers/VI-Hybrid-reductions.tex) | Positive proportion in a sharp ball via residue comparison (§7.1 and Cor 15 unconditional; Thm 14 conditional on (D-Arch)) | Depends on §3, §4 ($\mathcal M_0\sim PH_h$), and (D-Arch) for Thm 14; numerical fraction lost |
+| ORDINARY | [VI §7](../papers/VI-Hybrid-reductions.tex) | Positive proportion in a sharp ball via residue comparison (unconditional; Thm 15 & Cor 16) | Depends on §3, §4 (Prop 6 & Thm 12); numerical fraction lost |
 | COUPLED PHASE | [IV.H §§21–22](../papers/H-Maass-ladders.tex) | Common interval and quantitative unmatched companion | [Interval checks](../checks/short-phase.py) |
 | FIXED RECTANGLES | [IV.H §34](../papers/H-Maass-ladders.tex) | Two disjoint companion bands and a limitation of linear tests | [Polynomial signs](../checks/rectangles.py) and [continuous comparison](../checks/relaxation.py) |
 | ALL SCALES | [IV.H §33](../papers/H-Maass-ladders.tex) | Two-sided counts in every intermediate factor-three band and a shrinking relative depth bound | IV.G §§2–4, IV.H §20 and [constants](../checks/companions.py) |
@@ -56,8 +57,8 @@ Use the identifier in the first column in issues and commit messages. Keep ident
 | ISOLATION | [IV.H §19](../papers/H-Maass-ladders.tex) | At most one standard zero of depth at most 0.420 across a power interval | [Oscillatory integral bounds](../results/support.txt) |
 | EDGE COUNT | [IV.H §16](../papers/H-Maass-ladders.tex) | Uniform density for growing scaled depths | Analytic detector and Gram estimate |
 | SCHATTEN THRESHOLD | [IV.H §17](../papers/H-Maass-ladders.tex) | Unconditional series abscissa, endpoint undecided | [Finite examples](../checks/edge-counting.py) |
-| HYBRID | [VI §§1–4](../papers/VI-Hybrid-reductions.tex) | Hybrid density (Thm 5), $M_2$ diagonal, projections, and short-cell cancellation (Lemma 10) unconditional; nonvanishing (Thm 11: $1/3,5/14,3/8,2/5$ at $p\asymp T,T^{3/2},T^2,T^3$) conditional on (D-Arch) | [Local check](../checks/short-swap.py), [audit](ant-core-audit.md) |
-| CENTRAL DISK | [VI §§5–6](../papers/VI-Hybrid-reductions.tex) | Quantitative disk and derivative bounds under local trace conditions (conditional on (D-Arch) via Thm 11) | Analytic deduction from the moments |
+| HYBRID | [VI §§1–4](../papers/VI-Hybrid-reductions.tex) | Hybrid density (Thm 5), dual-phase truncation & cutoffs (Prop 6), short-cell cancellation (Lemma 11), and unconditional nonvanishing (Thm 12: $1/3,5/14,3/8,2/5$ at $p\asymp T,T^{3/2},T^2,T^3$) | [Local check](../checks/short-swap.py), [D-Arch check](../checks/d-arch-check.py), [audit](ant-core-audit.md) |
+| CENTRAL DISK | [VI §§5–6](../papers/VI-Hybrid-reductions.tex) | Quantitative disk and derivative bounds under local trace conditions (unconditional; Thms 13–14) | Analytic deduction from the moments |
 | SEPARATION | [IV.H §15](../papers/H-Maass-ladders.tex) | Two-sided ordinate confinement and simplicity | [Exact checks](../checks/repulsion.py) |
 
 The [archive](../archive/) contains incoming files, historical variants and related notes. The precursor on arithmetic filtrations is in [maass-spectrum](../archive/history/maass-spectrum/). Its scripts and the historical exploratory scripts are preserved outside the active test suite. Some were written to generate or rewrite specific earlier drafts. Run those only in a disposable copy of the relevant old layout. Private Library links in the historical notes have been reduced to their labels.

@@ -1,0 +1,5 @@
+56 principal minors checked; exact threshold 1/49; six boundary atoms verified
+survival 1.00, Horn-type witness -0.145714286
+survival 0.99, Horn-type witness -0.131400000
+separate resampling identities, two-lag null modes and noise margin verified
+two-lag error allowance .0008 verified by rational bounds

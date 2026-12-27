@@ -23,9 +23,10 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \renewcommand{\labelitemi}{$\bullet$}
 \renewcommand{\labelitemii}{$\circ$}
+\renewcommand{\labelitemiii}{$\diamond$}
 \begin{document}
 \heading{VI}{Hybrid reductions}{Hybrid level and spectral parameters on $\mathrm{GL}_3$\\ Central disks and ordinary counting}
-\noindent\textbf{Status.} We standardize on the Goldfeld--[BB] indexing $\psi_{m_1,m_2}(u)=e(m_2u_{12}+m_1u_{23})$ and $L(s,\pi)=\sum_{n\ge1}A_\pi(1,n)n^{-s}$. Section 1 establishes $\Gamma_0(p)$ Pl\"ucker divisibility and eliminates the $w_4,w_5$ unbalanced wall in the centered anisotropic range (an earlier unused local $w_6$ lemma was removed during the 27 December 2026 audit; see \texttt{review/ant-core-audit.md}). Section 3 proves uniform modulus truncation on $\Gamma_0(p)$ via tested Mellin--Barnes shifts (following IV.D) and unconditionally establishes the hybrid $(p,T)$ log-free short-window zero-density theorem (Theorem~\ref{th:hybrid-zd}) for \emph{all} odd primes $1<p\le T^\beta$. Section 4 unconditionally verifies the spectral inputs (S), the $M_2$ diagonal, ramified-factor removal, newform projection, and exact $w_5$ short-cell cancellation (Lemma~\ref{lem:swap}). The one-piece and two-piece central nonvanishing proportions (Theorem~\ref{th:nonvan}, reaching $2/5-\varepsilon$ at $p\asymp T^3$, $3/8-\varepsilon$ at $p\asymp T^2$, $5/14-\varepsilon$ at $p\asymp T^{3/2}$, and $1/3-\varepsilon$ at $p\asymp T$), and hence the downstream central disk (Theorem~\ref{th:disk}), local trace conditions (Theorem~\ref{th:local}), and ordinary-counting nonvanishing transfer (Theorem~\ref{th:ordinary}), are \textbf{conditional on hypothesis (D-Arch)} for the oscillatory dual-phase archimedean factor $\kappa_\infty(\mu)^k$ in $M_1^{(-)}$ and $M_{1,1}^{(-)}$. The harmonic-to-ordinary comparison (\S7.1), exceptional-zero exclusion for $D_\pi$ (Corollary~\ref{cor:excep}), and rare-event decay transfer (\S8, Proposition~\ref{prop:decay}) are independent of (D-Arch) and hold unconditionally. The numerical fractions above are harmonic.
+\noindent\textbf{Status.} We standardize on the Goldfeld--[BB] indexing $\psi_{m_1,m_2}(u)=e(m_2u_{12}+m_1u_{23})$ and $L(s,\pi)=\sum_{n\ge1}A_\pi(1,n)n^{-s}$. Section 1 establishes $\Gamma_0(p)$ Pl\"ucker divisibility and eliminates the $w_4,w_5$ unbalanced wall in the centered anisotropic range (an earlier unused local $w_6$ lemma was removed during the 27 December 2026 audit; see \texttt{review/ant-core-audit.md}). Section 3 proves uniform modulus truncation on $\Gamma_0(p)$ via tested Mellin--Barnes shifts (following IV.D) and unconditionally establishes the hybrid $(p,T)$ log-free short-window zero-density theorem (Theorem~\ref{th:hybrid-zd}) for \emph{all} odd primes $1<p\le T^\beta$. Section 4 unconditionally establishes the dual-phase archimedean truncation and off-diagonal cutoffs for the oscillatory factor $\kappa_\infty(\mu)^k$ in $M_1^{(-)}$ and $M_{1,1}^{(-)}$ (Proposition~\ref{prop:d-arch}, closing the audit hypothesis (D-Arch)), verifies the spectral inputs (S), the $M_2$ diagonal, ramified-factor removal, newform projection, and exact $w_5$ short-cell cancellation (Lemma~\ref{lem:swap}), and unconditionally proves the one-piece and two-piece central nonvanishing proportions (Theorem~\ref{th:nonvan}, reaching $2/5-\varepsilon$ at $p\asymp T^3$, $3/8-\varepsilon$ at $p\asymp T^2$, $5/14-\varepsilon$ at $p\asymp T^{3/2}$, and $1/3-\varepsilon$ at $p\asymp T$). Sections 5--8 unconditionally deduce the central disk bound (Theorem~\ref{th:disk}), local trace conditions (Theorem~\ref{th:local}), harmonic-to-ordinary weight removal (Section~7.1, Theorem~\ref{th:ordinary}), exceptional-zero exclusion for $D_\pi$ (Corollary~\ref{cor:excep}), and rare-event decay transfer (Section~8, Proposition~\ref{prop:decay}). The numerical fractions above are harmonic.
 
 \section[Local sums and index restrictions]{Index restrictions, Pl\"ucker divisibility, and local $p$-adic sums}
 Let $p$ be an odd prime and $T\to\infty$. Put $Q=pT^3$, $L_0=\log Q$, a reference conductor at a regular spectral center with all parameters of magnitude comparable to $T$, and set
@@ -106,7 +107,7 @@ Fix $\beta\ge0$, $K_0\ge4$, and let $h(\mu)=P(\mu)^4(\sum_{w\in S_3}e_w(\mu))^2$
  f_w(\mu)=e^{w^2}T^{-\frac32kw}\frac{G_\mu(\frac12+w)^aG_{-\mu}(\frac12+w)^b}{G_\mu(\frac12)^aG_{-\mu}(\frac12)^b},\qquad
  h_w(\mu)=h(\mu)f_w(\mu).
 \]
-For any fixed $A>0$, let $Q_{w,K}(\mu)$ be the degree-$K$ Taylor polynomial of $f_w$ at $\mu^0$ ($K=\lceil 4(A+10)/\epsilon\rceil$) and set $\widetilde h_w(\mu)=P(\mu)^4\sum_{w'\in S_3}Q_{w,K}(w'\mu)e_{w'}(\mu)^2$. Then $\widetilde h_w$ is entire, Weyl-invariant, satisfies part (1) and [BB, (5.6), (5.17)] uniformly in $w$ with factor $e^{-v^2/2}$ (since $|\partial_\mu^\alpha Q_{w,K}(w'\mu)|\ll T^{-|\alpha|}e^{-v^2/2}\ll G^{-|\alpha|}e^{-v^2/2}$), and obeys $|h_w(\mu)-\widetilde h_w(\mu)|\ll_{A,\Omega,\epsilon}e^{-v^2/2}T^{-A}(1+\|\mu\|_2)^{-A}$ uniformly on the entire unitary spectrum $\max_j|\Re\mu_j|\le\frac{5}{14}$. \emph{(Note: this matched-denominator definition covers $M_1^{(+)}$, $M_2$, and $M_{1,1}^{(+)}$, but \emph{not} the unmatched dual-phase ratio $G_{-\mu}(\frac12+w)^k/G_\mu(\frac12)^k=\kappa_\infty(\mu)^k G_{-\mu}(\frac12+w)^k/G_{-\mu}(\frac12)^k$ with $\kappa_\infty(\mu)=G_{-\mu}(\frac12)/G_\mu(\frac12)$ arising in $M_1^{(-)}$ and $M_{1,1}^{(-)}$; see hypothesis \emph{(D-Arch)} in Section~4.)}
+For any fixed $A>0$, let $Q_{w,K}(\mu)$ be the degree-$K$ Taylor polynomial of $f_w$ at $\mu^0$ ($K=\lceil 4(A+10)/\epsilon\rceil$) and set $\widetilde h_w(\mu)=P(\mu)^4\sum_{w'\in S_3}Q_{w,K}(w'\mu)e_{w'}(\mu)^2$. Then $\widetilde h_w$ is entire, Weyl-invariant, satisfies part (1) and [BB, (5.6), (5.17)] uniformly in $w$ with factor $e^{-v^2/2}$ (since $|\partial_\mu^\alpha Q_{w,K}(w'\mu)|\ll T^{-|\alpha|}e^{-v^2/2}\ll G^{-|\alpha|}e^{-v^2/2}$), and obeys $|h_w(\mu)-\widetilde h_w(\mu)|\ll_{A,\Omega,\epsilon}e^{-v^2/2}T^{-A}(1+\|\mu\|_2)^{-A}$ uniformly on the entire unitary spectrum $\max_j|\Re\mu_j|\le\frac{5}{14}$. \emph{(The unmatched dual-phase ratio $G_{-\mu}(\frac12+w)^k/G_\mu(\frac12)^k=\kappa_\infty(\mu)^k G_{-\mu}(\frac12+w)^k/G_{-\mu}(\frac12)^k$ arising in $M_1^{(-)}$ and $M_{1,1}^{(-)}$ is established unconditionally in Proposition~\ref{prop:d-arch} below.)}
 \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -171,14 +172,88 @@ Fix $0<\alpha\le\beta$, let $p\in[T^\alpha,T^\beta]$ be an odd prime, and let $h
 \]
 and $M_{1,1}=\sum_{\pi\in\mathcal B(p)}\frac{h(\mu_\pi)}{\mathcal N(\pi)}L(\frac12,\pi)^2M_Y(\frac12,\pi)^2$. Throughout Section 4, for the matched-denominator moments $M_1^{(+)}$, $M_2$, and $M_{1,1}^{(+)}$, the clean order of operations is: (i) remove ramified $p$-indices on the newspace (Lemma~\ref{lem:ramified} below); (ii) add the four unwanted spectra to the truncated coprime sum on $\Re w=2$ with the original $h_w$ and bound them via Lemma~\ref{lem:proj}; (iii) on the full spectral side, shift to $\Re w=1/L_0$, truncate $|\Im w|\le L_0^2$, replace $h_w(\mu)=h(\mu)f_w(\mu)$ by its entire Taylor approximant $\widetilde h_w$ from Lemma~\ref{lem:UT}(2) at cost $O_A(T^{-A}PH_h)$, apply Kuznetsov with Lemma~\ref{lem:UT}(1) and [BB, (5.6), (5.17)], and restore $h_w$ on the diagonal.
 
-\paragraph{Hypothesis (D-Arch) for the dual-phase moments.}
-In the dual halves $M_1^{(-)}$ ($k=1$) and $M_{1,1}^{(-)}$ ($k=2$), shifting $w\mapsto -w$ produces the unmatched archimedean factor
+\begin{proposition}[Dual-phase uniform truncation and off-diagonal cutoffs]\label{prop:d-arch}
+Fix $0<\alpha\le\beta$, $K_0\ge4$, $\delta>0$, $k\in\{1,2\}$, and $w=\sigma+iv$ with $0\le\sigma\le 1/L_0$, $|v|\le L_0^2$. Let $h(\mu)=P(\mu)^4(\sum_{w'\in S_3}e_{w'}(\mu))^2$ be the fourth-power pole-killing test of Section~3 with $M_0\ge19$ and $G=T^{1-\epsilon}$ ($0<\epsilon<1-\frac{\delta}{10}$), and put
+\begin{align*}
+ H_w^{(k)}(\mu)&:=h(\mu)e^{w^2}T^{-\frac32 kw}\frac{G_{-\mu}(\frac12+w)^k}{G_\mu(\frac12)^k}
+ =h(\mu)e^{w^2}T^{-\frac32 kw}\kappa_\infty(\mu)^k\frac{G_{-\mu}(\frac12+w)^k}{G_{-\mu}(\frac12)^k},\\
+ \kappa_\infty(\mu)&:=\frac{G_{-\mu}(\frac12)}{G_\mu(\frac12)}.
+\end{align*}
+Define the Weyl-invariant polynomial $\mathcal R_w(\mu):=\prod_{j=1}^3\prod_{n=0}^{10}\frac{\frac12+w+\mu_j+2n}{T}$. For any fixed $A>0$, let $T_{w,k,K}(\mu)$ be the degree-$K$ Taylor polynomial of $\mathcal R_w(\mu)^{-k}$ at $\mu^0$ ($K=\lceil 4(A+10)/\epsilon\rceil$), and set
 \[
- \frac{G_{-\mu}(\frac12+w)^k}{G_\mu(\frac12)^k}
- =\kappa_\infty(\mu)^k\frac{G_{-\mu}(\frac12+w)^k}{G_{-\mu}(\frac12)^k},
- \qquad \kappa_\infty(\mu):=\frac{G_{-\mu}(\frac12)}{G_\mu(\frac12)}.
+ \widetilde H_w^{(k)}(\mu):=P(\mu)^4e^{w^2}T^{-\frac32 kw}\sum_{w'\in S_3}e_{w'}(\mu)^2\,T_{w,k,K}(w'\mu)\,\mathcal R_w(\mu)^k\frac{G_{-\mu}(\frac12+w)^k}{G_\mu(\frac12)^k}.
 \]
-At any regular center $\mu^0=ir^0\in T\Omega$, $\kappa_\infty(ir)$ oscillates $\asymp G$ times across the spectral ball and grows exponentially on $\mathcal D(\mu^0,c_\Omega T/4)$, so Lemma~\ref{lem:UT}(2) does \emph{not} cover it. We therefore isolate the required archimedean input as \textbf{Hypothesis (D-Arch)}: for $k\in\{1,2\}$, $\Re w=1/L_0$, $|\Im w|\le L_0^2$, the dual-phase test $h(\mu)e^{w^2}T^{-\frac32 kw}G_{-\mu}(\frac12+w)^k/G_\mu(\frac12)^k$ satisfies both uniform modulus truncation on $\max(D_1,D_2)>(pT)^B$ and the [BB, (5.6), (5.17)] off-diagonal cutoff bounds on $\max(D_1,D_2)\le(pT)^B$ with factor $O_A(e^{-(\Im w)^2/2}T^{-A})$. All results below that do not use $M_1^{(-)}$ or $M_{1,1}^{(-)}$ (namely Theorem~\ref{th:hybrid-zd}, Lemmas~\ref{lem:diag}--\ref{lem:swap}, \S7.1, Corollary~\ref{cor:excep}, and \S8) are unconditional and independent of (D-Arch).
+Then:
+\begin{enumerate}
+\item \emph{Spectral approximation.} Uniformly on the entire unitary spectrum $\max_j|\Re\mu_j|\le\frac{5}{14}$,
+\[
+ |H_w^{(k)}(\mu)-\widetilde H_w^{(k)}(\mu)|\ll_{A,\Omega,\epsilon}e^{-v^2/2}T^{-A}(1+\|\mu\|_2)^{-A}.
+\]
+\item \emph{Uniform modulus truncation.} There exists $B=B(A,\beta,K_0)\ge K_0$ such that for all odd primes $p\le T^\beta$, all regular centers $\mu^0\in T\Omega$, and all $m_1m_2r_1r_2\le(pT)^{K_0}$, the $\Gamma_0(p)$ geometric tail of $\widetilde H_w^{(k)}$ over $\max(D_1,D_2)>(pT)^B$ is $O_{A,\beta,K_0,\Omega}(e^{-v^2/2}T^{-A})$ per matrix entry for $w_4,w_5,w_6$.
+\item \emph{Off-diagonal cutoffs.} For all $(pT)^{-4B}\le |y|,|y_1|,|y_2|\le(pT)^{4B}$, the archimedean transforms of $\widetilde H_w^{(k)}$ satisfy
+\[
+ \Phi_{w_4}(\widetilde H_w^{(k)};y),\;\Phi_{w_5}(\widetilde H_w^{(k)};y)
+ \ll_{A,\beta,B,\delta,\Omega}e^{-v^2/2}T^{-A}
+ \qquad(|y|\le T^{3-\delta}),
+\]
+\[
+ \Phi_{w_6}(\widetilde H_w^{(k)};y_1,y_2)
+ \ll_{A,\beta,B,\delta,\Omega}e^{-v^2/2}T^{-A}
+ \qquad\bigl(\min(|y_1|^{1/3}|y_2|^{1/6},|y_2|^{1/3}|y_1|^{1/6})\le T^{1-\delta}\bigr).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{Parts (1) and (2).} By the Gamma recurrence $z(z+1)\cdots(z+10)\Gamma(z)=\Gamma(z+11)$,
+\[
+ \mathcal R_w(\mu)^k\frac{G_{-\mu}(\frac12+w)^k}{G_\mu(\frac12)^k}
+ =\pi^{-\frac32 kw}\left(\frac{2^{11}}{T^{11}}\right)^{3k}
+ \prod_{j=1}^3\frac{\Gamma(\frac{\frac12+w+\mu_j}{2}+11)^k}{\Gamma(\frac{\frac12-\mu_j}{2})^k}.
+\]
+Because $1/\Gamma$ is entire and $\Re(\frac{\frac12+w+\mu_j}{2}+11)\ge\frac34>0$ throughout the tube $|\Re\mu_j|\le21$, this regularized factor is Weyl-invariant and \emph{holomorphic} on the entire tube $|\Re\mu_j|\le21$. For $\mu=\alpha+ir$ with $|\alpha_j|\le21$, Stirling's formula gives exponential factor $\prod_{j=1}^3 e^{\frac\pi4(|r_j|-|r_j+v|)}\le e^{\frac{3\pi k}{4}|v|}$ (absorbed by $e^{w^2}=e^{\sigma^2-v^2+2i\sigma v}$ into $e^{-v^2/2}$) and polynomial growth $(1+\|r\|_2)^{O(1)}$. On the polydisk $\mathcal D(\mu^0,c_\Omega T/4)$ we have $|\Im\mu_j|\ge\frac12 c_\Omega T\gg|v|$, so $|\mathcal R_w(\mu)|\asymp_\Omega1$, whence $|\partial_\mu^\alpha T_{w,k,K}(w'\mu)|\ll_{\alpha,K,\Omega}T^{-|\alpha|}(1+\|w'\mu-\mu^0\|_2/T)^K$ and $|T_{w,k,K}(w'\mu)\mathcal R_w(\mu)^k-1|\ll_{K,\Omega}(G\sqrt{\log T}/T)^{K+1}\ll T^{-A}$ on $\|w'\mu-\mu^0\|_2\le G\sqrt{(2A+10)\log T}$. Outside these balls on $\max_j|\Re\mu_j|\le\frac{5}{14}$, the cross-terms $e_{w_1}e_{w_2}$ ($w_1\ne w_2$) and tail Gaussians satisfy $|e_{w'}(\mu)^2|\le T^{-2A-10}$ and crush the polynomial growth of $T_{w,k,K}\mathcal R_w^k$ and $G_{-\mu}/G_\mu$, proving (1). On the shifted tube $|\Re\mu_j|\le20$, $\widetilde H_w^{(k)}$ is Weyl-invariant, holomorphic, divisible by $P(\mu)^4$, and satisfies $|\widetilde H_w^{(k)}(\alpha+ir)|\ll_{K,\Omega}e^{-v^2/2}T^{O(1)}\sum_{w'\in S_3}\exp(-\frac12 G^{-2}\|w'r-r^0\|_2^2)$; thus the tested Mellin--Barnes contour-shift proof of IV.D, Section~2 applies verbatim (using $|S_{w_4}^{(p)}|,|S_{w_5}^{(p)}|\le D_1D_2$ and $|S_{w_6}^{(p)}|\le(D_1D_2)^2$) to prove (2).
+
+\emph{Part (3): localization and phase properties.}
+We may decrease $\delta$ to $\min(\delta,1)$ throughout this proof. This enlarges the region to be estimated and preserves the restriction on $\epsilon$. Take the polynomial range exponent $B$ fixed before making this reduction. Fix $(pT)^{-4B}\le|y|,|y_1|,|y_2|\le(pT)^{4B}$. On $\Re\mu=0$ ($\mu=ir$), $K_{w_4}(y;ir)\operatorname{spec}(ir)$ on $\Re s=\frac{1}{10}$ and $K_{w_6}(y_1,y_2;ir)\operatorname{spec}(ir)$ shifted to $(-\frac14,-\frac14)$ (with removable collision bounds as in IV.D, Section~2) are bounded pointwise by $O((pT)^{2B}(1+\|r\|_2)^{O(1)})$. Hence the Gaussian tail outside $\|w'r-r^0\|_2\le G\sqrt{(2A_2+10)\log T}$ (taking $A_2$ large in terms of $A,B,\beta$) is $O_A(e^{-v^2/2}T^{-A})$. By Weyl symmetry reduce to $w'=\mathrm{id}$, factor out $e^{-v^2/2}e^{ik\Phi_{\mathrm{phase}}(r)}$ where $\Phi_{\mathrm{phase}}(r)=\sum_{j=1}^3 r_j\log|r_j|$, and write the remaining smooth compactly supported weight as $W(r)$ with $|\partial_r^\alpha W(r)|\ll_{\alpha,\Omega}T^3 G^{-|\alpha|}$ (absorbing the constant $-\frac\pi4 k\sum\operatorname{sgn}(r_j)$, the $O(T^{-1})$ Stirling remainder of $\kappa_\infty(ir)^k$, the matched ratio $T^{-\frac32 kw}G_{-ir}(\frac12+w)^k/G_{-ir}(\frac12)^k$, $T_{w,k,K}\mathcal R_w^k$, $P(ir)^4$, and $\operatorname{spec}(ir)$). Partition $W=\sum_{r^*}W_{r^*}$ smoothly into $O(T^2)$ bumps supported on $\|r-r^*\|_2\le R_0:=T^{\delta/10}$ with $|\partial_r^\alpha W_{r^*}|\ll_{\alpha,\Omega}T^3 R_0^{-|\alpha|}$, and set $\Lambda:=T^{1-\delta/4}\gg R_0$. Crucially, along any tangent vector $v$ to $r_1+r_2+r_3=0$, $\sum_{j=1}^3 v_j=0$ cancels $\log T$:
+\[
+ D_v\Phi_{\mathrm{phase}}(r)=\sum_{j=1}^3 v_j\log\left|\frac{r_j}{T}\right|=O_\Omega(\|v\|),\qquad
+ D_v^m\Phi_{\mathrm{phase}}(r)=O_{m,\Omega}(T^{-(m-1)}\|v\|^m)\quad(m\ge2).
+\]
+We also use one elementary fact for the nonnegative piecewise-linear Stirling exponent $h^{\epsilon_1,\epsilon_2}\ge0$ of IV.D, Section~2: if a nonnegative piecewise-linear function $h(x)$ with integer slopes has no breakpoints within distance $D$ of $x$, then either $h'(x)=0$ (locally constant) or $|h'(x)|\ge1$ and hence $h(x)\ge D$ (since $h\ge0$ at the nearer endpoint at distance $\ge D$), making $e^{-\frac\pi2 h(x)}\le e^{-\frac\pi2 D}$ negligible. On every region where all active Gamma and trigonometric arguments lie at distance $\ge D\ge\frac14 T^{\delta/2}$ from their breakpoints, the normalized Stirling factor $g(\sigma,x)$ of [BB, (6.1)] satisfies $|\partial_x^j g|\ll_{j,\sigma}|x|^{-j}$ and the sine after division by its leading complex exponential is constant up to $O(e^{-2\pi D})$, so repeated integration by parts along any direction with phase derivative $\gg\delta\log T$ gains $(D\cdot\delta\log T)^{-N}$ (or $(R_0\cdot\delta\log T)^{-N}$ in $r$).
+
+\emph{Short elements $w_4,w_5$ ($|y|\le T^{3-\delta}$).} By $K_{w_5}(y;\mu)=K_{w_4}(-y;-\mu)$ (replacing $k$ by $-k$), it suffices to treat $w_4$ for all $k\in\{\pm1,\pm2\}$. On $\Re s=\frac{1}{10}$ (absolutely convergent), write $s=\frac{1}{10}+it$ and split $t\in\R$ smoothly relative to $r^*$:
+\begin{itemize}
+\item On $\min_j|t-r_j^*|\ge\Lambda$, at least two factors $|t-r_j|$ are $\gg_\Omega T$, so $|(t-r_1)(t-r_2)(t-r_3)|\gg_\Omega T^{3-\delta/4}$ and $\partial_t\Psi_{w_4}=\sum_{j=1}^3\log|t-r_j|-\log|4\pi^2 y|\ge\frac34\delta\log T-O_\Omega(1)$; $N$-fold integration by parts in $t$ gains $(\Lambda\delta\log T)^{-N}$.
+\item On $|t-r_a^*|\le2\Lambda$ (one index $a$; $\{a,b,c\}=\{1,2,3\}$), substitute $t=r_a+\xi$ ($|\xi|\le3\Lambda$). Then $\Gamma(\frac{1}{10}+i\xi)$ is independent of $r$, $|r_a-r_b+\xi|,|r_a-r_c+\xi|\gg_\Omega T$, and holding $r_b-r_c$ fixed ($\partial r_b/\partial r_a=\partial r_c/\partial r_a=-\frac12$) yields
+\[
+ \partial_{r_a}\widetilde\Psi_a
+ =-\log|4\pi^2 y|+\tfrac32\log|r_a-r_b+\xi|+\tfrac32\log|r_a-r_c+\xi|+\tfrac{k}{2}\log\frac{r_a^2}{|r_br_c|}
+ \ge\delta\log T-O_{k,\Omega}(1).
+\]
+$N$-fold integration by parts in $r_a$ gains $(R_0\delta\log T)^{-N}$ uniformly in $\xi$.
+\end{itemize}
+
+\emph{Long element $w_6$.} By the symmetry $(s_1,s_2,y_1,y_2,\mu,k)\mapsto(s_2,s_1,y_2,y_1,-\mu,-k)$, assume $|y_1|^2|y_2|\le T^{6-6\delta}$ with $k\in\{\pm1,\pm2\}$. Fix $C_0=\lceil(A+10(\beta+1)B)/\delta\rceil$, and distinguish \emph{Region~I} ($|y_1|\le T^{2-\delta}$ and $|y_2|\le T^{2-\delta}$) from \emph{Regions~II--III} ($\max(|y_1|,|y_2|)>T^{2-\delta}$, where $|y_1|^2|y_2|\le T^{6-6\delta}$ forces $|\log|y_2/y_1||\ge\frac32\delta\log T$). Using the smooth distributional justification of IV.D, Section~2, shift the flat Mellin--Barnes contour [BB, (5.8)] from $(\frac{1}{10},\frac{1}{10})$ to the pole-avoiding half-integer line $(\sigma_1,\sigma_2)=(-C_0-\frac12,-C_0-\frac12)$ in Region~I and $(\sigma_1,\sigma_2)=(-2C_0+\frac12,-C_0-\frac12)$ in Regions~II--III. In both cases the double line is strictly $L^1(\R^2)$ ($2\sigma_1-\sigma_2-1\le-\frac52<-1$, $2\sigma_2-\sigma_1-1\le-\frac52<-1$) and every crossed single residue is strictly $L^1(\R)$ ($2\sigma_2+k_1-1\le-3<-1$ for $0\le k_1\le-\sigma_1-\frac12$, and $2\sigma_1+k_2-1\le-3<-1$ for $0\le k_2\le C_0$). Since $C_0$ is fixed before the integration-by-parts order $N$, any $T^{O(C_0)}(pT)^{O(BC_0)}$ amplitude loss is absorbed by taking $N\gg C_0(B+1)/\delta$.
+\begin{itemize}
+\item \emph{Double residues} $(s_1,s_2)=(ir_j-k_1,-ir_\ell-k_2)$: $j=\ell$ vanishes identically as in IV.D. For $j\ne\ell$ ($m=6-j-\ell$), using independent coordinates $(r_j,r_\ell)$ gives $\partial_{r_j}\Psi_{\mathrm{DR}}=2\log T-\log|4\pi^2 y_1|+O_{k,\Omega}(1)$ and $\partial_{r_\ell}\Psi_{\mathrm{DR}}=\log|4\pi^2 y_2|-2\log T+O_{k,\Omega}(1)$, so $(2\partial_{r_j}-\partial_{r_\ell})\Psi_{\mathrm{DR}}\ge6\delta\log T-O_{k,\Omega}(1)$; $N$-fold integration by parts along $2\partial_{r_j}-\partial_{r_\ell}$ gives $O_A(T^{-A})$.
+\item \emph{Single $s_1$-residues} ($s_1=ir_j-k_1$, $s_2=\sigma_2+it_2$): $\Gamma(s_2+ir_j)/\Gamma(s_2+ir_j-k_1)$ is a polynomial in $s_2$. On $|t_2+r_a^*|\le2\Lambda$ ($a\ne j$), substitute $t_2=-r_a+\xi$ and integrate by parts along $2\partial_{r_j}-\partial_{r_a}$ ($\ge6\delta\log T-O_{k,\Omega}(1)$). On $|t_2+r_a^*|,|t_2+r_b^*|\ge\Lambda$ ($\{j,a,b\}=\{1,2,3\}$), holding $r_a-r_b$ fixed gives $\partial_{r_j}\Psi_2+\frac12\partial_{t_2}\Psi_2=3\log T-\log|4\pi^2 y_1|-\frac12\log|4\pi^2 y_2|+O_{k,\Omega}(1)\ge3\delta\log T-O_{k,\Omega}(1)$; smoothly partitioning $t_2$ into $|\log|(t_2+r_a^*)(t_2+r_b^*)|-\log|4\pi^2 y_2||\ge2\delta\log T$ (where $|\partial_{t_2}\Psi_2|\ge\delta\log T$, $t_2$-IBP) and $\le3\delta\log T$ (where $|\partial_{r_j}\Psi_2|\ge\delta\log T$, $r_j$-IBP) gives $O_A(T^{-A})$.
+\item \emph{Single $s_2$-residues} ($s_2=-ir_\ell-k_2$, $s_1=\sigma_1+it_1$): on $|t_1-r_a^*|\le2\Lambda$ ($a\ne\ell$), substitute $t_1=r_a+\xi$ and use $2\partial_{r_a}-\partial_{r_\ell}\ge6\delta\log T-O_{k,\Omega}(1)$. On $|t_1-r_a^*|,|t_1-r_b^*|\ge\Lambda$ ($\{\ell,a,b\}=\{1,2,3\}$), $|(t_1-r_a)(t_1-r_b)|\gg_\Omega T\Lambda=T^{2-\delta/4}$ gives $2\partial_{t_1}\Psi_3-\partial_{r_\ell}\Psi_3=\frac32\log|(t_1-r_a)(t_1-r_b)|+3\log T-\log((4\pi^2)^3|y_1|^2|y_2|)+O_{k,\Omega}(1)\ge\frac{45}{8}\delta\log T-O_{k,\Omega}(1)$; splitting smoothly on $|\partial_{t_1}\Psi_3|$ and applying $t_1$- or $r_\ell$-IBP gives $O_A(T^{-A})$.
+\item \emph{Double line} $(s_1,s_2)=(\sigma_1+it_1,\sigma_2+it_2)$: partition $(t_1,t_2)\in\R^2$ smoothly at scale $\Lambda$:
+  \begin{enumerate}
+  \item[(4A)] \emph{All seven distances $|t_1-r_j^*|,|t_2+r_\ell^*|,|t_1+t_2|\ge\Lambda$.} Putting $M_i=\max(T,|t_i|)$, we have $\prod|t_1-r_j|\gg_\Omega M_1^3 T^{-\delta/4}$, $\prod|t_2+r_\ell|\gg_\Omega M_2^3 T^{-\delta/4}$, and $|t_1+t_2|\le2(M_1+M_2)$. Since $M_1^6 M_2^3/(M_1+M_2)^3\ge\frac18 T^6$ for all $M_1,M_2\ge T$, we obtain $(2\partial_{t_1}+\partial_{t_2})\Psi_{w_6}\ge\frac{21}{4}\delta\log T-O_\Omega(1)$ uniformly on $\R^2$; $N$-fold integration by parts along $(2,1)$ gives $O_A(T^{-A})$.
+  \item[(4B)] \emph{$|t_1+t_2|\le2\Lambda$ with $|t_1-r_j^*|,|t_2+r_\ell^*|\ge\Lambda$.} By Stirling and $h^{\epsilon_1,\epsilon_2}\ge0$, the $(t_1+t_2)$ factor $(1+|t_1+t_2|)^{-\sigma_1-\sigma_2+1/2}\ll T^{(-\sigma_1-\sigma_2)(1-\delta/4)+O(1)}$ cancels the $\delta/4$ loss in $\prod|t_1-r_j|^{\sigma_1}\prod|t_2+r_\ell|^{\sigma_2}\ll T^{(\sigma_1+\sigma_2)(3-\delta/4)+O(1)}$, yielding the pointwise bound $|y_1|^{-\sigma_1}|y_2|^{-\sigma_2}T^{2(\sigma_1+\sigma_2)+O(1)}$. In Region~I this is $(|y_1y_2|/T^4)^{C_0}T^{O(1)}\le T^{-2\delta C_0+O(1)}$; in Regions~II--III it is $(|y_1|^2|y_2|/T^6)^{C_0}|y_2/y_1|^{1/2}T^{O(1)}\le T^{-6\delta C_0}(pT)^{4B}T^{O(1)}\ll T^{-A}$.
+  For integration on the unbounded part of (4B), decompose $\max(|t_1|,|t_2|)\asymp M\gg_\Omega T$ dyadically. Both Mellin variables then have size comparable to $M$. The six numerator factors contribute $M^{3(\sigma_1+\sigma_2)-3}$, with the same small-sum factor as before. The strip has area $O(M\Lambda)$ per shell, so the sum is dominated by the initial scale. The bounded part costs at most $O_\Omega(T^2)$ in area, absorbed by the choice of $C_0$.
+  \item[(4C)] \emph{One of $|t_1-r_a^*|\le2\Lambda$ or $|t_2+r_\ell^*|\le2\Lambda$, with the other variables away and $|t_1+t_2|\ge\Lambda$.} If $|t_1-r_a^*|\le2\Lambda$, substitute $t_1=r_a+\xi$ ($|\xi|\le3\Lambda$); since $|t_2+r_a+\xi|\le|t_2+r_a|+3\Lambda\le4|t_2+r_a|$, holding $r_b-r_c$ fixed gives $\partial_{r_a}\widetilde\Psi+\frac12\partial_{t_2}\widetilde\Psi=3\log T-\log|4\pi^2 y_1|-\frac12\log|4\pi^2 y_2|+\frac32\log(|t_2+r_a|/|t_2+r_a+\xi|)+O_{k,\Omega}(1)\ge3\delta\log T-O_{k,\Omega}(1)$. If $|t_2+r_\ell^*|\le2\Lambda$, substitute $t_2=-r_\ell+\xi$; similarly $|t_1-r_\ell+\xi|\le4|t_1-r_\ell|$ gives $2\partial_{t_1}\widetilde\Psi-\partial_{r_\ell}\widetilde\Psi\ge\frac{45}{8}\delta\log T-O_{k,\Omega}(1)$. Splitting smoothly on $|\partial_{t_2}\widetilde\Psi|$ (resp.\ $|\partial_{t_1}\widetilde\Psi|$) and integrating by parts gives $O_A(T^{-A})$.
+  \item[(4D)] \emph{Two or more distances $\le2\Lambda$.} If $|t_1-r_a^*|\le2\Lambda$ and $|t_2+r_\ell^*|\le2\Lambda$ with $a\ne\ell$, then $|t_1+t_2|\gg_\Omega T$; substituting $t_1=r_a+\xi_1,t_2=-r_\ell+\xi_2$ gives $(2\partial_{r_a}-\partial_{r_\ell})\widetilde\Psi\ge6\delta\log T-O_{k,\Omega}(1)$, killed by $r$-IBP. In the remaining coincidence case $|t_1-r_a^*|,|t_2+r_a^*|\le4\Lambda$, substitute $t_1=r_a+\xi_1,t_2=-r_a+\xi_2$ ($|\xi_1|,|\xi_2|\le5\Lambda$). In Regions~II--III, holding $r_b-r_c$ fixed gives $|\partial_{r_a}\widetilde\Psi|=|\log|y_2/y_1|+O_{k,\Omega}(1)|\ge\frac32\delta\log T-O_{k,\Omega}(1)$, killed by $r_a$-IBP. In Region~I (where $\sigma_1=\sigma_2=-C_0-\frac12$ and $|y_1|,|y_2|\le T^{2-\delta}$), partition $(\xi_1,\xi_2)$ smoothly:
+    \begin{itemize}
+    \item on $|\xi_1|,|\xi_2|\le T^{\delta/2}$, the small Gamma ratio $(1+|\xi_1+\xi_2|)^{2C_0}/((1+|\xi_1|)(1+|\xi_2|))^{C_0}$ is $\ll T^{\delta C_0}$, giving the pointwise bound $|y_1y_2|^{C_0}T^{-4C_0+\delta C_0+O(1)}\le T^{-\delta C_0+O(1)}\ll T^{-A}$;
+    \item on $|\xi_2|\ge T^{\delta/2},|\xi_2|\ge\frac12|\xi_1|$ with $|\xi_1+\xi_2|\le\frac12|\xi_2|$, we have $|\xi_1|\ge\frac12|\xi_2|$, so the small Gamma ratio is $\ll_{C_0}1$, giving pointwise $T^{-2\delta C_0+O(1)}\ll T^{-A}$;
+    \item on $|\xi_2|\ge T^{\delta/2},|\xi_2|\ge\frac12|\xi_1|$ with $|\xi_1+\xi_2|\ge\frac14|\xi_2|$, all $\xi_2$-breakpoints lie at distance $\ge\frac14 T^{\delta/2}$ and $|\xi_1+\xi_2|\le3|\xi_2|$, so $\partial_{\xi_2}\widetilde\Psi=2\log T-\log|4\pi^2 y_2|+\log(|\xi_2|/|\xi_1+\xi_2|)+O_\Omega(1)\ge\delta\log T-O_\Omega(1)$; $N$-fold $\xi_2$-IBP gains $(T^{\delta/2}\delta\log T)^{-N}\ll T^{-A}$;
+    \item the symmetric sub-region $|\xi_1|\ge T^{\delta/2},|\xi_1|\ge\frac12|\xi_2|$ is identical on swapping $\xi_1\leftrightarrow\xi_2$.
+    \end{itemize}
+  \end{enumerate}
+\end{itemize}
+Summing over the $O(T^2)$ partition bumps $W_{r^*}$ completes the proof. (See \texttt{checks/d-arch-check.py} for checks of the Gamma recurrence and shifted $L^1$ exponents and sample phase diagnostics. The leading coefficients in the logarithmic lower bounds carry additive $O_{k,\Omega}(1)$ errors before normalization.)
+\end{proof}
 
 Define $H_h(w)$ by replacing $h$ in the diagonal integral by $h$ times the product of the two archimedean gamma ratios at shift $w$, without $e^{w^2}$ or the conductor power.
 \begin{lemma}[Diagonal $\mathrm{SU}(3)$ $4$-zeta evaluation for $M_2^{\mathrm{diag},(p)}$]\label{lem:diag}
@@ -215,6 +290,20 @@ Move $u$ to $-\sigma$ with the same savings. Since $B(0,0)=1$ and $Z'(u)/Z(u)=-1
 $\mathcal L l+2l^2-l^2+O(l)$.
 This proves the stated estimate.
 \end{proof}
+\paragraph{Using the dual test on the full spectrum.}
+As in the matched case, first remove the local factor on the newspace, then introduce the unwanted spectra in the finite sums, using the original weights in Lemma~\ref{lem:proj}. The dual root number has already been replaced by its coefficient expression on the newspace. The same expression defines the added terms, without attributing that root number to oldforms. On the finite sums use the line $1/L_0$ and truncate at $|\Im w|\le L_0^2$. No Dirichlet series continuation is involved in shifting a finite sum. On the unitary spectrum the numerator gamma arguments have positive real part throughout this shift, and the Gaussian absorbs polynomial factors and exponential growth in $|\Im w|$.
+
+For clarity, let $R$ run over dyadic scales for $1+\|\mu\|_2$. All indices, the number of terms and the local insertion costs are bounded by powers of $pT$ with fixed exponents. Indeed, the finite Hecke products have bounded degree in the number of factors, with prime-power character dimensions and multiplicities polynomial in the local exponents. Even the trivial unitary bounds on individual unramified parameters give polynomial bounds in the indices. At $p$ use the local columns of Lemma~\ref{lem:proj}. The absolute spectral mass on each shell is polynomial in $pT R$ by Proposition~\ref{prop:S}(2) and a crude positive Kuznetsov test for the newspace. For the latter use indices $(1,1)$ on both sides and test
+\[
+ \exp\left(\sum_j\mu_j^2/R^2\right)
+ \prod_{i<j}\prod_{n=1}^{19}\left((\mu_i-\mu_j)^2-n^2\right)^4 .
+\]
+This is nonnegative on the unitary spectrum by Weyl symmetry and conjugation, and bounded below by a positive constant on $\|\mu\|_2\le 2R$: the real parts of the differences have absolute value at most $5/7$. The geometric side is polynomially bounded. Indeed take scale $pR$ for the modulus split. The IV.D Section~2 tail argument needs only the pole zeros and polynomial times Gaussian bounds in the fixed shifted tube, here with Gaussian width $R\ge1$ and zero center. On the polynomially many remaining moduli the fixed-line bounds at the start of part (3) above are polynomial, as is the diagonal integral. Positivity permits us to retain just the newspace. This argument does not require covering spectral walls by regular balls. Thus for some fixed $C$, the cost of replacement by Proposition~\ref{prop:d-arch}(1), including integration against $dw/w$, is at most
+\[
+ O_{A'}\left((pT)^C (1+L_0) T^{-A'} \sum_{R=1,2,4,\ldots}R^{C-A'}\right).
+\]
+Choose $A'$ after $C$ and the requested saving, using $p\le T^\beta$. On the diagonal the same bound follows from polynomial Plancherel growth. For the conjugated dual square the gamma ratio has the spectral signs interchanged after conjugating $w$. The estimates hold as well with these signs interchanged by reflection of the spectral variables and center and the $w_4,w_5$ and long-element symmetries in the proof. Both ramified insertions in the short-cell cancellation use the identical reflected test.
+
 \begin{lemma}[Removing the ramified Euler factor before projection]\label{lem:ramified}
 Let $Y\le\sqrt{pT}Q^{-\kappa}$ for fixed $\kappa>0$. In each half of the three central approximate functional equations (AFE), restricting the Dirichlet indices of the $L$-factors to units at $p$ costs
 $O_{\kappa,\delta}(p^{-1/2}Q^\delta PH_h)$ for every $\delta>0$ on the newspace.
@@ -301,8 +390,8 @@ The product is unchanged and the two outer terms exchange places. Lift the bijec
 
 In the dual mixed moment the two terms of \eqref{eq:eps-sq} have opposite signs. Before insertion denote the coprime indices by $(b,c;r_1,r_2)$. The $w_5$ compatibility $bD_2=r_2D^2$ and the argument $\pm p r_1bc/(DD_2)$ agree for the two insertions. So do all archimedean weights and all coefficients outside $p$. With $a=\pm r_1$ the lemma cancels the entire $w_5$ contribution for each fixed pair of moduli, even before estimating the transform. This requires the combined root-number identity and the restriction to units proved above. No cancellation between unrelated Dirichlet coefficients is used.
 
-\begin{theorem}[Hybrid central nonvanishing, conditional on \emph{(D-Arch)}]\label{th:nonvan}
-Assume Hypothesis~\emph{(D-Arch)}. Use a sufficiently small positive internal length loss $\varepsilon$ depending on $\alpha,\beta$, with the localization exponent sufficiently small in terms of that loss. In the proportion statements the final loss can be prescribed independently by shrinking the internal loss.
+\begin{theorem}[Hybrid central nonvanishing]\label{th:nonvan}
+Use a sufficiently small positive internal length loss $\varepsilon$ depending on $\alpha,\beta$, with the localization exponent sufficiently small in terms of that loss. In the proportion statements the final loss can be prescribed independently by shrinking the internal loss.
 Fix $0<\alpha\le\beta$. Set $Y_{1,1}^{\mathrm{new}}(p,T)=Y_*$ and $\theta_{1,1}^{\mathrm{new}}=\theta_*$. For all sufficiently large $T$ and every odd prime $p\in[T^\alpha,T^\beta]$:
 \begin{enumerate}
 \item At $Y=Y_*^{1-\varepsilon}$, $\mathcal M_0=PH_h(1+o(1))$, $M_1=PH_h(1+o(1))$, and $M_2=PH_h(1+\theta^{-1}+o(1))$ ($\theta=(1-\varepsilon)\theta_*$), giving the one-piece proportion $\ge\frac{\theta_*(p,T)}{1+\theta_*(p,T)}-\varepsilon$.
@@ -323,7 +412,12 @@ The values before the loss at $\gamma=1/2,1,3/2,2,3$ are $2/9,1/3,5/14,3/8,2/5$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-By the ramified-factor and projection lemmas, all oldform, Eisenstein, and $p\mid n_1n_2$ terms in $\mathcal M_0,M_1,M_2,M_{1,1}$ are $o(PH_h)$. Unconditionally (using Lemma~\ref{lem:UT} and [BB, (5.6), (5.17)]), for $\mathcal M_0$ the $(1,1;1,1)$ diagonal gives $PH_h$ and off-diagonals are $O_A(T^{-A})$; for $M_1^{(+)}$, off-diagonals are $O_A(T^{-A})$ and the exact $\mathrm{SU}(3)$ factor $\E[D(y)/D(x)]=1-y^3+xy^2$ of V, Section 3 gives $PH_h(1+O_\Omega(1/\log Y))$; and for $M_2$, the combined AFE at $Y=Y_*^{1-\varepsilon}$ has off-diagonals $O_A(T^{-A})$ since the product of all four indices is $\le Q^{1+\varepsilon'}Y^2$, so the long product is $\le Q^{1+\varepsilon'}Y^2/p^2$ and both short arguments are $\le Q^{1+\varepsilon'}Y^2/p^3$ by the coprime cell bounds (use $Y_*\le\sqrt{pT},p$ respectively), and diagonal $PH_h(1+\theta^{-1}+o(1))$ by the diagonal lemma. For $M_1^{(-)}$, substituting $\varepsilon(\pi)=-p^{1/2}\overline{A_\pi(p,1)}$ puts $p\parallel r_1$, killing the $(n,p)=1$ diagonal while keeping all Weyl arguments $\ll T^{2+\varepsilon}$; Hypothesis~(D-Arch) then gives $M_1^{(-)}=o(PH_h)$.
+By the ramified-factor and projection lemmas, all oldform, Eisenstein, and $p\mid n_1n_2$ terms in $\mathcal M_0,M_1,M_2,M_{1,1}$ are $o(PH_h)$. Using Lemma~\ref{lem:UT} and [BB, (5.6), (5.17)], for $\mathcal M_0$ the $(1,1;1,1)$ diagonal gives $PH_h$ and off-diagonals are $O_A(T^{-A})$; for $M_1^{(+)}$, off-diagonals are $O_A(T^{-A})$ and the exact $\mathrm{SU}(3)$ factor $\E[D(y)/D(x)]=1-y^3+xy^2$ of V, Section 3 gives $PH_h(1+O_\Omega(1/\log Y))$; and for $M_2$, the combined AFE at $Y=Y_*^{1-\varepsilon}$ has off-diagonals $O_A(T^{-A})$ since the product of all four indices is $\le Q^{1+\varepsilon'}Y^2$, so the long product is $\le Q^{1+\varepsilon'}Y^2/p^2$ and both short arguments are $\le Q^{1+\varepsilon'}Y^2/p^3$ by the coprime cell bounds (use $Y_*\le\sqrt{pT},p$ respectively), and diagonal $PH_h(1+\theta^{-1}+o(1))$ by the diagonal lemma. For $M_1^{(-)}$, substituting $\varepsilon(\pi)=-p^{1/2}\overline{A_\pi(p,1)}$ puts $p\parallel r_1$, killing the $(n,p)=1$ diagonal. More explicitly the coprime inverse coefficient is in the left slot, with $m_1m_2\le d\le Y$ by the local inverse polynomial. The right slot has $(r_1,r_2)=(p,n)$, since $(n,p)=1$. For $n\le Q^{1/2+\eta}$ and $Y\le\sqrt{pT}$ we have $nY/p\le T^2 Q^\eta$. In the long element $p\mid D_1,D_2$ by the level condition, hence
+\[
+ |y_1y_2|\le pnY/p^2\le T^2Q^\eta,\qquad
+ \min_{i\ne j}|y_i|^{1/3}|y_j|^{1/6}\le T^{1/2}Q^{\eta/4}.
+\]
+For $w_4$ use $p\mid D_1$ to obtain $|y_{w_4}|\le Yn/p$. For $w_5$, $m_1D_2=nD_1^2$ gives $p^2\mid D_2$, so $|y_{w_5}|\le pY/p^3$. Taking $\eta<1/(4(3+\beta))$ leaves a fixed power margin in all three cutoffs. Proposition~\ref{prop:d-arch} ($k=1$) now gives $M_1^{(-)}=o(PH_h)$.
 
 Cauchy--Schwarz gives part (1).
 
@@ -347,14 +441,14 @@ For part (2), note $Y_{1,1}^{\mathrm{new}}\le Y_*$, so $\mathcal M_0,M_1,M_2$ ho
 In the long-element estimate we used $Y_*^4/(pX)=Y_*^6/p^3\le T^3$. Both ranges suffice with $\varepsilon'<\varepsilon$.
   \end{itemize}
 \end{itemize}
-By [BB, (5.6), (5.17)] and Lemma~\ref{lem:UT} for the primal part $M_{1,1}^{(+)}$, and by Hypothesis~(D-Arch) for the dual part $M_{1,1}^{(-)}$, all off-diagonals are $O_A(T^{-A})$, so $M_{1,1}=PH_h(1+o(1))$. Applying Cauchy--Schwarz to $Z+\bar Z$ with $Z=L(\frac12,\pi)M_Y(\frac12,\pi)$ gives $2\theta_2/(1+2\theta_2)+o(1)$, proving part (2) after taking the internal loss less than one third of the desired final loss, since the derivative of $2u/(1+2u)$ is at most two for $u\ge0$.
+By [BB, (5.6), (5.17)] and Lemma~\ref{lem:UT} for the primal part $M_{1,1}^{(+)}$, and by Proposition~\ref{prop:d-arch} ($k=2$) for the dual part $M_{1,1}^{(-)}$, all off-diagonals are $O_A(T^{-A})$, so $M_{1,1}=PH_h(1+o(1))$. Applying Cauchy--Schwarz to $Z+\bar Z$ with $Z=L(\frac12,\pi)M_Y(\frac12,\pi)$ gives $2\theta_2/(1+2\theta_2)+o(1)$, proving part (2) after taking the internal loss less than one third of the desired final loss, since the derivative of $2u/(1+2u)$ is at most two for $u\ge0$.
 \end{proof}
 
 \section{A central disk for the same proportion}
 Hui Wang and Shilun Wang [WW, Theorem 1.1] obtain $1/2-\varepsilon$ for a fixed spectral test as the prime level tends to infinity. The discussion after their theorem asks for simultaneous spectral and level growth. Here the center and width both move. We give an additional conclusion on the scale of the inverse logarithm of the conductor.
 
 \begin{theorem}[Uniform lower bound in a disk]\label{th:disk}
-Under the range, harmonic probability measure, and Hypothesis~(D-Arch) of the preceding theorem, fix $\eta>0$ and take the localization exponent sufficiently small in terms of $\alpha,\beta,\eta$. There exist $c,r>0$ independent of $p,T$ and of the regular center in $T\Omega$ such that a proportion at least
+In the range and harmonic probability measure of the preceding theorem, fix $\eta>0$ and take the localization exponent sufficiently small in terms of $\alpha,\beta,\eta$. There exist $c,r>0$ independent of $p,T$ and of the regular center in $T\Omega$ such that a proportion at least
 \[
  \frac{2\theta_*}{1+2\theta_*}-\eta
 \]
@@ -405,7 +499,7 @@ The complement has negligible mass and can be included in the exceptional set by
 Let $\nu$ be the law of the trace of a Haar matrix in $\mathrm{SU}(3)$. The following refinement uses harmonic weights throughout. It does not require temperedness at any specified prime.
 
 \begin{theorem}[Local conditions at moving primes]\label{th:local}
-Assume Hypothesis~(D-Arch) of Section~4. Fix $m$ and a Borel set $E\subset\mathbb C^m$ with $\nu^{\otimes m}(\partial E)=0$ and $\omega=\nu^{\otimes m}(E)>0$. For any fixed loss $\eta>0$ there exist $\delta,r,c>0$ such that the preceding disk and derivative conclusion holds with proportion at least
+Fix $m$ and a Borel set $E\subset\mathbb C^m$ with $\nu^{\otimes m}(\partial E)=0$ and $\omega=\nu^{\otimes m}(E)>0$. For any fixed loss $\eta>0$ there exist $\delta,r,c>0$ such that the preceding disk and derivative conclusion holds with proportion at least
 $2\theta_* /(1+2\theta_*)-\eta$
 \emph{within} the forms satisfying
 \[
@@ -435,7 +529,7 @@ After division by the mass of $E$ the conditional real moments used in Section 5
 Here we keep a positive proportion, with a loss in its size. For related weight removal at level one see [BZ, Section 3]. Our argument uses a lower bound from long products of primes on a set of large harmonic probability. No zero-free region for the adjoint function is assumed. Write $\ell=\log Q$, and let $R_\pi$ be the residue at one of $D_\pi(s)=L(s,\pi\times\widetilde\pi)$, equivalently $L(1,\pi,\mathrm{Ad})$ in the finite Euler product convention. Harmless bounded factors at $p$ from omitting the local factor do not affect any comparison below.
 
 \begin{theorem}[Ordinary counting]\label{th:ordinary}
-Assume Hypothesis~(D-Arch) of Section~4. Fix the hybrid range $T^\alpha\le p\le T^\beta$, a regular center as above and $G=T^{1-\epsilon}$ with $\epsilon>0$ sufficiently small. Count spectral orbits with $\mu_\pi$ within Euclidean distance $G$ of the Weyl orbit of the center. For some constants $c,r>0$, at least
+Fix the hybrid range $T^\alpha\le p\le T^\beta$, a regular center as above and $G=T^{1-\epsilon}$ with $\epsilon>0$ sufficiently small. Count spectral orbits with $\mu_\pi$ within Euclidean distance $G$ of the Weyl orbit of the center. For some constants $c,r>0$, at least
 \[
  \gg p^2 T^3G^2
 \]
@@ -448,7 +542,7 @@ One may impose the local conditions of Section 6 with sufficiently small $\delta
 \end{theorem}
 
 \subsection{A comparison on a large set}
-The weight-removal comparison of this subsection, together with the residue obstruction of Corollary~\ref{cor:excep} and the decay-rate transfer of Section~8 (Proposition~\ref{prop:decay}), uses only the unconditional single-ball transfer of Section~3 (Lemma~\ref{lem:transfer}) and does not depend on Hypothesis~(D-Arch). Use the harmonic probability of Section 5. We restrict throughout to the regular neighborhoods within $G\log Q$ of the chosen orbit, denoted by $\mathcal U$. The discarded harmonic mass is negligible by the Gaussian tails. In these neighborhoods the parameters are imaginary by unitarity and separation of imaginary parts. Let $D_\pi^{(p)}(s)=\sum c_\pi(n)n^{-s}$ omit $p$. Its coefficients are nonnegative by the Cauchy identity. In particular $c_\pi(q)=|A_\pi(1,q)|^2$ for primes $q\ne p$. For $y=Q^b$ set
+Use the harmonic probability of Section 5. We restrict throughout to the regular neighborhoods within $G\log Q$ of the chosen orbit, denoted by $\mathcal U$. The discarded harmonic mass is negligible by the Gaussian tails. In these neighborhoods the parameters are imaginary by unitarity and separation of imaginary parts. Let $D_\pi^{(p)}(s)=\sum c_\pi(n)n^{-s}$ omit $p$. Its coefficients are nonnegative by the Cauchy identity. In particular $c_\pi(q)=|A_\pi(1,q)|^2$ for primes $q\ne p$. For $y=Q^b$ set
 \[
  P_\pi(y)=\prod_{q\le y,\ q\ne p}D_{\pi,q}(1).
 \]

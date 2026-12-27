@@ -1,5 +1,7 @@
 # Correlation Ladders
 
+[Continuous-time separation](research/trine.md) · [Arity as a research question](research/arity-theme.md) · [Reproducible test](checks/trine.py) · [Output](results/trine.txt)
+
 What can a few correlations reveal about hidden dynamics? This project studies when to add a sensor, wait for another time lag, or measure a higher correlation.
 
 **[Read the research program](research/program.md)** · [Quantum example](checks/quantum-ladder.py) · [Reference output](results/quantum-ladder.txt)

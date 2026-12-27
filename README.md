@@ -1,5 +1,7 @@
 # Heated Weil forms
 
+[Continuous-time separation with commuting readouts](correlation-ladders/research/trine.md) · [Arity across the program](correlation-ladders/research/arity-theme.md) · [Paper VI, updated Proposition 6](pdf/VI-Hybrid-reductions.pdf) · [Review notes](review/d-arch-reading.md)
+
 Research manuscripts · 27 December 2026
 
 Start with the [research audit](review/research-audit.md) and [result index](review/lineage.md). For individual Maass zeros read IV.G and IV.H together. For family density read IV.D. VI establishes centered hybrid zero density and unconditional one- and two-piece central nonvanishing after verifying the spectral inputs (S). These are working proofs and models. Neither GRH nor a zero-free region beyond logarithmic scale is claimed.
