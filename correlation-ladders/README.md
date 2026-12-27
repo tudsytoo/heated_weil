@@ -21,16 +21,16 @@ The script checks a two-qubit realization through six time lags and a one-qubit 
 
 ## Research tracks
 
-- **X.A** — Quantum realizations, observable algebras and locality.
-- **X.B** — Predictive uncertainty and experimental design under noise.
-- **X.C** — Anonymous heat measurements, relative motion and irregular pores.
+- **X.A (Primary)** — Commuting probe algebras ($\mathcal{CP}$ vs. $\mathcal{CPSD}$ vs. $\mathcal{DNN}$), multi-lag defect bounds, and local-generator obstructions.
+- **X.B (Archived baseline)** — Synthetic thermal inspection check under calibration drift (null result for the generic leakage heuristic).
+- **Standalone pure-math tracks (in parent repository)** — Papers VII–VIII (inverse spectral geometry / Milnor heat moments) and Paper IX (increment identifiability), decoupled from Program X's matrix-moment machinery.
 
-The program grew out of [Heated Weil forms, Papers VII–IX](https://github.com/tudsytoo/heated_weil/tree/25115c053b2b0e1590490f0829db167c79533283). The mathematical proposals await independent review. The examples are simulations. The hardware studies are proposed experiments.
+The program grew out of [Heated Weil forms, Papers VII–IX](https://github.com/tudsytoo/heated_weil/tree/25115c053b2b0e1590490f0829db167c79533283). The mathematical proposals await independent review. The examples are simulations.
 
 ## First results
 
-- [X.A — Commuting probes](research/commuting.md) gives the two-sign one-lag region, an exact closure test for any number of signs and a robust two-lag counterexample. [Output](results/commuting.txt)
-- [X.B — Thermal inspection](research/thermal.md) compares 33,320 pattern and sensor configurations and tests calibration drift. [Output](results/thermal.txt)
+- [X.A — Commuting probes](research/commuting.md) characterizes commuting-sign correlations, general-$p$ cone relaxations, two-lag gaps, and local-rate chain obstructions. [Output](results/commuting.txt)
+- [X.B — Thermal inspection](research/thermal.md) compares 33,320 pattern and sensor configurations and records the drift/leakage baseline. [Output](results/thermal.txt)
 
 Run from this directory after installing the requirements.
 

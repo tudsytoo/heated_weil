@@ -1,0 +1,10 @@
+p=3 transport bound verified (2E[alpha]=2); A_ex value = 2.2 > 2, eigs = [0.1, 0.1, 1.0]
+p=3 DNN frustrated-triangle bound verified: max_DNN = 15/4 = 3.75 (attained by CP A_cp), while DS_sym A_frust gives 4.0 (min eig T_ds = -0.3333)
+p=2 EXACT rational PSD dual verified (all Sylvester minors > 0):
+  tr(C2 - A^2) >= 0.05204880 (exact 65061/1250000, 28.1x old bound)
+  L_cert = [[2.3579, 1.006], [1.006, 0.1349]], c_cert = -1.514300
+  ||L_cert||_1 = 2.998312 < 3 => EXACT certified noise allowance eps < 0.010410 (> 0.010, vs old 0.0004)
+Q1 3-qubit chain local-rate bound vs full 64x64 superoperator evolution:
+  Rt=0.05: NN_swap=0.001170 <= cl_bnd=0.001337, NN_ent+single=0.000448 <= qu_bnd=0.003009 << global_13=0.047581 (15.81x)
+  Rt=0.10: NN_swap=0.004384 <= cl_bnd=0.005724, NN_ent+single=0.001119 <= qu_bnd=0.012907 << global_13=0.090635 (7.02x)
+  Rt=0.15: NN_swap=0.009251 <= cl_bnd=0.013802, NN_ent+single=0.001575 <= qu_bnd=0.031201 << global_13=0.129591 (4.15x)

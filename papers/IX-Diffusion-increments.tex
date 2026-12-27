@@ -15,7 +15,7 @@
 \noindent{\small Andrew R. Sinton \quad / \quad Research draft and synthetic feasibility study}\par\medskip\hrule\medskip
 
 \noindent\textbf{Abstract.}
-The joint law of three successive displacements identifies a compact state space and a transition kernel up to translation, under full support and continuity assumptions. The argument conditions on displacements approaching a directional maximum. It needs neither equilibrium nor an infinite mixing interval. On finite sets and rectangular boxes with positive regular densities, two displacements already identify the entire Markov triple law up to translation. Six-site and connected reflecting simulations compare gradient waveforms for distinguishing two known candidates. The advantage depends strongly on orientation, phase information and the choice of baseline. This is not a scanner protocol or a clinical result.
+The joint law of three successive displacements identifies a compact state space and a transition kernel up to translation, under full support and continuity assumptions. The argument conditions on displacements approaching a directional maximum. It needs neither equilibrium nor an infinite mixing interval. On finite sets and on any affine image of a compact down-closed domain in $\R_{\ge0}^d$ (including rectangular boxes, $d$-simplices, non-convex notched boxes and curved orthant bodies) with positive regular densities, two displacements already identify the entire Markov triple law up to translation. Six-site and connected reflecting simulations compare gradient waveforms for distinguishing two known candidates. The advantage depends strongly on orientation, phase information and the choice of baseline. This is not a scanner protocol or a clinical result.
 
 \section{What ideal diffusion encoding observes}
 
@@ -59,12 +59,12 @@ Use now only the law of $U_1,U_2$. Reverse the sign of the first increment to ce
 The law of $(X_0-X_1,X_2-X_1)$ determines the entire triple law up to common translation in either of the following settings.
 \begin{enumerate}
 \item All positions lie in a common finite set $K\subset\R^d$, with positive middle masses and strictly positive conditional probabilities to every state on each side.
-\item The common state space is a translated rectangular box with known axis directions. The middle density and both conditional densities are strictly positive and smooth up to the boundary, the latter jointly in center and endpoint. Densities are relative to Lebesgue measure.
+\item The common state space is an affine image (with known linear part) of a compact down-closed set $K\subset\R_{\ge0}^d$ with nonempty interior, meaning $x\in K$ and $0\le y\le x$ coordinatewise imply $y\in K$. Examples include rectangular boxes, $d$-simplices, non-convex notched or staircase boxes, and curved orthant bodies $\{x\ge0:\sum x_i^p\le1\}$. The middle density and both conditional densities are strictly positive and smooth up to the boundary, the latter jointly in center and endpoint. Densities are relative to Lebesgue measure.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-In either case the support argument in Section 2 uses only $U_1,U_2$ to recover $K-b$. Indeed the limiting law of $U_2$ alone has support $K-b$. We may therefore work on a known set.
+In either case the support argument in Section 2 uses only $U_1,U_2$ to recover $K-b$ for an exposed maximizing point $b$. Indeed the limiting law of $U_2$ alone has support $K-b$. We may therefore work on a known set.
 
 \emph{Finite case.} Order the states $x_1,\ldots,x_n=b$ by strictly increasing projection on a generic direction. Write the observed displacement probability matrix as
 \[
@@ -76,24 +76,29 @@ where $m_i$ is the middle mass and $p_i,q_i$ are conditional displacement column
 \]
 The denominator is positive. Sum the entries and take marginals to recover this term's parameters, then subtract it. This also handles repeated displacement differences. With $K$ known one only needs positive probabilities of reaching $b$ on both sides for this elimination.
 
-\emph{Box case.} Translate to $K=[0,L]$ with vector inequalities. For a displacement $u$ let
+\emph{Down-closed continuum case.} Apply the inverse of the linear part (which transforms increments linearly) and translate so $K\subset\R_{\ge0}^d$ is compact, down-closed and contains $0$ (uniquely maximizing $e\cdot x$ for $e=(-1,\ldots,-1)$). For a displacement $u$ let
 \[
  a_u(x)=\sqrt{m(x)}\,p(x,x+u)\mathbf1_{x+u\in K},
  \qquad b_u(x)=\sqrt{m(x)}\,q(x,x+u)\mathbf1_{x+u\in K}
 \]
 using the middle density and the two conditional endpoint densities. The observed density is $\langle a_u,b_v\rangle_{L^2(K)}$. It is continuous in $u,v$ by dominated convergence, so its values are known everywhere.
 
-There are bounded invertible operators $A,B$ taking $1_{[0,z]}$ to $a_{L-z},b_{L-z}$ respectively. Moreover they and their inverses preserve functions supported in each lower rectangle $[0,z]$. To see this write $k(x,z)=\sqrt{m(x)}p(x,x+L-z)$ for $x\le z$. With $I=\{1,\ldots,d\}$ put
+For every $z\in K$, set $S_z=\{x\in K:x\ge z\}$ with coordinatewise inequality. Because $K\subset\R_{\ge0}^d$ is down-closed, $x\in K$ and $x\ge z$ imply $0\le x-z\le x$ and hence $x-z\in K$; conversely $x-z\in K\subset\R_{\ge0}^d$ implies $x\ge z$. Thus
+\[
+ \{x\in K:x-z\in K\}=S_z\qquad\text{for every }z\in K.
+\]
+We construct bounded invertible operators $A,B$ on $L^2(K)$ taking $\mathbf1_{S_z}$ to $a_{-z},b_{-z}$ respectively, such that $A,B$ and their inverses preserve $L^2(S_z)$ for every $z\in K$. Write $k(x,y)=\sqrt{m(x)}\,p(x,x-y)$ on $\{(x,y)\in K^2:y\le x\}$, which is smooth since $x-y\in K$. With $I=\{1,\ldots,d\}$ put
 \[
  (Af)(x)=k(x,x)f(x)+
- \sum_{\emptyset\ne S\subseteq I}
- \int_{[x_S,L_S]}(\partial_{z_S} k)(x,(y_S,x_{I\setminus S}))
-       f(y_S,x_{I\setminus S})\,dy_S ,
+ \sum_{\emptyset\ne S\subseteq I}(-1)^{|S|}
+ \int_{[0,x_S]}(\partial_{y_S} k)\bigl(x,(y_S,x_{I\setminus S})\bigr)
+       f(y_S,x_{I\setminus S})\,dy_S,
 \]
-where each coordinate of $S$ is differentiated once. The rectangle identity follows by iterated fundamental calculus. Each integral preserves the stated supports and is bounded on $L^2$. Divide by the positive diagonal coefficient, bounded below on the compact box. The resulting off-diagonal part is dominated in absolute value on $|f|$ by $C\sum_{S\ne\emptyset}\prod_{i\in S}J_i$, with $J_i$ integration from $x_i$ to $L_i$ in coordinate $i$. The $J_i$ commute and $\|J_i^n\|\le L_i^n/n!$ by the iterated integral kernel and Young's inequality. In each product from the $n$th power at least one coordinate occurs $\lceil n/d\rceil$ times or more. Thus the norm is at most $C_1^n/\lceil n/d\rceil!$, proving inverse convergence by the Neumann series and preservation of supports. The same holds for $B$.
+where each coordinate of $S$ is differentiated once. Every evaluation point $(y_S,x_{I\setminus S})$ satisfies $0\le(y_S,x_{I\setminus S})\le x$ and therefore lies in $K$. For $f=\mathbf1_{S_z}$ and $x\in K$, if $x\not\ge z$ then every argument has some coordinate strictly below $z$ and $(Af)(x)=0$; if $x\ge z$, each integral restricts to $[z_S,x_S]$ and iterated fundamental calculus gives $(A\mathbf1_{S_z})(x)=k(x,z)=a_{-z}(x)$. The same coordinate bound shows $A$ preserves $L^2(S_z)$.
 
-For another representation use primes. Indicators of lower rectangles span a dense subspace by inclusion-exclusion. The data give $A^*B=A'^*B'$. Thus $T=A'A^{-1}$ satisfies $T^*=B(B')^{-1}$. Both $T$ and its adjoint preserve every lower rectangle subspace, so $T$ commutes with every such indicator projection. Applying it to the constant one and then to simple functions shows that it is multiplication by a bounded function $h$ with bounded inverse. Pairing arbitrary displacements against the dense opposite family gives $a'_u=h a_u$, $b'_v=b_v/h$ for all displacements. Integrate each identity over displacements to obtain
-$\sqrt{m'}=h\sqrt m=\sqrt m/h$ almost everywhere. Positivity gives $h=1$. This identifies the densities, with continuity fixing boundary values.
+Divide by the diagonal coefficient $k(x,x)=\sqrt{m(x)}\,p(x,0)$, which is bounded below on compact $K$. The remaining off-diagonal operator is dominated on $|f|$ by $C\sum_{S\ne\emptyset}\prod_{i\in S}I_i$, where $(I_i g)(x)=\int_0^{x_i}g(y_i,x_{-i})\,dy_i$. Because $K$ is down-closed, extending $g$ by zero to a bounding box $[0,M]\supset K$ and restricting back after applying $I_i$ never reads outside $K$; hence the operators $I_i$ commute on $L^2(K)$ and satisfy $\|I_i^n\|\le M_i^n/n!$ by Young's inequality. In each product from the $n$th power at least one coordinate occurs $\lceil n/d\rceil$ times or more, so the norm is at most $C_1^n/\lceil n/d\rceil!$. The Neumann series converges in operator norm and preserves every subspace $L^2(S_z)$. The same holds for $B$.
+
+Every ray $t\mapsto x_0+t(1,\ldots,1)$ meets $K$ in a closed interval, so the upper boundary of $K$ is a Lipschitz graph and $\partial K$ has Lebesgue measure zero. For any box $[a,b)\subset\operatorname{int}(K)$, all $2^d$ corners $c\le b$ lie in $K$ by down-closedness, so inclusion-exclusion writes $\mathbf1_{[a,b)}$ as a finite alternating sum of $\mathbf1_{S_c}$. Hence $\{\mathbf1_{S_z}:z\in K\}$ spans a dense subspace of $L^2(K)$. For another representation use primes. The observed inner products $\langle a_{-z},b_{-w}\rangle$ give $A^*B=A'^*B'$. Thus $T=A'A^{-1}$ satisfies $T^*=B(B')^{-1}$. Both $T$ and $T^*$ preserve every $L^2(S_z)$, so $T$ commutes with every indicator projection $\mathbf1_{S_z}$ and therefore with every box indicator $\mathbf1_{[a,b)}$. Hence $T$ is multiplication by a bounded function $h$ with bounded inverse. Pairing arbitrary displacements against the dense opposite family gives $a'_u=h a_u$, $b'_v=b_v/h$ for all displacements. Integrate over displacements to obtain $\sqrt{m'}=h\sqrt m=\sqrt m/h$ almost everywhere. Positivity gives $h=1$, identifying the densities everywhere by continuity.
 \end{proof}
 
 \paragraph{Sharpness even for smooth densities.}
@@ -104,7 +109,7 @@ On the unit interval let the middle law be uniform. Compare independent uniform 
 where $f$ is nonzero, smooth, supported in the interior and has integral zero. The perturbation is symmetric, integrates to zero in each variable and is nonzero on part of the diagonal. Small nonzero $\eta$ preserves strict positivity. Along $y=x+u$ the perturbation is a total derivative with zero boundary terms, so the entire one-increment law is unchanged. Thus both separate one-increment laws can agree while the triple laws differ. This is a Markov example and need not embed in a diffusion semigroup.
 
 \paragraph{What this saves.}
-Three ideal impulses with signed areas $k,-k-l,l$ probe the Fourier transform of the centered pair. The numerical test \texttt{checks/three-position.py} uses two different conditional matrices and a nonuniform middle law on each of three supports. For the six-site examples the complete grid shrinks from $35^3$ to $35^2$ complex values. The pair below rules out one increment in general on finite sets. The box proof differentiates a model kernel and uses an operator factorization. It gives no stable inversion from noisy band-limited data. The connected combs below are outside the box hypothesis.
+Three ideal impulses with signed areas $k,-k-l,l$ probe the Fourier transform of the centered pair. The numerical test \texttt{checks/three-position.py} uses two different conditional matrices and a nonuniform middle law on each of three supports, and \texttt{checks/down-closed-recovery.py} verifies discrete Volterra invertibility, lower-order invariance and machine-precision recovery ($<10^{-15}$) on a non-convex L-shaped notched box, a 2D simplex and a curved quarter-disk (condition numbers $2.4$--$3.1$ for smooth kernels). For the six-site examples the complete grid shrinks from $35^3$ to $35^2$ complex values. The pair below rules out one increment in general on finite sets. The continuum proof differentiates a model kernel and uses an operator factorization; it gives no stable inversion from noisy band-limited data. The connected combs below are outside the down-closed hypothesis.
 
 \section{A pair invisible to two ideal impulses}
 

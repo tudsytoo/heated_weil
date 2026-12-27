@@ -4,14 +4,16 @@ Use the identifier in the first column in issues and commit messages. Keep ident
 
 | ID | Current home | Origin and scope | Evidence |
 |---|---|---|---|
-| X.A–B | [Correlation Ladders](../correlation-ladders/) | Commuting-probe tests and thermal design with calibration drift | [Checks](../correlation-ladders/checks/) |
-| CORRELATION PROGRAM | [X](../brainstorm/X-correlation-program.md) | Research plan, finite matrix moments and a qubit construction. Proofs pending independent review | [Quantum test](../results/quantum-ladder.txt) |
+| X.A.1–3 | [X.A commuting probes](../correlation-ladders/research/commuting.md) | General-$p$ $\mathcal{CP}/\mathcal{CPSD}/\mathcal{DNN}$ cones, exact $p=3$ transport and frustrated-triangle ($\le 15/4$) bounds, 28× tighter exact rational PSD $p=2$ two-lag certificate ($\epsilon<0.0104$), and non-extensive local-rate chain locality bound | [Rational & 64×64 check](../correlation-ladders/checks/xa-extensions.py), [output](../correlation-ladders/results/xa-extensions.txt) |
+| X.A–B | [Correlation Ladders](../correlation-ladders/) | Commuting-probe tests and archived thermal baseline under calibration drift | [Checks](../correlation-ladders/checks/) |
+| CORRELATION PROGRAM | [X](../brainstorm/X-correlation-program.md) | Refocused roadmap decoupling inverse spectral geometry (VII–VIII), commuting/local correlation algebras (X.A), and increment identifiability (IX) | [Quantum test](../results/quantum-ladder.txt) |
 | SMOOTH HEAT | [VIII §§5–6](../papers/VIII-Finite-heat-data.tex) | Two-time smooth reconstruction, rank-test pairs, band estimates | [Torus](../results/heat-noise.txt) |
+| DOWN-CLOSED | [IX §3](../papers/IX-Diffusion-increments.tex) | Two-increment Volterra identification extended from boxes to arbitrary compact down-closed domains (notched boxes, simplices, curved orthant bodies) | [Domain test](../checks/down-closed-recovery.py), [output](../results/down-closed-recovery.txt) |
 | THREE POSITIONS | [IX §3](../papers/IX-Diffusion-increments.tex) | Two-increment identification by triangular factorization | [Finite test](../results/three-position.txt) |
 | MR MIX | [IX §7](../papers/IX-Diffusion-increments.tex) | Linear discrimination with gain and speed uncertainty | [Grid](../results/robust-mix.txt) |
 | FINITE HEAT DATA | [VIII](../papers/VIII-Finite-heat-data.tex) | One-time analytic reconstruction and multi-time smooth theorem under a rank condition | Analytic draft |
 | INCREMENTS | [IX](../papers/IX-Diffusion-increments.tex) | Fixed-lag kernel recovery, finite pulse and unknown diffusivity experiments | [Signals](../results/diffusion.txt), [channels](../results/reflecting.txt), [design](../results/paired-design.txt) |
-| HEAT MOMENT | [VII](../papers/VII-Fifth-heat-moment.tex) | Milnor pair distinguished by the fifth spatial moment at every positive time | [Integer check](../checks/milnor.py) |
+| HEAT MOMENT | [VII](../papers/VII-Fifth-heat-moment.tex) | Milnor pair distinguished by the fifth spatial moment at every positive time; linked to Witt/Igusa genus-4 Schottky form $J_8$ and cycle-rank minimality $g=4$ | [Integer check](../checks/milnor.py) |
 | HEAT DECK | [Heat ladder note](../brainstorm/heat-ladders.md) | Four-point correlations for strongly regular graphs | [Enumeration](../checks/heat-deck.py) |
 | FINITE POLE | [Conductor note](../brainstorm/conductor-ladder.md) | Cancel integral poles before contour shift and account for phase losses | [Kummer signs](../checks/phase-rungs.py) |
 | NEWTON | [IV.H §35](../papers/H-Maass-ladders.tex) | Finite obstruction to the §34 continuous example | [Interval test](../checks/newton.py) |
