@@ -25,10 +25,10 @@
 \renewcommand{\labelitemii}{$\circ$}
 \begin{document}
 \heading{IV.H}{Maass ladders}{Edge density, companion zeros and\\ Schatten spectra at the Maass edge}
-\noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass form we derive asymptotic lower bounds $.348,.200,.111$ for $(1-\beta)\log|\gamma|$ at zeros of the standard, symmetric-square and symmetric-cube functions. At most one positive-ordinate standard zero of depth at most $.420$ occurs between $T$ and $T^2$ for sufficiently large $T$. We divide out a proposed zero from a paired entire limit and compare its compact Laplace support with a positive convolution. A weighted phase constraint treats two zeros at bounded scaled separation. A surviving zero requires local reflection asymmetry and a sine bias in a partial sum over primes up to $t^{1/5}$. A complex test below $t^{.13}$ also forces large partial sums for both the Hecke coefficients and their Dirichlet inverse. We quantify the asymmetry, couple the phases of three ranks on a common prime interval, and bound variation over prime intervals outside an exceptional set of heights. We also derive cross-rank companion conditions, growing-strip zero counts and the unconditional Schatten convergence threshold of the limiting zero expansion. The prime sum is given by at most one conjugate pair up to an error $O_f(X\exp(-2\sqrt{.420\log X}))$. A zero of depth at most $.420$ forces critical-line values of modulus at least $t^{1/5}$ on more than $.34$ of the unit interval centered at its ordinate $t$. The results permit isolated bounded-depth sequences.
+\noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass form we derive asymptotic lower bounds $.348,.200,.111$ for $(1-\beta)\log|\gamma|$ at zeros of the standard, symmetric-square and symmetric-cube functions. At most one positive-ordinate standard zero of depth at most $.420$ occurs between $T$ and $T^2$ for sufficiently large $T$. We divide out a proposed zero from a paired entire limit and compare its compact Laplace support with a positive convolution. A weighted phase constraint treats two zeros at bounded scaled separation. A surviving zero requires local reflection asymmetry and a sine bias in a partial sum over primes up to $t^{1/5}$. A complex test below $t^{.13}$ also forces large partial sums for both the Hecke coefficients and their Dirichlet inverse. We quantify the asymmetry, couple the phases of three ranks on a common prime interval, and bound variation over prime intervals outside an exceptional set of heights. We also derive cross-rank companion conditions, growing-strip zero counts and the unconditional Schatten convergence threshold of the limiting zero expansion. The prime sum is given by at most one conjugate pair up to an error $O_f(X\exp(-2\sqrt{.420\log X}))$. A zero of depth at most $.420$ forces critical-line values of modulus at least $t^{1/5}$ on more than $.34$ of the unit interval centered at its ordinate $t$. On each side it also forces at least $.0028 U$ deeper companions at scaled vertical distances between $U/3$ and $U$ on every intermediate scale, with depth below half their distance. The results permit isolated bounded-depth sequences.
 
 \paragraph{Reading guide.}
-For the strongest individual results read Section 2, the phase inputs of Sections 7 and 13, then Sections 18--32. Earlier companion calculations are retained for their explicit radii and methods. In (1) below the first three rows are now vacuous, as are the shallow triggers of Sections 9 and 15. Section 18 gives new, nonvacuous ranges in the sense that the individual bounds alone do not rule out their hypotheses. The existence of such zeros is unknown.
+For the strongest individual results read Section 2, the phase inputs of Sections 7 and 13, then Sections 18--33. Earlier companion calculations are retained for their explicit radii and methods. In (1) below the first three rows are now vacuous, as are the shallow triggers of Sections 9 and 15. Section 18 gives new, nonvacuous ranges in the sense that the individual bounds alone do not rule out their hypotheses. The existence of such zeros is unknown.
 
 \section{Main implications}
 Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter as in IV.F--G. Let $L=\log|t|$ and write $L_j$ for its finite symmetric power $L$-function of degree $j+1$, $j=1,2,3$. A channel $(j,k)$ uses $L_j$ at height $kt$, $k$ a fixed positive integer. A zero $\beta+i\gamma$ there has coordinate
@@ -1512,6 +1512,85 @@ in the upper-limit sense, first keeping $\eta$ and then sending it to zero. By c
 
 A uniform bound $G(t)\le .232/.420+o(1)$ for even one admissible choice of $h$ would exclude all sufficiently high zeros in the indicated range. Interpolation gives only $2/3$. The proof needs $R\to\infty$ and does not give this measure estimate at a fixed multiple of $1/L$.
 
+\section{Companions on every intermediate scale}
+
+Write $x=(1-\beta)L$, $y=(\gamma-t)L$, $z=x+iy$ for all nontrivial standard zeros, with multiplicities, and take $t$ to be a positive standard zero ordinate of depth at most $.420$. The target itself has $y=0$. The word isolation in Section 19 concerns a fixed depth cap. The following companions are allowed to be deeper. Unlike the density asymptotic of IV.G, the lower bounds below have no exceptional scales.
+
+\begin{theorem}
+For $U\to\infty$, $U=o(L)$, on each side separately there are at least $.0028 U$ zeros satisfying
+\[
+             U/3<\pm y<U,\qquad 0<x<|y|/2 .
+\]
+For $A\to\infty$, $2B=o(L)$, $J=\log(B/A)\ge1$, on each side at least $.030 AJ$ zeros satisfy
+\[
+          A/2<\pm y<2B,\qquad 0<x<|y|/J .
+\]
+The bounds hold eventually along every such sequence. In particular the first holds simultaneously for $U_0\le U\le\delta L$ for some $U_0<\infty$ and $\delta>0$, by diagonal contradiction.
+\end{theorem}
+
+\begin{proof}
+Use the notation of IV.G and set
+\[
+ d_t(V)=1-\sum_{|z|>V}\frac{x}{|z|^2},\qquad K_x(y)=\frac{x}{x^2+y^2}.
+\]
+First we show for every $V\to\infty$, $V=o(L)$ that
+\[
+      29/105-o(1)\le d_t(V)\le 1/3+o(1).                     \tag{27}
+\]
+We recall the needed estimates to specify the range of uniformity. The real-part formula and absolute Euler bound (IV.G (6)) give
+\[
+ \sum K_{x+s}(y-w)=1+O_f(1/s+1/L)
+ \quad(1\le s\le L/4,\ |w|\le L).
+\]
+The count in $|z|\le V$ is $O_f(V)$ for $1\le V\le L/4$, and $\sum_{|z|>V}|z|^{-2}\ll_f1/V$ there, by that formula and the unit-interval count. At $s=1,w=0$ replacing the outer kernels by $x/|z|^2$ costs $O_f(1/V)$. The disk inequality IV.G (3) retains all zeros in $|z|\le V$ for each fixed small disk parameter and large $t$. Subtraction and then letting the disk parameter decrease gives the upper bound.
+
+For the lower bound take a convergent subsequence of $d_t(V)$ and a limit $H$ of Section 2. Use a fixed continuity radius $M$ for its divisor. For any fixed $\sigma>0,\tau\in\R$, the completed real-part formula at $1+i t+(\sigma+i\tau)/L$ gives
+\[
+ \sum_{|z|\le M} K_{x+\sigma}(y-\tau)
+ =d_t(M)+\Re(H_t'/H_t)(\sigma+i\tau)+O_{f,\sigma,\tau}(1/M+1/L)
+\]
+for $M>2(1+\sigma+|\tau|)$, by the same tail estimate. In particular the limit divisor satisfies $\sum x/|z|^2<\infty$ by the formula at $\sigma=1$, the local count and the positive lower depth bound. Taking $t$ to infinity and then $M$ to infinity therefore yields, with the sum now over the limit divisor,
+\[
+ \Re(H'/H)(\sigma+i\tau)=-d_0+\sum K_{x+\sigma}(y-\tau),
+ \qquad d_0\le\lim d_t(V).
+\]
+Indeed the difference on the right defining $d_0$ converges, independently of the evaluation point by the displayed error, and $d_t(M)\le d_t(V)$ eventually.
+
+The support of $H$ is contained in $[0,2d_0]$. To see this, Hadamard factorization of the order at most one function with zeros $-x+iy$ gives
+\[
+ \frac{|H(-\sigma+i\tau)|}{|H(\sigma+i\tau)|}
+ =e^{2d_0\sigma}\prod_z
+ \frac{|x-\sigma+i(\tau-y)|}{|x+\sigma+i(\tau-y)|}
+ \le e^{2d_0\sigma}.
+\]
+The exponential coefficient follows by taking $\sigma\downarrow0$ at $\tau=0$ in the logarithmic derivative identity, since the real parts of the genus-one corrections sum absolutely. The polynomial bound on the right half-plane follows from Section 2 on $\Re s\ge1$ and the original support bound on the bounded strip. Apply Paley--Wiener. As in Section 32 the support cannot have length zero, and the unit support comparison gives $2d_0\cdot .420>.232$. This proves (27).
+
+We give a transfer estimate usable even when the test interval spans an increasing number of scales. Let $[a,b]$ be a positive interval with $a\to\infty$, $b=o(L)$ and let $m$ be any probability density there. Choose $s=\sqrt[3]a$, $r=s^2$ and $R=\sqrt{bL}$. Set $X=x+s$. The contribution to the averaged real-part formula from $|z|\le r$ is $O_f(r/a)$ by the count and distance, and that from $|z|>R$ is $1-d_t(R)+O_f((b+s)/R)$. Thus in the annulus $r<|z|\le R$,
+\[
+ \sum\int K_X(y-w)m(w)\,dw=d_t(R)+o(1),\qquad
+ \sum K_X(y)=d_t(R)-d_t(r)+o(1),
+\]
+where the second error is $O_f(s/r)$. Reflection treats the other side. If all points outside a desired box in the annulus satisfy
+\[
+ \int K_X(y-w)m(w)\,dw\le C K_X(y)
+\]
+for a fixed $C\ge1$, each remaining point costs at most $\pi\|m\|_\infty$. Hence the number in the box is at least
+\[
+ \frac{1/3-2C/35-o(1)}{\pi\|m\|_\infty},                     \tag{28}
+\]
+since $1/3-29/105=2/35$. We need the lower bound at the inner radius and the upper bound at the outer radius.
+
+First use uniform density on $[.425U,.61U]$. For $y$ outside $(U/3,U)$ the ratio of the two kernels is bounded by $\max(1,y^2/(y-w)^2)$. For $y\le0$ use one. For $0<y\le U/3$ the second expression increases in $y$ for every test point $w$, and for $y\ge U$ it decreases. At either corresponding band edge $Y$ it dominates one for every $w$ since $0<w<2Y$. Its average there is $Y^2/((Y-a)(Y-b))<5$. For $x\ge|y|/2$ the ratio is at most $1+y^2/X^2\le5$. Thus (28) gives the first assertion.
+
+Next take $m(w)=1/(Jw)$ on $[A,B]$. For $y\le A/2$ the ratio is at most one. For $y\ge2B$ it is at most four. Elsewhere when $x\ge y/J$ the average excess of the ratio over one is bounded by
+\[
+ \frac1J\int_0^{2y}\frac{2y-w}{X^2+(y-w)^2}\,dw
+ =\frac{2y}{JX}\arctan(y/X)\le\pi .
+\]
+Here we retained the positive part only. Take $C=1+\pi$ in (28). The errors there are uniform in $J$ since the averaged kernels use probability measures and $C$ is fixed. This proves the second assertion.
+\end{proof}
+
+For example take $A=L^{1/4}, B=L^{1/2}$. The relative depth cap is $4/\log L$, tending to zero. Neither count puts a second zero under the fixed depth cap $.420$, so neither contradicts Section 19. A single empty band as in the first assertion along a sequence would now suffice to rule out that sequence of targets.
 \section*{Sources}
 \small
 [1] M. Jutila and Y. Motohashi, \href{https://arxiv.org/abs/math/0505399}{Uniform Bound for Hecke $L$-Functions}, (1.1).\\[3pt]
