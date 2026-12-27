@@ -7,3 +7,4 @@ t 10 twist (-1, -1, 1) half Hessian 9.99909204 10.00090804 20.00000008
 cyclic model t 0.1 all 1296 swapped lift pairs agree; fixed-pair max gap 0.22167037
 cyclic model t 0.7 all 1296 swapped lift pairs agree; fixed-pair max gap 0.00031194238
 cyclic model t 2 all 1296 swapped lift pairs agree; fixed-pair max gap 8.4042236e-10
+PSL_2(C) Fermi & c0/c1 ratio check passed; max error 4.578e-16

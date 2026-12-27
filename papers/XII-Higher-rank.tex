@@ -38,8 +38,10 @@ are an ellipsoid extracted from first variations and an estimate of
 absolute restricted roots from the transverse Hessian of displacement.
 We also prove matching lower bounds for the finite-time sample counts
 ($d+1$ for anchored two-channel or reflection-free return recovery and
-$2d+1$ for transfer recovery) and remove the rival identity-component
-restriction for irreducible lattices on products with a split factor.
+$2d+1$ for transfer recovery) and establish one-point rigidity for
+irreducible lattices on products with an $\R$-split or
+$\mathrm{PSL}_2(\mathbb C)$ factor against arbitrary rivals in the
+full isometry group.
 \end{abstract}
 
 \section{Questions and results}
@@ -491,7 +493,7 @@ by $t_j$, instead of two. This is the precise role of the extra root.
 The Hessians are consequences of persistent identities on an open
 patch, not extra derivatives measured by the observer.
 
-\section{An irreducible lattice on a product with a split factor}\label{split}
+\section{Irreducible lattices on products with split or $\mathrm{PSL}_2(\mathbb C)$ factors}\label{split}
 
 There is a second way to synchronize the signs. We record it separately
 because the hypotheses on the lattices now matter.
@@ -624,6 +626,116 @@ Upper and lower elementary unipotents then give density in the
 subproduct. Finite-index subgroups retain density by connectedness.
 For a fixed countable list of these quotients with normalized metrics
 the return bound is $2k+1$ times.
+
+\begin{theorem}[Non-split $\mathrm{PSL}_2(\mathbb C)$ factors]\label{linked-complex}
+Assume the cover $X=X_1\times\cdots\times X_m$ ($m\ge2$) has a factor
+$X_1\cong\mathbb H^3$ ($G_1\cong\mathrm{PSL}_2(\mathbb C)$, scaled to
+curvature $-\kappa^2$). Suppose $\Ga<G=\Isom(X)^0$ is an irreducible
+lattice. Then for any rival lattice $\La<\Isom(Y)$ in the full
+isometry group, the one-point conclusion of Theorem~\ref{main}(2) for
+$D$ holds, including from tail lift distances alone and in the
+fixed-list finite-volume setting of Section~\ref{cusps}.
+\end{theorem}
+\begin{proof}
+Let $P$, $L_0\triangleleft P$ and $P_{\mathrm{prod}}$ be as in
+Theorem~\ref{linked}. Because $m\ge2$, $G$ has real rank at least $2$,
+so by Margulis's arithmeticity theorem \cite{margulis} the irreducible
+lattice $L_0$ is arithmetic: there exist a number field $k$ with a
+complex place $v_1:k\hookrightarrow\mathbb C$ and a quaternion algebra
+$B$ over $k$ (split at $v_1$) such that $\operatorname{proj}_1(L_0)$
+is commensurable with $\mathrm{PB}^1(\mathcal O_k)\subset\mathrm{PSL}_2(\mathbb C)$
+(passing to a finite-index subgroup of $L_0$ if needed so that
+$L_0\subset\mathrm{PB}^1(\mathcal O_k)$ on the first factor). Every
+element $h\in P_{\mathrm{prod}}$ with $h_1\in\mathrm{PSL}_2(\mathbb C)$
+normalizes $\operatorname{proj}_1(L_0)$, hence preserves its $k$-span
+$B\subset M_2(\mathbb C)$; by Skolem--Noether, $h_1\in\mathrm{PB}^\times(k)$.
+
+Fix $b\in\Ga\subset G$ and suppose $b\notin\La$. Let $g\in L_0 b$ be
+any element with $\inf_X f_g>L$ and $g_1$ loxodromic in
+$\mathrm{PSL}_2(\mathbb C)$ (with axis $L_1$, translation length
+$\ell_1>0$ and rotation angle $\theta_1$). Let $h\in\La$ satisfy
+$f_h=f_g$. By the mixed-Hessian argument of Theorem~\ref{linked},
+$h\in P_{\mathrm{prod}}$. At distance $s$ from $L_1$ in unit normal
+direction $U\in T_{p_1}L_1^\perp$, the Lorentz inner product in
+$\mathbb H^3(-\kappa^2)$ gives
+\[
+ \cosh(\kappa f_{g_1}(s))
+ =\cosh(\kappa\ell_1)\cosh^2(\kappa s)
+  -\langle U,O_{g_1}U\rangle\sinh^2(\kappa s),
+\]
+where $\langle U,O_{g_1}U\rangle=\cos\theta_1$ is independent of
+$U\in S^1$. On $X_1$, $f_{h_1}^2-f_{g_1}^2$ is constant, so comparing
+the linear and constant terms in $s$ of the asymptotic
+$f_{g_1}(s)^2=(2s+\kappa^{-1}\log((\cosh(\kappa\ell_1)-\langle U,O_{g_1}U\rangle)/2))^2+O(se^{-2\kappa s})$
+forces $f_{h_1}=f_{g_1}$ identically, equal translation length
+$\ell_1$, and $\langle U,O_{h_1}U\rangle=\cos\theta_1$ for every
+$U\in S^1$. An orientation-reversing glide-reflection in
+$\Isom(\mathbb H^3)\setminus\mathrm{PSL}_2(\mathbb C)$ acts on
+$L_1^\perp$ by a reflection $R$, for which $\langle U,RU\rangle$
+varies over $[-1,1]$; hence $h_1\in\mathrm{PSL}_2(\mathbb C)$
+(so $h_1\in\mathrm{PB}^\times(k)$) and $h_1$ has rotation angle
+$\pm\theta_1$.
+
+If $h_1\in\{g_1,g_1^{-1}\}$, injectivity of
+$P_{\mathrm{prod}}\to\Isom(X_1)$ forces $h=g^{\pm1}$, contradicting
+$b\notin\La$. Thus $h_1$ must be the unique element $g_1'\in\mathrm{PSL}_2(\mathbb C)$
+(or its inverse) sharing the eigenvectors of $g_1$ with
+complex-conjugate eigenvalues. Represent $g_1=\gamma b_1$ by
+$\tilde g\in B^\times(k)$ with fixed reduced norm
+$n=\operatorname{nrd}(\tilde g)=n_b\in k^\times$ and reduced trace
+$t=\operatorname{trd}(\tilde g)\in k$. Expanding $g_1'=c_0 I+c_1\tilde g$
+in the eigenbasis of $\tilde g$ yields
+\[
+ \frac{c_0}{c_1}
+ =\frac{1}{2}\Bigl(\bar t\,\sqrt{\frac{t^2-4n_b}{\bar t^2-4\bar n_b}}-t\Bigr),
+\]
+where overlines denote complex conjugation in $\mathbb C$ via $v_1$.
+Since $I$ and $\tilde g$ are linearly independent over $K=v_1(k)$ and
+$g_1'\in\mathrm{PB}^\times(k)$, we must have $c_0/c_1\in K$, hence
+$\alpha:=\bar t\sqrt{(t^2-4n_b)/(\bar t^2-4\bar n_b)}\in K$.
+
+Let $\hat K$ be the Galois closure of $K\cdot\bar K(\sqrt{n_b})$ over
+$\mathbb Q$, and let $c\in\operatorname{Gal}(\hat K/\mathbb Q)$ be
+complex conjugation. Because $v_1$ is complex, $c|_K\ne\mathrm{id}_K$.
+Since $m\ge2$, the simply connected group $B^1$ is noncompact at the
+other infinite places, so by strong approximation \cite{pr} there is a
+finite bad set $S_{\mathrm{bad}}$ of primes of $K$ (including $2$,
+ramified primes of $B$, primes dividing $n_b$, and places where $L_0$
+is not hyperspecial) such that $L_0$ is dense in
+$\prod_{\mathfrak q\notin S_{\mathrm{bad}}}\mathrm{SL}_2(\mathcal O_{K,\mathfrak q})$.
+By Chebotarev's theorem choose a rational prime $p>5$ splitting
+completely in $\hat K$ and avoiding $S_{\mathrm{bad}}$, and let
+$\mathfrak P$ be a prime of $\hat K$ above $p$. Because
+$c|_K\ne\mathrm{id}_K$, the primes $\mathfrak q_1=\mathfrak P\cap K$
+and $\mathfrak q_2=c(\mathfrak P)\cap K$ are distinct. Moreover $n_b$
+is a square modulo $\mathfrak q_1^2$ and $\mathfrak q_2$ (say
+$n_b\equiv s_1^2\pmod{\mathfrak q_1^2}$). Choosing companion matrices
+of determinant $n_b$ with trace $u_1=2s_1+\pi_{\mathfrak q_1}$ at
+$\mathfrak q_1$ (so $v_{\mathfrak q_1}(u_1^2-4n_b)=1$ and
+$v_{\mathfrak q_1}(u_1)=0$) and trace $u_2$ at $\mathfrak q_2$ with
+$v_{\mathfrak q_2}(u_2^2-4n_b)=v_{\mathfrak q_2}(u_2)=0$, strong
+approximation yields a finite-index congruence coset
+$L_1\gamma_0 b\subset L_0 b$ satisfying both local conditions. Applying
+Lemma~\ref{regular} to $L_1\gamma_0 b$ produces $g\in L_1\gamma_0 b$
+with $\inf_X f_g>L$ and $g_1$ loxodromic. For this $g$,
+\[
+ v_{\mathfrak P}(\alpha^2)
+ =2v_{\mathfrak q_2}(t)+v_{\mathfrak q_1}(t^2-4n_b)-v_{\mathfrak q_2}(t^2-4n_b)
+ =0+1-0=1,
+\]
+contradicting $\alpha\in K\subset\hat K$. Hence $b\in\La$, so
+$\Ga\subset\La$.
+
+For the reverse inclusion, take any $c\in\La$ and apply
+Lemma~\ref{regular} to $L_0 c$ to obtain $g_j'\in L_0 c$ matched to
+$h_j'\in\Ga\subset G$. By the mixed-Hessian argument,
+$c\in P_{\mathrm{prod}}$; by the $\mathbb H^3$ Fermi-coordinate
+formula applied to $h_j'$ and $g_j'$, $g_{j,1}'$ is
+orientation-preserving, so $c_1\in\mathrm{PSL}_2(\mathbb C)$ and hence
+$c_1\in\mathrm{PB}^\times(k)$ by Skolem--Noether. Repeating the exact
+same strong-approximation argument on $L_0 c$ yields $c\in\Ga$, so
+$\Ga=\La$.
+\end{proof}
 
 \section{Opposite cyclic gluings}\label{counter}
 
@@ -940,13 +1052,15 @@ times. The network tests the kernel algebra only. The surface
 construction supplies nonisometry.
 
 Three issues remain. First, for a reducible cover with an irreducible
-lattice, when does one channel suffice beyond Section~\ref{split}? Commensurability
-reduces the question to finite extensions but the independent signs
-on root components are a real obstacle. Second, can the time counts
-be sharpened in families with a prescribed topology or known
-symmetry? Third, determine effective stability for separated compact
-families and probes in thick parts. The analytic matching argument
-does not give a reconstruction algorithm for noisy data.
+lattice, when does one channel suffice beyond the $\R$-split and
+$\mathrm{PSL}_2(\mathbb C)$ factors of Section~\ref{split} (for
+example, products whose factors all have higher-dimensional compact
+flat stabilizers $M_i$, such as $\mathrm{SU}(p,q)\times\mathrm{SU}(p',q')$)?
+Second, can the time counts be sharpened in families with a prescribed
+topology or known symmetry? Third, determine effective stability for
+separated compact families and probes in thick parts. The analytic
+matching argument does not give a reconstruction algorithm for noisy
+data.
 
 \begin{thebibliography}{99}
 \bibitem{bgs} W. Ballmann, M. Gromov and V. Schroeder,
@@ -964,10 +1078,14 @@ unitary representations, J. Funct. Anal. 32 (1979), 72--96.
 \href{https://www.math.mcgill.ca/jakobson/papers/weyl.pdf}{Estimates
 from below for the spectral function and for the remainder in local
 Weyl's law}, Section 3.
+\bibitem{margulis} G. A. Margulis, \emph{Discrete Subgroups of
+Semisimple Lie Groups}, Springer, 1991.
 \bibitem{mostow} G. D. Mostow, \emph{Strong Rigidity of Locally
 Symmetric Spaces}, Annals of Mathematics Studies 78, 1973.
 \bibitem{otal} J.-P. Otal, Le spectre marqu\'e des longueurs des
 surfaces \`a courbure n\'egative, Ann. of Math. 131 (1990), 151--162.
+\bibitem{pr} V. Platonov and A. Rapinchuk, \emph{Algebraic Groups
+and Number Theory}, Academic Press, 1994.
 \bibitem{rag} M. S. Raghunathan, \emph{Discrete Subgroups of Lie
 Groups}, Springer, 1972.
 \bibitem{wx} E. L. Wyman and Y. Xi,
