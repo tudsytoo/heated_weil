@@ -4,6 +4,7 @@ Use the identifier in the first column in issues and commit messages. Keep ident
 
 | ID | Current home | Origin and scope | Evidence |
 |---|---|---|---|
+| X.A–B | [Correlation Ladders](../correlation-ladders/) | Commuting-probe tests and thermal design with calibration drift | [Checks](../correlation-ladders/checks/) |
 | CORRELATION PROGRAM | [X](../brainstorm/X-correlation-program.md) | Research plan, finite matrix moments and a qubit construction. Proofs pending independent review | [Quantum test](../results/quantum-ladder.txt) |
 | SMOOTH HEAT | [VIII §§5–6](../papers/VIII-Finite-heat-data.tex) | Two-time smooth reconstruction, rank-test pairs, band estimates | [Torus](../results/heat-noise.txt) |
 | THREE POSITIONS | [IX §3](../papers/IX-Diffusion-increments.tex) | Two-increment identification by triangular factorization | [Finite test](../results/three-position.txt) |

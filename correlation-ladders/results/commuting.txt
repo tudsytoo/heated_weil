@@ -1,0 +1,10 @@
+resampling lag 1 [[0.772  0.2232]
+ [0.2232 0.1768]]
+resampling lag 2 [[0.76972  0.225432]
+ [0.225432 0.168568]]
+closed target lag 2 [[0.64580224 0.21177216]
+ [0.21177216 0.08107648]]
+half row 1.04 log row 0.2556578518216235
+defect trace lower bound 0.0018536380004736633
+error certificate RHS at .0004 0.001616966187514802
+three-sign signed swaps verified
