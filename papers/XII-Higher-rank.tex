@@ -6,6 +6,8 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Ga}{\Gamma}
 \newcommand{\La}{\Lambda}
@@ -39,8 +41,8 @@ absolute restricted roots from the transverse Hessian of displacement.
 We also prove matching lower bounds for the finite-time sample counts
 ($d+1$ for anchored two-channel or reflection-free return recovery and
 $2d+1$ for transfer recovery), establish one-point rigidity for
-irreducible lattices on products with an $\R$-split or
-$\mathrm{PSL}_2(\mathbb C)$ factor against arbitrary rivals, extend
+\emph{every} irreducible lattice in $\Isom(X)^0$ on an arbitrary
+product against arbitrary rivals in the full isometry group, extend
 all full-curve rigidity statements simultaneously to all finite-volume
 (cusped and orbifold) locally symmetric quotients of dimension $d$,
 and deduce every-octave $\Omega(R^{(d+1)/2})$ local spectral
@@ -90,10 +92,12 @@ nonuniform arithmetic quotient is treated separately in Section~\ref{cusps}.
 Section~\ref{counter} proves the lower bound by a pair of closed
 four-manifolds. Section~\ref{finite} addresses finite sampling and
 establishes matching lower bounds.
-Section~\ref{split} also gives one-point rigidity for irreducible
-lattices in $\Isom(X)^0$ on products with a split factor against
-arbitrary rivals in the full isometry group. The argument uses no
-marked directions, joint invariant operators or control potentials.
+Section~\ref{split} establishes one-point rigidity for \emph{every}
+irreducible lattice in $\Isom(X)^0$ on an arbitrary product against
+arbitrary rivals in the full isometry group, completing the
+dichotomy between irreducible and reducible lattices on products. The
+argument uses no marked directions, joint invariant operators or
+control potentials.
 
 \section{From scalar data to persistent equalities}\label{persistent}
 
@@ -497,249 +501,251 @@ by $t_j$, instead of two. This is the precise role of the extra root.
 The Hessians are consequences of persistent identities on an open
 patch, not extra derivatives measured by the observer.
 
-\section{Irreducible lattices on products with split or $\mathrm{PSL}_2(\mathbb C)$ factors}\label{split}
+\section{Irreducible lattices on arbitrary products}\label{split}
 
-There is a second way to synchronize the signs. We record it separately
-because the hypotheses on the lattices now matter.
+We now show that the cyclic-gluing obstruction of
+Section~\ref{counter} is strictly a phenomenon of reducible lattices:
+for \emph{every} irreducible lattice in $\Isom(X)^0$ on a product of
+noncompact symmetric spaces (of any Lie type, split or non-split,
+reduced or nonreduced), one-point return heat determines the pointed
+quotient against arbitrary rivals in the full isometry group.
 
-\begin{theorem}\label{linked}
-Assume the cover X has at least two irreducible factors. Suppose
-$\Ga$ is an irreducible lattice in $G=\Isom(X)^0$ and one simple
-factor $G_1$ of G is split over $\R$. Then for any rival lattice
-$\La$ in the full isometry group $\Isom(Y)$ (with no
-identity-component restriction on $\La$), the one-point conclusion
-of Theorem~\ref{main}(2) for D holds, including from tail lift
-distances alone and in the corresponding fixed-list finite-volume
-setting of Section~\ref{cusps}.
+\begin{theorem}[Complete one-point rigidity for irreducible lattices on products]\label{linked}
+Assume the cover $X=X_1\times\cdots\times X_m$ ($m\ge2$) is a product
+of irreducible symmetric spaces of noncompact type. Suppose
+$\Ga<G=\Isom(X)^0$ is an irreducible lattice (finite covolume, dense
+projection to every proper subproduct of $G$). Then for any rival
+lattice $\La<\Isom(Y)$ in the full isometry group (with no
+identity-component restriction on $\La$), the one-point conclusion of
+Theorem~\ref{main}(2) for $D$ holds, including from tail lift
+distances alone and in the finite-volume setting of
+Section~\ref{cusps}.
 \end{theorem}
 \begin{proof}
-After the common-cover step, both $\Ga$ and $\La$ have finite index
-in the discrete group $P<\Isom(X)$, with a finite-index normal core
-$L_0\triangleleft P$ contained in $\Ga\cap\La\cap G$ (so $L_0$ is
-irreducible in $G$). Let $P_{\mathrm{prod}}=P\cap\prod_{i=1}^m\Isom(X_i)$
-be the subgroup preserving each irreducible de Rham factor $X_i$ of
-$X=X_1\times\cdots\times X_m$.
+After the common-cover step (Section~\ref{common}), both $\Ga$ and
+$\La$ have finite index in the discrete group $P<\Isom(X)$, with a
+finite-index normal core $L_0\triangleleft P$ contained in
+$\Ga\cap\La\cap G$ (so $L_0$ is irreducible in $G$). Let
+$P_{\mathrm{prod}}=P\cap\prod_{i=1}^m\Isom(X_i)$ be the subgroup
+preserving each irreducible de Rham factor $X_i$.
 
-First, the projection $P_{\mathrm{prod}}\to\Isom(X_1)$ is injective.
-Indeed its kernel $K\subset\{1\}\times\prod_{i\ge2}\Isom(X_i)$ is
-discrete and normalized by $L_0$. Because $L_0$ has dense projection
-in the connected group $\prod_{i\ge2}G_i$, every element of $K$
-centralizes $\prod_{i\ge2}G_i$. On any symmetric space of noncompact
-type without Euclidean factor, an isometry commuting with the
-identity component of the isometry group has constant displacement
-and is therefore the identity; hence $K=\{1\}$.
+\paragraph{Step 1: Injectivity of factor projection and factor preservation.}
+The projection $P_{\mathrm{prod}}\to\Isom(X_1)$ is injective: its
+kernel $K\subset\{1\}\times\prod_{i\ge2}\Isom(X_i)$ is discrete and
+normalized by $L_0$, hence centralizes the dense projection of $L_0$
+in $\prod_{i\ge2}G_i$, hence centralizes $\prod_{i\ge2}G_i$; on any
+symmetric space of noncompact type without Euclidean factor, an
+isometry commuting with the identity component has constant
+displacement and is therefore the identity, so $K=\{1\}$.
 
-Second, if $g\in P\cap G$ and $h\in P$ have identical global
+Moreover, if $g\in P\cap G$ and $h\in P$ have identical global
 displacement function $f_h=f_g$ on $X$, then $h\in P_{\mathrm{prod}}$.
 Indeed $f_g^2(x_1,\ldots,x_m)=\sum_{i=1}^m f_{g_i}(x_i)^2$ has
 identically zero mixed second derivatives between distinct factors.
-Suppose to the contrary that $h$ sends some factor $X_i$ to $X_k$
-with $k\ne i$, via an isometry $\phi:X_i\to X_k$. If $h$ does not
-also send $X_k$ to $X_i$, then $d_{X_k}(x_k,\phi(x_i))^2$ is the sole
-term in $f_h^2$ coupling $x_i$ and $x_k$, and its mixed Hessian at
-$x_k=\phi(x_i)$ is $-2D\phi\ne0$. If $h$ swaps $X_i$ and $X_k$, with
-isometries $\phi:X_i\to X_k$ and $\psi:X_k\to X_i$, then the coupled
-part of $f_h^2$ is $d_{X_k}(x_k,\phi(x_i))^2+d_{X_i}(x_i,\psi(x_k))^2$.
-If $\psi=\phi^{-1}$ its mixed Hessian at $x_k=\phi(x_i)$ is
-$-4D\phi\ne0$. If $\psi\ne\phi^{-1}$, pick $x_i$ with
+If $h$ sent some factor $X_i$ to $X_k$ ($k\ne i$) via an isometry
+$\phi:X_i\to X_k$ without sending $X_k$ to $X_i$, then
+$d_{X_k}(x_k,\phi(x_i))^2$ would be the sole term in $f_h^2$ coupling
+$x_i$ and $x_k$, with nonzero mixed Hessian $-2D\phi$ at
+$x_k=\phi(x_i)$. If $h$ swapped $X_i$ and $X_k$ via $\phi:X_i\to X_k$
+and $\psi:X_k\to X_i$, the coupled part would be
+$d_{X_k}(x_k,\phi(x_i))^2+d_{X_i}(x_i,\psi(x_k))^2$; if
+$\psi=\phi^{-1}$ its mixed Hessian at $x_k=\phi(x_i)$ is $-4D\phi\ne0$,
+while if $\psi\ne\phi^{-1}$, choosing $x_i$ with
 $y_i=\psi(\phi(x_i))\ne x_i$ and a unit vector $u_i\in T_{x_i}X_i$
-orthogonal to the geodesic $[x_i,y_i]$ in a strictly negatively curved
-sectional direction; at $x_k=\phi(x_i)$, the mixed second variation of
-$d_{X_k}(x_k,\phi(x_i))^2$ on $(u_i,D\phi(u_i))$ equals $-2$, whereas
-by strict convexity / Rauch comparison the mixed second variation of
-$d_{X_i}(x_i,\psi(x_k))^2$ has absolute value strictly less than $2$,
-so their sum is nonzero. This contradicts $\nabla_{X_i}\nabla_{X_k}(f_g^2)=0$,
-proving $h\in P_{\mathrm{prod}}$.
+orthogonal to $[x_i,y_i]$ in a strictly negatively curved direction
+gives mixed second variation $-2$ on $(u_i,D\phi(u_i))$ from the first
+term and strictly less than $2$ in magnitude from the second by Rauch
+comparison, contradicting $\nabla_{X_i}\nabla_{X_k}(f_g^2)=0$.
 
-Now fix any $b\in\Ga\subset G$ and repeat the coset construction of
-Section~\ref{hess} in $L_0 b$ with $S=I$, obtaining $g_j\in L_0 b$,
-$p_j\to p$, flats $F_j$ and translations $B_j$, together with
-$h_j\in\La$ satisfying $f_{h_j}=f_{g_j}$. By the preceding paragraph,
-$h_j\in P_{\mathrm{prod}}$. Since $f_{h_j}^2-f_{g_j}^2=0$ splits as a
-sum over factors, $f_{h_{j,i}}^2-f_{g_{j,i}}^2$ is constant on each
-$X_i$. Because the whole flat $F_j$ minimizes $f_{g_j}$, it also
-minimizes $f_{h_j}$, so $h_j$ acts on $F_j$ by a pure translation
-$C_j$ (an affine Euclidean isometry with constant displacement on
-all of $F_j$ has linear part $I$).
+\paragraph{Step 2: Exact translation match and symmetric-part equality on $X_1$.}
+Suppose $g\in P\cap G$ preserves a maximal flat $F=F_1\times\cdots\times F_m$
+through $p$ with regular pure translation $B=(B_1,\ldots,B_m)$ and
+compact twist $m_1\in M_1=Z_{K_1}(A_1)$, and $h\in P_{\mathrm{prod}}$
+satisfies $f_h=f_g$. Because $f_h^2-f_g^2=0$ splits over factors,
+$f_{h_1}^2-f_{g_1}^2=c_1$ is constant on $X_1$. Since the whole flat
+$F_1$ minimizes $f_{g_1}$, it also minimizes $f_{h_1}$, so $h_1$ acts
+on $F_1$ by a pure translation $C_1$ times an element fixing $F_1$
+pointwise.
 
-We show that in the split factor $X_1$ the two translation vectors
-agree \emph{exactly} up to sign. Fix a positive root $\alpha$ of
-$G_1$. Its root tangent line together with the coroot direction gives
-the hyperbolic plane of the root $\mathfrak{sl}_2$ triple, of
-curvature $-\kappa^2$, $\kappa=\|\alpha\|$. Together with the flat
-directions in $\ker\alpha$ (including the other factors) it gives a
-totally geodesic product. Any element of $\Isom(X_1)$ acting by
-translation $B$ on the flat is its transvection times an element
-fixing the flat pointwise. The latter preserves the one-dimensional
-root tangent line $\pp_\alpha$ and acts there by a sign $\epsilon=\pm1$,
-so it acts on the hyperbolic plane by the identity or reflection in
-the flat geodesic. At distance $s$ along the unit root normal through
-the origin, the squared displacement is therefore
+Let $\Phi_{\mathrm{red}}=\{\beta\in\Phi(G_1,A_1):2\beta\notin\Phi(G_1,A_1)\}$
+be the reduced root system of $X_1$ (all roots in the reduced case,
+and the $C_r$ subsystem in the nonreduced $BC_r$ case). For every
+$\beta\in\Phi_{\mathrm{red}}$, the subspace
+$Y_\beta=\exp_{p_1}(\R H_\beta\oplus\pp_\beta)$ is a totally geodesic
+real hyperbolic space $\mathbb H^{m_\beta+1}(-\kappa^2)$
+($\kappa=\|\beta\|$), and $Y_\beta\times\exp_{p_1}(\ker\beta)$ is a
+totally geodesic product. In hyperboloid coordinates on $Y_\beta$, at
+distance $s$ from the axis in unit normal direction $U\in\pp_\beta$,
 \[
- |B_{\perp}|^2+\kappa^{-2}
- \operatorname{arcosh}^2\!\left(
- \cosh(\alpha(B))\cosh^2(\kappa s)
-       -\epsilon\sinh^2(\kappa s)\right),
-\]
-where $B_{\perp}$ is the projection onto $\ker\alpha$.
-This follows by taking the Lorentz inner product in hyperbolic
-Fermi coordinates. For large $j$ the root evaluation is nonzero for
-both translations by Lemma~\ref{trans}. As $s\to\infty$ the
-expression is
-\[
- |B_{\perp}|^2+(2s+c)^2+o(1),\qquad
- c=\kappa^{-1}\log\big((\cosh(\alpha(B))-\epsilon)/2\big).
-\]
-Compare first the linear and then the constant coefficients in $s$.
-The functions agree, so the perpendicular squared lengths agree.
-Their values at zero give equal total squared lengths. Hence
-$|\alpha(B_j)|=|\alpha(C_j)|$ exactly. Connectedness of the simple
-diagram within the split factor $X_1$ gives a single sign there.
-
-After possibly inverting $h_j$, the element $h_j^{-1}g_j\in P_{\mathrm{prod}}$
-projects to the pointwise flat stabilizer in $\Isom(X_1)$. That
-group is finite: its identity component lies in $Z_{G_1}(A_1)\cap K_1$,
-whose Lie algebra is zero because $G_1$ is $\R$-split, and
-$[\Isom(X_1):G_1]<\infty$. By injectivity of
-$P_{\mathrm{prod}}\to\Isom(X_1)$, the element $h_j^{-1}g_j$ has finite
-order globally. It acts on $F_j$ by a translation, which must
-therefore be zero. It fixes $p_j$, so discreteness and the choice of
-$p$ force $h_j^{-1}g_j=1$ for all large $j$. Thus $b\in\La$, giving
-$\Ga\subset\La$.
-
-For the reverse inclusion, take any $c\in\La$ and apply
-Lemma~\ref{regular} to $L_0 c$, obtaining $g_j'\in L_0 c$ and
-$h_j'\in\Ga\subset G$ with $f_{g_j'}=f_{h_j'}$. Since $h_j'\in G$,
-the mixed-Hessian argument above forces $g_j'\in P_{\mathrm{prod}}$.
-Moreover $h_j'\in G$ preserves $F_j$ and has regular displacement
-vector there by Lemma~\ref{trans}, so its Weyl-group linear part on
-$F_j$ is the identity; thus $h_j'$, and hence $g_j'$, acts on $F_j$
-by a pure translation. Applying the exact same split-factor
-Fermi-coordinate and injectivity argument to $(h_j')^{-1}g_j'\in P_{\mathrm{prod}}$
-gives $g_j'=h_j'\in\Ga$ for large $j$, hence $c\in\Ga$. Therefore
-$\Ga=\La$.
-\end{proof}
-
-For example the Hilbert modular lattice of a totally real field of
-degree $k\ge2$ in $\mathrm{PSL}_2(\R)^k$ satisfies the projection
-hypothesis. The image of its ring of integers in any proper
-subcollection of the real embeddings is dense: a nonzero integral
-linear character annihilating the projection would give a member
-of the trace-dual lattice with a zero embedding, which is impossible.
-Upper and lower elementary unipotents then give density in the
-subproduct. Finite-index subgroups retain density by connectedness.
-For a fixed countable list of these quotients with normalized metrics
-the return bound is $2k+1$ times.
-
-\begin{theorem}[Non-split $\mathrm{PSL}_2(\mathbb C)$ factors]\label{linked-complex}
-Assume the cover $X=X_1\times\cdots\times X_m$ ($m\ge2$) has a factor
-$X_1\cong\mathbb H^3$ ($G_1\cong\mathrm{PSL}_2(\mathbb C)$, scaled to
-curvature $-\kappa^2$). Suppose $\Ga<G=\Isom(X)^0$ is an irreducible
-lattice. Then for any rival lattice $\La<\Isom(Y)$ in the full
-isometry group, the one-point conclusion of Theorem~\ref{main}(2) for
-$D$ holds, including from tail lift distances alone and in the
-fixed-list finite-volume setting of Section~\ref{cusps}.
-\end{theorem}
-\begin{proof}
-Let $P$, $L_0\triangleleft P$ and $P_{\mathrm{prod}}$ be as in
-Theorem~\ref{linked}. Because $m\ge2$, $G$ has real rank at least $2$,
-so by Margulis's arithmeticity theorem \cite{margulis} the irreducible
-lattice $L_0$ is arithmetic: there exist a number field $k$ with a
-complex place $v_1:k\hookrightarrow\mathbb C$ and a quaternion algebra
-$B$ over $k$ (split at $v_1$) such that $\operatorname{proj}_1(L_0)$
-is commensurable with $\mathrm{PB}^1(\mathcal O_k)\subset\mathrm{PSL}_2(\mathbb C)$
-(passing to a finite-index subgroup of $L_0$ if needed so that
-$L_0\subset\mathrm{PB}^1(\mathcal O_k)$ on the first factor). Every
-element $h\in P_{\mathrm{prod}}$ with $h_1\in\mathrm{PSL}_2(\mathbb C)$
-normalizes $\operatorname{proj}_1(L_0)$, hence preserves its $k$-span
-$B\subset M_2(\mathbb C)$; by Skolem--Noether, $h_1\in\mathrm{PB}^\times(k)$.
-
-Fix $b\in\Ga\subset G$ and suppose $b\notin\La$. Let $g\in L_0 b$ be
-any element with $\inf_X f_g>L$ and $g_1$ loxodromic in
-$\mathrm{PSL}_2(\mathbb C)$ (with axis $L_1$, translation length
-$\ell_1>0$ and rotation angle $\theta_1$). Let $h\in\La$ satisfy
-$f_h=f_g$. By the mixed-Hessian argument of Theorem~\ref{linked},
-$h\in P_{\mathrm{prod}}$. At distance $s$ from $L_1$ in unit normal
-direction $U\in T_{p_1}L_1^\perp$, the Lorentz inner product in
-$\mathbb H^3(-\kappa^2)$ gives
-\[
- \cosh(\kappa f_{g_1}(s))
- =\cosh(\kappa\ell_1)\cosh^2(\kappa s)
+ \cosh(\kappa d_{Y_\beta}(x,g_1x))
+ =\cosh(\beta(B_1))\cosh^2(\kappa s)
   -\langle U,O_{g_1}U\rangle\sinh^2(\kappa s),
 \]
-where $\langle U,O_{g_1}U\rangle=\cos\theta_1$ is independent of
-$U\in S^1$. On $X_1$, $f_{h_1}^2-f_{g_1}^2$ is constant, so comparing
-the linear and constant terms in $s$ of the asymptotic
-$f_{g_1}(s)^2=(2s+\kappa^{-1}\log((\cosh(\kappa\ell_1)-\langle U,O_{g_1}U\rangle)/2))^2+O(se^{-2\kappa s})$
-forces $f_{h_1}=f_{g_1}$ identically, equal translation length
-$\ell_1$, and $\langle U,O_{h_1}U\rangle=\cos\theta_1$ for every
-$U\in S^1$. An orientation-reversing glide-reflection in
-$\Isom(\mathbb H^3)\setminus\mathrm{PSL}_2(\mathbb C)$ acts on
-$L_1^\perp$ by a reflection $R$, for which $\langle U,RU\rangle$
-varies over $[-1,1]$; hence $h_1\in\mathrm{PSL}_2(\mathbb C)$
-(so $h_1\in\mathrm{PB}^\times(k)$) and $h_1$ has rotation angle
-$\pm\theta_1$.
-
-If $h_1\in\{g_1,g_1^{-1}\}$, injectivity of
-$P_{\mathrm{prod}}\to\Isom(X_1)$ forces $h=g^{\pm1}$, contradicting
-$b\notin\La$. Thus $h_1$ must be the unique element $g_1'\in\mathrm{PSL}_2(\mathbb C)$
-(or its inverse) sharing the eigenvectors of $g_1$ with
-complex-conjugate eigenvalues. Represent $g_1=\gamma b_1$ by
-$\tilde g\in B^\times(k)$ with fixed reduced norm
-$n=\operatorname{nrd}(\tilde g)=n_b\in k^\times$ and reduced trace
-$t=\operatorname{trd}(\tilde g)\in k$. Expanding $g_1'=c_0 I+c_1\tilde g$
-in the eigenbasis of $\tilde g$ yields
+where $O_{g_1}=\Ad(m_1)|_{\pp_\beta}\in\mathrm{O}(\pp_\beta)$, so
 \[
- \frac{c_0}{c_1}
- =\frac{1}{2}\Bigl(\bar t\,\sqrt{\frac{t^2-4n_b}{\bar t^2-4\bar n_b}}-t\Bigr),
+ f_{g_1}(s)^2=|B_{1,\perp}|^2
+ +\Bigl(2s+\kappa^{-1}\log\frac{\cosh(\beta(B_1))-\langle U,O_{g_1}U\rangle}{2}\Bigr)^2
+ +O(se^{-2\kappa s})
 \]
-where overlines denote complex conjugation in $\mathbb C$ via $v_1$.
-Since $I$ and $\tilde g$ are linearly independent over $K=v_1(k)$ and
-$g_1'\in\mathrm{PB}^\times(k)$, we must have $c_0/c_1\in K$, hence
-$\alpha:=\bar t\sqrt{(t^2-4n_b)/(\bar t^2-4\bar n_b)}\in K$.
+as $s\to\infty$, and similarly for $h_1$. Comparing linear and
+constant terms in $s$ of $f_{h_1}(s)^2-f_{g_1}(s)^2=c_1$ forces
+$|C_{1,\perp}|^2-|B_{1,\perp}|^2=c_1$. Subtracting from
+$|C_1|^2-|B_1|^2=c_1$ (at $s=0$) yields $|\beta(C_1)|=|\beta(B_1)|$
+\emph{exactly} for every $\beta\in\Phi_{\mathrm{red}}$. Connectedness
+of the Dynkin diagram of $\Phi_{\mathrm{red}}$ gives $C_1=\pm B_1$
+exactly, hence $|C_1|=|B_1|$, $c_1=0$ and $f_{h_1}\equiv f_{g_1}$
+identically on $X_1$. Replacing $h$ by $h^{-1}$ if needed, we have
+$C_1=+B_1$ exactly.
 
-Let $\hat K$ be the Galois closure of $K\cdot\bar K(\sqrt{n_b})$ over
-$\mathbb Q$, and let $c\in\operatorname{Gal}(\hat K/\mathbb Q)$ be
-complex conjugation. Because $v_1$ is complex, $c|_K\ne\mathrm{id}_K$.
-Since $m\ge2$, the simply connected group $B^1$ is noncompact at the
-other infinite places, so by strong approximation \cite{pr} there is a
-finite bad set $S_{\mathrm{bad}}$ of primes of $K$ (including $2$,
-ramified primes of $B$, primes dividing $n_b$, and places where $L_0$
-is not hyperspecial) such that $L_0$ is dense in
-$\prod_{\mathfrak q\notin S_{\mathrm{bad}}}\mathrm{SL}_2(\mathcal O_{K,\mathfrak q})$.
-By Chebotarev's theorem choose a rational prime $p>5$ splitting
-completely in $\hat K$ and avoiding $S_{\mathrm{bad}}$, and let
-$\mathfrak P$ be a prime of $\hat K$ above $p$. Because
-$c|_K\ne\mathrm{id}_K$, the primes $\mathfrak q_1=\mathfrak P\cap K$
-and $\mathfrak q_2=c(\mathfrak P)\cap K$ are distinct. Moreover $n_b$
-is a square modulo $\mathfrak q_1^2$ and $\mathfrak q_2$ (say
-$n_b\equiv s_1^2\pmod{\mathfrak q_1^2}$). Choosing companion matrices
-of determinant $n_b$ with trace $u_1=2s_1+\pi_{\mathfrak q_1}$ at
-$\mathfrak q_1$ (so $v_{\mathfrak q_1}(u_1^2-4n_b)=1$ and
-$v_{\mathfrak q_1}(u_1)=0$) and trace $u_2$ at $\mathfrak q_2$ with
-$v_{\mathfrak q_2}(u_2^2-4n_b)=v_{\mathfrak q_2}(u_2)=0$, strong
-approximation yields a finite-index congruence coset
-$L_1\gamma_0 b\subset L_0 b$ satisfying both local conditions. Applying
-Lemma~\ref{regular} to $L_1\gamma_0 b$ produces $g\in L_1\gamma_0 b$
-with $\inf_X f_g>L$ and $g_1$ loxodromic. For this $g$,
+Now apply Lemma~\ref{trans} at $p_1$ to \emph{every} restricted root
+space $\pp_\alpha$ of $X_1$ (including short roots in $BC_r$): since
+$|\alpha(C_1)|=|\alpha(B_1)|=b>0$ is exact, the $2b\coth b$ terms
+cancel identically, yielding
+\begin{equation}\label{eq:sym-part}
+ O_{h_1}+O_{h_1}^{-1}=O_{g_1}+O_{g_1}^{-1}\qquad\text{on every }\pp_\alpha.
+\end{equation}
+
+\paragraph{Step 3: Commutativity at generic compact twist.}
+Let $T_M\subset M_1^0$ be a maximal torus, so $T_1=T_M A_1$ is a
+maximally split Cartan subgroup of $G_1$. Any two distinct absolute
+roots $\chi_1,\chi_2\in\Phi(\mathfrak g_1\otimes\mathbb C,T_1)$
+restricting to the same $\alpha\ne0$ on $\aA_1$ have distinct
+restrictions to $T_M$, and $\chi_2|_{T_M}=-\chi_1|_{T_M}$ holds if
+and only if $\chi_2=c(\chi_1)$ is the complex-conjugate root with
+respect to $\mathfrak g_1$ (since complex conjugation fixes $\aA_1$
+and negates $i\mathfrak t_M$). Hence there is a nonempty open dense
+subset $U_M\subset M_1^0$ on which, for every $\pp_\alpha$, the
+orthogonal operator $O_{g_1}$ has distinct rotation angles
+$0<\theta_1<\cdots<\theta_s<\pi$ on its invariant $2$-planes
+$\Pi_r\subset\pp_\alpha$, and at most a $1$-dimensional $+1$-eigenspace
+(corresponding to the unique real root above $\alpha$, if any).
+
+When $m_1\in U_M$, \eqref{eq:sym-part} forces $O_{h_1}$ to preserve
+every $2$-plane $\Pi_r$ (acting there by rotation $\pm\theta_r$,
+since any reflection in $\mathrm{O}(2)$ has $R+R^{-1}=2R\ne
+2\cos\theta_r I$) and to act as $+1$ on any real root line. Thus
+$O_{h_1}$ commutes with $O_{g_1}$ on every $\pp_\alpha$ (and lies in
+$M_1^0$ on every $\pp_\alpha$, so $h_1\in M_1^0 A_1\subset G_1$).
+Because $\bigoplus_\alpha(\mathfrak g_\alpha\oplus\mathfrak g_{-\alpha})$
+generates the simple Lie algebra $\mathfrak g_1$, $\Ad(h_1)$ commutes
+with $\Ad(g_1)$ on $\mathfrak g_1$, so $h_1$ commutes with $g_1$ in
+$\Isom(X_1)$. By injectivity of $P_{\mathrm{prod}}\to\Isom(X_1)$, $h$
+and $g$ commute globally in $P_{\mathrm{prod}}$.
+
+\paragraph{Step 4: Arithmeticity, Galois-generic tori and strong approximation.}
+Since $m\ge2$, $G$ has real rank at least $2$. By Margulis's
+arithmeticity theorem \cite{margulis}, there exist a number field $k$,
+an absolutely simple adjoint $k$-group $\mathbf H$, and an
+isomorphism $\prod_{v\in S_\infty}\mathbf H(k_v)^0\cong G$ under
+which $L_0$ is commensurable with $\mathbf H(\mathcal O_k)$. Every
+element of $P_{\mathrm{prod}}$ whose first coordinate lies in $G_1$
+normalizes $\operatorname{proj}_1(L_0)$, hence preserves the $k$-Lie
+algebra $\operatorname{Lie}(\mathbf H)(k)$, and therefore projects
+into $\mathbf H(k)$ (as it acts by an inner automorphism on
+$\mathbf H(k_{v_1})$). Let $\widetilde{\mathbf H}\to\mathbf H$ be the
+simply connected cover and $N=|Z(\widetilde{\mathbf H})|$.
+
+Fix $b\in\Ga\subset G$ (so $b_1\in\mathbf H(k)$) and suppose
+$b\notin\La$. Let $F/k$ be the finite abelian extension killing the
+cohomology class of $b_1$ in $H^1(k,Z(\widetilde{\mathbf H}))$, so
+$b_1$ lifts to $\widetilde{\mathbf H}(\mathcal O_{k,\mathfrak q})$ at
+every good prime $\mathfrak q$ of $k$ splitting completely in $F$.
+Because $m\ge2$, $\widetilde{\mathbf H}$ is noncompact at the other
+infinite places, so strong approximation \cite{pr} holds for $L_0$ in
+$\widetilde{\mathbf H}$. By Prasad--Rapinchuk \cite{pr-mrl} (applied
+at finitely many good primes splitting completely in $F$ via strong
+approximation), together with one additional prime when $v_1$ is
+complex as specified below, there is a finite-index congruence coset
+$L_1\gamma_0 b\subset L_0 b$ every element $g$ of which is regular
+semisimple with maximal $k$-torus $T=Z_{\mathbf H}(g)^0$ whose
+splitting field $E/k$ has full Weyl Galois group
+$\operatorname{Gal}(E/k)=W(\mathbf H,T)$. Applying
+Lemma~\ref{regular} (with prescribed compact twist in the open set
+$U_M\subset M_1^0$) to the irreducible finite-covolume lattice $L_1$
+produces $g\in L_1\gamma_0 b$ with $\inf_X f_g>L$, $p_1$ arbitrarily
+close to $p$, $m_1\in U_M$, and $g_1$ regular hyperbolic.
+
+Let $h\in\La\cap P_{\mathrm{prod}}$ satisfy $f_h=f_g$ (inverting $h$
+if needed so $C_1=+B_1$). By Step~3, $h_1\in G_1\cap\mathbf H(k)$ and
+$h$ commutes with $g$, so $h\in Z_{\mathbf H}(g)(k)$. By Steinberg's
+theorem, $Z_{\mathbf H}(g)/T$ embeds in $Z(\widetilde{\mathbf H})$,
+whence $g^N,h^N\in T(k)$. Extend $v_1$ to an embedding
+$\tilde v_1:E\hookrightarrow\mathbb C$, and let
+$\Phi=\Phi(\mathbf H,T)\subset X^*(T)$ be the absolute root system.
+By Step~3, for every root $\chi\in\Phi$ (with $\chi|_{\aA_1}\ne0$,
+and hence on each $W(\mathbf H,T)$-orbit $\Phi_0\subset\Phi$ since
+every root-length orbit meets $\chi|_{\aA_1}\ne0$),
 \[
- v_{\mathfrak P}(\alpha^2)
- =2v_{\mathfrak q_2}(t)+v_{\mathfrak q_1}(t^2-4n_b)-v_{\mathfrak q_2}(t^2-4n_b)
- =0+1-0=1,
+ \tilde v_1(\chi(h^N))
+ \in\bigl\{\tilde v_1(\chi(g^N)),\;\overline{\tilde v_1(\chi(g^N))}\bigr\}.
 \]
-contradicting $\alpha\in K\subset\hat K$. Hence $b\in\La$, so
-$\Ga\subset\La$.
+Fix a root-length orbit $\Phi_0\subset\Phi$. If
+$\chi(h^N)=\chi(g^N)$ for even one $\chi\in\Phi_0$, then
+$\operatorname{Gal}(E/k)=W(\mathbf H,T)$-equivariance and
+transitivity on $\Phi_0$ force $\chi(h^N)=\chi(g^N)$ for all
+$\chi\in\Phi_0$. Otherwise,
+$\tilde v_1(\chi(h^N))=\overline{\tilde v_1(\chi(g^N))}$ for every
+$\chi\in\Phi_0$. We rule this out in both cases for $v_1$:
+\begin{itemize}
+\item \emph{$v_1$ real ($k_{v_1}=\R$):} Complex conjugation fixes
+$k$, hence restricts to an element $c_1\in\operatorname{Gal}(E/k)
+=W(\mathbf H,T)$. Thus $\chi(h^N)=(c_1\chi)(g^N)$ for all
+$\chi\in\Phi_0$. Applying any $\sigma\in W(\mathbf H,T)$ gives
+$(c_1\sigma\chi)(g^N)=(\sigma c_1\chi)(g^N)$; by regularity of $g^N$,
+$c_1$ centralizes $W(\mathbf H,T)$ on $\Phi_0$ (which spans
+$X^*(T)\otimes\R$), so $c_1\in Z(W(\mathbf H,T))\subset\{\pm1\}$.
+But $c_1=-1$ would force $|\tilde v_1(\chi(g^N))|=1$ for all $\chi$,
+contradicting hyperbolicity of $g_1$, while $c_1=+1$ gives
+$\chi(h^N)=\chi(g^N)$.
+\item \emph{$v_1$ complex ($k_{v_1}=\mathbb C$):} Let $K=v_1(k)$ and
+let $\hat K$ be the Galois closure of $K\cdot\bar K\cdot F$ over
+$\mathbb Q$, with complex conjugation
+$c\in\operatorname{Gal}(\hat K/\mathbb Q)$. Since $v_1$ is complex,
+$c|_K\ne\mathrm{id}_K$. In choosing $L_1\gamma_0 b$ above, include a
+rational prime $p$ splitting completely in $\hat K$ (so
+$K_{\mathfrak q_1}=K_{\mathfrak q_2}=\mathbb Q_p$ for the distinct
+primes $\mathfrak q_1=\mathfrak P\cap K$ and
+$\mathfrak q_2=c(\mathfrak P)\cap K$), imposing via strong
+approximation that $g\bmod\mathfrak q_1$ has Coxeter Frobenius
+$w_{\mathrm{Cox}}\in W(\mathbf H,T)$ while $g\bmod\mathfrak q_2$ is
+$\mathfrak q_2$-split. Then every $\chi(g^N)$ lies in
+$K_{\mathfrak q_2}=\mathbb Q_p$, so
+$\chi(h^N)=\overline{\chi(g^N)}\in c(\mathbb Q_p)=\mathbb Q_p=K_{\mathfrak q_1}$
+for all $\chi\in\Phi_0$. Hence $\operatorname{Frob}_{\mathfrak q_1}=w_{\mathrm{Cox}}$
+fixes $\chi(h^N)$: $(w_{\mathrm{Cox}}\chi-\chi)(h^N)=1$ for all
+$\chi\in\Phi_0$. Because a Coxeter element has no nonzero fixed
+vector in $X^*(T)\otimes\mathbb Q$, $(w_{\mathrm{Cox}}-I)(\mathbb Z\Phi_0)$
+has finite index in $X^*(T)$, forcing $h^N$ to have finite order---impossible
+since $h_1^N$ has positive translation length $N|B_1|$.
+\end{itemize}
 
-For the reverse inclusion, take any $c\in\La$ and apply
-Lemma~\ref{regular} to $L_0 c$ to obtain $g_j'\in L_0 c$ matched to
-$h_j'\in\Ga\subset G$. By the mixed-Hessian argument,
-$c\in P_{\mathrm{prod}}$; by the $\mathbb H^3$ Fermi-coordinate
-formula applied to $h_j'$ and $g_j'$, $g_{j,1}'$ is
-orientation-preserving, so $c_1\in\mathrm{PSL}_2(\mathbb C)$ and hence
-$c_1\in\mathrm{PB}^\times(k)$ by Skolem--Noether. Repeating the exact
-same strong-approximation argument on $L_0 c$ yields $c\in\Ga$, so
-$\Ga=\La$.
+Thus $\chi(h^N)=\chi(g^N)$ for every root $\chi\in\Phi$. Because
+$\mathbf H$ is adjoint, the roots generate $X^*(T)$, so $h^N=g^N$ and
+$(h^{-1}g)^N=1$. Since $h^{-1}g$ acts on $F$ by a translation of
+finite order, its translation vanishes in every factor, so it fixes
+$p_j$. By discreteness and the choice of $p$ with trivial
+$P$-stabilizer, $h^{-1}g=1$, whence $b\in\La$ and $\Ga\subset\La$.
+
+\paragraph{Step 5: Reverse inclusion.}
+Take any $c\in\La$ and apply Lemma~\ref{regular} to $L_0 c$ to obtain
+$g_j'\in L_0 c$ matched to $h_j'\in\Ga\subset G$. By Step~1,
+$c\in P_{\mathrm{prod}}$. Since $h_j'\in G$ preserves $F_j$ with
+regular displacement vector, its Weyl-group linear part on $F_j$ is
+trivial, so $h_j'$ and hence $g_j'$ act on $F_j$ by pure
+translations. Applying Steps~2--3 (with $h_j'\in\Ga$ in the role of
+$g$ at generic twist $m_1'\in U_M$) forces $g_{j,1}'\in G_1$, hence
+$c_1\in G_1\cap\mathbf H(k)$. Repeating Step~4 on the coset $L_0 c$
+yields $c\in\Ga$. Therefore $\Ga=\La$.
 \end{proof}
+
+\begin{remark}[Elementary proof for $\R$-split factors]
+When some simple factor $G_1$ is $\R$-split (e.g.\ Hilbert modular
+lattices in $\mathrm{PSL}_2(\R)^k$, where $2k+1$ return times suffice
+on fixed normalized lists), Step~4 is unnecessary: the full pointwise
+flat stabilizer in $\Isom(X_1)$ is already finite, so $h_1^{-1}g_1$
+has finite order immediately after Step~2, giving $h=g$ by
+injectivity of $P_{\mathrm{prod}}\to\Isom(X_1)$.
+\end{remark}
 
 \section{Opposite cyclic gluings}\label{counter}
 
@@ -984,14 +990,13 @@ threshold depend on the observations.
 Fix any effective finite-volume locally symmetric orbifold
 $M=\Ga\backslash X$ of noncompact type of dimension $d\ge2$ (allowing
 cusps, torsion, and independent factor scales). The positive
-implications of Theorem~\ref{main}, Theorem~\ref{linked} and
-Theorem~\ref{linked-complex} hold simultaneously against \emph{all}
-effective finite-volume locally symmetric quotients $N=\La\backslash Y$
-of noncompact type of dimension $d$, using orbifold isometries, the
-natural quotient volume and the full heat kernel. For any prescribed
-countable list of fixed finite-volume quotients (with fixed factor
-scales), the finite-time sample bounds of Theorem~\ref{samples}
-remain valid as well.
+implications of Theorem~\ref{main} and Theorem~\ref{linked} hold
+simultaneously against \emph{all} effective finite-volume locally
+symmetric quotients $N=\La\backslash Y$ of noncompact type of
+dimension $d$, using orbifold isometries, the natural quotient volume
+and the full heat kernel. For any prescribed countable list of fixed
+finite-volume quotients (with fixed factor scales), the finite-time
+sample bounds of Theorem~\ref{samples} remain valid as well.
 \end{theorem}
 \begin{proof}
 We explain the two modifications needed beyond the closed case:
@@ -1179,16 +1184,13 @@ swapped-endpoint identity on all 1296 ordered lift pairs at three
 times. The network tests the kernel algebra only. The surface
 construction supplies nonisometry.
 
-Three issues remain. First, for a reducible cover with an irreducible
-lattice, when does one channel suffice beyond the $\R$-split and
-$\mathrm{PSL}_2(\mathbb C)$ factors of Section~\ref{split} (for
-example, products whose factors all have higher-dimensional compact
-flat stabilizers $M_i$, such as $\mathrm{SU}(p,q)\times\mathrm{SU}(p',q')$)?
-Second, can the time counts be sharpened in families with a prescribed
-topology or known symmetry? Third, determine effective stability for
-separated compact families and probes in thick parts. The analytic
-matching argument does not give a reconstruction algorithm for noisy
-data.
+Two issues remain. First, can the time counts be sharpened in
+families with a prescribed topology or known symmetry (and for
+irreducible lattices on products that contain outer-automorphism or
+factor-permuting elements outside $\Isom(X)^0$)? Second, determine
+effective stability for separated compact families and probes in
+thick parts. The analytic matching argument does not give a
+reconstruction algorithm for noisy data.
 
 \begin{thebibliography}{99}
 \bibitem{ballmann} W. Ballmann, Nonpositively curved manifolds of
@@ -1223,6 +1225,9 @@ surfaces \`a courbure n\'egative, Ann. of Math. 131 (1990), 151--162.
 and Number Theory}, Academic Press, 1994.
 \bibitem{prasad} G. Prasad, Strong rigidity of $\mathbb Q$-rank $1$
 lattices, Invent. Math. 21 (1973), 255--286.
+\bibitem{pr-mrl} G. Prasad and A. S. Rapinchuk, Existence of
+irreducible $\R$-regular elements in Zariski-dense subgroups, Math.
+Res. Lett. 10 (2003), 21--32.
 \bibitem{pr-ihes} G. Prasad and A. S. Rapinchuk, Weakly commensurable
 arithmetic groups and isospectral locally symmetric spaces, Publ.
 Math. IH\'ES 109 (2009), 113--184.
