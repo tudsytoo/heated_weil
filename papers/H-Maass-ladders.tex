@@ -25,10 +25,10 @@
 \renewcommand{\labelitemii}{$\circ$}
 \begin{document}
 \heading{IV.H}{Maass ladders}{Edge density, companion zeros and\\ Schatten spectra at the Maass edge}
-\noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass form we derive asymptotic lower bounds $.348,.200,.111$ for $(1-\beta)\log|\gamma|$ at zeros of the standard, symmetric-square and symmetric-cube functions. At most one positive-ordinate standard zero of depth at most $.420$ occurs between $T$ and $T^2$ for sufficiently large $T$. We divide out a proposed zero from a paired entire limit and compare its compact Laplace support with a positive convolution. A weighted phase constraint treats two zeros at bounded scaled separation. A surviving zero requires local reflection asymmetry and a sine bias in a partial sum over primes up to $t^{1/5}$. A complex test below $t^{.13}$ also forces large partial sums for both the Hecke coefficients and their Dirichlet inverse. We quantify the asymmetry, couple the phases of three ranks on a common prime interval, and bound variation over prime intervals outside an exceptional set of heights. We also derive cross-rank companion conditions, growing-strip zero counts and the unconditional Schatten convergence threshold of the limiting zero expansion. The prime sum is given by at most one conjugate pair up to an error $O_f(X\exp(-2\sqrt{.420\log X}))$. A zero of depth at most $.420$ forces critical-line values of modulus at least $t^{1/5}$ on more than $.34$ of the unit interval centered at its ordinate $t$. On each side it also forces at least $.0028 U$ deeper companions at scaled vertical distances between $U/3$ and $U$ on every intermediate scale, with depth below half their distance. The results permit isolated bounded-depth sequences.
+\noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass form we derive asymptotic lower bounds $.348,.200,.111$ for $(1-\beta)\log|\gamma|$ at zeros of the standard, symmetric-square and symmetric-cube functions. At most one positive-ordinate standard zero of depth at most $.420$ occurs between $T$ and $T^2$ for sufficiently large $T$. We divide out a proposed zero from a paired entire limit and compare its compact Laplace support with a positive convolution. A weighted phase constraint treats two zeros at bounded scaled separation. A surviving zero requires local reflection asymmetry and a sine bias in a partial sum over primes up to $t^{1/5}$. A complex test below $t^{.13}$ also forces large partial sums for both the Hecke coefficients and their Dirichlet inverse. We quantify the asymmetry, couple the phases of three ranks on a common prime interval, and bound variation over prime intervals outside an exceptional set of heights. We also derive cross-rank companion conditions, growing-strip zero counts and the unconditional Schatten convergence threshold of the limiting zero expansion. The prime sum is given by at most one conjugate pair up to an error $O_f(X\exp(-2\sqrt{.420\log X}))$. A zero of depth at most $.420$ forces critical-line values of modulus at least $t^{1/5}$ on more than $.34$ of the unit interval centered at its ordinate $t$. On each side it also forces at least $.0028 U$ deeper companions at scaled vertical distances between $U/3$ and $U$ on every intermediate scale, with depth below half their distance. Two distinct companions are forced at scaled vertical distances in $(2.7,9)$ and $(9,27)$ with depths below $5.625$ and $18$, respectively. The results permit isolated bounded-depth sequences.
 
 \paragraph{Reading guide.}
-For the strongest individual results read Section 2, the phase inputs of Sections 7 and 13, then Sections 18--33. Earlier companion calculations are retained for their explicit radii and methods. In (1) below the first three rows are now vacuous, as are the shallow triggers of Sections 9 and 15. Section 18 gives new, nonvacuous ranges in the sense that the individual bounds alone do not rule out their hypotheses. The existence of such zeros is unknown.
+For the strongest individual results read Section 2, the phase inputs of Sections 7 and 13, then Sections 18--34. Earlier companion calculations are retained for their explicit radii and methods. In (1) below the first three rows are now vacuous, as are the shallow triggers of Sections 9 and 15. Section 18 gives new, nonvacuous ranges in the sense that the individual bounds alone do not rule out their hypotheses. The existence of such zeros is unknown.
 
 \section{Main implications}
 Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter as in IV.F--G. Let $L=\log|t|$ and write $L_j$ for its finite symmetric power $L$-function of degree $j+1$, $j=1,2,3$. A channel $(j,k)$ uses $L_j$ at height $kt$, $k$ a fixed positive integer. A zero $\beta+i\gamma$ there has coordinate
@@ -1591,6 +1591,84 @@ Here we retained the positive part only. Take $C=1+\pi$ in (28). The errors ther
 \end{proof}
 
 For example take $A=L^{1/4}, B=L^{1/2}$. The relative depth cap is $4/\log L$, tending to zero. Neither count puts a second zero under the fixed depth cap $.420$, so neither contradicts Section 19. A single empty band as in the first assertion along a sequence would now suffice to rule out that sequence of targets.
+\section{Two companions at bounded depth and a limit of linear tests}
+
+The preceding result confines many companions on growing scales. Here we return to fixed scales and bound depth and ordinate separately. The companions need not have the reflection property of Section 22.
+
+\begin{theorem}
+At every sufficiently high positive standard zero ordinate $t$ of depth at most $.420$ there is a distinct standard companion in each of the following two open rectangles in $(x,|y|)$, where $x=(1-\beta)\log t$ and $y=(\gamma-t)\log t$:
+\[
+\begin{array}{c|c}
+ x & |y|\\ \hline
+ (0,5.625)&(2.7,9)\\
+ (0,18)&(9,27)
+\end{array}
+\]
+Both have $(1-\beta)\log\gamma>.420$. They may be on the same side.
+\end{theorem}
+
+\begin{proof}
+Work in the unit support coordinates of Section 20. Thus $z=(2/3)(x-iy)$, the limiting target is $z_0\le a=.28$, and $p(u)=P(2u/3)$ has modulus at most $c=.696222$. Every other limiting point has $\Re z\ge a$ by Section 19 and local convergence with multiplicities. By the real-part identity of Section 33 after dilation, for $s>0$
+\[
+ \sum_z\Re\frac1{s+z}=d-\int_0^\infty e^{-su}\Re p(u)\,du,
+ \qquad d\le1/2 .
+\]
+For real coefficients $w_j$ define
+\[
+ R(z)=\sum_{j=1}^n w_j\left(\frac{s}{s+z}\right)^j,\qquad
+ f(u)=s e^{-su}\sum_{j=1}^n w_j\frac{(su)^{j-1}}{(j-1)!}.
+\]
+Here $R$ is the Laplace transform of $f$. Differentiation of the identity gives
+\[
+ \sum_z\Re R(z)=d f(0)-\int_0^\infty f(u)\Re p(u)\,du.          \tag{29}
+\]
+All differentiated sums converge absolutely locally by the inverse-square bound. The first-order term is summed in real parts.
+
+For each row below the rational data in \texttt{checks/rectangles.py} certify $f\ge0$ and
+\[
+ R(a)-cR(0)-f(0)/2>.0016,\quad
+ \Re R(z)\ge0\quad\text{if }\Re z\ge a
+ \text{ and }z\notin\{\Re z<X,\ g<|\Im z|<Y\}.
+\]
+\[
+\begin{array}{c|ccccc}
+ &s&n&X&g&Y\\\hline
+ 1&12&21&15/4&9/5&6\\
+ 2&16&14&12&6&18
+\end{array}
+\]
+Indeed the script uses the coefficients as integers divided by a million. It checks the polynomial in $su$ on the positive ray by its sign at zero and exact real root counting. For the second sign it multiplies $\Re R$ by $|s+z|^{2n}$ on the boundary. In the upper half-plane test the vertical line at $a$ on $[0,g]$ and $[Y,\infty)$, the vertical line at $X$ on $[g,Y]$, and both horizontal segments from $a$ to $X$ at heights $g,Y$. Each polynomial has positive starting value and no roots there. Reflect and apply the harmonic minimum principle on the full exterior in $\Re z\ge a$, using $R\to0$ at infinity.
+
+The target contributes at least $R(a)$ by monotonicity, while the entire right side of (29) is at most $f(0)/2+cR(0)$. Thus some other point contributes negatively for each test. The open boxes are disjoint, and local convergence transfers their witnesses to finite heights by contradiction. Section 19 supplies the strict own-scale depth assertion.
+\end{proof}
+
+\subsection{Why the linear test alone cannot reach the isolation threshold}
+
+Consider only the real-part identity with $d=1/2$, the disk bound $|p|\le c$ and positivity of the remaining zero measure. Allow a continuous measure in place of the other zeros. Even the identity at every complex evaluation point in the open right half-plane permits a single atom at $a$ with all remaining mass on $\Re z=2.7$, corresponding to original depth $4.05$. This gives an obstruction to using (29) alone, including arbitrary combinations of these tests.
+
+Put $X=2.7$, and let $G(u)=e^{Xu}(e^{-au}-c)$ on $[0,1.3)$. Continue it as a step function with the following left endpoints and values, zero from $3.95$ onward:
+\[
+\begin{array}{c|rrrrrr}
+ u&1.30&1.35&1.40&1.45&1.50&1.70\\
+ 10^4G&-445&-4207&-8990&-15000&-19335&-15541\\ \hline
+ u&1.75&2.75&2.80&3.45&3.90&3.95\\
+ 10^4G&4026&-2002&-2669&1217&546&0
+\end{array}
+\]
+Define
+\[
+ p(u)=e^{-Xu}G(u)-e^{-au},\qquad
+ \lambda(y)=\frac1\pi\left(\frac12-\int_0^\infty G(u)\cos(yu)\,du\right).
+\]
+Then $|p|\le c$ and $\lambda\ge0$. For the first assertion the lower envelope $e^{Xu}(e^{-au}-c)$ decreases beyond $1.3$, so only left endpoints need checking. The upper envelope exceeds two there. For the second assertion \texttt{checks/relaxation.py} uses interval arithmetic. The initial segment has a single maximum at $\log((X-a)/(cX))/a$. Including the jumps the variation is below 12, so integration by parts bounds the absolute cosine integral by $12/|y|$ beyond 25. On $[0,25]$ evaluate the elementary integrals on the mesh $1/40$, with upper bound $.495$. The second derivative costs at most $2\int_0^4 u^2du=128/3$, so the linear interpolation error is below $.0034$.
+
+For $\sigma>0$ and real $\tau$ the Poisson integral of a cosine gives
+\[
+ \Re\frac1{\sigma+i\tau+a}
+ +\int_\R\Re\frac1{\sigma+i\tau+X+iy}\lambda(y)\,dy
+ =\frac12-\int_0^\infty e^{-\sigma u}p(u)\cos(\tau u)\,du .
+\]
+Fubini applies since $G$ is integrable and the Poisson kernel has finite mass. This verifies the entire family of identities at once. The measure has infinite mass at a fixed depth. It fails the depth counts of Section 16 and is not the divisor of an entire function. The construction leaves open tests using discreteness, those counts, the full support condition or additional arithmetic relations.
 \section*{Sources}
 \small
 [1] M. Jutila and Y. Motohashi, \href{https://arxiv.org/abs/math/0505399}{Uniform Bound for Hecke $L$-Functions}, (1.1).\\[3pt]

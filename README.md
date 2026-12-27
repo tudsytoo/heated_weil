@@ -6,6 +6,8 @@ Start with the [research audit](review/research-audit.md) and [result index](rev
 
 ## Latest revision
 
+[IV.H §34](pdf/H-Maass-ladders.pdf) forces two distinct companions at fixed scales for a sufficiently high standard zero of depth at most 0.420. Their absolute scaled ordinate offsets lie in (2.7, 9) and (9, 27), with scaled depths below 5.625 and 18 respectively. [Exact rational tests](checks/rectangles.py) verify the two rectangles. A [continuous comparison](checks/relaxation.py) shows that the real-part identities and prime modulus bound alone permit all remaining mass at depth 4.05. This comparison violates the actual depth counts.
+
 [IV.H §33](pdf/H-Maass-ladders.pdf) removes the exceptional scales from a two-sided companion lower bound. At a standard zero of depth at most 0.420, each factor-three band of intermediate scaled ordinate offsets from U/3 to U contains at least 0.0028 U zeros on **each** side with depth below half the absolute offset. A second bound narrows the allowed angle over longer ranges. The companions can lie deeper than 0.420. The proof uses IV.G (3), (6) and IV.H §20. [Rational checks](checks/companions.py) cover the final constants.
 
 [IV.H §§31–32](pdf/H-Maass-ladders.pdf) gives two necessary conditions for a high standard zero. Below depth 0.420 with fixed slack, a common prime oscillation detects both short coefficient sums. At depth at most 0.420 the critical-line modulus must reach at least $t^{1/5}$ on more than 34% of the unit interval centered at the ordinate. The latter argument also treats shrinking intervals on lines approaching 1. It depends on the single-zero comparison in §20 and does not require the short coefficient estimates. [Numerical check](checks/bridge.py) covers the final constants only.

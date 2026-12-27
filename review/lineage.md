@@ -25,6 +25,7 @@ Use the identifier in the first column in issues and commit messages. Keep ident
 | RATIO | [V](../papers/V-Prime-phases.tex) and [VI](../papers/VI-Hybrid-reductions.tex) | One and two denominators for the mixed moment | [Torus quadrature](../checks/haar.py) |
 | ORDINARY | [VI §7](../papers/VI-Hybrid-reductions.tex) | Positive proportion in a sharp ball via residue comparison | Depends on hybrid moments, numerical fraction lost |
 | COUPLED PHASE | [IV.H §§21–22](../papers/H-Maass-ladders.tex) | Common interval and quantitative unmatched companion | [Interval checks](../checks/short-phase.py) |
+| FIXED RECTANGLES | [IV.H §34](../papers/H-Maass-ladders.tex) | Two disjoint companion bands and a limitation of linear tests | [Polynomial signs](../checks/rectangles.py) and [continuous comparison](../checks/relaxation.py) |
 | ALL SCALES | [IV.H §33](../papers/H-Maass-ladders.tex) | Two-sided counts in every intermediate factor-three band and a shrinking relative depth bound | IV.G §§2–4, IV.H §20 and [constants](../checks/companions.py) |
 | COMMON PHASE | [IV.H §31](../papers/H-Maass-ladders.tex) | Two short sums detected at a common prime scale and capped decay law | §§29–30 and [cutoff check](../checks/bridge.py) |
 | LOCAL LARGE VALUES | [IV.H §32](../papers/H-Maass-ladders.tex) | Local logarithmic mean and positive measure on fixed and moving lines | §§2 and 20 and [fraction check](../checks/bridge.py) |
