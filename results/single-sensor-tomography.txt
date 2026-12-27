@@ -1,0 +1,33 @@
+=== Experiment 1: Holographic AdS_3/CFT_2 Boundary-to-Bulk Tomography ===
+  [1A] 1-point spinning BTZ (3 params): noiseless err = 2.20e-13, cond(J) = 13694.1, ||J^+||_2 = 672.9
+       eps=1e-07: ||p_hat - p_true||_2 = 1.088e-05  (err/eps = 108.8)
+       eps=1e-06: ||p_hat - p_true||_2 = 2.606e-04  (err/eps = 260.6)
+       eps=1e-05: ||p_hat - p_true||_2 = 3.878e-05  (err/eps = 3.9)
+       eps=1e-04: ||p_hat - p_true||_2 = 1.147e-01  (err/eps = 1147.0)
+  [1B] Genus-2 Schottky (7 params): 1-pt cond(J) = 5.04e+07 vs 3-pt cond(J) = 9531.0
+       3-pt noiseless err = 2.69e-13
+       3-pt eps=1e-05: ||p_hat - p_true||_2 = 1.092e-03  (err/eps = 109.2)
+       3-pt eps=1e-04: ||p_hat - p_true||_2 = 2.508e-02  (err/eps = 250.8)
+  [1C] Matrix-Pencil (Prony) 3-loop recovery (rel noise 1e-8):
+       true = [2.995437 4.026104 4.68718 ], rec = [2.995339 4.022888 4.684027], max_err = 3.22e-03
+
+=== Experiment 2: Wave O(delta^{1/2}) vs. Heat Logarithmic Stability Dichotomy ===
+  Wave (d=2) delta=1e-02, R_opt=  10.0: RMS |U1_hat - U1| = 1.007e-01
+  Wave (d=2) delta=1e-03, R_opt=  31.6: RMS |U1_hat - U1| = 3.596e-02
+  Wave (d=2) delta=1e-04, R_opt= 100.0: RMS |U1_hat - U1| = 1.059e-02
+  Wave (d=2) delta=1e-05, R_opt= 316.2: RMS |U1_hat - U1| = 3.440e-03
+  Wave (d=2) delta=1e-06, R_opt=1000.0: RMS |U1_hat - U1| = 1.062e-03
+  Fitted Wave log-log slope = 0.4973 (theoretical Theorem 1(a) = 0.5000)
+  Heat [0.2,1.5] eps=1e-02: best Tikhonov L2 err = 0.4304 (1/log(1/eps) = 0.2171)
+  Heat [0.2,1.5] eps=1e-04: best Tikhonov L2 err = 0.2443 (1/log(1/eps) = 0.1086)
+  Heat [0.2,1.5] eps=1e-06: best Tikhonov L2 err = 0.1824 (1/log(1/eps) = 0.0724)
+  Heat [0.2,1.5] eps=1e-08: best Tikhonov L2 err = 0.1615 (1/log(1/eps) = 0.0543)
+  Heat [0.2,1.5] eps=1e-10: best Tikhonov L2 err = 0.1631 (1/log(1/eps) = 0.0434)
+
+=== Experiment 3: Single-Sensor Potential Tomography (6 modes, 24 loops) ===
+  Design matrix A (24x6): sigma_max = 5.068, sigma_min = 0.5022, cond(A) = 10.1
+  loop-integral noise=1e-04: ||theta_hat - theta||_2 = 1.011e-04 (Lipschitz bound ||dy||/sigma_min = 8.616e-04)
+  loop-integral noise=1e-03: ||theta_hat - theta||_2 = 9.448e-04 (Lipschitz bound ||dy||/sigma_min = 8.974e-03)
+  loop-integral noise=1e-02: ||theta_hat - theta||_2 = 2.467e-02 (Lipschitz bound ||dy||/sigma_min = 9.167e-02)
+
+ALL CHECKS PASSED
