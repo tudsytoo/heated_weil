@@ -25,6 +25,7 @@ Use the identifier in the first column in issues and commit messages. Keep ident
 | RATIO | [V](../papers/V-Prime-phases.tex) and [VI](../papers/VI-Hybrid-reductions.tex) | One and two denominators for the mixed moment | [Torus quadrature](../checks/haar.py) |
 | ORDINARY | [VI §7](../papers/VI-Hybrid-reductions.tex) | Positive proportion in a sharp ball via residue comparison | Depends on hybrid moments, numerical fraction lost |
 | COUPLED PHASE | [IV.H §§21–22](../papers/H-Maass-ladders.tex) | Common interval and quantitative unmatched companion | [Interval checks](../checks/short-phase.py) |
+| FIFTH | [IV.H §25](../papers/H-Maass-ladders.tex) | Three jumps and a frequency-free prime prefix test up to the fifth root | [Interval checks](../checks/fifth.py) and [results](../results/fifth.txt) |
 | SHORT SINE | [IV.H §23](../papers/H-Maass-ladders.tex) | Two large jumps, prime cutoff exponent 0.23 and dyadic sums | [Results](../results/short-phase.txt) |
 | PRIME VARIATION | [IV.H §24](../papers/H-Maass-ladders.tex) | Variation over disjoint prime intervals for separated heights | Fourier variation theorem and zeta shift, analytic draft |
 | ASYMMETRY | [IV.H §20](../papers/H-Maass-ladders.tex) | Standard depth 0.348, sine tests and local reflection asymmetry | [Interval checks](../checks/asymmetry.py) and [results](../results/asymmetry.txt) |

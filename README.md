@@ -1,10 +1,12 @@
 # Heated Weil forms
 
-Research manuscripts · 26 December 2026
+Research manuscripts · 27 December 2026
 
 Start with the [research audit](review/research-audit.md) and [result index](review/lineage.md). For individual Maass zeros read IV.G and IV.H together. For family density read IV.D. VI establishes centered hybrid zero density and unconditional one- and two-piece central nonvanishing after verifying the spectral inputs (S). These are working proofs and models. Neither GRH nor a zero-free region beyond logarithmic scale is claimed.
 
 ## Latest revision
+
+[IV.H §25](pdf/H-Maass-ladders.pdf) reduces the necessary prime range to $p\le t^{1/5}$ for a standard zero of depth at most $0.420$. The test uses a partial sum of $\lambda_f(p)\sin(t\log p)\log p/p$ with no auxiliary frequency. The threshold after division by $\log t$ is $4\cdot10^{-11}$, smaller than the longer test in §23. The proof keeps three large jumps and weights pairs according to their sizes. Run `python3 checks/fifth.py` for the interval estimates. Cancellation at the exceptional height remains open.
 
 [IV.H §§21–24](pdf/H-Maass-ladders.pdf) gives three restrictions on a possible standard zero of depth at most $0.420$. A common interval of prime scales must carry correlated standard, square and cube traces. A deeper standard zero must remain after approximate reflection matching in the scaled disk of radius 30000, with scaled ordinate displacement above 0.011. The sine test now needs only primes up to $t^{0.23}$ and implies many dyadic sums of the same sign. The variation estimate in §24 controls exceptions across heights but allows the target height itself to be exceptional. Run `python3 checks/short-phase.py` for the new interval bounds. These are analytic research drafts awaiting independent review.
 

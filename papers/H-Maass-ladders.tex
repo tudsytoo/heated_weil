@@ -16,7 +16,7 @@
 \raggedbottom
 \pagestyle{myheadings}
 \newcommand{\heading}[3]{\markright{\small Heated Weil forms \quad / \quad #1 \qquad #2}
-\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 26 DECEMBER 2026}\par
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 27 DECEMBER 2026}\par
 \vspace{8pt}\noindent{\color{ink}\LARGE\bfseries #3\par}\vspace{4pt}
 \noindent{\small Andrew R. Sinton \quad / \quad Revised research draft for independent review}\par\medskip\hrule\medskip}
 \setlength{\emergencystretch}{2em}
@@ -25,10 +25,10 @@
 \renewcommand{\labelitemii}{$\circ$}
 \begin{document}
 \heading{IV.H}{Maass ladders}{Edge density, companion zeros and\\ Schatten spectra at the Maass edge}
-\noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass form we derive asymptotic lower bounds $.348,.200,.111$ for $(1-\beta)\log|\gamma|$ at zeros of the standard, symmetric-square and symmetric-cube functions. At most one positive-ordinate standard zero of depth at most $.420$ occurs between $T$ and $T^2$ for sufficiently large $T$. We divide out a proposed zero from a paired entire limit and compare its compact Laplace support with a positive convolution. A weighted phase constraint treats two zeros at bounded scaled separation. A surviving zero requires local reflection asymmetry and a sine bias at primes for primes up to $t^{.23}$. We quantify the asymmetry, couple the phases of three ranks on a common prime interval, and bound variation over prime intervals outside an exceptional set of heights. We also derive cross-rank companion conditions, growing-strip zero counts and the unconditional Schatten convergence threshold of the limiting zero expansion. The results permit isolated bounded-depth sequences.
+\noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass form we derive asymptotic lower bounds $.348,.200,.111$ for $(1-\beta)\log|\gamma|$ at zeros of the standard, symmetric-square and symmetric-cube functions. At most one positive-ordinate standard zero of depth at most $.420$ occurs between $T$ and $T^2$ for sufficiently large $T$. We divide out a proposed zero from a paired entire limit and compare its compact Laplace support with a positive convolution. A weighted phase constraint treats two zeros at bounded scaled separation. A surviving zero requires local reflection asymmetry and a sine bias in a partial sum over primes up to $t^{1/5}$. We quantify the asymmetry, couple the phases of three ranks on a common prime interval, and bound variation over prime intervals outside an exceptional set of heights. We also derive cross-rank companion conditions, growing-strip zero counts and the unconditional Schatten convergence threshold of the limiting zero expansion. The results permit isolated bounded-depth sequences.
 
 \paragraph{Reading guide.}
-For the strongest individual results read Section 2, the phase inputs of Sections 7 and 13, then Sections 18--24. Earlier companion calculations are retained for their explicit radii and methods. In (1) below the first three rows are now vacuous, as are the shallow triggers of Sections 9 and 15. Section 18 gives new, nonvacuous ranges in the sense that the individual bounds alone do not rule out their hypotheses. The existence of such zeros is unknown.
+For the strongest individual results read Section 2, the phase inputs of Sections 7 and 13, then Sections 18--25. Earlier companion calculations are retained for their explicit radii and methods. In (1) below the first three rows are now vacuous, as are the shallow triggers of Sections 9 and 15. Section 18 gives new, nonvacuous ranges in the sense that the individual bounds alone do not rule out their hypotheses. The existence of such zeros is unknown.
 
 \section{Main implications}
 Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter as in IV.F--G. Let $L=\log|t|$ and write $L_j$ for its finite symmetric power $L$-function of degree $j+1$, $j=1,2,3$. A channel $(j,k)$ uses $L_j$ at height $kt$, $k$ a fixed positive integer. A zero $\beta+i\gamma$ there has coordinate
@@ -1110,6 +1110,72 @@ The squared input norm is bounded by the unshifted second moment. Take a maximal
 
 \paragraph{Why an exception can remain.}
 For arbitrary coefficients (18) must allow resonance at a prescribed height $t_0$ by taking $a_p=p^{it_0}$, or even real $a_p=\sin(t_0\log p)$ for the sine test at $t_0\asymp T$ and frequency zero, by (19). These examples are not Hecke traces. The exceptional intervals can depend on the coefficients, and we have no disjointness theorem between them and the zero ordinates. Also the compulsory extra zero of Section 22 need not meet the depth hypothesis of (17). Thus none of these deductions excludes the last exceptional height.
+\section{A fifth-power cutoff with no frequency parameter}
+
+We improve the range of Section 23 by charging the cost of a pair of jumps according to their sizes. A third jump now matters. The resulting amplitude is smaller, so the earlier test retains a quantitative advantage on its longer interval.
+
+\begin{theorem}\label{th:fifth}
+For every sufficiently high standard zero $\beta+it$ of depth at most $.420$, $L=\log t$, we have
+\[
+ \max_{t^{10^{-11}}\le Y\le t^{1/5}}
+ \left|\frac1L\sum_{t^{10^{-11}}<p\le Y}
+ \frac{\lambda_f(p)\log p}{p}\sin(t\log p)\right|>4\cdot10^{-11}.
+\]
+\end{theorem}
+
+\begin{proof}
+Use Section 23 with $A=1.005$, $U=.30$, $z=.28$, $q=1-c$, $c=.696222$. We claim that (13) holds for this $U$ with $\eta=1.5\cdot10^{-9}$ and frequency cap $T_*=10^7$. In the local expansion the large-jump factor is now
+\[
+ \delta_0+J+J^{*2}/2+J^{*3}/6,
+\]
+since $4U>A$. In the main kernel use depth $z$ throughout, retaining the correction $\delta_0+(z-x)e^{-xy}dy$ of (9). We may truncate that positive correction at $A$, leaving mass at most $1+zA$ and keeping the atom of mass one.
+
+\paragraph{Paying for pairs.}
+Write $k=k_z$ as in Section 23, still omitting $1/\Gamma(q)$. Use
+\[
+ \lambda(s)=.211\exp(-1.95(s-.5)).
+\]
+For $U<s\le A-U$ we have $0<\lambda(s)<c$ and
+\[
+ \lambda(s)\int_U^s k(s-u)\frac{du}{u}\le k(s).             \tag{20}
+\]
+Verification is given below. For a pair $u_1,u_2>U$ with $u_1+u_2<y\le A$, allocate $\lambda(y-u_1)R_1+\lambda(y-u_2)R_2$ inside the integral with factor $1/2$. By (20) the single term covers its total. Put $r=y-u_1-u_2$. The geometric mean of the weights equals $\lambda((y+r)/2)$. Thus by the disk inequality in Section 23 the corrected real integrand, before the factor $1/2$, is bounded below by
+\[
+ -\tfrac12\big(c-\lambda((A+r)/2)\big)^2 .
+\]
+Since $G(v)=2\log(v/U-1)/v$ remains increasing up to $A$ (use $A/(A-U)>\log(A/U-1)$), the total pair loss is at most
+\[
+ P_* =\int_0^{A-2U} k(r) G(A-r)\frac{(c-\lambda((A+r)/2))^2}4\,dr
+ <.214779 .
+\]
+
+\paragraph{The third jump.}
+Every factor $R_j+iI_j$ lies in the disk centered at $c$ with radius $c$. The real part of a product of three such numbers is at least $-2c^3$. Indeed each modulus is at most $2c\cos\theta_j$ with $|\theta_j|\le\pi/2$. By concavity of $\log\cos$ their product is at most $8c^3\cos^3\theta$ at mean angle $\theta$. When $\cos(3\theta)<0$ use $-\cos^3\theta\cos(3\theta)=3w^2-4w^3\le1/4$ with $w=\cos^2\theta$. Zero factors need no estimate. Using $k(r)\le r^{q-1}$ and bounding each logarithmic denominator below by $U$, simplex integration gives total loss at most
+\[
+ C_*=\frac{c^3(A-3U)^{q+2}}{3U^3q(q+1)(q+2)}<.025387.
+\]
+Thus the real kernel is positive throughout $(0,A]$ before applying either the correction or the small real jumps. Retain the correction atom and small jumps of total size at most one. The main pairing is at least
+\[
+ q(1-2cU)\big(k(A)-P_*-C_*\big)>.001784 .
+\]
+If the claimed frequency test fails, the error estimate of Section 23 applies with $n=7$, $h=(A-1)/(2n)$, $B=2c\log(A/U)$, the new $\eta,T_*$, and total variation factor $(1+zA)(1+B+B^2/2+B^3/6)$. It gives less than $.001664$, a contradiction.
+
+\paragraph{Removing the frequency.}
+On $[0,U]$ the total variation of $F_\tau$ is at most $1/2+\log(3\cdot10^6)+2<18$ for $0\le\tau\le T_*$. Use $|F_\tau'|\le\tau/2$ up to $1/\tau$ and $1/u+2/(\tau u^2)$ thereafter, with the zero frequency understood separately. Hence partial summation and $|F_\tau|\le1$ give
+\[
+ \sup_{0\le h'\le U}\left|\int_0^{h'}I(u)\,du\right|>\eta/19 .
+\]
+Return to $v=bu$ and remove $v\le10^{-11}$ at cost at most $10^{-11}c$. Since $b\eta/19-10^{-11}c>4\cdot10^{-11}$, a fixed limiting witness endpoint on any countersequence proves the assertion by Section 2.
+\end{proof}
+
+\paragraph{Verification of the scalar bounds.}
+In \texttt{checks/fifth.py} let $g_n$ be the degree $n$ truncation of $\sum_{j\ge0}(-zt)^j/(q)_j$. By (9), expanding $s^c/(s+z)$ at infinity, $g_5(t)\le t^c k(t)\le g_2(t)$ by alternating remainders. The quadratic is positive, decreasing and at most one on $[0,A]$. For (20) subdivide $[U,A-U]$ into 500 equal cells $[l,h']$. Bound the numerator by
+\[
+ \lambda(l)\int_0^{h'-U}\frac{t^{q-1}g_2(t)}{l-t}\,dt
+\]
+and the denominator below by $(h')^{-c}g_5(h')$, using monotonicity of $k$. Expand the reciprocal through degree 17 and bound the remaining geometric tail using $g_2\le1$ and $t/l\le(h'-U)/l<1$. The maximum ratio is below $.977$. For $P_*$ use 500 equal cells, integrating $r^{q-1}$ exactly and bounding the quadratic and $G$ at left endpoints and the penalty at right endpoints. All comparisons use outward interval arithmetic.
+
+The variation estimate of Section 24 applies directly to the new prefix sums with $d=10^{-11}/2$ and $D=1/5$ on $[T/2,T]$. The cutoff improves the necessary prime range. It does not force cancellation at the particular height of a zero.
 \section*{Sources}
 \small
 [1] M. Jutila and Y. Motohashi, \href{https://arxiv.org/abs/math/0505399}{Uniform Bound for Hecke $L$-Functions}, (1.1).\\[3pt]
