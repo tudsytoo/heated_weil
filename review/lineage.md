@@ -4,6 +4,10 @@ Use the identifier in the first column in issues and commit messages. Keep ident
 
 | ID | Current home | Origin and scope | Evidence |
 |---|---|---|---|
+| PRIME | [Working proof](../correlation-ladders/research/prime-arity.md) | Primitive phase hierarchy and fixed-determinant even trace hierarchy | [Checks](../correlation-ladders/results/prime-arity.txt) |
+| PAIR | [Working proof](../correlation-ladders/research/flat-tori.md) | Generic single-pair reconstruction and local conditioning | [Checks](../correlation-ladders/results/flat-tori.txt) |
+| SIGNS | [Working proof](../correlation-ladders/research/three-sign.md) | Permutation-symmetric three-sign closure | [Checks](../correlation-ladders/results/symmetric.txt) |
+| PENTA | [Working proof](../correlation-ladders/research/pentagon.md) | Five outcomes, exact TV gap and minimax pilot | [Checks](../correlation-ladders/results/pentagon.txt) |
 | TRINE | [Continuous-time witness](../correlation-ladders/research/trine.md) | Six outcomes, single-lag threshold and joint two-lag obstruction | [Exact and numerical checks](../correlation-ladders/results/trine.txt) |
 | X.A.1–3 | [X.A commuting probes](../correlation-ladders/research/commuting.md) | General-$p$ $\mathcal{CP}/\mathcal{CPSD}/\mathcal{DNN}$ cones, exact $p=3$ transport and frustrated-triangle ($\le 15/4$) bounds, 28× tighter exact rational PSD $p=2$ two-lag certificate ($\epsilon<0.0104$), and non-extensive local-rate chain locality bound | [Rational & 64×64 check](../correlation-ladders/checks/xa-extensions.py), [output](../correlation-ladders/results/xa-extensions.txt) |
 | X.A–B | [Correlation Ladders](../correlation-ladders/) | Commuting-probe tests and archived thermal baseline under calibration drift | [Checks](../correlation-ladders/checks/) |

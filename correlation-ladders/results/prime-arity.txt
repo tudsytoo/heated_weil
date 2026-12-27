@@ -1,0 +1,8 @@
+conductor 13981 unit TV by order [np.float64(0.0), np.float64(0.0), np.float64(0.8)]
+10000 primes 1226 TV [0.023654 0.063622 0.805873]
+100000 primes 9589 TV [0.005423 0.017207 0.799771]
+1000000 primes 78495 TV [0.0033   0.005096 0.800331]
+common sign k 3 full TV 0.0
+common sign k 4 full TV 0.5
+common sign k 5 full TV 0.0
+common sign k 6 full TV 0.5

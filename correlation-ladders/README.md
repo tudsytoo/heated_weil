@@ -1,5 +1,7 @@
 # Correlation Ladders
 
+[One pair determines a flat torus](research/flat-tori.md) · [Five-outcome minimum and pilot](research/pentagon.md) · [Three signs](research/three-sign.md) · [Prime trace laws](research/prime-arity.md)
+
 [Continuous-time separation](research/trine.md) · [Arity as a research question](research/arity-theme.md) · [Reproducible test](checks/trine.py) · [Output](results/trine.txt)
 
 What can a few correlations reveal about hidden dynamics? This project studies when to add a sensor, wait for another time lag, or measure a higher correlation.

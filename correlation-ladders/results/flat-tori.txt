@@ -1,0 +1,3 @@
+start 0.002 min singular 2.09118e-16 condition 3.13264e+16 FD error 1.65e-10
+start 0.010 min singular 2.83727e-05 condition 312056 FD error 2.25e-10
+start 0.040 min singular 0.000471264 condition 7797.67 FD error 1.48e-10

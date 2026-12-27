@@ -1,5 +1,7 @@
 # Heated Weil forms
 
+[One pair determines a flat torus](correlation-ladders/research/flat-tori.md) · [Five-outcome minimum and pilot](correlation-ladders/research/pentagon.md) · [Three signs](correlation-ladders/research/three-sign.md) · [Prime trace laws](correlation-ladders/research/prime-arity.md)
+
 [Continuous-time separation with commuting readouts](correlation-ladders/research/trine.md) · [Arity across the program](correlation-ladders/research/arity-theme.md) · [Paper VI, updated Proposition 6](pdf/VI-Hybrid-reductions.pdf) · [Review notes](review/d-arch-reading.md)
 
 Research manuscripts · 27 December 2026

@@ -1,0 +1,8 @@
+edge limit 0.5118033989 survival threshold 0.0230623691
+survival 0.01 1 edge probability 0.5066853649
+survival 0.005 0.99 edge probability 0.5081519381
+bias 0.000 N 250000 cutoff 125583 null 0.0099030 power 1.00000000
+bias 0.002 N 250000 cutoff 126083 null 0.0099022 power 0.96577693
+bias 0.005 N 250000 cutoff 126833 null 0.0098991 power 0.00001469
+N 228692 optimal power 0.9499999277 boundary 115360 randomize 0.873589581
+N 228693 optimal power 0.9500003835 boundary 115360 randomize 0.369775130

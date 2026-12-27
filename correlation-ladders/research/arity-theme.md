@@ -29,7 +29,11 @@ A tolerance-dependent task is to minimize cost subject to $d(S)>2\epsilon$. The 
 
 Use the trine experiment to compare earlier joint readings with a late single reading. Price delay, preparation, measurement disturbance, calibration and statistical uncertainty separately. The two-lag error allowance is .0008 in operator norm. Turn it into a finite-shot cost and compare with the late single-lag witness before claiming an experimental improvement.
 
-A second target is a five-outcome continuous-time witness, since the current one uses six. A lower-bound argument for the number of outcomes must distinguish static matrix cones from dynamical embeddability. A static obstruction can vanish while constraints across time survive.
+The [pentagon](pentagon.md) settles the minimum of five readout outcomes for robust one-lag separation and gives exact minimax testing under a TV budget. The [three-sign calculation](three-sign.md) closes the permutation-symmetric case. The asymmetric case remains open.
+
+### What must stay fixed across observations?
+
+On [flat tori](flat-tori.md) a generic displacement retained across times identifies the metric and the pair. At [good primes](prime-arity.md) the same prime must index every trace. A shared random sign preserves even parity but erases odd parity. At a classical reversible midpoint the shared conditional distribution forces a mixture of independent pairs with equal laws. A useful test in each problem is to identify exactly which shared variable a proposed averaging step discards. Only the last setting uses the classical nonnegative Gram cone.
 
 ### Editorial recommendation
 
