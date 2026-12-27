@@ -25,10 +25,10 @@
 \renewcommand{\labelitemii}{$\circ$}
 \begin{document}
 \heading{IV.H}{Maass ladders}{Edge density, companion zeros and\\ Schatten spectra at the Maass edge}
-\noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass form we derive asymptotic lower bounds $.348,.200,.111$ for $(1-\beta)\log|\gamma|$ at zeros of the standard, symmetric-square and symmetric-cube functions. At most one positive-ordinate standard zero of depth at most $.420$ occurs between $T$ and $T^2$ for sufficiently large $T$. We divide out a proposed zero from a paired entire limit and compare its compact Laplace support with a positive convolution. A weighted phase constraint treats two zeros at bounded scaled separation. A surviving zero requires local reflection asymmetry and a sine bias in a partial sum over primes up to $t^{1/5}$. We quantify the asymmetry, couple the phases of three ranks on a common prime interval, and bound variation over prime intervals outside an exceptional set of heights. We also derive cross-rank companion conditions, growing-strip zero counts and the unconditional Schatten convergence threshold of the limiting zero expansion. The results permit isolated bounded-depth sequences.
+\noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass form we derive asymptotic lower bounds $.348,.200,.111$ for $(1-\beta)\log|\gamma|$ at zeros of the standard, symmetric-square and symmetric-cube functions. At most one positive-ordinate standard zero of depth at most $.420$ occurs between $T$ and $T^2$ for sufficiently large $T$. We divide out a proposed zero from a paired entire limit and compare its compact Laplace support with a positive convolution. A weighted phase constraint treats two zeros at bounded scaled separation. A surviving zero requires local reflection asymmetry and a sine bias in a partial sum over primes up to $t^{1/5}$. A complex test below $t^{3/20}$ also forces large partial sums for both the Hecke coefficients and their Dirichlet inverse. We quantify the asymmetry, couple the phases of three ranks on a common prime interval, and bound variation over prime intervals outside an exceptional set of heights. We also derive cross-rank companion conditions, growing-strip zero counts and the unconditional Schatten convergence threshold of the limiting zero expansion. The results permit isolated bounded-depth sequences.
 
 \paragraph{Reading guide.}
-For the strongest individual results read Section 2, the phase inputs of Sections 7 and 13, then Sections 18--25. Earlier companion calculations are retained for their explicit radii and methods. In (1) below the first three rows are now vacuous, as are the shallow triggers of Sections 9 and 15. Section 18 gives new, nonvacuous ranges in the sense that the individual bounds alone do not rule out their hypotheses. The existence of such zeros is unknown.
+For the strongest individual results read Section 2, the phase inputs of Sections 7 and 13, then Sections 18--27. Earlier companion calculations are retained for their explicit radii and methods. In (1) below the first three rows are now vacuous, as are the shallow triggers of Sections 9 and 15. Section 18 gives new, nonvacuous ranges in the sense that the individual bounds alone do not rule out their hypotheses. The existence of such zeros is unknown.
 
 \section{Main implications}
 Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter as in IV.F--G. Let $L=\log|t|$ and write $L_j$ for its finite symmetric power $L$-function of degree $j+1$, $j=1,2,3$. A channel $(j,k)$ uses $L_j$ at height $kt$, $k$ a fixed positive integer. A zero $\beta+i\gamma$ there has coordinate
@@ -1176,6 +1176,97 @@ In \texttt{checks/fifth.py} let $g_n$ be the degree $n$ truncation of $\sum_{j\g
 and the denominator below by $(h')^{-c}g_5(h')$, using monotonicity of $k$. Expand the reciprocal through degree 17 and bound the remaining geometric tail using $g_2\le1$ and $t/l\le(h'-U)/l<1$. The maximum ratio is below $.977$. For $P_*$ use 500 equal cells, integrating $r^{q-1}$ exactly and bounding the quadratic and $G$ at left endpoints and the penalty at right endpoints. All comparisons use outward interval arithmetic.
 
 The variation estimate of Section 24 applies directly to the new prefix sums with $d=10^{-11}/2$ and $D=1/5$ on $[T/2,T]$. The cutoff improves the necessary prime range. It does not force cancellation at the particular height of a zero.
+\section{Four jumps and a shorter complex prime test}
+
+The sine test in Section 25 singles out the imaginary component. Allowing either component gives a shorter test and access to the coefficients of both the original and the reciprocal Dirichlet series. We keep $b=2/3$, $c=.696222$.
+
+\begin{theorem}\label{th:four}
+For every limiting standard profile centered at zeros of limiting depth at most $.420$, $P$ is nonzero on a set of positive measure in $(0,3/20)$. Consequently there are $0<d<D<3/20$ and $\epsilon>0$ such that at all sufficiently high positive ordinates $t$ of such zeros, with $L=\log t$,
+\[
+ \max_{t^d\le Y\le t^D}
+ \left|\frac1L\sum_{t^d<p\le Y}
+       \lambda_f(p) p^{-1-it}\log p\right|>\epsilon .
+\]
+Here and below the finite-height hypothesis is $(1-\beta)L\le .420$.
+\end{theorem}
+\begin{proof}
+Suppose $P(bu)=0$ almost everywhere up to $U=.225$. On scaling as in Section 20, $J(s)=H(s/b)/H(1/b)$ has a zero at $-x$, $0\le x\le z=.28$. Its inverse transform is supported on $[0,1]$. By (3) it is a nonzero constant times the convolution exponential of $P(bu)du/u$ on $u>U$. This follows by absolute convergence after any positive exponential damping. Except at zero it is locally a density, so there is no endpoint atom at one. Evaluating at $-x$ using compact support, the following quantity must vanish:
+\[
+ 1+\sum_{j=1}^4\frac1{j!}
+ \int_{u_i>U,\ \sum u_i\le1}
+ \prod_{i=1}^j p(u_i) f(u_i)\,du_i,\quad
+ f(u)=c e^{zu}/u,\quad p(u)=e^{(x-z)u}P(bu)/c .
+\]
+We have $|p|\le1$ and $5U>1$.
+
+Write $w(u)=\int_U^{1-u} f(v)dv$, taken as zero if $1-u\le U$. Use the baseline real first-order cost $-\int_U^1 f$. On the pair domain allocate the excess $1+\Re p(u)$ uniformly against $f(v)dv/w(u)$. This leaves an unused nonnegative excess when $w(u)=0$.
+
+The following two-variable inequality makes this allocation effective. For $|p|,|q|\le1$ and $a,b'>0$,
+\[
+ \Re(pq)+\frac{1+\Re p}{a}+\frac{1+\Re q}{b'}
+ \ge 1-\frac{(a+b'-1)_+^2}{2ab'} .                          \tag{21}
+\]
+Indeed with $h=1+\Re p$, minimize over $q$ and use $|p|\le1$. The lower bound becomes
+$h/a+1/b'-\sqrt{(1-1/b')^2+2h/b'}$.
+If $a+b'\le1$ this is minimized over $h\ge0$ at zero. Otherwise the tangent upper bound for the square root at squared argument $(a/b')^2$ gives (21).
+
+With $a=w(u), b'=w(v)$ the first two orders together with the atom therefore contribute real part at least
+\[
+ 1-\int_U^1 f+
+ \frac12\iint_{u,v>U,\ u+v\le1}
+ f(u)f(v)\left(1-\frac{(a+b'-1)_+^2}{2ab'}\right)du\,dv .
+\]
+For order three, if $s=\sum u_i$ then $\prod u_i\ge U^2(s-2U)$ by expansion in $u_i-U$. Bound $U/(s-2U)$ by its chord on $[3U,1]$. Under uniform simplex volume the average chord value is $(1+3U/(1-2U))/4$. The absolute losses at orders three and four are at most
+\[
+ \left(\frac cU\right)^3\frac{e^z(1-3U)^3}{36}
+ \frac{1+3U/(1-2U)}4,\qquad
+ \left(\frac cU\right)^4\frac{e^z(1-4U)^4}{576}.
+\]
+The resulting total lower bound exceeds $.0127$, a contradiction.
+
+For reproducibility, \texttt{checks/fourth.py} uses 600 equal cells, bounding the decreasing $f$ at both endpoints and rounding cell masses outwards to multiples of $10^{-10}$. Include cells entirely inside the triangle for the positive pair term and all intersecting cells for the loss. Use upper cell masses to bound $w$ at left endpoints. The loss function in (21) is nondecreasing in both arguments here because both are below one, as also checked in the script. This yields upper bounds $1.204980,.077684,.020815,.000022$ for the linear term, pair loss and last two losses, and a lower bound $.316247$ for the pair gain.
+
+Finally exhaust $(0,3/20)$ by nested closed interior intervals. A countersequence with prefix suprema tending to zero on these intervals would, by subtraction and Section 2, have a limit with zero mass on every interior subinterval. This proves the finite-height statement.
+\end{proof}
+
+\section{Simultaneous detection by Hecke coefficients and their inverse}
+
+Write $a_+(n)=\lambda_f(n)$ and let $a_-(n)$ be the Dirichlet coefficients of $1/L_1$. The local factors $1-\lambda_f(p)p^{-s}+p^{-2s}$ give
+\[
+ a_-(n)=\sum_{d^2m=n,\ (d,m)=1}\mu(m)\lambda_f(m),
+\]
+with $\mu$ the ordinary M\"obius function. Put $Z_t=L_1(1+it+1/L)$, $L=\log t$.
+
+\begin{theorem}\label{th:coeff}
+There exist $0<d<D<3/20$ and $\delta>0$ such that for every sufficiently high positive standard zero ordinate of depth at most $.420$ both signs satisfy
+\[
+ M_\pm(t):=\max_{t^d\le N\le t^D,\ N=2^k}\ 
+ \max_{N\le X\le2N}
+ \frac1N\left|\sum_{N<n\le X} a_\pm(n)n^{-it}\right|
+ \ge\frac{\delta}{L}|Z_t|^{\pm1}.
+\]
+In particular $M_+M_-\ge\delta^2/L^2$ and $\max(M_+,M_-)\ge\delta/L$. The two witnessing blocks may differ.
+\end{theorem}
+
+\begin{proof}
+On a subsequence as in Section 2 let $B_\pm$ be the inverse transforms of $H^{\pm1}$ on the right half-plane. For $\psi\in C_c^\infty(\R)$,
+\[
+ \langle B_\pm,\psi\rangle=
+ \lim_{t\to\infty}\ Z_t^{\mp1}
+ \sum_{n\ge1}a_\pm(n)n^{-1-it}\psi(\log n/L).                \tag{22}
+\]
+Indeed the series for both ratios converge absolutely on $\Re s=1$ in scaled coordinates. The absolute logarithm estimate of Section 2 gives uniform polynomial growth there for the ratios and their reciprocals. Fourier inversion with the rapidly decreasing transform of $e^v\psi(v)$ gives (22), in particular causality of both distributions.
+
+Neither $B_+$ nor $B_-$ can vanish on $(0,3/20)$. Otherwise write the corresponding distribution as a finite sum of delta derivatives at zero plus a remainder supported on $[3/20,\infty)$. Along the positive real axis its transform is a polynomial plus an exponentially small error. For the latter assertion, tilt the remainder by $e^{-v}$ to obtain a tempered distribution, then insert a smooth cutoff vanishing below $3/40$ and equal to one near its support. Formula (3) and $|P|\le c<1$ bound both transform moduli between $s^{-c}$ and $s^c$ for $s\ge1$. Hence the polynomial is a nonzero constant. Differentiating (3) gives
+\[
+ vB_\pm=\pm B_\pm*(P(v)\,dv).
+\]
+On $(0,3/20)$ the right side is therefore a nonzero constant multiple of $P(v)dv$, contradicting Theorem~\ref{th:four}.
+
+If the asserted uniform constants failed, exhaust the open interval by nested closed intervals and take violating heights with $\delta\to0$. Pass to a fixed failing sign and a common limit. For any smooth test supported in the open interval, every intersecting dyadic block eventually has its left endpoint in the allowed range. Partial summation against $n^{-1}\psi(\log n/L)$ bounds the absolute normalized contribution of each block to (22) by $O_\psi(\delta/L)$. There are $O(L)$ blocks. This would make the corresponding distribution vanish throughout the interval.
+\end{proof}
+
+Thus it would suffice to prove $M_+(t)M_-(t)=o((\log t)^{-2})$ uniformly at the candidate heights for all fixed interior ranges. Neither a mean estimate allowing exceptional intervals nor the formal Dirichlet convolution identity gives this bound. The argument detects short sums over integers without requiring a separate estimate for primes, but does not prove cancellation at an isolated zero.
 \section*{Sources}
 \small
 [1] M. Jutila and Y. Motohashi, \href{https://arxiv.org/abs/math/0505399}{Uniform Bound for Hecke $L$-Functions}, (1.1).\\[3pt]
