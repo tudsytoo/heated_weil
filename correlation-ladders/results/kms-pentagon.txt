@@ -1,0 +1,18 @@
+=== Part 1: Superoperator verification of KMS-reversibility & mixing ===
+bw=0.2: nullity=1, gap=0.002490, kms_err=1.24e-16, t*=7.53281, p*=0.50984126, |num-cf|=4.44e-16, f/(2(1-p))=0.113899
+bw=0.4: nullity=1, gap=0.009836, kms_err=1.55e-16, t*=6.19290, p*=0.50562900, |num-cf|=2.22e-16, f/(2(1-p))=0.121874
+bw=0.6: nullity=1, gap=0.021686, kms_err=5.55e-17, t*=5.44637, p*=0.50023837, |num-cf|=8.88e-16, f/(2(1-p))=0.131395
+
+=== Part 2: Critical inverse temperatures ===
+(beta*omega)_c  (edge threshold p*=1/2)       = 0.608268547269
+gamma_c = tanh((beta*omega)_c/2)              = 0.295091466412
+t*(bw_c)                                      = 5.4219743954
+(beta*omega)_TV (exact TV=p-1/2 boundary)     = 0.467752101444
+
+=== Part 3: Minimax pilot sample counts (size 0.01, power 0.95) ===
+bw=0.0, p*=0.51180340, exact TV=0.01180340, eps=0.002 -> N_min = 64737
+bw=0.2, p*=0.50984126, exact TV=0.00984126, eps=0.002 -> N_min = 115538
+bw=0.4, p*=0.50562900, exact TV=0.00562900, eps=0.001 -> N_min = 299361
+bw=0.4, p*=0.50562900, exact TV=0.00562900, eps=0.002 -> N_min = 1485692
+
+ALL CHECKS PASSED.
