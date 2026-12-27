@@ -1,0 +1,17 @@
+m 30 rank 9 b 0.865557
+ridge/delta 5.0000 delta 0.0001 tau 0.10 true 0.818731 estimate 0.818682 net_lower 0.203880 grid_lower 0.818660 upper 0.818731
+ridge/delta 2.2214 delta 0.0001 tau 0.10 true 0.818731 estimate 0.818711 net_lower 0.204253 grid_lower 0.818687 upper 0.818731
+ridge/delta 5.0000 delta 0.0001 tau 0.50 true 0.367879 estimate 0.367858 net_lower 0.091247 grid_lower 0.367841 upper 0.367879
+ridge/delta 3.7183 delta 0.0001 tau 0.50 true 0.367879 estimate 0.367865 net_lower 0.091324 grid_lower 0.367847 upper 0.367879
+ridge/delta 5.0000 delta 0.0001 tau 1.00 true 0.135335 estimate 0.189792 net_lower 0.033153 grid_lower 0.135314 upper 0.250000
+ridge/delta 8.3891 delta 0.0001 tau 1.00 true 0.135335 estimate 0.135324 net_lower 0.033079 grid_lower 0.135308 upper 0.135335
+ridge/delta 5.0000 delta 0.0001 tau 2.00 true 0.018316 estimate 0.183168 net_lower 0.003919 grid_lower 0.018302 upper 0.250000
+ridge/delta 55.5982 delta 0.0001 tau 2.00 true 0.018316 estimate 0.018307 net_lower 0.003792 grid_lower 0.018291 upper 0.018316
+ridge/delta 5.0000 delta 0.01 tau 0.10 true 0.818731 estimate 0.813902 net_lower 0.099855 grid_lower 0.811731 upper 0.818731
+ridge/delta 2.2214 delta 0.01 tau 0.10 true 0.818731 estimate 0.816764 net_lower 0.114950 grid_lower 0.814410 upper 0.818731
+ridge/delta 5.0000 delta 0.01 tau 0.50 true 0.367879 estimate 0.365829 net_lower 0.018842 grid_lower 0.364082 upper 0.367879
+ridge/delta 3.7183 delta 0.01 tau 0.50 true 0.367879 estimate 0.366491 net_lower 0.020057 grid_lower 0.364636 upper 0.367879
+ridge/delta 5.0000 delta 0.01 tau 1.00 true 0.135335 estimate 0.191880 net_lower -0.250000 grid_lower 0.133190 upper 0.250000
+ridge/delta 8.3891 delta 0.01 tau 1.00 true 0.135335 estimate 0.134271 net_lower -0.135335 grid_lower 0.132658 upper 0.135335
+ridge/delta 5.0000 delta 0.01 tau 2.00 true 0.018316 estimate 0.187363 net_lower -0.250000 grid_lower 0.017002 upper 0.250000
+ridge/delta 55.5982 delta 0.01 tau 2.00 true 0.018316 estimate 0.017624 net_lower -0.018316 grid_lower 0.016041 upper 0.018316

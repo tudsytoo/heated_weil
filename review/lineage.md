@@ -4,6 +4,9 @@ Use the identifier in the first column in issues and commit messages. Keep ident
 
 | ID | Current home | Origin and scope | Evidence |
 |---|---|---|---|
+| SMOOTH HEAT | [VIII §§5–6](../papers/VIII-Finite-heat-data.tex) | Two-time smooth reconstruction, rank-test pairs, band estimates | [Torus](../results/heat-noise.txt) |
+| THREE POSITIONS | [IX §3](../papers/IX-Diffusion-increments.tex) | Two-increment identification by triangular factorization | [Finite test](../results/three-position.txt) |
+| MR MIX | [IX §7](../papers/IX-Diffusion-increments.tex) | Linear discrimination with gain and speed uncertainty | [Grid](../results/robust-mix.txt) |
 | FINITE HEAT DATA | [VIII](../papers/VIII-Finite-heat-data.tex) | One-time analytic reconstruction and multi-time smooth theorem under a rank condition | Analytic draft |
 | INCREMENTS | [IX](../papers/IX-Diffusion-increments.tex) | Fixed-lag kernel recovery, finite pulse and unknown diffusivity experiments | [Signals](../results/diffusion.txt), [channels](../results/reflecting.txt), [design](../results/paired-design.txt) |
 | HEAT MOMENT | [VII](../papers/VII-Fifth-heat-moment.tex) | Milnor pair distinguished by the fifth spatial moment at every positive time | [Integer check](../checks/milnor.py) |

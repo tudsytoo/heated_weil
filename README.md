@@ -6,9 +6,17 @@ Start with the [research audit](review/research-audit.md) and [result index](rev
 
 ## Latest revision
 
-[Paper VIII](pdf/VIII-Finite-heat-data.pdf) gives a fixed-time reconstruction argument using heat matrices on a bounded number of vertices for closed connected analytic manifolds. A separate three-point result for smooth metrics uses multiple times and a rank condition. The full attainable set or joint law is required.
+[Paper VIII](pdf/VIII-Finite-heat-data.pdf) gives two-time reconstruction on smooth closed connected manifolds in dimension d ≥ 2 using d² + 2d + 3 vertices. Two vertices suffice under a diagonal rank condition at d times. These are full joint data results. The paper also treats analytic one-time data, heat-smoothed waves and [noisy spectral estimation](results/heat-noise.txt).
 
-[Paper IX](pdf/IX-Diffusion-increments.pdf) treats ideal four-position diffusion encoding and its practical limits in MR. The [six-site model](checks/diffusion.py), [reflecting channels](checks/reflecting.py) and [two-readout design search](checks/paired-design.py) distinguish exact identifiability from discrimination in a restricted simulation. These are research drafts. No scanner or clinical validation has been performed.
+[Paper IX](pdf/IX-Diffusion-increments.pdf) recovers a Markov triple from two increments on finite sets and rectangular boxes under positivity and regularity hypotheses. Four positions cover more general supports. See the [three-position test](results/three-position.txt), [reflecting channels](checks/reflecting.py) and [robust design comparison](results/robust-mix.txt). No scanner or clinical validation has been performed.
+
+Run the new checks from the repository root with Python 3, NumPy and SciPy.
+
+```sh
+python checks/three-position.py
+OPENBLAS_NUM_THREADS=1 python checks/heat-noise.py
+OPENBLAS_NUM_THREADS=1 python checks/robust-mix.py
+```
 
 [Paper VII](pdf/VII-Fifth-heat-moment.pdf) studies Milnor’s isospectral tori. The first four spatial heat moments agree, and the fifth separates them at every positive time. The proof reduces to two positive eta products and [exact integer arithmetic](checks/milnor.py). The [heat ladder note](brainstorm/heat-ladders.md) gives a second example on graphs and experiments with transfer matrices and diffusion.
 

@@ -16,11 +16,11 @@
 \markright{\small Heated Weil forms \quad / \quad VIII \qquad Finite heat data}
 \begin{document}
 \noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER VIII \hfill 27 DECEMBER 2026}\par
-\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries How many points determine an analytic manifold from heat?}\par\vspace{4pt}
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries How many points determine a manifold\\from heat?}\par\vspace{4pt}
 \noindent{\small Andrew R. Sinton \quad / \quad Research draft for independent review}\par\medskip\hrule\medskip
 
 \noindent\textbf{Abstract.}
-Fix one known positive time. For closed connected real-analytic Riemannian manifolds of dimension $d$, we give a sufficient number of vertices for reconstruction from the set of all heat matrices. The bound is $d(d+1)/2+d+3$. We use a collapsing simplex to produce coordinates in a heat embedding. A dimension argument makes a single target frame work on a whole neighborhood. Analytic continuation and the heat semigroup then recover the Riemannian metric. The data have finite arity but can require infinitely many moments. For smooth metrics a separate three-point argument uses multiple times and a local rank condition.
+Two known distinct positive times suffice on arbitrary smooth closed connected manifolds of dimension $d\ge2$ using $d^2+2d+3$ vertices. We use the full joint set of heat matrices. At a single time a sharper statement holds. For closed connected real-analytic Riemannian manifolds of dimension $d$, we give a sufficient number of vertices for reconstruction from the set of all heat matrices. The bound is $d(d+1)/2+d+3$. We use a collapsing simplex to produce coordinates in a heat embedding. A dimension argument makes a single target frame work on a whole neighborhood. Analytic continuation and the heat semigroup then recover the Riemannian metric. The data have finite arity but can require infinitely many moments. For smooth metrics two vertices suffice at $d$ times under a local rank condition.
 
 \section{What is observed?}
 Let $M$ be a closed connected real-analytic Riemannian manifold, meaning both manifold and metric are analytic. Write $K_t$ for the kernel of $e^{-t\Delta}$ relative to Riemannian volume, with $\Delta\ge0$. Set
@@ -127,8 +127,118 @@ It follows that the full heat kernels coincide on $U_1\times U_1$ under $f_1$. T
 
 The rank assumption holds for simple spectrum. Take $d$ eigenfunctions with independent differentials at a point, possible by $C^1$ density. Move slightly so none vanishes, by unique continuation. The differentials of their squares are then independent. If the diagonal heat differentials over all times did not span at this point, a common nonzero annihilating tangent vector would annihilate every squared eigenfunction by uniqueness of the differentiated series. Thus $d$ times suffice for the rank test. Related simple-spectrum recovery from local counting functions is studied by Wang, Wyman and Xi [5]. The theorem here specifically allows repeated eigenvalues under the diagonal rank hypothesis. This hypothesis fails on homogeneous spaces, including the tori of Paper VII.
 
+\section{Two snapshots for arbitrary smooth metrics}
+
+We remove both analyticity and the diagonal rank condition by keeping two kernels on the \emph{same} configurations. The two times cannot be matched independently in this argument. Throughout this section let $d\ge2$, $D=d(d+1)/2$, and let the manifolds be smooth, closed and connected of dimension $d$.
+
+\begin{theorem}\label{th:two}
+Fix known $0<t<t'$. The joint set of attainable matrices for $K_t,K_{t'}$ on
+\[
+                    n=d+1+2D+2=d^2+2d+3
+\]
+vertices determines the manifold up to isometry. The same is true of their joint law under independent full-support sampling.
+\end{theorem}
+
+Here the hypothesis is equality of sets. It gives bounds 11 and 18 for dimensions two and three. The proof works with the smooth heat frames and common projection ball $U$ of Section 2 for the first time. Write $x_e(u)$ for the point in that chart. For each frame define two functions on $U^2$,
+\[
+ C_e^s(u,v)=K_s(x_e(u),x_e(v)),\qquad s=t,t'.
+\]
+All frame dependences are smooth by the parameter inverse function theorem. Smooth immersion and injectivity use only the $C^1$ density argument of Section 2.
+
+\begin{lemma}[A finite list of local possibilities]\label{lem:choices}
+If the joint data agree, there is a source frame $e$ and a finite list of target frames $f_1,\ldots,f_l$ such that at every $(u,v)\in U^2$ at least one index $i$ gives $C_e^s(u,v)=C_{f_i}^s(u,v)$ for both times.
+\end{lemma}
+\begin{proof}
+On the disjoint union of the two compact frame bundles, consider the smooth scalar functions of the frame given by evaluating either $C^s$ at any fixed pair. Let $r\le D$ be the largest number of these evaluations with independent differentials somewhere. Choose such a list, forming a map $P$ to $\R^r$. It uses at most $2r$ probes. For a frame on either side the collapsing simplex argument of Section 3 matches these probes on the other side, including any two additional prescribed probes. Indeed the first-time Gram matrix recovers the coordinates in the limit and continuity preserves all entries at the second time. Consequently the two images of $P$ agree.
+
+For $r>0$ the image has interior by the submersion theorem. By Sard's theorem choose a value in that interior regular on both sides. For $r=0$ use the unique value in $\R^0$. Fix a source frame in its fiber. The target fiber is a compact smooth manifold and hence has finitely many connected components. On it every other evaluation has zero tangential derivative, by maximality of $r$ and independence of the selected differentials there. Thus the entire pair of kernels is constant as a function of the frame on each component. Choose one representative per component and use the two additional probes at $u,v$.
+\end{proof}
+
+\begin{lemma}[Diagonal jets]\label{lem:jets}
+There is one representative and a nonempty open ball $W\subset U$ such that both kernels in these two charts have the same derivatives of every order in both variables at $(u,u)$ for every $u\in W$.
+\end{lemma}
+\begin{proof}
+The simultaneous equality sets in $U^2$ form a finite closed cover. Their interiors have dense union since each boundary is nowhere dense. The closures of the interiors still cover $U^2$ by finiteness. On each closure every mixed derivative of each difference vanishes by continuity. Pull the resulting finite closed cover back to the diagonal and take a member with interior there. This step does not assert equality in a neighborhood of the diagonal in $U^2$.
+\end{proof}
+
+\begin{lemma}[Completeness at one point]\label{lem:densejets}
+For the first-time embedding $h$ the vectors $\partial^\alpha h(x)$ for all multi-indices, including zero, span a dense subspace at every single point in every smooth chart.
+\end{lemma}
+\begin{proof}
+If $c$ annihilates them, then $v(a,y)=\sum_j c_j e^{-a\lambda_j}\phi_j(y)$ has zero spatial jet at $(t/2,x)$. At fixed $x$ each spatial derivative is analytic in $a>0$ by spectral convergence. All its time derivatives vanish there too, since they apply powers of $-\Delta$ before spatial differentiation. Hence all spatial derivatives at $x$ vanish for all $a>0$. Uniqueness of the exponential series, applied to each derivative, shows that the projection to every eigenspace has zero jet at $x$. Strong unique continuation for Laplace eigenfunctions [6] gives $c=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:two}]
+At each $u\in W$ identify the first-time jet vectors in the two charts by matching multi-indices. Their Gram matrices agree by Lemma~\ref{lem:jets}, so Lemma~\ref{lem:densejets} gives a surjective orthogonal map $V_u$ of the coefficient Hilbert spaces. The second kernel has entries
+\[
+ C_e^{t'}(v,w)=\langle h_e(v),\,B h_e(w)\rangle,\qquad
+ B=\operatorname{diag}(e^{-(t'-t)\lambda_j}).
+\]
+Its jets therefore identify all matrix elements of this bounded operator on dense subspaces. Thus $V_u B_M=B_N V_u$. Since the multiplier is injective on the nonnegative spectrum, all eigenvalues and multiplicities agree and $V_u$ matches corresponding eigenspaces.
+
+We must still synchronize the maps as $u$ varies. Fix one eigenvalue and project the jet identities onto it, cancelling the common heat factors. Write $A(u)$ for the restriction of $V_u$ to this eigenspace and $\Phi_M,\Phi_N$ for the eigenfunction columns in their respective charts. We have
+\[
+       A(u)\partial^\alpha\Phi_M(u)=\partial^\alpha\Phi_N(u)
+       \qquad\text{for every }\alpha .
+\]
+Near each point a finite selection of the source columns of derivatives is a basis, by Lemma~\ref{lem:densejets} and continuity. The displayed equations with these columns express $A$ as a smooth matrix there. Differentiating and using the equations of the next order gives $(\partial_j A)\partial^\alpha\Phi_M=0$. Thus $A$ is constant on the connected ball. This works separately in every eigenspace and needs no differentiability of the infinite-dimensional map $V_u$.
+
+The chart identification now preserves all heat kernels on $W\times W$ by spectral expansion. As in Section 4 it is a local isometry by the small-time distance formula and identifies the Cauchy spectral data on a small sphere. Apply [4, Theorem 1.1]. The assertion about laws follows by compactness and full support.
+\end{proof}
+
+\paragraph{Acoustic variant.}
+The proof uses only a bounded injective spectral multiplier in the second slot. For example take the first heat kernel and the heat-smoothed wave kernel of $e^{-t\Delta}\cos(s\sqrt\Delta)$. For a fixed pair of candidate spectra, distinct eigenvalues collide at at most countably many $s$, by solving the cosine equations. A universal alternative uses three such wave delays with pairwise irrational ratios. If two distinct nonnegative frequencies match at all three, two delays use the same sign in $s_i(\omega\pm\omega')\in2\pi\mathbb Z$, forcing a rational ratio. The joint multipliers therefore separate frequencies. The same proof works for these four kernels and the same vertex bound, selecting each evaluation from any one of them. This is a statement about kernels throughout the interior, not a boundary sensor model.
+
+\begin{corollary}[Two vertices at the rank-test times]\label{cor:pair}
+Under the rank hypothesis of Theorem~\ref{th:smooth}, just the joint two-point matrices at the $d$ distinct rank-test times suffice, even with one-sided inclusion as there.
+\end{corollary}
+\begin{proof}
+Take the finite inverse branches $F_i$ on $U$ constructed in Section 4. For every pair $x,y$ there are indices $i,j$ matching both diagonals and every cross entry via $F_i(x),F_j(y)$. This gives a finite closed cover of $U^2$. The diagonal argument of Lemma~\ref{lem:jets} gives one branch pair matching all mixed jets on an open piece of the diagonal. At each of its points $x$, equality of all three entries at the first time implies
+$\|h_N(F_i(x))-h_N(F_j(x))\|^2=0$.
+Thus the two branches coincide on that piece by injectivity. Use the first two times there and finish by the eigenspace argument of Theorem~\ref{th:two}.
+\end{proof}
+In particular six scalar readings per pair (two symmetric matrices) suffice on a surface with two independent diagonal differentials. The assertion still concerns the entire range of these readings.
+
+\paragraph{Symmetries.}
+If a $k$-dimensional group of isometries acts effectively on the target, the analytic bound decreases by $k$ and the two-time bound decreases by $2k$ when both sides have such actions. Indeed the induced action on heat frames has independent infinitesimal generators since an isometry fixing a point and its differential fixes the connected manifold by geodesic continuation. All evaluations are invariant, so $r\le D-k$ in Lemma~\ref{lem:choices}. For Section 3, use countably many local transverse slices of dimension $D-k$ as the target parameter spaces in Lemma~\ref{lem:fiber}. The inverse function theorem applied to the action times a slice covers a neighborhood of each frame. For example among flat tori translations alone save $d$ vertices at one time.
+
+\section{What survives finite noisy sampling?}
+Suppose every ball of radius $s\le r$ has sampling probability at least $cs^d$. A maximal $r/2$-separated set has at most $(4/r)^d/c$ centers by disjoint balls. With $m$ independent samples, the probability of missing any of their $r/2$-balls is at most
+\[
+            (4/r)^d c^{-1}\exp(-mc(r/2)^d).
+\]
+Otherwise the samples form an $r$-net. If each kernel is $L$-Lipschitz per argument and every entry has error at most $\epsilon$, all tuples drawn with reuse from this cloud approximate the attainable set in Hausdorff distance within $2Lr+\epsilon$ in entrywise maximum norm. This follows by replacing each vertex by a nearest sample. A finite catalogue with pairwise separations exceeding twice this bound admits correct nearest-set identification. Computing all tuples can be expensive.
+
+\begin{theorem}[A band estimate without a spectral gap]
+Use an $r$-net $x_i$ with nearest-point cells of maximum volume $v$. Take the matrices $G,H$ of the kernels at $t,t+\tau$ and symmetric additive errors $E,F$ of operator norm at most $\delta>0$. Let $\theta_j$ be the $j$th largest generalized eigenvalue of
+$(H+F,G+E+\gamma I)$, $\gamma>\delta$.
+Index Laplace eigenvalues from 1 in increasing order with multiplicities. Fix $\lambda_j\le\Lambda$, put $\mu_j=e^{-\tau\lambda_j}$ and set
+\[
+ b=\operatorname{Lip}(h)r\sqrt{\operatorname{vol}(M)}e^{t\Lambda/2}<1,\qquad
+ a=v e^{t\Lambda}/(1-b)^2 .
+\]
+If the lower numerator is positive, then
+\[
+ \frac{\mu_j(1-b^2)-\delta a}{1+(\gamma+\delta)a}
+ \le \theta_j\le \max\{\mu_j,\delta/(\gamma-\delta)\}.
+\]
+The upper estimate is unconditional. In particular $\gamma=\delta(1+e^{\tau\Lambda})$ guarantees $\theta_j\le\mu_j$ throughout the band. This choice requires a desired cutoff, not individual eigenvalues.
+\end{theorem}
+\begin{proof}
+Write $Tc=\sum_i c_i h(x_i)$, so $G=T^*T$ and $H=T^*BT$ with $B=e^{-\tau\Delta}$ in spectral coordinates. Impose at most $j-1$ linear conditions making $Tc$ orthogonal to the first $j-1$ modes. The quotient is bounded above by
+$(\mu_j\|Tc\|^2+\delta\|c\|^2)/(\|Tc\|^2+(\gamma-\delta)\|c\|^2)$.
+Apply min-max.
+
+For a unit vector $w$ in the first $j$ modes let $f=\sum_{k\le j}e^{t\lambda_k/2}w_k\phi_k$. Then $w=\int h f$ and $\|f\|_2\le e^{t\Lambda/2}$. Integrate $f$ over the cells to obtain coefficients $c_i$. Cauchy--Schwarz gives $\|c\|^2\le v e^{t\Lambda}$ and $\|Tc-w\|\le b$. Thus the coefficients range, by linear extension, over a $j$-dimensional subspace and $\|c\|^2\le a\|Tc\|^2$. The distance from $w$ to the line through $Tc$ is at most $b$, so at least $1-b^2$ of the squared norm of $Tc$ lies in the first $j$ modes. Substitution and min-max give the lower estimate.
+\end{proof}
+
+\paragraph{Test on a square torus.}
+In \texttt{checks/heat-noise.py} use side $2\pi$, $30^2$ regular sites, Fourier indices in $[-16,16]^2$, $t=.5$, $\Lambda=2$, $j=9$. Perturb the two matrices by independent symmetrized Gaussian draws scaled to operator norm $.01$, reusing the same errors across ridge choices. At $\tau=2$ the correct multiplier is $.018316$. With $\gamma=5\delta$ the estimate is $.187363$, while the cutoff rule gives $.017624$. At $\tau=.5$ the corresponding estimates are $.365829$ and $.366491$ against $.367879$. These are single reproducible trials. Taking a logarithm to estimate rates requires a positive lower bound.
+
+The general net bound is loose ($b\simeq .866$). For this truncated model take the first nine discrete Fourier modes as trial vectors. Their unaliased Gram weights are at least $p=(30/(2\pi))^2e^{-t\Lambda}$. Write $q$ for the largest sum of extra Gram weights in any of these residue classes modulo 30. The high modes contribute positively to $H$. For a unit trial vector with unaliased weight $z\ge p$, the quotient is at least $(\mu_9 z-\delta)/(z+q+\gamma+\delta)$ when the numerator is positive, hence at least its value at $p$. At delay 2 this gives $.016041$ for the cutoff rule. These bounds concern spectral values. Isospectral examples preclude deducing geometric stability from them alone.
+
 \section{Scope and tests}
-The single-time result uses analytic continuation twice, in the incidence bound and in extending the patch. The proof does not cover arbitrary smooth metrics. It also takes limits of nearly coincident points. No noise tolerance follows from the arity bound. On any compact parameter family with continuous heat-data images in Hausdorff distance, injectivity on isometry classes yields a qualitative inverse modulus by compactness, provided the parameter quotient is compact Hausdorff and metrizable. Quantifying that modulus is a separate problem.
+The single-time result uses analytic continuation twice, in the incidence bound and in extending the patch. The two-time argument replaces analyticity with strong unique continuation and spectral separation. It also takes limits of nearly coincident points. No noise tolerance follows from the arity bound. On any compact parameter family with continuous heat-data images in Hausdorff distance, injectivity on isometry classes yields a qualitative inverse modulus by compactness, provided the parameter quotient is compact Hausdorff and metrizable. Quantifying that modulus is a separate problem.
 
 The dimension count resembles finite-witness arguments for invariant embeddings [2]. Here the parameters are target frames and the equations share a probe. The distinction between a full law and a sample is important in applications. A diffusion MR sequence generally measures a Fourier transform of a path law, not this heat Gram matrix.
 
@@ -139,4 +249,6 @@ The dimension count resembles finite-witness arguments for invariant embeddings 
 \par
 [4] K. Krupchyk, Y. Kurylev and M. Lassas, \href{https://arxiv.org/abs/0709.2171}{Inverse spectral problems on a closed manifold}, J. Math. Pures Appl. 90 (2008), 42--59.\par
 [5] X. Wang, E. L. Wyman and Y. Xi, \href{https://doi.org/10.1112/blms.70255}{Hearing the shape of a drum by knocking around}, Bull. Lond. Math. Soc. 58 (2026), e70255.
+\par
+[6] N. Aronszajn, A unique continuation theorem for solutions of elliptic partial differential equations or inequalities of second order, J. Math. Pures Appl. 36 (1957), 235--249.
 \end{document}

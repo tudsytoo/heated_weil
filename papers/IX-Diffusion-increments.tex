@@ -11,11 +11,11 @@
 \markright{\small Heated Weil forms \quad / \quad IX \qquad Recovering motion from increments}
 \begin{document}
 \noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER IX \hfill 27 DECEMBER 2026}\par
-\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries Recovering restricted motion from four positions\\ without an absolute origin}\par\vspace{4pt}
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries Recovering restricted motion from increments\\ without an absolute origin}\par\vspace{4pt}
 \noindent{\small Andrew R. Sinton \quad / \quad Research draft and synthetic feasibility study}\par\medskip\hrule\medskip
 
 \noindent\textbf{Abstract.}
-The joint law of three successive displacements identifies a compact state space and a transition kernel up to translation, under full support and continuity assumptions. The argument conditions on displacements approaching a directional maximum. It needs neither equilibrium nor an infinite mixing interval. Six-site and connected reflecting simulations compare gradient waveforms for distinguishing two known candidates. The advantage depends strongly on orientation, phase information and the choice of baseline. This is not a scanner protocol or a clinical result.
+The joint law of three successive displacements identifies a compact state space and a transition kernel up to translation, under full support and continuity assumptions. The argument conditions on displacements approaching a directional maximum. It needs neither equilibrium nor an infinite mixing interval. On finite sets and rectangular boxes with positive regular densities, two displacements already identify the entire Markov triple law up to translation. Six-site and connected reflecting simulations compare gradient waveforms for distinguishing two known candidates. The advantage depends strongly on orientation, phase information and the choice of baseline. This is not a scanner protocol or a clinical result.
 
 \section{What ideal diffusion encoding observes}
 
@@ -50,6 +50,61 @@ A common generic direction exists for any two candidates since their support fun
 
 \paragraph{The cost of conditioning.}
 On $A_\epsilon$ let the known cap radius bound be $r_\epsilon=\sup\{|x-b|:e\cdot x>e\cdot b-\epsilon,\ x\in K\}$. The bias for a given $f$ is at most the modulus of continuity of $H_f$ at $r_\epsilon$. For $|f|\le1$ an increment law error of at most $\delta$ in the dual norm against bounded tests changes the conditional mean by at most $2\delta/\Pr(A_\epsilon)$ for a fixed event with $\delta<\Pr(A_\epsilon)$. This follows by subtracting the numerators and then the denominators. It does not control the additional error in estimating $w$. A narrow cap can have tiny probability. Bounded frequency coverage with noise supplies no automatic small error in this norm.
+
+\section{Three positions via ordered displacements}
+
+Use now only the law of $U_1,U_2$. Reverse the sign of the first increment to center both displacements at $X_1$. Suppose $X_0$ and $X_2$ are conditionally independent given $X_1$. We recover the middle law and \emph{both} conditional laws, without assuming reversibility, stationarity or equal lags.
+
+\begin{theorem}\label{th:three}
+The law of $(X_0-X_1,X_2-X_1)$ determines the entire triple law up to common translation in either of the following settings.
+\begin{enumerate}
+\item All positions lie in a common finite set $K\subset\R^d$, with positive middle masses and strictly positive conditional probabilities to every state on each side.
+\item The common state space is a translated rectangular box with known axis directions. The middle density and both conditional densities are strictly positive and smooth up to the boundary, the latter jointly in center and endpoint. Densities are relative to Lebesgue measure.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In either case the support argument in Section 2 uses only $U_1,U_2$ to recover $K-b$. Indeed the limiting law of $U_2$ alone has support $K-b$. We may therefore work on a known set.
+
+\emph{Finite case.} Order the states $x_1,\ldots,x_n=b$ by strictly increasing projection on a generic direction. Write the observed displacement probability matrix as
+\[
+ C=\sum_i m_i p_i q_i^T,
+\]
+where $m_i$ is the middle mass and $p_i,q_i$ are conditional displacement columns, extended by zero to $K-K$. After removing terms before $i$, denote the residual by $R$. The displacement $s=b-x_i$ is impossible from every later state by the projection ordering. Hence
+\[
+                 R_{\cdot s}R_{s\cdot}/R_{ss}=m_i p_i q_i^T.
+\]
+The denominator is positive. Sum the entries and take marginals to recover this term's parameters, then subtract it. This also handles repeated displacement differences. With $K$ known one only needs positive probabilities of reaching $b$ on both sides for this elimination.
+
+\emph{Box case.} Translate to $K=[0,L]$ with vector inequalities. For a displacement $u$ let
+\[
+ a_u(x)=\sqrt{m(x)}\,p(x,x+u)\mathbf1_{x+u\in K},
+ \qquad b_u(x)=\sqrt{m(x)}\,q(x,x+u)\mathbf1_{x+u\in K}
+\]
+using the middle density and the two conditional endpoint densities. The observed density is $\langle a_u,b_v\rangle_{L^2(K)}$. It is continuous in $u,v$ by dominated convergence, so its values are known everywhere.
+
+There are bounded invertible operators $A,B$ taking $1_{[0,z]}$ to $a_{L-z},b_{L-z}$ respectively. Moreover they and their inverses preserve functions supported in each lower rectangle $[0,z]$. To see this write $k(x,z)=\sqrt{m(x)}p(x,x+L-z)$ for $x\le z$. With $I=\{1,\ldots,d\}$ put
+\[
+ (Af)(x)=k(x,x)f(x)+
+ \sum_{\emptyset\ne S\subseteq I}
+ \int_{[x_S,L_S]}(\partial_{z_S} k)(x,(y_S,x_{I\setminus S}))
+       f(y_S,x_{I\setminus S})\,dy_S ,
+\]
+where each coordinate of $S$ is differentiated once. The rectangle identity follows by iterated fundamental calculus. Each integral preserves the stated supports and is bounded on $L^2$. Divide by the positive diagonal coefficient, bounded below on the compact box. The resulting off-diagonal part is dominated in absolute value on $|f|$ by $C\sum_{S\ne\emptyset}\prod_{i\in S}J_i$, with $J_i$ integration from $x_i$ to $L_i$ in coordinate $i$. The $J_i$ commute and $\|J_i^n\|\le L_i^n/n!$ by the iterated integral kernel and Young's inequality. In each product from the $n$th power at least one coordinate occurs $\lceil n/d\rceil$ times or more. Thus the norm is at most $C_1^n/\lceil n/d\rceil!$, proving inverse convergence by the Neumann series and preservation of supports. The same holds for $B$.
+
+For another representation use primes. Indicators of lower rectangles span a dense subspace by inclusion-exclusion. The data give $A^*B=A'^*B'$. Thus $T=A'A^{-1}$ satisfies $T^*=B(B')^{-1}$. Both $T$ and its adjoint preserve every lower rectangle subspace, so $T$ commutes with every such indicator projection. Applying it to the constant one and then to simple functions shows that it is multiplication by a bounded function $h$ with bounded inverse. Pairing arbitrary displacements against the dense opposite family gives $a'_u=h a_u$, $b'_v=b_v/h$ for all displacements. Integrate each identity over displacements to obtain
+$\sqrt{m'}=h\sqrt m=\sqrt m/h$ almost everywhere. Positivity gives $h=1$. This identifies the densities, with continuity fixing boundary values.
+\end{proof}
+
+\paragraph{Sharpness even for smooth densities.}
+On the unit interval let the middle law be uniform. Compare independent uniform positions with a stationary reversible Markov chain having transition density
+\[
+  1+\eta(\partial_x+\partial_y)[f(x)f(y)],
+\]
+where $f$ is nonzero, smooth, supported in the interior and has integral zero. The perturbation is symmetric, integrates to zero in each variable and is nonzero on part of the diagonal. Small nonzero $\eta$ preserves strict positivity. Along $y=x+u$ the perturbation is a total derivative with zero boundary terms, so the entire one-increment law is unchanged. Thus both separate one-increment laws can agree while the triple laws differ. This is a Markov example and need not embed in a diffusion semigroup.
+
+\paragraph{What this saves.}
+Three ideal impulses with signed areas $k,-k-l,l$ probe the Fourier transform of the centered pair. The numerical test \texttt{checks/three-position.py} uses two different conditional matrices and a nonuniform middle law on each of three supports. For the six-site examples the complete grid shrinks from $35^3$ to $35^2$ complex values. The pair below rules out one increment in general on finite sets. The box proof differentiates a model kernel and uses an operator factorization. It gives no stable inversion from noisy band-limited data. The connected combs below are outside the box hypothesis.
 
 \section{A pair invisible to two ideal impulses}
 
@@ -115,7 +170,7 @@ Start at uniform equilibrium with diffusivity $D=1$ square micrometre per ms. Ap
  80&\text{three}&20&.00429&.00431&.00432
 \end{array}
 \]
-These are complex gap magnitudes, with units as in Section 4. The best unequal pairs gave refined gaps .00271 and .00950. Here two lobes win at both strengths. The connected channels have no guarantee of equal two-position data. Mesh checks support the ranking, not high precision in the last digit.
+These are complex gap magnitudes, with units as in Section 5. The best unequal pairs gave refined gaps .00271 and .00950. Here two lobes win at both strengths. The connected channels have no guarantee of equal two-position data. Mesh checks support the ranking, not high precision in the last digit.
 
 \subsection{When diffusion speed can imitate shape}
 Allow each candidate its own unknown diffusivity in $[.75,1.25]$. For two readouts define the criterion
@@ -137,10 +192,31 @@ Peak and orientation & P + P & P + T & T + T\\\hline
 
 In \texttt{checks/paired-design.py}, choose designs on the coarse mesh with seven equally spaced diffusivities, then evaluate these choices on the $h=.125$ mesh with 17 diffusivities. At both stages interpolate individual complex trajectories by cubic splines before minimizing on a 5001-point grid per curve. Direct evaluation at the inferred worst aligned mixed pairs with half the time step checks the interpolation at these points. These are finite searches and numerical minima, not certified continuous optima. Tiny values are sensitive to grid resolution.
 
-At 80 the selected aligned mixed design uses equal widths of 20 ms in both patterns. Its gap is about 60\% larger than that of the selected pair-only design. At 40 the two best aligned classes are close. The mixed gap at 80 is still only about one tenth of the assumed per-quadrature noise for a single acquisition in Section 4. A relative gain alone does not establish feasibility. The next meaningful benchmark is discrimination under a time and energy budget on a physical phantom.
+At 80 the selected aligned mixed design uses equal widths of 20 ms in both patterns. Its gap is about 60\% larger than that of the selected pair-only design. At 40 the two best aligned classes are close. The mixed gap at 80 is still only about one tenth of the assumed per-quadrature noise for a single acquisition in Section 5. A relative gain alone does not establish feasibility. The next meaningful benchmark is discrimination under a time and energy budget on a physical phantom.
+
+\section{Robust mixtures with a common energy cap}
+We now retain only real signals, as for equal mixtures of each aligned comb and its mirror. For each candidate allow diffusivity in $[.75,1.25]$ and a gain in $[.98,1.02]$ shared across its readouts. The candidates may use different nuisance values. Denote their real signal vectors including gain by $a,b$. Choose coefficients by the linear program
+\[
+       \max_{\|c\|_1\le1}\left(\min_a c^Ta-\max_b c^Tb\right).
+\]
+Use gain endpoints and a finite grid of diffusivities. Linear scores give exactly the same gap on the convex hulls, including mixtures of simulated speeds. Equivalently this optimized gap is the minimum $\ell^\infty$ distance between the two compact convex hulls, by bilinear minimax and norm duality.
+
+All libraries include an unencoded reference. P contains equal and unequal pairs, T adds triples and F adds four lobes. Each waveform has the same 60 ms window, 0.6 ms ramps, peak cap $G$ and integrated squared gradient cap $40G^2$ in ms times squared peak units. A trapezoid with peak $g$ and width $w$ contributes $(w-.8)g^2$. The caps agree across libraries at each peak. The energies used need not coincide. The search is restricted to the explicit lists in \texttt{checks/robust-mix.py}.
+
+Train with $(h,dt)=(.25,.1)$ and seven diffusivities. Freeze coefficients and evaluate with $(.125,.05)$ and thirteen diffusivities. Both use cubic interpolation to 501 equally spaced speeds. Scores below are refined gaps in units of $10^{-6}$ of reference signal.
+\[
+\begin{array}{c|rrr}
+ G\ (\mathrm{mT/m})&\mathrm{P}&\mathrm{P+T}&\mathrm{P+T+F}\\\hline
+40&64.96&101.06&103.72\\
+80&681.79&982.86&982.86
+\end{array}
+\]
+The largest improvement comes from triples. At 80 the selected mixed score uses a pair of width 18 per lobe and two triples of widths 14 and 20 per lobe. The fourth lobe adds nothing there within this library. Refinement tests the gap, allowing recentering of the decision threshold. It does not test transfer of a threshold calibrated on the coarse grid.
+
+For a gap $g>0$ a midpoint threshold tolerates per-coordinate absolute errors strictly below $g/2$ when $\|c\|_1=1$. With independent Gaussian noise of common standard deviation $\sigma$ per acquisition, fractional allocation of $N$ acquisitions in proportion to $|c_i|$ gives score variance $\sigma^2/N$ and is optimal for this score by Cauchy--Schwarz. For integer allocation one can round each positive count up, adding fewer acquisitions than the support size. For 95\% worst-case correct classification on the evaluated grid at $\sigma=.03$ the idealized count is $(2\cdot1.645\,\sigma/g)^2$. At 80 this falls from roughly 21,000 to 10,100. At 40 even the best score needs about 905,000. This argues for a high-SNR phantom experiment before imaging. The calculation assumes known score ranges and independent repeats. It does not address drift, systematic bias or scanner feasibility.
 
 \paragraph{Limits.}
-Future tests should vary orientation dispersion, relaxation and phase errors. Optimize against unequal two-lobe controls under the same echo time, slew and energy limits. Validate the actual waveform and noise on a physical phantom before making hardware claims. The present complete-graph jumps do not describe a local Brownian path in tissue. No RF design, relaxation, hardware response, imaging gradients or scanner safety constraints have been modeled. Nothing here establishes a cheaper scanner or an acquisition suitable for human use.
+Future tests should vary orientation dispersion, relaxation and phase errors. Expand the unequal two-lobe library and impose scanner-specific echo time and slew constraints. Validate the actual waveform and noise on a physical phantom before making hardware claims. The present complete-graph jumps do not describe a local Brownian path in tissue. No RF design, relaxation, hardware response, imaging gradients or scanner safety constraints have been modeled. Nothing here establishes a cheaper scanner or an acquisition suitable for human use.
 
 \section*{Related work}
 [1] K. Demberg et al., \href{https://doi.org/10.1103/PhysRevE.95.022404}{NMR diffusion pore imaging: Experimental phase detection by double diffusion encoding}.\par
