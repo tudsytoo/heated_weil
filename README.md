@@ -1,5 +1,9 @@
 # Heated Weil forms
 
+**[XI. Hearing a negatively curved manifold from one generic point](pdf/XI-One-point.pdf)** · [Proof source](papers/XI-One-point.tex)
+
+Working proof. For closed real hyperbolic manifolds of curvature −1 in dimension d ≥ 3 the sharp counts are d+1 return-heat samples or 2d+1 samples between two points, at generic times, for almost every observation configuration. The paper also treats analytic families, missing short loops and high-frequency spectral discrepancies.
+
 [One pair determines a flat torus](correlation-ladders/research/flat-tori.md) · [Five-outcome minimum and pilot](correlation-ladders/research/pentagon.md) · [Three signs](correlation-ladders/research/three-sign.md) · [Prime trace laws](correlation-ladders/research/prime-arity.md)
 
 [Continuous-time separation with commuting readouts](correlation-ladders/research/trine.md) · [Arity across the program](correlation-ladders/research/arity-theme.md) · [Paper VI, updated Proposition 6](pdf/VI-Hybrid-reductions.pdf) · [Review notes](review/d-arch-reading.md)

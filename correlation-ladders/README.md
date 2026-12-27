@@ -1,5 +1,9 @@
 # Correlation Ladders
 
+**[XI. Hearing a negatively curved manifold from one generic point](../pdf/XI-One-point.pdf)** · [Proof source](../papers/XI-One-point.tex)
+
+Working proof. For closed real hyperbolic manifolds of curvature −1 in dimension d ≥ 3 the sharp counts are d+1 return-heat samples or 2d+1 samples between two points, at generic times, for almost every observation configuration. The paper also treats analytic families, missing short loops and high-frequency spectral discrepancies.
+
 [One pair determines a flat torus](research/flat-tori.md) · [Five-outcome minimum and pilot](research/pentagon.md) · [Three signs](research/three-sign.md) · [Prime trace laws](research/prime-arity.md)
 
 [Continuous-time separation](research/trine.md) · [Arity as a research question](research/arity-theme.md) · [Reproducible test](checks/trine.py) · [Output](results/trine.txt)

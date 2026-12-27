@@ -4,6 +4,7 @@ Use the identifier in the first column in issues and commit messages. Keep ident
 
 | ID | Current home | Origin and scope | Evidence |
 |---|---|---|---|
+| ECHO | [XI](../papers/XI-One-point.tex) | Generic pointed rigidity from unmarked loop sets, sharp hyperbolic samples and spectral discrepancy | [Working proof](../pdf/XI-One-point.pdf) |
 | PRIME | [Working proof](../correlation-ladders/research/prime-arity.md) | Primitive phase hierarchy and fixed-determinant even trace hierarchy | [Checks](../correlation-ladders/results/prime-arity.txt) |
 | PAIR | [Working proof](../correlation-ladders/research/flat-tori.md) | Generic single-pair reconstruction and local conditioning | [Checks](../correlation-ladders/results/flat-tori.txt) |
 | SIGNS | [Working proof](../correlation-ladders/research/three-sign.md) | Permutation-symmetric three-sign closure | [Checks](../correlation-ladders/results/symmetric.txt) |

@@ -1,0 +1,594 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\La}{\Lambda}
+\newcommand{\Isom}{\mathrm{Isom}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\id}{\mathrm{id}}
+\title{XI. Hearing a negatively curved manifold\\from one generic point}
+\author{Heated Weil research program --- working proof for review}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a rigidity argument for the set of lengths of geodesic loops
+based at a single point. Fix a closed real analytic negatively curved
+manifold. Against a prescribed countable union of finite-dimensional
+analytic families of competitors of the same dimension, almost every
+base point determines the pointed isometry class. Competitor points
+need no genericity. Even agreement outside a bounded interval suffices.
+The diagonal heat curve supplies these lengths. An analogous theorem
+holds for the heat curve between two generic points, up to interchange.
+For closed negatively curved locally symmetric manifolds of fixed
+dimension the competitors may include the entire class. We also
+give sharp sample counts in fixed curvature for real hyperbolic manifolds of dimension at least three, and lower bounds on spectral discrepancies in every sufficiently high dyadic frequency interval. The assertions concern ideal data.
+\end{abstract}
+
+\section{Observations and quantifiers}
+
+Let $M=X/\Ga$ be connected, closed, real analytic, of dimension
+$d\ge2$ and strictly negative sectional curvature. Use the lifted
+metric on the simply connected cover. For a lift $x$ define
+\[
+ \cL_M(x)=\{d_X(x,\gamma x):\gamma\in\Ga\setminus\{1\}\}.
+\]
+These loops may have a corner at the base point. This is a set,
+without multiplicities, directions or homotopy labels. For two points
+use $\cL_M(x,y)=\{d_X(x,\gamma y):\gamma\in\Ga\}$.
+The choice of lifts does not affect either set. In both versions
+agreement in the tail means equality above some finite threshold.
+
+Fix in advance a countable collection of families of connected closed
+negatively curved $d$-manifolds. In each family the underlying analytic
+manifold is fixed and the metrics are jointly real analytic in local
+coordinates and finitely many real parameters on a second countable
+analytic manifold. Singletons are allowed. Local analytic
+trivializations suffice. There need be no common parameter bound.
+
+\begin{theorem}[One point and one pair]\label{main}
+For every fixed source $M$ as above there is a full volume subset of
+$M$ such that, for every point in it, agreement of the loop sets in
+the tail with any point of any competitor implies a pointed isometry.
+For a full volume subset of $M^2$, agreement of the two-point sets in
+the tail gives an isometry carrying the pair to the other pair, possibly
+interchanging its members. The exceptional sets can be taken meagre
+as well as null.
+\end{theorem}
+
+\begin{corollary}\label{heat}
+The same conclusions follow from equality of $K_t(x,x)$ or, respectively,
+$K_t(x,y)$ for all positive times, using Riemannian volume and the
+nonnegative Laplacian. An open interval of times suffices. One can take
+as competitors all closed negatively curved locally symmetric manifolds
+of dimension $d$, including variable scale.
+\end{corollary}
+
+For the last assertion, the rank-one symmetric models form a finite
+list in each dimension up to scaling. Outside the real hyperbolic
+plane, Mostow rigidity gives at most one normalized locally symmetric
+metric per fundamental group and model up to isometry
+\cite{mostow}. There are countably many finite presentations.
+Hyperbolic surfaces admit real analytic marked deformation charts,
+for example via hyperbolic pants with analytic lengths and twists
+\cite{buser}. One may use local developing maps and holonomies instead
+of global coordinates for the distance equations below. For
+nonorientable surfaces use the orientation double cover and the fixed
+locus of the deck involution in Teichm\"uller space, locally analytic
+by linearization of a finite action. Scaling adds one parameter.
+
+This addresses a variant of the location question of Wyman and Xi
+\cite{wx,wx2}. Here the manifold can also be unknown. The single
+point occupies a full-measure set on each fixed source. We do not
+claim simultaneous comparison with the unrestricted infinite-dimensional
+class of analytic metrics. A singleton family for each possible rival
+would not give that quantifier.
+
+\section{From heat to lengths}
+
+The Laplace expansion at fixed points has coefficients equal to the
+spectral projector kernels $E_\lambda(x,y)$, summing over distinct
+eigenvalues of $\Delta$. Equality of heat curves implies equality of
+these signed atomic measures, counting a missing coefficient as zero.
+Indeed the series is absolutely convergent for positive times by
+Cauchy--Schwarz on the diagonal, and one can remove the least remaining
+exponent by taking the large-time limit. Time analyticity gives the
+interval assertion. Thus the cosine wave kernels
+\[
+ \sum_\lambda E_\lambda(x,y)\cos(s\sqrt\lambda)
+\]
+agree as distributions, by polynomial spectral growth. No simplicity
+or visibility of all eigenvalues is assumed.
+
+On $s>0$ the singular support is precisely the positive set of
+distances between the lifts in the definition of $\cL$. Here are the
+details needed for the converse to propagation of singularities.
+Finite propagation gives a locally finite sum over deck transformations.
+On the cover there is a unique segment for each pair of lifts and
+there are no conjugate points. The global Hadamard construction
+\cite{berard,jp} for the sine propagator divided by $\sqrt\Delta$
+has leading term, at distance $r>0$,
+\[
+ c_d u_0(x,\gamma y)\,
+ \chi_+^{(1-d)/2}(s^2-r^2),\qquad
+ \chi_+^a(v)=v_+^a/\Gamma(a+1)
+\]
+by distributional continuation, with $c_d\ne0$ universal and
+$u_0>0$ the inverse square root of the normal-coordinate volume
+density. Higher terms increase the exponent by positive integers
+and the remainder can be made arbitrarily regular on a bounded
+time interval. Differentiating in $s$ gives the cosine kernel.
+At a common positive arrival the leading coefficients add with
+the same sign. The identity term at coincident points has no
+positive arrival. Thus no positive length disappears, including at
+multiple arrivals. This proves the heat implication once
+Theorem~\ref{main} is established.
+
+\section{Making an unlabelled match persist}
+
+The difficulty is that the rival metric, base point and infinitely
+many matches might all depend on the source point. The following
+elementary lemma handles the last issue.
+
+\begin{lemma}[Countable analytic reduction]\label{count}
+Given countably many analytic functions on a second countable
+finite-dimensional real analytic manifold, there is a countable
+collection of connected analytic submanifolds such that through each
+point there is a member on which every function vanishing at that
+point vanishes identically.
+\end{lemma}
+\begin{proof}
+Include the connected components. In each, for every function not
+identically zero, cover its zeros by countably many regular analytic
+hypersurface patches. Indeed, in a coordinate chart at each zero,
+some derivative of order one less than its finite vanishing order
+vanishes and has nonzero gradient. Use the regular zero loci of
+all such derivatives, with countably many charts and connected
+patches. Recurse on each patch with all restricted functions.
+At a given point, whenever a vanishing function is not identically
+zero on the current member, descend through a patch containing that
+point. Dimension strictly decreases. The patches need not be
+contained in the original zero sets.
+\end{proof}
+
+In countably many lifted charts take as variables the source point
+(or pair), the target parameters and the target point (or pair).
+Use all differences of squared branch distances, one branch on
+each side. These functions are analytic by the analytic geodesic
+equation and inversion of the exponential map without conjugate
+points. In a family, local inversion along a given finite segment
+suffices. Deck labels are fixed by the marking. The functions are
+countable since both groups are countable.
+
+At a tail match choose one matching index for each sufficiently long
+branch on each side. Only finitely many indices on either side are
+omitted by proper discontinuity. By Lemma~\ref{count} all selected
+equalities hold throughout one connected member through the given
+configuration. The indices remain fixed there, even if their numerical
+lengths move across the original cutoff. We will call a member
+admissible if it has such equalities in both directions with only
+finitely many omissions. We need no enumeration of the choices of
+matches.
+
+\begin{lemma}[The target stops moving]\label{freeze}
+On each admissible member the target metrics have a single isometry
+class.
+\end{lemma}
+\begin{proof}
+Compare any two configurations on the member with source lifts
+$(x,y)$ and $(x',y')$, using $y=x$ for the diagonal. For a fixed
+nonidentity target label $b$, every sufficiently high power $b^k$
+has a common matching source label $a_k$ at both configurations.
+The two target distances for $b^k$ therefore differ by at most
+\[
+ d_X(x,x')+d_X(y,y')
+\]
+by the triangle inequality applied to $a_k$. Divide by $k$ and let
+$k$ tend to infinity. On each target the limit is the translation
+length of $b$, independently of the endpoints, by comparison with
+its axis. Hence the marked length spectrum is constant on the member.
+The local marked length rigidity theorem of Guillarmou and Lefeuvre
+\cite{gl} applies to each target, since the metrics are negatively
+curved and vary continuously in every finite smooth norm on a closed
+manifold. The isometry class is locally constant and the member is
+connected.
+\end{proof}
+
+Consequently, for this fixed source only countably many unpointed
+target isometry classes can participate in any tail match. Choose
+one representative of each, with all points allowed. This reduction
+does not require a smooth choice of the isometries. For a countable
+list of fixed metrics one can bypass Lemma~\ref{freeze} entirely.
+
+Apply Lemma~\ref{count} anew with each such target fixed. Discard
+the critical values of the projection of each resulting member to
+the source point variables. This is a countable union of null sets
+by Sard. It is also meagre, by exhausting each closed critical locus
+in its member by compact sets and taking their images. At every
+remaining matching configuration a local section of the projection
+exists through that very configuration. Thus on an open source
+neighborhood there is a smooth map $F$ into the target point variables
+satisfying the cofinite distance identities with fixed labels in both
+directions. We now show why these identities force an isometry.
+
+\section{The metric from first variations}
+
+Write $v_x(z)$ for the unit vector pointing from $x$ to $z$ on the
+cover. We identify vectors with covectors by the metric.
+\begin{lemma}\label{directions}
+For fixed $x,y$, the pairs
+\[
+ (v_x(\gamma y),v_y(\gamma^{-1}x))
+\]
+are dense in $S_xX\times S_yX$, even after deleting finitely many
+labels and any zero distances.
+\end{lemma}
+\begin{proof}
+Oriented axes of deck transformations have endpoint pairs dense in
+the distinct pairs of the visual boundary. Indeed closed geodesic
+directions are dense in the unit tangent bundle by recurrence of
+Liouville measure and the Anosov closing lemma \cite{kh}. Lift near
+any prescribed unit tangent vector and use continuity of the two
+endpoints. In pinched negative curvature each distinct boundary pair
+defines a line and lines depend continuously on distinct endpoints
+\cite{bgs}. For any axial element $a$, the points $a^k y$ and $a^{-k}x$
+tend to its attracting and repelling endpoints. Take the corresponding
+directions and use density, including approximation of equal boundary
+points by distinct ones.
+\end{proof}
+
+The differential of the branch $d(x,\gamma y)$ is the negative
+of the pair in Lemma~\ref{directions}. On the diagonal it is the
+negative sum of the two vectors at $x$. For tangent vectors $u,v$,
+the supremum of the absolute differential over any cofinite list
+of branches is therefore
+\[
+ 2|u|\quad\text{on the diagonal},\qquad |u|+|v|\quad\text{on pairs}.
+\]
+These identities hold at each point, without simplicity of distances.
+Differentiate the fixed matching identities from the previous section
+where the distances are positive. At a given configuration one may
+drop zero branches on both sides, since matched lengths agree and
+only finitely many are zero. The two cofinite inclusions give the
+two inequalities needed for equality of the displayed norms under
+$DF$. In particular $DF$ is invertible.
+
+On the diagonal $F$ is a local Riemannian isometry. On pairs the
+extreme points of the unit ball of the sum norm form exactly two
+connected unit spheres, one in each summand. A linear isometry
+permutes them. By continuity the permutation is locally constant.
+After swapping target coordinates if necessary and shrinking to a
+product neighborhood, $F(x,y)=(A(x),B(y))$ with $A,B$ local
+Riemannian isometries. A swap replaces target labels by inverses.
+
+All these local isometries extend to global isometries of the
+covers. In fact for a local isometry $A$ at $p$ use
+$\exp_{A(p)}\circ D A_p\circ\exp_p^{-1}$. It is an analytic
+diffeomorphism by Cartan--Hadamard, is isometric near $p$, and so
+is isometric everywhere by the analytic identity principle.
+
+\paragraph{Two points.}
+For the target group $\La$, the matched squared distance identities
+extend to the full product of covers. Setting $x=\gamma y$ shows
+that $A\gamma=\delta B$ for each matched pair of labels. Hence
+$A\Ga B^{-1}$ and $\La$ agree up to finitely many elements.
+These sets are a coset and a group. To see they coincide, put
+$H=A\Ga A^{-1}$. For $h\in H$ choose $z$ in the coset with
+$z,hz\in\La$ by avoiding finitely many exceptions. Thus $h\in\La$.
+Conversely for $b\in\La$ choose $z,bz$ both in the coset, giving
+$b\in H$. The coset intersects $\La=H$, hence equals it.
+In particular $AB^{-1}\in\La$, so the two maps descend to the
+same isometry of quotients.
+
+\section{One point and the possible rotations around an axis}
+
+Conjugate the target group by the extended diagonal isometry so both
+groups act on $X$. Matched displacement functions now agree everywhere
+by analyticity. For each nonidentity deck transformation the minimum
+of displacement is its translation length and its minimum locus is
+the unique axis. This follows by lifting the minimizing closed geodesic
+in its free homotopy class and strict negative curvature. Thus the
+sets of pairs (unoriented axis, positive translation length) agree
+apart from finitely many entries. An axis and length alone need not
+determine the action in its normal directions.
+
+\begin{lemma}[Recovering the group]\label{group}
+Two free cocompact discrete groups of isometries of $X$ with the
+same axis and translation length pairs above some length $L$ coincide.
+\end{lemma}
+\begin{proof}
+Let $P$ be the group preserving the common collection of labelled
+axes above $L$. It contains both groups, by conjugation. For bounded
+translation length only finitely many such axes meet a given compact
+set: if $p$ lies on such an axis in the compact set, the displacement
+of a fixed origin $o$ is at most $2d(o,p)$ plus that length.
+Proper discontinuity of the first group gives finiteness.
+
+It follows that $P$ is closed in $\Isom(X)$. Indeed converging
+isometries send any given labelled line to lines meeting a common
+compact set and of unchanged length, so their limit preserves the
+collection, as does its inverse. Its identity component fixes every
+line setwise by the same local finiteness. Axes are dense among
+lines by Lemma~\ref{directions}'s proof, using powers to exceed $L$.
+Thus this component fixes every line setwise, hence each point by
+intersecting two lines. The isometry group is Lie, so $P$ is discrete
+and acts properly. There is a nonempty open ball $U$ on which all
+point stabilizers in $P$ are trivial. Indeed only finitely many
+nonidentity elements can fix a point in a given compact ball and
+their fixed sets have empty interior.
+
+Any $a\in\Ga$ of translation length above $L$ whose axis meets $U$
+belongs to $\La$. Choose a match in $\La$ and invert it if necessary
+to agree in direction on the line. The quotient fixes a point of
+$U$ and lies in $P$, so it is the identity.
+
+Now fix arbitrary $g\in\Ga$. Choose $a\in\Ga$ with axis meeting
+$U$, length above $L$ and $g a^+\ne a^-$, where $a^\pm$ are its
+attracting and repelling endpoints. This is possible by endpoint
+density since the excluded graph has empty interior and meeting $U$
+is open. Then $a\in\La$. For large $k$ the elements
+$w_k=a^k g a^k$ have axes tending to the axis of $a$ and translation
+lengths tending to infinity. Indeed for disjoint small neighborhoods
+$V^\pm$ of the endpoints, chosen so $g\overline{V^+}$ misses
+$\overline{V^-}$, north--south convergence gives
+\[
+ w_k(\partial X\setminus V^-)\subset V^+,\qquad
+ w_k^{-1}(\partial X\setminus V^+)\subset V^- .
+\]
+Here one uses smaller neighborhoods if necessary. These elements
+are nonidentity and axial, with endpoints tending to $a^\pm$ by
+iteration and shrinking the neighborhoods. They are distinct since
+$w_k=w_j$ for $k>j$ would conjugate $a^{k-j}$ to its inverse by
+$g$, contrary to the endpoint condition. Their axes eventually meet
+a fixed compact ball inside $U$, so the finiteness argument forces
+their lengths to diverge. Consequently $w_k\in\La$ for large $k$,
+and $g=a^{-k}w_ka^{-k}\in\La$. Interchange the groups for the
+reverse inclusion.
+\end{proof}
+The lemma applies with $L$ larger than every omitted translation
+length. The extended isometry therefore descends with the prescribed
+point. This finishes Theorem~\ref{main}.
+
+\section{Finite schedules and sharp counts}
+
+Let $r=d$ for diagonal data and $r=2d$ for pair data. Count only
+scalar heat values at known positive times. The point or pair stays
+fixed throughout. Write $q$ for an upper bound on target metric
+parameter dimensions, excluding observation points.
+\begin{theorem}\label{finite}
+For a fixed source and almost every schedule of $m=q+r+1$ times
+in any open positive interval, almost every source configuration is
+determined against all target configurations as in Corollary~\ref{heat}.
+If sources also range over countably many such charts of dimension
+at most $p$, a single generic schedule of $p+q+r+1$ times works
+for every source, with its own null set of configurations.
+\end{theorem}
+\begin{proof}
+Write $D(z,t)$ for the difference of the two scalar heat values,
+where $z$ collects both metric parameters and point variables.
+It is smooth jointly for positive time and real analytic in time.
+Smooth dependence follows also by realizing the Laplacians on a
+fixed density space on each compact chart neighborhood, differentiating
+the heat semigroup by Duhamel's formula and using parabolic smoothing.
+For detail, the differential operators and all parameter derivatives
+map $H^{s+2}$ to $H^s$ uniformly locally. In an iterated Duhamel
+simplex at least one heat factor has time bounded below for each
+fixed order of differentiation and compact positive time interval.
+It supplies arbitrary Sobolev gain, while the others are uniformly
+bounded at each required order, allowing two derivatives lost per
+insertion. Difference quotients via the same formula justify the
+derivatives from $H^{-N}$ to $H^N$ for arbitrary $N$, hence for
+point evaluations and their derivatives.
+
+Exclude identical curves. At every collision $D(z,t_i)=0$ each
+time zero has finite order $k_i$. The equations
+$\partial_t^{k_i-1}D(z,t_i)=0$ have invertible diagonal time
+Jacobian there. For each multiplicity vector the incidence lies
+on countably many smooth local graphs over $z$. Project the graphs
+to schedules and apply Sard. Almost every schedule leaves fibers
+of dimension at most $p+q+2r-m=r-1$, or empty, setting $p=0$ for a
+fixed source. Their projections to the source configuration
+coordinates are null even allowing all parameters in the charts.
+Thus almost every configuration can match only an identical curve.
+Apply Corollary~\ref{heat} separately on each source.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Competitors and sources & One point & One pair\\
+\midrule
+Normalized closed real hyperbolic $d\ge3$ & $d+1$ & $2d+1$\\
+Curvature $-1$, oriented genus $g$, fixed source & $6g-3$ & $6g-1$\\
+Same genus, universal schedule & $12g-9$ & $12g-7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row uses countability and is universal. The others use
+$6g-6$ Teichm\"uller parameters and allow orientation-reversing
+isometries. The finite-time genus bounds assume the genus is fixed.
+With the entire diagonal heat curve and curvature $-1$, area follows
+from the equilibrium limit, hence genus for orientable surfaces.
+
+\begin{theorem}[Sharp normalized hyperbolic counts]
+For the first row neither count can be lowered for almost-everywhere
+recovery of the manifold together with its observation configuration,
+even if the schedule can depend on the source.
+\end{theorem}
+\begin{proof}
+Choose a closed hyperbolic $d$-manifold with trivial isometry group
+\cite{bl}. At most $r$ smooth readings define a smooth map to $\R^r$
+after padding with zeros. If the maximal rank is below $r$, the
+constant rank theorem gives positive-dimensional fibers on an open
+set. Otherwise take an open set of full rank. In the one-point case
+regular values in its image have an even number of preimages, by
+mod-two degree from a compact boundaryless manifold to $\R^d$.
+There is an open set of ambiguity by local inversion.
+
+For pairs pass to distinct unordered pairs, a smooth $2d$-manifold.
+The map extends continuously to the compact symmetric square.
+The image of the diagonal has dimension at most $d\le 2d-2$.
+Choose a regular value in the full-rank image outside this compact
+diagonal image. Join it to a point outside the entire image by a
+smooth path avoiding the diagonal image and transverse to the
+unordered-pair map. Such paths exist by transversality relative
+to endpoints, also imposing transversality to the smooth map from
+the diagonal, whose dimension plus one is less than $2d$.
+The inverse path fiber product is a compact one-manifold with
+boundary, compactness following from avoidance of the diagonal.
+Hence the number of unordered preimages is even. Again two local
+inverse branches give open ambiguity.
+\end{proof}
+
+\section{A discrepancy in every high-frequency octave}
+
+Write $\mu_M=\sum_\lambda E_\lambda(x,y)\delta_{\sqrt\lambda}$
+with $y=x$ for the diagonal, and use the analogous target measure.
+Let $\nu=\mu_M-\mu_N$ and $D(s)=\nu([0,s])$ for $s\ge0$,
+extended by zero to negative arguments. Frequencies here are square
+roots of eigenvalues.
+
+\begin{corollary}\label{bands}
+For a good source configuration in Theorem~\ref{main} and any
+inequivalent rival, there are $c>0$ and $R_0$ depending on the two
+configurations such that for every $R\ge R_0$,
+\[
+ \int_R^{2R}|D(s)|\,ds\ \ge c R^{(d+1)/2},
+ \qquad |\nu|([R,2R])\ \ge c R^{(d+1)/2}.
+\]
+Here $|\nu|$ is total variation of the signed measure, without
+normalization to probability. These are lower bounds on discrepancy,
+not uniform bounds on spatial resolution.
+\end{corollary}
+\begin{proof}
+There is a positive arrival $a$ present on only one side, by
+Theorem~\ref{main}. Choose a smooth cutoff $\phi$ supported near
+$a$, equal to one there, missing zero and all other arrivals of
+either side. Write $W(t)=\int\cos(ts)\,d\nu(s)$ and use Fourier
+transform with phase $e^{-it\xi}$. The leading conormal term from
+Section 2 gives
+\[
+ \widehat{\phi W}(\xi)
+ =e^{-ia\xi}\big(C\xi^{(d-1)/2}+O(\xi^{(d-3)/2})\big),
+ \qquad \xi\longrightarrow+\infty,\quad C\ne0.
+\]
+Indeed in $t-a$ the differentiated leading power has exponent
+$-(d+1)/2$, whose normalized one-sided Fourier transform has
+order $(d-1)/2$ and nonzero coefficient. Multiplying by a smooth
+factor replaces it at leading order by its value at $a$. This
+also covers delta derivatives by continuation. The same estimate
+with another nonzero coefficient holds for $\phi(t)/(it)$ in
+place of $\phi$.
+
+For either cutoff $b$, the negative-frequency contribution
+$\int\widehat b(\xi+s)d\nu(s)$ decays faster than every power by
+polynomial growth of $|\nu|$ and Schwartz decay. Thus for $b=\phi$
+the absolute value of $\widehat\phi*\nu$ is bounded below by a
+positive multiple of $\xi^{(d-1)/2}$. For $b=\phi/(it)$ use
+$\nu=D'$ in distributions and
+$\widehat b'=-\widehat\phi$ to obtain the same bound for
+$|\widehat\phi*D|$. Integrate each bound on
+$[5R/4,7R/4]$. The part of either convolution from outside $[R,2R]$
+is rapidly decreasing there by the same polynomial growth argument.
+The inside contributions are bounded in integrated absolute value
+by $\|\widehat\phi\|_1$ times the respective masses in the statement.
+\end{proof}
+
+In particular deleting any fixed finite set of low spectral modes
+cannot produce an exact match. The interval estimate uses a standard
+localized wave argument as in \cite{jp}. The rigidity theorem supplies
+the unmatched arrival even when the ordinary spectra coincide.
+
+\section{Local sensitivity and limitations}
+
+On any fixed source, at almost every configuration the differential
+of the full heat curve with respect to the $r$ configuration variables
+is injective. To see this, discard coincidences of the lengths of
+any two branches whose squared lengths are not identically equal.
+This costs a countable union of proper analytic zero sets. Also
+discard coincident endpoints for pairs. At any remaining configuration,
+all branches at one positive arrival have identical length
+differentials. If a tangent vector annihilates the heat curve, it
+annihilates the wave distribution by the same spectral argument as
+before, differentiating the projector coefficients on the fixed
+source. Elliptic estimates give polynomial growth for their derivatives.
+In the differentiated Hadamard expansion the most singular term
+at a positive arrival comes from differentiating $s^2-r_0^2$, with
+$r_0$ the arrival length. Its coefficient is proportional to
+$-2r_0$ times the common directional derivative of length times
+the sum of the positive leading amplitudes. Differentiating amplitudes
+or lower terms cannot cancel this contribution. Thus every length
+derivative vanishes and the norms of Section 4 force the vector to
+vanish.
+
+Consequently $r$ generic times give a locally invertible configuration
+map on a fixed known manifold at almost every configuration. Indeed
+some $r$ temporal evaluations of the differentials span, the determinant
+is analytic in the times, and Fubini gives the claim. In a sufficiently
+small convex coordinate chart the change in data is bounded below
+by half the least singular value of the central Jacobian times the
+coordinate displacement, by integration of the Jacobian error.
+This gives no uniform conditioning over time schedules, points or
+degenerating manifolds. For genus $g$ surfaces the unknown-metric
+parameter count also gives a lower bound $6g-6+r$ for a common
+schedule working at almost every point on every source: on a marked
+chart the isometry equivalence classes are countable, whereas a map
+of smaller target dimension has positive-dimensional fibers on an
+open set of maximal rank.
+
+\paragraph{Information lost under averaging.}
+For a fixed pair of nonisometric isospectral closed hyperbolic
+manifolds the spatial integrals of the diagonal heat kernels agree
+at every time. Theorem~\ref{finite} nevertheless separates a generic
+point of either from every point of the other using $d+1$ common
+times, since two fixed metrics have zero parameter dimension.
+The distinction lies in retaining the same base point under all
+evaluations. In a pretrace formula this retains the individual
+displacements before integration over the fundamental domain.
+No conclusion about zeros of an automorphic $L$-function is used
+or obtained.
+
+\paragraph{Scope.}
+Discarding a finite initial portion of the length set differs from
+perturbing all arrivals. The argument provides neither a stable
+inversion of the Laplace transform nor an algorithm for recognizing
+the manifold from rounded samples. It does not handle every possible
+base point, general smooth metrics without analyticity, or arbitrary
+infinite-dimensional competitor spaces. In particular the countable
+analytic reduction takes place in the joint source and target charts.
+Removing this restriction would need a new argument.
+
+\begin{thebibliography}{99}
+\bibitem{berard} P. B\'erard, On the wave equation on a compact
+Riemannian manifold without conjugate points, Math. Z. 155 (1977),
+249--276.
+\bibitem{bl} M. Belolipetsky and A. Lubotzky,
+\href{https://arxiv.org/abs/math/0406607}{Finite groups and hyperbolic manifolds}.
+\bibitem{bgs} W. Ballmann, M. Gromov and V. Schroeder,
+\emph{Manifolds of Nonpositive Curvature}, Birkh\"auser, 1985.
+\bibitem{buser} P. Buser, \emph{Geometry and Spectra of Compact
+Riemann Surfaces}, Birkh\"auser, 1992.
+\bibitem{gl} C. Guillarmou and T. Lefeuvre,
+\href{https://doi.org/10.4007/annals.2019.190.1.6}{The marked length
+spectrum of Anosov manifolds}, Ann. of Math. 190 (2019), 321--344.
+\bibitem{jp} D. Jakobson and I. Polterovich,
+\href{https://www.math.mcgill.ca/jakobson/papers/weyl.pdf}{Estimates
+from below for the spectral function and for the remainder in local
+Weyl's law}, especially Section 3.
+\bibitem{kh} A. Katok and B. Hasselblatt, \emph{Introduction to the
+Modern Theory of Dynamical Systems}, Cambridge University Press, 1995.
+\bibitem{mostow} G. D. Mostow, \emph{Strong Rigidity of Locally
+Symmetric Spaces}, Annals of Mathematics Studies 78, 1973.
+\bibitem{wx2} F. Wang, E. L. Wyman and Y. Xi,
+\href{https://arxiv.org/abs/2307.06224}{Surfaces in which every point sounds the same}.
+\bibitem{wx} E. L. Wyman and Y. Xi,
+\href{https://arxiv.org/abs/2304.04659}{Can you hear your location on a manifold?}
+\end{thebibliography}
+\end{document}
