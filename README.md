@@ -6,23 +6,22 @@ Start with the [research audit](review/research-audit.md) and [result index](rev
 
 ## Latest revision
 
-[Correlation Ladders](correlation-ladders/) is the standalone home for Program X. Start with [commuting quantum probes](correlation-ladders/research/commuting.md) and the [thermal inspection benchmark](correlation-ladders/research/thermal.md).
-
-[Research program X](brainstorm/X-correlation-program.md) develops finite correlation measurements, quantum realizations, physics applications and a twelve-week experimental plan. See the [qubit check](checks/quantum-ladder.py) and [results](results/quantum-ladder.txt).
+[Correlation Ladders](correlation-ladders/) is the standalone home for the refocused Program X ([updated roadmap](brainstorm/X-correlation-program.md)). [X.A commuting probes](correlation-ladders/research/commuting.md) (§§4–6) now adds: (i) an exact rational PSD dual certificate ([`xa-extensions.py`](correlation-ladders/checks/xa-extensions.py)) tightening the two-lag defect lower bound 28× (to `> 0.052`) and boosting certified noise tolerance 26× (to $\varepsilon < 0.0104$), (ii) the general-$p$ cone hierarchy $\mathcal{CP}_{2^p}^{\mathrm{ds}} \subseteq \mathcal{CPSD}_{2^p}^{\mathrm{ds}} \subseteq \mathcal{DNN}_{2^p}^{\mathrm{ds}}$ with exact $p=3$ transport and frustrated-triangle ($\le 15/4$) obstructions separating reversible semigroups from doubly stochastic maps, and (iii) a non-extensive local-rate locality bound on interaction graphs (Q1) verified by $64\times 64$ superoperator evolution. [X.B thermal inspection](correlation-ladders/research/thermal.md) is archived as a baseline check.
 
 [Paper VIII](pdf/VIII-Finite-heat-data.pdf) gives two-time reconstruction on smooth closed connected manifolds in dimension d ≥ 2 using d² + 2d + 3 vertices. Two vertices suffice under a diagonal rank condition at d times. These are full joint data results. The paper also treats analytic one-time data, heat-smoothed waves and [noisy spectral estimation](results/heat-noise.txt).
 
-[Paper IX](pdf/IX-Diffusion-increments.pdf) recovers a Markov triple from two increments on finite sets and rectangular boxes under positivity and regularity hypotheses. Four positions cover more general supports. See the [three-position test](results/three-position.txt), [reflecting channels](checks/reflecting.py) and [robust design comparison](results/robust-mix.txt). No scanner or clinical validation has been performed.
+[Paper IX](pdf/IX-Diffusion-increments.pdf) now recovers a Markov triple from two increments on finite sets and on **any affine image of a compact down-closed domain in $\mathbb{R}_{\ge 0}^d$** (including boxes, $d$-simplices, non-convex notched/L-shaped boxes, and curved orthant bodies) via Volterra factorization. See [down-closed recovery](checks/down-closed-recovery.py) ([output](results/down-closed-recovery.txt)), [three-position test](results/three-position.txt), [reflecting channels](checks/reflecting.py) and [robust design comparison](results/robust-mix.txt). No scanner or clinical validation has been performed.
 
 Run the new checks from the repository root with Python 3, NumPy and SciPy.
 
 ```sh
-python checks/three-position.py
-OPENBLAS_NUM_THREADS=1 python checks/heat-noise.py
-OPENBLAS_NUM_THREADS=1 python checks/robust-mix.py
+python3 checks/milnor.py
+python3 checks/down-closed-recovery.py
+python3 correlation-ladders/checks/commuting.py
+python3 correlation-ladders/checks/xa-extensions.py
 ```
 
-[Paper VII](pdf/VII-Fifth-heat-moment.pdf) studies Milnor’s isospectral tori. The first four spatial heat moments agree, and the fifth separates them at every positive time. The proof reduces to two positive eta products and [exact integer arithmetic](checks/milnor.py). The [heat ladder note](brainstorm/heat-ladders.md) gives a second example on graphs and experiments with transfer matrices and diffusion.
+[Paper VII](pdf/VII-Fifth-heat-moment.pdf) studies Milnor’s isospectral tori. The first four spatial heat moments agree, and the fifth separates them at every positive time via two positive level-5 eta products and [exact integer arithmetic](checks/milnor.py). Section 4 now connects this explicitly to the degree-$g$ Siegel theta specialization and Witt/Igusa's weight-8 genus-4 Schottky form $J_8$, establishing cycle-rank minimality ($g = 4$) across all graphs and unequal edge times and non-intersection of the $A_4$-ray with the genus-4 Jacobian locus. The [heat ladder note](brainstorm/heat-ladders.md) gives a second example on graphs and experiments with transfer matrices and diffusion.
 
 [IV.H §35](pdf/H-Maass-ladders.pdf) excludes the continuous example of §34 by a [finite nonlinear moment test](checks/newton.py). It leaves the isolated zero problem open. [VI §8](pdf/VI-Hybrid-reductions.pdf) extends the positive-product argument to every fixed moment and transfers rare-event decay exponents above the exceptional-set scale. A [working note](brainstorm/conductor-ladder.md) treats finite pole cancellation, restrictions on the proposed Dirichlet examples and two corrected phase calculations. The new proofs and priority questions remain under review.
 

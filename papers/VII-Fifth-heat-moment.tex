@@ -16,10 +16,12 @@
 \begin{document}
 \noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER VII \hfill 27 DECEMBER 2026}\par
 \vspace{8pt}\noindent{\color{ink}\LARGE\bfseries The fifth heat moment distinguishes\\ Milnor's tori at every positive time}\par\vspace{4pt}
-\noindent{\small Andrew R. Sinton \quad / \quad Research draft for independent review}\par\medskip\hrule\medskip
+\noindent{\small Andrew R. Sinton \quad / \quad Preprint}\par\medskip\hrule\medskip
 
 \noindent\textbf{Abstract.}
 Start heat at one point of either of Milnor's isospectral flat tori and sample the temperature at a uniform point. The first four moments agree. The fifth moment on the $D_{16}^+$ torus is strictly larger at every positive time. We give an identity in two eta products of weight 32 and level 5. The proof uses the lattice of five vectors summing to zero and a short exact coefficient computation. No marked geodesic or correspondence of eigenbases is needed.
+
+\noindent{\small\textbf{MSC 2020:} 58J53, 11F46, 11F27, 58J35.\quad \textbf{Keywords:} isospectral flat tori, Milnor lattices, heat kernel moments, Siegel theta series, Schottky form, eta products.}
 
 \section{Statement}
 Let $D_d=\{v\in\Z^d:\sum v_i\in 2\Z\}$ and $D_d^+=D_d\cup(D_d+\tfrac12{\bf1})$ for $d=8,16$. Put
@@ -95,12 +97,26 @@ Write $F(t)=M_5^\D(t)-M_5^\E(t)$. The eta transformation at zero and the expansi
 is entire, strictly positive and strictly log-convex on the real axis. Indeed $(\log\Phi)''$ is the variance of $\log t$ under the normalized tilted measure. On a sufficiently far right half-plane,
 $\Phi(s)=\Gamma(s)(8\pi^2)^{-s}\sum_{j\ge1}a_jj^{-s}$, where $a_j$ are the difference coefficients. Consequently the continued Dirichlet series has derivative $\Phi(0)>0$ at zero. This is a relative zeta invariant of the two sum-zero lattices.
 
-A next question is which connected graphs detect a pair of tori when heat kernels are placed on their edges and all vertex positions are integrated out. Fourier expansion gives a lattice of conserved flows. Two vertices joined by five parallel edges give the present theorem. The cycle rank counts the independent lattice frequencies, while positivity at all times requires additional information about the resulting theta difference.
+A next question is which connected graphs detect a pair of tori when heat kernels with arbitrary positive edge times $t_e>0$ are placed on the edges of a graph $G=(V,E)$ and all vertex positions are integrated out. Fourier expansion gives a lattice of conserved flows of rank $g=|E|-|V|+1$ (the cycle rank of $G$), so the integrated product is the specialization of the degree-$g$ Siegel theta series
+\[
+ \Theta_{g,\Lambda}(Z)=\sum_{W\in\Lambda^g}\exp\!\bigl(\pi i\operatorname{Tr}(W^T W Z)\bigr),\qquad Z\in\mathbb H_g,
+\]
+to the purely imaginary period matrix $Z_G=4\pi i\,Q_G(t)$, where $Q_G(t)$ is the positive definite energy Gram matrix on a cycle basis of $G$. For two vertices joined by $m$ equal-time parallel edges, $g=m-1$ and $Z_G=\tau(I_{m-1}+\mathbf J_{m-1})$ with $\tau=4\pi i t$.
+
+This places Theorem 1 in the classical theory of Siegel modular forms. Witt [6] and Kneser showed that $\Theta_{g,\D}=\Theta_{g,\E}$ identically on $\mathbb H_g$ for $g\le3$, while Igusa [7,8] proved that $\Theta_{4,\D}-\Theta_{4,\E}$ is a nonzero multiple of the weight-8 genus-4 Schottky form $J_8$ (which spans the one-dimensional space of weight-8 degree-4 Siegel cusp forms [9] and vanishes precisely on the closure of the genus-4 Jacobian locus). Two consequences follow immediately:
+\begin{enumerate}
+\item No connected graph of cycle rank $g\le3$ can distinguish Milnor's tori for any choice of positive edge times $t_e>0$; cycle rank $g=4$ (such as five parallel edges between two vertices) is minimal.
+\item While Igusa's theorem implies $M_m^\D=M_m^\E$ for $m\le4$ and suggests generic separation at $m=5$, it does not by itself force nonvanishing or a fixed sign along a particular one-dimensional ray. Theorem 1 shows via the positive level-5 eta-product identity that $J_8$ has strictly constant sign on the entire $A_4$-ray $\tau(I_4+\mathbf J_4)$ ($\tau\in i\R_{>0}$); in particular, no point on this ray lies in the genus-4 Jacobian locus.
+\end{enumerate}
 
 \section*{References}
 [1] J. Milnor, Eigenvalues of the Laplace operator on certain manifolds, Proc. Natl. Acad. Sci. USA 51 (1964), 542.\par
 [2] H. Mohades, \href{https://arxiv.org/abs/2611.29403}{Fixed-Time Heat Kernel Integrals on Flat Tori: a Finer Invariant than the Heat Trace}, preprint, 2026.\par
-[3] T. Miyake, \emph{Modular Forms}, theta series of positive definite integral quadratic forms.\par
-[4] K. Ono, \emph{The Web of Modularity}, Theorems 1.64--1.65, eta-quotient criterion and cusp orders.\par
-[5] W. Stein, \emph{Modular Forms, a Computational Approach}, Corollary 9.20. See also the \href{https://www.lmfdb.org/knowledge/show/cmf.sturm_bound}{LMFDB statement of the bound}.
+[3] T. Miyake, \emph{Modular Forms}, Springer, Berlin, 1989 (theta series of positive definite integral quadratic forms).\par
+[4] K. Ono, \emph{The Web of Modularity: Arithmetic of the Coefficients of Modular Forms and $q$-series}, CBMS Regional Conference Series in Mathematics 102, Amer. Math. Soc., Providence, RI, 2004, Theorems 1.64--1.65 (eta-quotient criterion and cusp orders).\par
+[5] W. Stein, \emph{Modular Forms, a Computational Approach}, Graduate Studies in Mathematics 79, Amer. Math. Soc., Providence, RI, 2007, Corollary 9.20. See also the \href{https://www.lmfdb.org/knowledge/show/cmf.sturm_bound}{LMFDB statement of the bound}.\par
+[6] E. Witt, Eine Identit\"at zwischen Modulformen zweiten Grades, Abh. Math. Sem. Hansischen Univ. 14 (1941), 323--337.\par
+[7] J.-I. Igusa, Schottky's invariant and quadratic forms, in \emph{E. B. Christoffel} (Aachen/Monschau, 1979), Birkh\"auser, Basel, 1981, pp. 352--362.\par
+[8] J.-I. Igusa, On the irreducibility of Schottky's divisor, J. Fac. Sci. Univ. Tokyo Sect. IA Math. 28 (1982), 531--545.\par
+[9] C. Poor and D. S. Yuen, Dimensions of spaces of Siegel modular forms of low weight in degree four, Bull. Austral. Math. Soc. 54 (1996), 309--315.
 \end{document}

@@ -21,21 +21,22 @@ The script checks a two-qubit realization through six time lags and a one-qubit 
 
 ## Research tracks
 
-- **X.A** — Quantum realizations, observable algebras and locality.
-- **X.B** — Predictive uncertainty and experimental design under noise.
-- **X.C** — Anonymous heat measurements, relative motion and irregular pores.
+- **X.A (Primary)** — Commuting probe algebras ($\mathcal{CP}$ vs. $\mathcal{CPSD}$ vs. $\mathcal{DNN}$), multi-lag defect bounds, and local-generator obstructions.
+- **X.B (Archived baseline)** — Synthetic thermal inspection check under calibration drift (null result for the generic leakage heuristic).
+- **Standalone pure-math tracks (in parent repository)** — Papers VII–VIII (inverse spectral geometry / Milnor heat moments) and Paper IX (increment identifiability), decoupled from Program X's matrix-moment machinery.
 
-The program grew out of [Heated Weil forms, Papers VII–IX](https://github.com/tudsytoo/heated_weil/tree/25115c053b2b0e1590490f0829db167c79533283). The mathematical proposals await independent review. The examples are simulations. The hardware studies are proposed experiments.
+The program grew out of [Heated Weil forms, Papers VII–IX](https://github.com/tudsytoo/heated_weil/tree/25115c053b2b0e1590490f0829db167c79533283). The mathematical proposals await independent review. The examples are simulations.
 
 ## First results
 
-- [X.A — Commuting probes](research/commuting.md) gives the two-sign one-lag region, an exact closure test for any number of signs and a robust two-lag counterexample. [Output](results/commuting.txt)
-- [X.B — Thermal inspection](research/thermal.md) compares 33,320 pattern and sensor configurations and tests calibration drift. [Output](results/thermal.txt)
+- [X.A — Commuting probes](research/commuting.md) characterizes commuting-sign correlations, exact $\mathcal{CP}_8^{\mathrm{ds}} \subsetneq \mathcal{CPSD}_8^{\mathrm{ds}} \subsetneq \mathcal{DNN}_8^{\mathrm{ds}}$ separations, exact rational half-lag ($\epsilon < 0.01041$) and quarter-lag Hausdorff ($0.06288$, 33.9×) two-lag certificates with 16-state CTMC upper bound ($0.10111$), and the universal $L^2(\tau)$ local-rate chain locality bound ($c = 1$). [Output](results/commuting.txt) · [Extensions output](results/xa-extensions.txt)
+- [X.B — Thermal inspection](research/thermal.md) compares 33,320 pattern and sensor configurations and records the drift/leakage baseline. [Output](results/thermal.txt)
 
 Run from this directory after installing the requirements.
 
 ```sh
 python checks/commuting.py
+python checks/xa-extensions.py
 OPENBLAS_NUM_THREADS=1 python checks/thermal.py
 ```
 

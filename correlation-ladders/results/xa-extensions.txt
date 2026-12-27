@@ -1,0 +1,15 @@
+p=3 transport bound verified (2E[alpha]=2); A_ex value = 2.2 > 2, eigs = [0.1, 0.1, 1.0]
+p=3 DNN frustrated-triangle bound verified: max_DNN = 15/4 = 3.75 (attained by CP A_cp), while DS_sym A_frust gives 4.0 (min eig T_ds = -0.3333)
+p=3 4-sign {Z1,Z2,Z3,Z1Z2Z3} EXACT CP_8^ds < DNN_8^ds verified (255 faces + 30 PSD minors): Tr(B_sym1 D_rat) = 40/9 vs CP <= 13/3 (gap = +1/9)
+p=3 full A_3 (7 Walsh signs) EXACT CP_8^ds < CPSD_8^ds verified (Horn_5 on 31 faces >= 0): Tr(H5 G5) = -0.236068 = 2 - sqrt(5) < 0; Schoenberg dephasing min = 0.152535 > 0.151
+p=2 EXACT half-lag dual (noise-optimal, all Sylvester minors > 0):
+  tr(C2 - A^2) >= 0.05204880 (exact 65061/1250000, 28.1x old), ||L||_1 < 3 => eps < 0.010410
+p=2 EXACT quarter-lag Hausdorff dual (point-optimal, all Sylvester minors > 0):
+  tr(C2 - A^2) >= 0.06287548 (exact 1571887/25000000, 33.9x old)
+  L_cert = [[3.89085, 1.7841], [1.7841, 0.1032]], c_cert = -3.028650
+  ||L_cert||_1 = 5.203686 < 5.21 => eps < 0.008721
+p=2 16-state reversible CTMC upper bound verified (28 edges): tr(C2 - A^2) = 0.10110693 (||C1 - A||_F = 5.67e-08, ratio UB/LB = 1.61x)
+Q1 universal L^2(tau) local-rate bound vs full 64x64 superoperator evolution (w_coh=1.207):
+  Rt=0.05: NN_swap=0.001170, NN_ent+single=0.000448 <= L2_bnd=0.001251 (vs old_cl=0.001337, old_qu=0.003009) << global_13=0.047581 (38.05x); NN_coh+diss=0.000116 <= coh_bnd=0.001822
+  Rt=0.10: NN_swap=0.004384, NN_ent+single=0.001119 <= L2_bnd=0.005008 (vs old_cl=0.005724, old_qu=0.012907) << global_13=0.090635 (18.10x); NN_coh+diss=0.000300 <= coh_bnd=0.007303
+  Rt=0.15: NN_swap=0.009251, NN_ent+single=0.001575 <= L2_bnd=0.011292 (vs old_cl=0.013802, old_qu=0.031201) << global_13=0.129591 (11.48x); NN_coh+diss=0.000437 <= coh_bnd=0.016482
