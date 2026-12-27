@@ -28,20 +28,15 @@ Paper XII already has *Annals*-caliber **ideas** (the John ellipsoid recovery of
 
 ---
 
-## 2. Five Referee-Proofing Fixes Inside the Current Proof
+## 2. Five Referee-Proofing Fixes Inside the Current Proof — **ALL DONE**
 
-An *Annals* referee will scrutinize these five compressed passages in [XII-Higher-rank.tex](../papers/XII-Higher-rank.tex):
+All five compressed passages in [XII-Higher-rank.tex](../papers/XII-Higher-rank.tex) have been expanded and tightened:
 
-1. **Ambient representation charts for countable reduction (§2, lines 144–199):**
-   * Expand the 10-line sketch into a self-contained lemma. Explicitly justify: (i) why two valid marked quotients lying on the same ambient analytic patch have identical marked translation lengths even though the patch need not lie inside the valid representation locus, (ii) how non-orientable surface blocks and disconnected components of $\mathrm{Isom}(X)$ are handled, and (iii) why the product cover is fixed before descending to the finite quotient.
-2. **Contraction & Gauss-decomposition bookkeeping (`Lemma 2`, lines 212–264):**
-   * Explicitly state that $\theta$ fixes $o$ and $\mathfrak{a}^+$, hence preserves $-\mathfrak{a}^+$ and normalizes $N^\pm$ and $MA$; verify quantitatively that $c_j \to 1$ keeps both parenthesized factors in $a_{t_j}(v_j \theta c_j \theta^{-1}) = (u_j^{-1} c_j)\exp(D_j)m_j$ inside the open Bruhat cell $N^- A M N^+$; and add the 1-line $\mathrm{CAT}(0)$ justification that $p_j$ minimizes displacement of $g_j$ globally on $X$, not just on $F_j$.
-3. **Wall limits & opposition conjugation in the John ellipsoid (`Lemma 3`, lines 280–326):**
-   * Spell out the exact two-step limit: Howe–Moore mixing gives $(kH, l(-H))$ in the closure for *regular* unit $H \in \mathfrak{a}^+$, then continuity of the $K$-action passes to the wall limit $H \to H_i$; for $D_x$, choosing $k_0 \in N_K(\mathfrak{a})$ representing $w_0$ (so $k_0 H_i = -H_i$) and setting $l = k k_0^{-1}$ explicitly produces the contact gradient $-2kH_i$.
-4. **Intrinsic root spaces in the transverse Hessian (§6, lines 419–475):**
-   * Add one explicit sentence noting that because $h_j$ preserves the *same* maximal flat $F_j$ and $p_j$ minimizes both $f_{g_j}$ and $f_{h_j}$, the restricted root decomposition $\bigoplus_\alpha \mathfrak{p}_\alpha$ of $T_{p_j} F_j^\perp$ is intrinsic to $(X, F_j, p_j)$ and shared by $g_j$ and $h_j$. Also spell out the nonreduced ($BC_r$) case where both $\alpha$ and $2\alpha$ are roots.
-5. **Local spectral measure & wave continuation with cusps (§10, lines 760–775):**
-   * The heat-regularized vector $e^{-\epsilon \Delta/2}\delta_x$ trick is very slick; add a brief reference/check that the local small-time diagonal bound $K_\epsilon(x,x) \lesssim_x \epsilon^{-d/2}$ holds uniformly on compact subsets of a finite-volume cusped quotient (standard via finite propagation / local parametrix), yielding polynomial growth of the spectral measure and rigor for the cosine wave distribution.
+1. **Ambient representation charts for countable reduction (§2) — DONE:** Promoted to a self-contained numbered `Lemma` (`\label{lem:countable-rivals}`) explicitly covering non-orientable surface blocks (via $\Lambda \cap \mathrm{Isom}(Y)^0$), disconnected components of $\mathrm{Isom}(Y)$, why two valid marked quotients on the same ambient analytic patch have equal marked translation lengths without requiring smoothness of the valid locus, and Borel-density finiteness of $\mathrm{Isom}(N\backslash Y)$.
+2. **Contraction & Gauss-decomposition bookkeeping (`Lemma 3`, §3) — DONE:** Explicitly states $\theta$ preserves $-\mathfrak{a}^+$ and normalizes $N^\pm, MA$; verifies open Bruhat cell membership for $v_j \theta c_j \theta^{-1}$ and $u_j^{-1} c_j$; and adds the $\mathrm{CAT}(0)$ axis-minimization justification globally on $X$.
+3. **Wall limits & opposition conjugation in the John ellipsoid (`Lemma 4`, §4) — DONE:** Explicitly writes the two-step limit (Howe–Moore regular $H \to H_i$ by continuity of $K$-action) and picks $k_0 \in N_K(\mathfrak{a})$ representing $w_0$ with $l = k k_0^{-1}$ to produce the exact contact gradient $-2kH_i$.
+4. **Intrinsic root spaces & nonreduced ($BC_r$) case in the transverse Hessian (§6) — DONE:** Explicitly notes that $T_{p_j} F_j^\perp = \bigoplus_{\alpha > 0} \mathfrak{p}_\alpha$ is intrinsic to $(X, F_j, p_j)$ and shared by $g_j, h_j$, and spells out the $BC_r$ case (indivisible simple roots + double roots $2\alpha$ carrying the same sign as $\alpha$).
+5. **Local spectral measure & wave continuation with cusps (§10) — DONE:** Explicitly justifies $K_\epsilon(x, x) \le C_x' \epsilon^{-d/2}$ on compact subsets via the universal-cover Gaussian upper bound summed over $\Gamma$ with exponential orbit growth, yielding $\mu_{x,x}([0, \Lambda]) \le C_x'' \Lambda^{d/2}$ and polynomial growth of off-diagonal measures by spectral Cauchy–Schwarz.
 
 ---
 

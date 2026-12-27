@@ -159,62 +159,80 @@ smooth map $F$ of the source variables to the target variables
 preserving the chosen cofinite lists of identities. The argument
 works at once for countably many fixed targets.
 
-\paragraph{Why the rival metrics reduce to a countable list.}
-We give details since rank-one surface factors can deform. Use the
-standard finite-index decomposition of lattices in adjoint semisimple
-groups into products of irreducible lattices \cite{rag,mostow}.
-First intersect the target lattice with the identity component,
-then pass to a finite-index product subgroup. Use countably many
-abstract finitely presented marked groups with a specified such
-subgroup and its block factors, recording generating words.
-The symmetric models up to scaling form a countable list.
-By strong rigidity, a marked irreducible block except a single
-hyperbolic plane has fixed action up to conjugacy in the normalized
-model, allowing also permutations of factors. Choose the markings
-accordingly. A plane block can vary. Scales on all factors can vary.
+\begin{lemma}[Countable reduction of rival metrics]\label{lem:countable-rivals}
+For a fixed source $M=\Ga\backslash X$ of dimension $d$, only
+countably many unpointed isometry classes of closed locally symmetric
+$d$-manifolds $N=\La\backslash Y$ of noncompact type can match $M$ in
+the tail of $D$ or $T$ at any configuration.
+\end{lemma}
+\begin{proof}
+Because rank-one surface factors can deform and $\La$ may meet
+disconnected components of $\Isom(Y)$, we organize rivals via their
+standard finite-index product decomposition \cite{rag,mostow}.
+Intersect $\La$ with $\Isom(Y)^0$ (which automatically replaces any
+non-orientable hyperbolic surface factor by its orientable double
+cover), and pass to a finite-index subgroup $\La''=\prod_r\La_r$
+splitting as a direct product of irreducible uniform lattices in
+factor blocks of $\Isom(Y)^0$. There are only countably many
+isomorphism classes of abstract finitely presented marked groups with
+a specified finite-index product subgroup and generating words, and
+only countably many normalized symmetric models $Y$ of dimension $d$
+equipped with their canonical Killing metrics (which are preserved by
+factor permutations and all of $\Isom(Y)$). By Mostow strong rigidity
+\cite{mostow}, each marked irreducible block other than a hyperbolic
+plane has a unique action up to conjugacy in the normalized model
+(allowing factor permutations), whereas a hyperbolic plane block and
+the positive factor scales $c_i>0$ may vary continuously.
 
-For precision, perform the countable reduction first in ambient
-charts for the images of finitely many target generators in the
-full isometry group of the normalized model, the positive metric
-scales, and lifted source and target points. Use canonical
-Killing metrics before scaling, so factor permutations are included.
-Squared distances are analytic functions of these variables for
-each fixed word, even off the representation locus. Use one word
-per abstract element. Only compare configurations on the resulting
-patch which represent valid marked quotients in the specified
-decomposition. No smoothness of the valid locus is required.
+Fix one such abstract marking and normalized model $Y$. Perform the
+countable analytic reduction above in ambient coordinate charts for
+the images of the finitely many target generators in the full Lie
+group $\Isom(Y)$ (including disconnected components), the positive
+factor scales, and the lifted source and target points. For each
+fixed abstract group word, the squared distance on $Y$ is real
+analytic on this entire ambient manifold, even off the representation
+locus. Select one word per abstract element. Every tail match lies on
+one of countably many connected ambient analytic patches on which the
+chosen cofinite list of squared-distance identities holds identically.
 
-Any two such configurations on a patch carrying the same persistent
-tail equalities have identical marked target translation lengths.
-For a nonidentity target element $b$ the labels $b^k$ are distinct.
-Match them, for all large k, to fixed source labels $a_k$. The two
-target distances differ by at most
-$d_X(x,x')+d_X(y,y')$ from the triangle inequality on the fixed
-source, using $y=x$ on the diagonal. Division by k and passage to
-the limit give the assertion. It suffices here to use a single
-channel. The limit is translation length since all elements in a
-uniform lattice are semisimple.
+Compare any two points on the same ambient patch that represent valid
+marked quotients in the specified decomposition (no smoothness of the
+valid representation locus is needed: the squared-distance identities
+hold on the entire patch, hence at both valid points). For any
+nonidentity element $b\in\La''$, the powers $b^k$ ($k\ge1$) are
+distinct, so for all large $k$ they match fixed source labels $a_k$
+at both valid points. By the triangle inequality on the fixed source
+(using $y=x$ on the diagonal), the two target distances for $b^k$
+differ by at most $d_X(x,x')+d_X(y,y')$. Dividing by $k$ and letting
+$k\to\infty$ gives identical marked translation lengths $\ell(b)$ on
+both valid targets (all elements of a uniform lattice are semisimple).
 
-On a surface block the marked lengths determine the scaled metric:
-orbit growth in translation length of primitive conjugacy classes
-has exponential rate $1/c$ for curvature $-1/c^2$ by the prime
-geodesic theorem, and marked length rigidity applies after
-normalization \cite{otal}. Equivalently apply surface marked length
-rigidity directly to the scaled metrics with the given marking.
-On every other block write the squared marked lengths as
-$\sum_i c_i^2\ell_i(b)^2$ with fixed normalized actions.
-The vectors $(\ell_i(b)^2)_i$ span the whole coordinate space:
-Lemma~\ref{regular} below gives translation vectors asymptotic
-to every regular ray in the positive chamber of the product.
-Vary the positive component magnitudes independently. This fixes
-each scale. The product cover is therefore fixed up to isometry.
-There are only countably many possibilities for the original finite
-quotient: take the normal core of the product subgroup, hence a
-finite cover of this fixed product, and divide by a finite group of
-isometries. There are countably many finite covers and their
-isometry groups are finite by negative Ricci curvature and Bochner's
-theorem. We now run the fixed-target reduction again. No smooth
-choice of the conjugacies is needed.
+On each orientable hyperbolic surface block, the exponential growth
+rate of primitive marked closed-geodesic lengths is $1/c$ for
+curvature $-1/c^2$ by the prime geodesic theorem, fixing the scale
+$c$, and marked length rigidity \cite{otal,buser} then fixes the
+surface up to isometry. On every remaining block, the normalized
+marked lengths $\ell_i(b)$ are fixed by Mostow rigidity and the
+squared total lengths are $\sum_i c_i^2\ell_i(b)^2$. By
+Lemma~\ref{regular} below, the translation vectors are asymptotic to
+every regular ray in the positive chamber of the product, so the
+vectors $(\ell_i(b)^2)_i$ span the coordinate space and fix every
+scale $c_i>0$. Hence the product cover $\La''\backslash Y$ is fixed
+up to isometry on each patch. Passing to the normal core
+$N\triangleleft\La$ of $\La''$ (one of countably many finite covers
+of the fixed product $\La''\backslash Y$), the original quotient
+$\La\backslash Y$ is the quotient of $N\backslash Y$ by the finite
+group $\La/N\subset\Isom(N\backslash Y)$. The group
+$\Isom(N\backslash Y)=N_{\Isom(Y)}(N)/N$ is finite (by Borel density
+\cite{rag} or Bochner's theorem). Thus each ambient patch contributes
+at most countably many rival isometry classes, and the union over all
+patches and markings is countable.
+\end{proof}
+
+Applying the countable analytic reduction anew with each rival from
+Lemma~\ref{lem:countable-rivals} fixed yields the local smooth section
+$F$ outside a null, meagre set of source configurations; no smooth
+choice of conjugacies is needed.
 
 \section{Deep translations in a prescribed coset}\label{deep}
 
@@ -253,6 +271,9 @@ with a small neighborhood of $Lb\theta^{-1}$ in $L\backslash G$.
 
 Here are details ensuring that a near return gives a nearby flat.
 Let $\xi_+,\xi_-$ be the two standard opposite chambers at infinity.
+Because $\theta$ fixes $o$ and preserves $\aA^+$, it also preserves
+$-\aA^+$ and therefore stabilizes both $\xi_+$ and $\xi_-$ and
+normalizes $N^+$, $N^-$ and $MA$ ($M=Z_K(A)$).
 In the opposite unipotent chart $N^-\xi_+$ around $\xi_+$,
 $a_t$ acts by conjugation, contracting in all negative root
 directions. The map $v_j\theta$ takes a small closed coordinate ball
@@ -260,25 +281,32 @@ into a fixed bounded part of the chart. Thus $g_j$ maps the ball
 strictly inside itself with derivative tending uniformly to zero.
 The inverse has the same property at $\xi_-$ in the positive
 unipotent chart. The two fixed chambers tend to the standard pair
-and are opposite by openness. A local section of the open G-orbit
+and are opposite by openness. A local section of the open $G$-orbit
 of opposite pairs gives $c_j\to1$ carrying the standard pair to them.
 The conjugate $c_j^{-1}g_j c_j$ preserves the standard flat and
 acts by $z\mapsto S z+D_j$: after removing $\theta$ the stabilizer
-of the ordered chamber pair in G is $MA$, $M=Z_K(A)$.
+of the ordered chamber pair in $G$ is $MA$.
 
 In fact $D_j=t_jH+o(1)$. Use the local Gauss decomposition
-$N^- A M N^+$ near the identity and its open cell. In
+$N^- A M N^+$ near the identity, which is a diffeomorphism onto an
+open neighborhood (the open Bruhat cell) of $1$ in $G$. Since
+$u_j,v_j,c_j\to1$ and $\theta$ fixes $1$, both parenthesized factors
+in
 \[
  a_{t_j}(v_j\theta c_j\theta^{-1})
    =(u_j^{-1}c_j)\exp(D_j)m_j,\qquad m_j\in M,
 \]
-compare the logarithms of the A-components. Left multiplication
-by A and right multiplication by $AM$ add the indicated logarithm,
-since they normalize the unipotents. Both parenthesized factors
-tend to the identity. Shift the origin by the solution in
+lie in this open Bruhat cell for all large $j$ and have $A$-components
+tending to $1$. Left multiplication by $A$ and right multiplication
+by $AM$ normalize $N^-$ and $N^+$, respectively, and therefore simply
+add their logarithms to the $A$-component in the Gauss decomposition.
+Comparing $A$-components gives $D_j=t_jH+o(1)$ (and similarly
+$m_j\to1$ in $M$ when $v_j\to1$). Shift the origin by the solution in
 $\ker(I-S)^\perp$ of $(I-S)z_j=D_j-\operatorname{proj}_{\ker(I-S)}D_j$.
-Then $z_j=o(1)$ and the asserted B is the projection. The line in
-direction $B_j$ through the new origin is an axis, as required.
+Then $z_j=o(1)$ and the asserted $B_j$ is the projection. Because
+$SB_j=B_j$, $g_j$ translates the geodesic line $t\mapsto p_j+tB_j$
+along itself by $|B_j|$; on a $\mathrm{CAT}(0)$ space any point on an
+invariant axis minimizes displacement globally on $X$ \cite{bgs}.
 \end{proof}
 
 \section{First variations and a canonical ellipsoid}\label{john}
@@ -319,12 +347,18 @@ direction by $o(1)$ on a Hadamard space. The same proof works
 for $y=x$. The labels escape every finite set.
 
 In each irreducible tangent factor $V_i$ choose a unit vector $H_i$
-fixed by opposition $-w_0$ in its chamber and zero in the other
-factors. Such a vector exists by averaging with opposition.
-Then $-H_i$ is K-conjugate to $H_i$. Thus the D gradients contain
-in their closure twice every vector on its $K_i$-orbit, up to sign.
-For T one gets every pair of independently rotated copies on that
-factor. These collections span by irreducibility. Hence B is bounded,
+fixed by opposition $-w_0$ in its closed chamber and zero in the
+other factors (obtained by averaging an interior vector with its
+image under $-w_0$). Approximating $H_i$ by regular unit vectors
+$H\in\aA^+$ and using continuity of the $K$-action puts
+$(kH_i,l(-H_i))$ in the closure of the direction pairs for all
+$k,l\in K$. Pick a representative $k_0\in N_K(\aA)$ of $w_0$, so
+$k_0 H_i=-H_i$. Setting $l=k k_0^{-1}$ gives $(kH_i,kH_i)$ in the
+closure of $(v_x(ax),v_x(a^{-1}x))$, so the $D$ gradients
+$-v_x(ax)-v_x(a^{-1}x)$ contain in their closure $-2kH_i$ (and hence
+$\pm 2kH_i$ by replacing $a$ with $a^{-1}$) for every $k\in K_i$.
+For $T$ one gets every pair of independently rotated copies on that
+factor. These collections span by irreducibility. Hence $B$ is bounded,
 and the triangle bound supplies the claimed inscribed ball.
 
 For clarity, normalize these contact gradients to length one and
@@ -467,22 +501,27 @@ the restricted-root eigenvalue formula uses the actual geodesic
 parameter, so no further length factor appears.
 \end{proof}
 
-Identify the root systems by the frames in Lemma~\ref{regular}.
-For each positive root $\alpha$, $\alpha(B_j)\to+\infty$.
-Equality of the Hessians first forces $|\alpha(C_j)|\to\infty$,
-since the formula is bounded for bounded argument. Subtracting
-its two asymptotic expressions then gives
+Because $p_j$ minimizes both $f_{g_j}$ and $f_{h_j}$ and $h_j$
+preserves the same maximal flat $F_j$, the orthogonal restricted-root
+decomposition $T_{p_j}F_j^\perp=\bigoplus_{\alpha>0}\pp_\alpha$ is
+intrinsic to the pointed flat $(X,F_j,p_j)$ and shared by $g_j$ and
+$h_j$. Identify the root systems by the frames in
+Lemma~\ref{regular}. For each positive root $\alpha$,
+$\alpha(B_j)\to+\infty$. Equality of the Hessians first forces
+$|\alpha(C_j)|\to\infty$, since the formula is bounded for bounded
+argument. Subtracting its two asymptotic expressions then gives
 \[
  |\alpha(C_j)|=\alpha(B_j)+o(1)
  \quad\text{for every positive root.}
 \]
-If adjacent simple roots $\alpha,\beta$ have opposite signs on
-$C_j$, their sum, also a root, contradicts this estimate by
-$2\min(\alpha(B_j),\beta(B_j))+o(1)$. The simple diagram is
-connected by irreducibility, including for nonreduced systems
-(use indivisible simple roots). Hence $C_j=\pm B_j+o(1)$
-in the flat. Invert $h_j$ if needed, which negates its displacement
-vector there. Now
+If adjacent indivisible simple roots $\alpha,\beta$ have opposite
+signs on $C_j$, their sum $\alpha+\beta$ is again a root and
+contradicts this estimate by $2\min(\alpha(B_j),\beta(B_j))+o(1)$.
+By irreducibility, the Dynkin diagram of indivisible simple roots is
+connected, including in the nonreduced $BC_r$ case (where any double
+root $2\alpha$ simply carries the same sign as $\alpha$). Hence
+$C_j=\pm B_j+o(1)$ in the flat. Invert $h_j$ if needed, which negates
+its displacement vector there. Now
 \[
  d(p_j,h_j^{-1}g_j p_j)=|B_j-C_j|\longrightarrow0.
 \]
@@ -1061,14 +1100,21 @@ $e^{-\epsilon\Delta/2}\delta_y$ is finite since the heat vectors
 have squared norms $K_\epsilon(x,x)$ and $K_\epsilon(y,y)$.
 Its Laplace transform is $K_{t+\epsilon}(x,y)$.
 Uniqueness of the Laplace transform and removal of the known
-exponential weight identify the local spectral measure. Local
-small-time diagonal bounds give polynomial growth by positivity
-and spectral Cauchy--Schwarz. The cosine transform is the wave
-kernel distribution by spectral calculus (or first heat-regularize
-and pass to the limit against a smooth compact time test).
-This includes the continuous and residual spectrum. Smoothness in
-space and analyticity in time at positive times follow by splitting
-off heat vectors at both ends.
+exponential weight identify the local spectral measure. On the
+symmetric cover $X$, the heat kernel satisfies the standard small-time
+Gaussian bound $K_\epsilon^X(x,z)\le C\epsilon^{-d/2}e^{-cd_X(x,z)^2/\epsilon}$
+for $\epsilon\in(0,1]$; summing over $\gamma\in\Ga$ with exponential
+orbit-counting growth $\#\{\gamma\in\Ga:d_X(x,\gamma x)\le R\}\le C_x e^{hR}$
+gives $K_\epsilon(x,x)=\sum_{\gamma\in\Ga}K_\epsilon^X(x,\gamma x)
+\le C_x'\epsilon^{-d/2}$ uniformly on compact subsets of $M$. By
+positivity, $\mu_{x,x}([0,\Lambda])\le e\,K_{1/\Lambda}(x,x)
+\le C_x''\Lambda^{d/2}$, and spectral Cauchy--Schwarz gives
+polynomial growth of the signed off-diagonal spectral measure as well.
+The cosine transform is the wave kernel distribution by spectral
+calculus (or first heat-regularize and pass to the limit against a
+smooth compact time test). This includes the continuous and residual
+spectrum. Smoothness in space and analyticity in time at positive
+times follow by splitting off heat vectors at both ends.
 
 Mixing, Borel density and finite generation hold for the lattices
 in question \cite{hm,rag}. Lemma~\ref{regular} requires only
