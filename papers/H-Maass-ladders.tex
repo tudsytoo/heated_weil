@@ -25,10 +25,10 @@
 \renewcommand{\labelitemii}{$\circ$}
 \begin{document}
 \heading{IV.H}{Maass ladders}{Edge density, companion zeros and\\ Schatten spectra at the Maass edge}
-\noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass form we derive asymptotic lower bounds $.348,.200,.111$ for $(1-\beta)\log|\gamma|$ at zeros of the standard, symmetric-square and symmetric-cube functions. At most one positive-ordinate standard zero of depth at most $.420$ occurs between $T$ and $T^2$ for sufficiently large $T$. We divide out a proposed zero from a paired entire limit and compare its compact Laplace support with a positive convolution. A weighted phase constraint treats two zeros at bounded scaled separation. A surviving zero requires local reflection asymmetry and a sine bias in a partial sum over primes up to $t^{1/5}$. A complex test below $t^{.13}$ also forces large partial sums for both the Hecke coefficients and their Dirichlet inverse. We quantify the asymmetry, couple the phases of three ranks on a common prime interval, and bound variation over prime intervals outside an exceptional set of heights. We also derive cross-rank companion conditions, growing-strip zero counts and the unconditional Schatten convergence threshold of the limiting zero expansion. The results permit isolated bounded-depth sequences.
+\noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass form we derive asymptotic lower bounds $.348,.200,.111$ for $(1-\beta)\log|\gamma|$ at zeros of the standard, symmetric-square and symmetric-cube functions. At most one positive-ordinate standard zero of depth at most $.420$ occurs between $T$ and $T^2$ for sufficiently large $T$. We divide out a proposed zero from a paired entire limit and compare its compact Laplace support with a positive convolution. A weighted phase constraint treats two zeros at bounded scaled separation. A surviving zero requires local reflection asymmetry and a sine bias in a partial sum over primes up to $t^{1/5}$. A complex test below $t^{.13}$ also forces large partial sums for both the Hecke coefficients and their Dirichlet inverse. We quantify the asymmetry, couple the phases of three ranks on a common prime interval, and bound variation over prime intervals outside an exceptional set of heights. We also derive cross-rank companion conditions, growing-strip zero counts and the unconditional Schatten convergence threshold of the limiting zero expansion. The prime sum is given by at most one conjugate pair up to an error $O_f(X\exp(-2\sqrt{.420\log X}))$. The results permit isolated bounded-depth sequences.
 
 \paragraph{Reading guide.}
-For the strongest individual results read Section 2, the phase inputs of Sections 7 and 13, then Sections 18--29. Earlier companion calculations are retained for their explicit radii and methods. In (1) below the first three rows are now vacuous, as are the shallow triggers of Sections 9 and 15. Section 18 gives new, nonvacuous ranges in the sense that the individual bounds alone do not rule out their hypotheses. The existence of such zeros is unknown.
+For the strongest individual results read Section 2, the phase inputs of Sections 7 and 13, then Sections 18--30. Earlier companion calculations are retained for their explicit radii and methods. In (1) below the first three rows are now vacuous, as are the shallow triggers of Sections 9 and 15. Section 18 gives new, nonvacuous ranges in the sense that the individual bounds alone do not rule out their hypotheses. The existence of such zeros is unknown.
 
 \section{Main implications}
 Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter as in IV.F--G. Let $L=\log|t|$ and write $L_j$ for its finite symmetric power $L$-function of degree $j+1$, $j=1,2,3$. A channel $(j,k)$ uses $L_j$ at height $kt$, $k$ a fixed positive integer. A zero $\beta+i\gamma$ there has coordinate
@@ -1301,7 +1301,7 @@ The integer calculation below gives a lower bound greater than $.0047$, contradi
 \end{proof}
 
 \paragraph{Verification of (25).}
-Here are details to reproduce \texttt{checks/fifth-jump.py}. Put $h=10^{-4}$ and $B=10^{14}$. For the paired calculation truncate $2f$ at two, and for the single calculation truncate $f$ at $1+5h$. Replace each density by linear interpolation on this closed grid interval, zero outside. The $L^1$ error is at most $40h^2/8$ since both densities are convex with derivative variation at most 40 (integrate the linear interpolation remainder against the second derivative). Move the interpolant to grid points by rounding each variable independently to its two adjacent nodes with probabilities preserving its mean. The resulting nodal masses are the integrals against linear hats, hence the interior stencil $(1,4,1)/6$ on the values times $h$, with endpoint stencil $(2,1)/6$.
+Here are details to reproduce \texttt{checks/fifth-jump.py}. Put $h=10^{-4}$ and $B=10^{14}$. For the paired calculation truncate $2f$ at two, and for the single calculation truncate $f$ at $1+5h$. Replace each density by linear interpolation on this closed grid interval, zero outside. The $L^1$ error is at most $40h^2/8$ since both densities are convex with derivative variation at most 40 (integrate the linear interpolation remainder against the second derivative). Move the interpolant to grid points by rounding each variable independently to its two adjacent nodes with probabilities preserving its mean. The endpoint samples are used at full weight before applying the stencil. The resulting nodal masses are the integrals against linear hats, hence the interior stencil $(1,4,1)/6$ on the values times $h$, with endpoint stencil $(2,1)/6$.
 
 The script uses integer floors at scale $B$, evaluating $e^{zu}$ through degree 16. On $0\le zu\le.56$ the omitted tail is below $10^{-17}$. Thus each final nodal mass is low by at most $10/B$. The convolution recurrence divides by the order $j$ and rounds down by less than $1/B$ per node. Packing integers into base $2^{128}$ is exact by the checked total mass bounds. Including interpolation and input rounding, the mass norm perturbation before barycentric rounding is below $6\cdot10^{-8}$, with total mass below 4.2. More precisely, compare the two densities before rounding, then their projections, then the floored masses. Projection contracts total variation. In the exponential the accumulated mass error is at most
 \[
@@ -1311,7 +1311,7 @@ by telescoping the powers and propagating each recurrence error with subsequent 
 
 For the change from continuous to rounded variables in $K$, a ramp is affine except at its kink. At order $j$ conditional mean preservation is exact outside $|y-\sum u_i|\le jh$ and the pointwise error is at most $jh$ inside. The continuous sum density before division by $j!$ is bounded by $8(4.2)^{j-1}$ by the supremum bound on $2f$. Hence the error summed over orders is at most $16h^2(1+4.2)e^{4.2}$. Adding twice the mass error still costs less than $.0001$. The discrete ramp convolution is linear between nodes. Subtracting $.0001$ throughout gives a lower envelope on $[U,2]$, and below $U$ use $K(y)=y$. For the single identity shift the sum cutoff to $1-jh$ for the positive pair and $1+jh$ for the negative terms. This bounds the effect of rounding the variables without any regularity assumption on a step function. Allow another $.0001$ for mass error.
 
-Finally use cells of width $5h$ on $[U,1-U]$, upper rectangles for $f,w$ and the minimum lower envelope for $K$ on each reflected cell. Round the ratios up to multiples of $1/B$. They are below one, so the monotonicity from Section 26 applies. Include all cells meeting the open pair triangle. The single expression before its $.0001$ allowance exceeds $.08245$, $D<.02889$, and $K(2)>-.004511$. The script compares the combined bound by integer arithmetic.
+Finally use cells of width $5h$ on $[U,1-U]$, upper rectangles for $f,w$ and the minimum lower envelope for $K$ on each reflected cell. Round the ratios up to multiples of $1/B$. They are below one, so the monotonicity from Section 26 applies. Include all cells meeting the open pair triangle. The single expression before its $.0001$ allowance exceeds $.082441$, $D<.028905$, and $K(2)>-.004513$. The script compares the combined bound by integer arithmetic.
 
 \section{Synchronizing the two coefficient ranges}
 
@@ -1344,6 +1344,62 @@ It follows by multiplying the differentiated transforms from Section 27. The rig
  \frac{\log m\log n}{L^2}\psi\left(\frac{\log(mn)}L\right).
 \]
 Indeed (22) passes to tensor products on a compact box containing the contributing triangle, by Fourier inversion in both variables, and the normalizations cancel. This gives a bilinear cancellation target. It does not identify the two blocks, give constants uniform as $\epsilon\downarrow0$, or rule out the exceptional ordinate.
+\section{A single oscillation in the prime number theorem}
+
+Here is an arithmetic consequence of the isolation and two-height estimates. We use the original standard function at a fixed form. Write
+\[
+ \Theta_f(X)=\sum_{p\le X}\lambda_f(p)\log p,\quad
+ s=\sqrt{\log X},\quad C=2\sqrt{.420},\quad C'=1.378.
+\]
+For $\rho=\beta+i\gamma$, $\gamma>1$, put $l=\log\gamma$, $d_\rho=(1-\beta)l$ and
+\[
+ B_\rho(s)=(1-\beta)s+l/s.
+\]
+Call the zero active at $X$ if $B_\rho(s)<C$.
+
+\begin{theorem}\label{th:osc}
+At sufficiently large $X$ at most one positive-ordinate zero is active, with multiplicity. Uniformly,
+\[
+ \Theta_f(X)=-2\Re\sum_{\rho\ {\rm active}}\frac{X^\rho}{\rho}
+                  +O_f(Xe^{-C s}).                            \tag{26}
+\]
+In particular $\Theta_f(X)\ll_f Xe^{-2\sqrt{.348}\,s}$. The set without an active zero has lower density at least $.229$ in the variable $\log\log X$, using Lebesgue measure on that axis.
+\end{theorem}
+
+\begin{proof}
+Activity implies $2\sqrt{d_\rho}\le B_\rho(s)<C$. Bounded ordinates eventually drop out by nonvanishing on the one-line. Even the enlarged windows $B_\rho(s)\le C'$ for zeros with $d_\rho\le.420$ are eventually pairwise disjoint. Otherwise along a sequence of intersections put $a_i=l_i/s$, $a_1\le a_2$. They are bounded above and away from zero by Section 20 and the window condition. Pass to limits of $a_i,d_i$. Section 19 gives $l_2>2l_1$ at large heights, so the ordinates separate and (10) applies with $q=\lim a_2/a_1$. But
+\[
+ 3-\sqrt3\le\tfrac23(a_1+a_2)(d_1/a_1+d_2/a_2)
+ \le\tfrac23(a_1+a_2)(2C'-a_1-a_2)
+ \le\tfrac23(C')^2<3-\sqrt3
+\]
+in limiting notation.
+
+In $\log s$ the two windows have common center $\log(l/\sqrt{d_\rho})$ and half-lengths $\operatorname{arcosh}(C/(2\sqrt{d_\rho}))$ and $\operatorname{arcosh}(C'/(2\sqrt{d_\rho}))$. The ratio is at most its value at $.348$, which is less than $.771$. Indeed $u\mapsto\operatorname{arcosh}((C'/C)\cosh u)$ exceeds $u$ and has derivative at most one. The enlarged intervals have bounded lengths, so partial intervals at the ends of a long averaging range cost only $O(1)$. This proves the density claim since $\log\log X=2\log s$.
+
+For clarity we give details passing to the sharp prime sum. Write $b_f(p^k)=(\alpha_p^k+\beta_p^k)\log p$ for the coefficients of $-L_1'/L_1$, zero elsewhere. Section 2 with its unshifted square measure gives
+$\sum_{n\le Y}|b_f(n)|^2\ll_f Y\log^2(2Y)$
+by removing the factor $1/n$ and using $\log p\le\log Y$. Thus the higher powers contribute $O_f(X^{3/4}\log^2 X)$ by counting them and using Cauchy--Schwarz.
+
+Average the full sum through $Xe^{hu}$ against a fixed smooth probability density supported in $0<u<1$, with $h=e^{-4s}$. The cost is $O_f(X\log X\sqrt h)$ by the same square bound. Write $W(z)$ for the average of $e^{huz}$. Mellin inversion gives the integral of
+$(-L_1'/L_1)(z)X^z W(z)/z$ on the two-line with measure $dz/(2\pi i)$. Move to $\Re z=-1/4$. On the new line the functional equation and absolute convergence on the reflected line bound the logarithmic derivative by $O_f(\log(2+|\Im z|))$. For horizontal sides take heights tending to infinity at distance $\gg_f 1/\log(2+|\Im z|)$ from the zero ordinates by the unit-interval count. The local partial fraction formula then costs at most a squared logarithm. Throughout the strip $W(z)\ll_N(1+h|\Im z|)^{-N}$ by integration by parts. Hence the horizontal integrals vanish, the new integral is $O_f(X^{-1/4}(1+s)^2)$, and the origin and possible trivial zeros on the imaginary axis cost $O_f(1+\log X)$ including coincidences. The remaining residues are $-X^\rho W(\rho)/\rho$ at the nontrivial zeros.
+
+Set $T=e^{10s}$. Above $T$ in absolute height the unit-interval count and $N=2$ give $O_f(X(1+s)(hT)^{-2})$. Through $T$ the zeros with $1-\beta>3/s$ cost $O_f(Xe^{-3s}(1+s)^2)$ by summing reciprocal heights. The rest number $O_f(1)$ by Section 16 at fixed $M=30$, or independently by [3, Theorem 1.2] with fixed conductor bound. Thus each inactive term and its conjugate cost $O_f(Xe^{-Cs})$, since $|W|\le e^h$. The bounded ordinates are absent from this last set eventually. For the active pair $W(\rho)=1+O(h|\rho|)$, giving (26). The uniform bound follows from $B_\rho(s)\ge 2\sqrt{d_\rho}$.
+\end{proof}
+
+\begin{corollary}[Recovery of the limiting depth below isolation]
+Let $D$ denote the liminf of standard zero depths at positive heights tending to infinity. If $D<.420$, then
+\[
+ \limsup_{X\to\infty}
+ \frac{\log(|\Theta_f(X)|/X)}{\sqrt{\log X}}=-2\sqrt D
+\]
+with $\log 0=-\infty$. The same holds on restricting to either sign of the prime sum.
+\end{corollary}
+\begin{proof}
+For the upper bound use $d_\rho\ge D-\epsilon$ eventually in (26). For the reverse choose $d_\rho\to D$ and start at $\log X=l^2/d_\rho$. There $B_\rho=2\sqrt{d_\rho}$ and the zero is active with fixed slack. Changing $\log X$ by at most $2\pi/\gamma$ makes $X^{i\gamma}/\rho$ real with either chosen sign while changing $B_\rho$ by $o(1)$. The error in (26) is exponentially smaller than the resulting main term. No existence of such a sequence is asserted.
+\end{proof}
+
+Thus for $0<d<.420$ the estimate $\Theta_f(X)\ll_f X\exp(-2\sqrt{d\log X})$ would imply $D\ge d$. The density conclusion alone cannot supply the uniform estimate.
 \section*{Sources}
 \small
 [1] M. Jutila and Y. Motohashi, \href{https://arxiv.org/abs/math/0505399}{Uniform Bound for Hecke $L$-Functions}, (1.1).\\[3pt]

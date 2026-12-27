@@ -14,8 +14,6 @@ def floorweight(i):
     return (B*696222*a)//(10**6*i*d**16*factorial(16))
 def masses(n):
     v=[0]*U+[floorweight(i) for i in range(U,n+1)]
-    v[U]//=2
-    v[n]//=2
     # linear interpolation integrated against nodal hats
     return [((4*x if U<i<n else 2*x)+(v[i-1] if i>U else 0)+(v[i+1] if i<n else 0))//6 if i>=U else 0 for i,x in enumerate(v)]
 def pack(a):
