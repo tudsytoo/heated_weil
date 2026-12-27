@@ -4,6 +4,11 @@ Use the identifier in the first column in issues and commit messages. Keep ident
 
 | ID | Current home | Origin and scope | Evidence |
 |---|---|---|---|
+| HEAT MOMENT | [VII](../papers/VII-Fifth-heat-moment.tex) | Milnor pair distinguished by the fifth spatial moment at every positive time | [Integer check](../checks/milnor.py) |
+| HEAT DECK | [Heat ladder note](../brainstorm/heat-ladders.md) | Four-point correlations for strongly regular graphs | [Enumeration](../checks/heat-deck.py) |
+| FINITE POLE | [Conductor note](../brainstorm/conductor-ladder.md) | Cancel integral poles before contour shift and account for phase losses | [Kummer signs](../checks/phase-rungs.py) |
+| NEWTON | [IV.H §35](../papers/H-Maass-ladders.tex) | Finite obstruction to the §34 continuous example | [Interval test](../checks/newton.py) |
+| RARE EVENTS | [VI §8](../papers/VI-Hybrid-reductions.tex) | Transfer of decay rates under harmonic weight removal | Depends on §§5–7 |
 | SCHATTEN | [III](../papers/III-Schatten-ladder.tex) | First-passage proposal and earlier III. High moments and family positivity | Analytic draft |
 | DETECT | [IV.A](../papers/A-Frequency-and-detectors.tex) | Frequency manuscript and earlier IV chapters. Includes lower-case internal chapter numbers | Reference volume |
 | HERMITE | [IV.B](../papers/B-Hermite-inversion.tex) | Signed spectra, recovery and non-self-dual divisor material also submitted in V | [Numerical inversion](../checks/pencil.py) and [matrix checks](../checks/checks.py) |

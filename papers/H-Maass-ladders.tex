@@ -28,7 +28,7 @@
 \noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass form we derive asymptotic lower bounds $.348,.200,.111$ for $(1-\beta)\log|\gamma|$ at zeros of the standard, symmetric-square and symmetric-cube functions. At most one positive-ordinate standard zero of depth at most $.420$ occurs between $T$ and $T^2$ for sufficiently large $T$. We divide out a proposed zero from a paired entire limit and compare its compact Laplace support with a positive convolution. A weighted phase constraint treats two zeros at bounded scaled separation. A surviving zero requires local reflection asymmetry and a sine bias in a partial sum over primes up to $t^{1/5}$. A complex test below $t^{.13}$ also forces large partial sums for both the Hecke coefficients and their Dirichlet inverse. We quantify the asymmetry, couple the phases of three ranks on a common prime interval, and bound variation over prime intervals outside an exceptional set of heights. We also derive cross-rank companion conditions, growing-strip zero counts and the unconditional Schatten convergence threshold of the limiting zero expansion. The prime sum is given by at most one conjugate pair up to an error $O_f(X\exp(-2\sqrt{.420\log X}))$. A zero of depth at most $.420$ forces critical-line values of modulus at least $t^{1/5}$ on more than $.34$ of the unit interval centered at its ordinate $t$. On each side it also forces at least $.0028 U$ deeper companions at scaled vertical distances between $U/3$ and $U$ on every intermediate scale, with depth below half their distance. Two distinct companions are forced at scaled vertical distances in $(2.7,9)$ and $(9,27)$ with depths below $5.625$ and $18$, respectively. The results permit isolated bounded-depth sequences.
 
 \paragraph{Reading guide.}
-For the strongest individual results read Section 2, the phase inputs of Sections 7 and 13, then Sections 18--34. Earlier companion calculations are retained for their explicit radii and methods. In (1) below the first three rows are now vacuous, as are the shallow triggers of Sections 9 and 15. Section 18 gives new, nonvacuous ranges in the sense that the individual bounds alone do not rule out their hypotheses. The existence of such zeros is unknown.
+For the strongest individual results read Section 2, the phase inputs of Sections 7 and 13, then Sections 18--35. Earlier companion calculations are retained for their explicit radii and methods. In (1) below the first three rows are now vacuous, as are the shallow triggers of Sections 9 and 15. Section 18 gives new, nonvacuous ranges in the sense that the individual bounds alone do not rule out their hypotheses. The existence of such zeros is unknown.
 
 \section{Main implications}
 Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter as in IV.F--G. Let $L=\log|t|$ and write $L_j$ for its finite symmetric power $L$-function of degree $j+1$, $j=1,2,3$. A channel $(j,k)$ uses $L_j$ at height $kt$, $k$ a fixed positive integer. A zero $\beta+i\gamma$ there has coordinate
@@ -1669,6 +1669,41 @@ For $\sigma>0$ and real $\tau$ the Poisson integral of a cosine gives
  =\frac12-\int_0^\infty e^{-\sigma u}p(u)\cos(\tau u)\,du .
 \]
 Fubini applies since $G$ is integrable and the Poisson kernel has finite mass. This verifies the entire family of identities at once. The measure has infinite mass at a fixed depth. It fails the depth counts of Section 16 and is not the divisor of an entire function. The construction leaves open tests using discreteness, those counts, the full support condition or additional arithmetic relations.
+\section{A finite test beyond the linear comparison}
+
+In the unit support coordinates of Section 34 let $J(s)$ denote the normalized entire profile, $J(1)=1$. For a complex density $p$ as there define
+\[
+ b_k=\int_0^\infty p(u)e^{-u}\frac{u^{k-1}}{(k-1)!}\,du,\quad
+ A_0=1,\qquad n A_n=\sum_{k=1}^n (b_k-\tfrac12\mathbf1_{k=1})A_{n-k}.
+\]
+These integrals are absolutely convergent. For $k\ge2$, differentiation of the complex logarithmic derivative gives $b_k=-\sum_z(1+z)^{-k}$, with the convention $J(-z)=0$. Thus the recursion uses the trace powers of a Hilbert--Schmidt diagonal operator, with the first coefficient fixed separately. Normal convergence follows from the local count, or from the differentiated Hadamard product.
+
+\begin{proposition}
+For every genuine profile and every $n\ge1$,
+\[
+ |A_n|\le16e^n(2n+4)^2/(2n)^n.
+\]
+For the continuous example of Section 34, $|A_{19}|>9.66\cdot10^{-17}$ while the bound is below $4.86\cdot10^{-18}$. In particular at least one of the first nineteen complex moments of any genuine profile differs from that example by more than $10^{-19}$ in modulus.
+\end{proposition}
+\begin{proof}
+Near zero, (3) gives
+\[
+ e^{-w/2}J(1-w)=\exp\left(-w/2+\sum_{k\ge1}b_k w^k/k\right)
+ =\sum_{n\ge0} A_n w^n.
+\]
+We give a uniform type estimate. For $\Re s\ge1$, put $D=|s-1|$. In (3) majorize the numerator by $e^{-u}\min(Du,2)$. Splitting at $1/(1+D)$ and one bounds the absolute logarithm by $c(1+2\log(1+D)+2/e)$, so $|J(s)|\le4(1+D)^2$. For $\sigma>0$, Section 33 gives $|J(-\sigma+it)|\le e^\sigma |J(\sigma+it)|$ after scaling. On $|\Re s|\le1$ apply the maximum principle to $e^{(s-1)/2}J(s)/(2+s)^2$, damping first by $e^{\epsilon s^2}$ and then letting $\epsilon$ decrease to zero. The boundary bound is eight, and the compact support gives polynomial growth in the strip. Together these estimates give
+$|e^{-w/2}J(1-w)|\le16(4+|w|)^2 e^{|w|/2}$.
+Use the circle $|w|=2n$.
+
+For the example, the script \texttt{checks/newton.py} integrates the steps and initial segment exactly up to interval evaluation of exponentials, using
+\[
+ \int_v^\infty e^{-du}u^{k-1}\frac{du}{(k-1)!}
+ =d^{-k}e^{-dv}\sum_{j=0}^{k-1}(dv)^j/j!.
+\]
+For stability interpolate linearly between the two moment lists. The power series along the segment is majorized coefficientwise in absolute value by $(1-w)^{-2}$ since $|b_k|\le c$. Differentiating with respect to the interpolation parameter bounds the change at degree 19 by $\sum_{k=1}^{19}(20-k)/k$ times the largest moment change. This sum is below 53, proving the asserted separation.
+\end{proof}
+
+The continuous comparison already failed the depth count. The point here is a finite obstruction using only prime integrals and the support bound. The test excludes a neighborhood of that particular example. It does not exclude all profiles with a zero at depth $.420$.
 \section*{Sources}
 \small
 [1] M. Jutila and Y. Motohashi, \href{https://arxiv.org/abs/math/0505399}{Uniform Bound for Hecke $L$-Functions}, (1.1).\\[3pt]

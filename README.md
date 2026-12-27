@@ -6,6 +6,10 @@ Start with the [research audit](review/research-audit.md) and [result index](rev
 
 ## Latest revision
 
+[Paper VII](pdf/VII-Fifth-heat-moment.pdf) studies Milnor’s isospectral tori. The first four spatial heat moments agree, and the fifth separates them at every positive time. The proof reduces to two positive eta products and [exact integer arithmetic](checks/milnor.py). The [heat ladder note](brainstorm/heat-ladders.md) gives a second example on graphs and experiments with transfer matrices and diffusion.
+
+[IV.H §35](pdf/H-Maass-ladders.pdf) excludes the continuous example of §34 by a [finite nonlinear moment test](checks/newton.py). It leaves the isolated zero problem open. [VI §8](pdf/VI-Hybrid-reductions.pdf) extends the positive-product argument to every fixed moment and transfers rare-event decay exponents above the exceptional-set scale. A [working note](brainstorm/conductor-ladder.md) treats finite pole cancellation, restrictions on the proposed Dirichlet examples and two corrected phase calculations. The new proofs and priority questions remain under review.
+
 [IV.H §34](pdf/H-Maass-ladders.pdf) forces two distinct companions at fixed scales for a sufficiently high standard zero of depth at most 0.420. Their absolute scaled ordinate offsets lie in (2.7, 9) and (9, 27), with scaled depths below 5.625 and 18 respectively. [Exact rational tests](checks/rectangles.py) verify the two rectangles. A [continuous comparison](checks/relaxation.py) shows that the real-part identities and prime modulus bound alone permit all remaining mass at depth 4.05. This comparison violates the actual depth counts.
 
 [IV.H §33](pdf/H-Maass-ladders.pdf) removes the exceptional scales from a two-sided companion lower bound. At a standard zero of depth at most 0.420, each factor-three band of intermediate scaled ordinate offsets from U/3 to U contains at least 0.0028 U zeros on **each** side with depth below half the absolute offset. A second bound narrows the allowed angle over longer ranges. The companions can lie deeper than 0.420. The proof uses IV.G (3), (6) and IV.H §20. [Rational checks](checks/companions.py) cover the final constants.

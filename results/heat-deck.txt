@@ -1,0 +1,5 @@
+identical ordered adjacency patterns through 1
+identical ordered adjacency patterns through 2
+identical ordered adjacency patterns through 3
+4-cliques 8 0
+edge-count histogram difference [8, -48, 120, -160, 120, -48, 8]

@@ -16,7 +16,7 @@
 \raggedbottom
 \pagestyle{myheadings}
 \newcommand{\heading}[3]{\markright{\small Heated Weil forms \quad / \quad #1 \qquad #2}
-\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 26 DECEMBER 2026}\par
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 27 DECEMBER 2026}\par
 \vspace{8pt}\noindent{\color{ink}\LARGE\bfseries #3\par}\vspace{4pt}
 \noindent{\small Andrew R. Sinton \quad / \quad Revised research draft for independent review}\par\medskip\hrule\medskip}
 \setlength{\emergencystretch}{2em}
@@ -25,7 +25,7 @@
 \renewcommand{\labelitemii}{$\circ$}
 \begin{document}
 \heading{VI}{Hybrid reductions}{Hybrid level and spectral parameters on $\mathrm{GL}_3$\\ Central disks and ordinary counting}
-\noindent\textbf{Status.} We standardize on the Goldfeld--[BB] indexing $\psi_{m_1,m_2}(u)=e(m_2u_{12}+m_1u_{23})$ and $L(s,\pi)=\sum_{n\ge1}A_\pi(1,n)n^{-s}$. Section 1 establishes $\Gamma_0(p)$ Pl\"ucker divisibility, eliminates the $w_4,w_5$ unbalanced wall in the centered anisotropic range, and evaluates a local $w_6$ sum. Section 3 proves uniform modulus truncation on $\Gamma_0(p)$ via tested Mellin--Barnes shifts (following IV.D) and establishes the hybrid $(p,T)$ log-free short-window zero-density theorem for \emph{all} odd primes $1<p\le T^\beta$. Section 4 verifies the spectral normalization and uniform bounds (S) unconditionally and proves hybrid one-piece and two-piece central nonvanishing proportions for $T^\alpha\le p\le T^\beta$, reaching $2/5-\varepsilon$ at $p\asymp T^3$, $3/8-\varepsilon$ at $p\asymp T^2$, $5/14-\varepsilon$ at $p\asymp T^{3/2}$, and $1/3-\varepsilon$ at $p\asymp T$. Sections 5 and 6 give the same proportions on a disk of radius $r/\log Q$ and under local trace conditions at moving primes. Section 7 transfers positive proportions to ordinary counting in a sharp spectral ball. The numerical fractions above are harmonic.
+\noindent\textbf{Status.} We standardize on the Goldfeld--[BB] indexing $\psi_{m_1,m_2}(u)=e(m_2u_{12}+m_1u_{23})$ and $L(s,\pi)=\sum_{n\ge1}A_\pi(1,n)n^{-s}$. Section 1 establishes $\Gamma_0(p)$ Pl\"ucker divisibility, eliminates the $w_4,w_5$ unbalanced wall in the centered anisotropic range, and evaluates a local $w_6$ sum. Section 3 proves uniform modulus truncation on $\Gamma_0(p)$ via tested Mellin--Barnes shifts (following IV.D) and establishes the hybrid $(p,T)$ log-free short-window zero-density theorem for \emph{all} odd primes $1<p\le T^\beta$. Section 4 verifies the spectral normalization and uniform bounds (S) unconditionally and proves hybrid one-piece and two-piece central nonvanishing proportions for $T^\alpha\le p\le T^\beta$, reaching $2/5-\varepsilon$ at $p\asymp T^3$, $3/8-\varepsilon$ at $p\asymp T^2$, $5/14-\varepsilon$ at $p\asymp T^{3/2}$, and $1/3-\varepsilon$ at $p\asymp T$. Sections 5 and 6 give the same proportions on a disk of radius $r/\log Q$ and under local trace conditions at moving primes. Section 7 transfers positive proportions to ordinary counting in a sharp spectral ball. Section 8 transfers decay exponents of rare events above the exceptional-set scale. The numerical fractions above are harmonic.
 
 \section[Local sums and index restrictions]{Index restrictions, Pl\"ucker divisibility, and local $p$-adic sums}
 Let $p$ be an odd prime and $T\to\infty$. Put $Q=pT^3$, $L_0=\log Q$, a reference conductor at a regular spectral center with all parameters of magnitude comparable to $T$, and set
@@ -560,6 +560,39 @@ This contradicts the lower half of \eqref{eq:compare} for sufficiently small $c_
 
 \paragraph{Extent of removal.}
 This argument transfers positive probability and yields a power saving for one exceptional set. It does not claim the same numerical proportion after removing the weights. A sufficient stronger input would be an approximation of $R_\pi$ in harmonic $L^1$ by continuous functions of finitely many prime traces with negligible tails, so that Section 6 could be used before taking the approximation limit.
+\section{Decay rates after changing the measure}
+
+The loss in the numerical proportion in Section 7 leaves a different question for rare events. Keep its notation and hypotheses, with the same good set $\mathcal G$ and exponent $\xi$. All constants below can depend on the fixed hybrid range and center region.
+
+\begin{proposition}
+For each fixed $k>1$ we have
+\[
+ \mathbb E[\mathbf1_{\mathcal U}R_\pi^k]
+ +\mathbb E[\mathbf1_{\mathcal G}R_\pi^{-k}]\ll_k1.
+\]
+Consequently for any events $A\subset\mathcal U$ and $P_A=\Pr(A)$,
+\[
+ (P_A-O(Q^{-\xi}))_+^{1+1/k}\ll_k\mathcal C(A)
+       \ll_k P_A^{1-1/k}.
+\]
+If $P_A=Q^{-\lambda+o(1)}$ with $0\le\lambda<\xi$, then $\mathcal C(A)=Q^{-\lambda+o(1)}$. If $P_A\to0$ with $\log(1/P_A)=o(\ell)$, the ratio $\log\mathcal C(A)/\log P_A$ tends to one.
+\end{proposition}
+\begin{proof}
+The sub-Gaussian upper tail for $S$ proved in Section 7 bounds every fixed exponential moment of its positive part. The lower half of \eqref{eq:compare} gives the inverse moments on $\mathcal G$.
+
+For the other direction it suffices to treat $k=2m$ with $m$ a fixed positive integer. Keep the original supply tests and $a$. Choose a new fixed $b_m>0$ so small that $Q^{b_m}<p$ and $C_1 b_m<a/(3m)$. Decrease it further so $b_m<a/(4m)$. The short product argument now bounds $P_\pi(Q^{b_m})$ on $\mathcal G$ by twice the corresponding short sum $F$ through $Q^{a/m}$, since the expected logarithm is below $a\ell/(2m)$. The analytic upper comparison $R_\pi\ll_m P_\pi(Q^{b_m})/\ell$ holds for this cutoff, with no need to redo the long product lower comparison.
+
+Apply the single-ball transfer to $F^m$. The index bound is $Q^{2a}$ by the same Schur product rule as in Section 7. Positivity in the compact model gives
+\[
+ \mathbb E|F|^{2m}\ll_m
+ \prod_{q\le Q^{b_m}}(1+2m/q+O_m(q^{-2}))\ll_m\ell^{2m}.
+\]
+Indeed the local coefficient of $1/q$ has mean one before taking powers, and the divisor majorant bounds the rest uniformly for fixed $m$. The exceptional part of $\mathcal U$ costs $Q^{-\xi+o(1)}$ by the subpower upper bound.
+
+H\"older with exponents $k,k/(k-1)$ gives the upper comparison. On $A\cap\mathcal G$ apply it with exponents $(k+1)/k,k+1$ to $R_\pi^{k/(k+1)}R_\pi^{-k/(k+1)}$ for the lower one. Take logarithms, pass to limits for each fixed $k$, and only then let $k$ grow. The same conclusions hold after normalizing the smooth count by $\mathcal C(\mathcal U)\asymp1$.
+\end{proof}
+
+This consequence of the preceding spectral inputs concerns rates for small events. It gives no equality of positive limiting proportions, and no assertion of uniform moment bounds as $k$ grows with $Q$.
 \section*{Sources}
 [BZ] J. Buttcane and F. Zhou, \href{https://arxiv.org/abs/1611.01253}{Plancherel distribution of Satake parameters of Maass cusp forms on $\mathrm{GL}_3$}.\par
 [TZ] J. Thorner and A. Zaman, \href{https://arxiv.org/abs/1906.07717}{An unconditional GL(n) large sieve}, Section 2, for Rankin--Selberg conventions and analytic properties.\par

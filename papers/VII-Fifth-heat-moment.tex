@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\definecolor{ink}{RGB}{22,67,88}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathcal E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\epsilon}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{myheadings}
+\markright{\small Heated Weil forms \quad / \quad VII \qquad Heat moments on Milnor's tori}
+\begin{document}
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER VII \hfill 27 DECEMBER 2026}\par
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries The fifth heat moment distinguishes\\ Milnor's tori at every positive time}\par\vspace{4pt}
+\noindent{\small Andrew R. Sinton \quad / \quad Research draft for independent review}\par\medskip\hrule\medskip
+
+\noindent\textbf{Abstract.}
+Start heat at one point of either of Milnor's isospectral flat tori and sample the temperature at a uniform point. The first four moments agree. The fifth moment on the $D_{16}^+$ torus is strictly larger at every positive time. We give an identity in two eta products of weight 32 and level 5. The proof uses the lattice of five vectors summing to zero and a short exact coefficient computation. No marked geodesic or correspondence of eigenbases is needed.
+
+\section{Statement}
+Let $D_d=\{v\in\Z^d:\sum v_i\in 2\Z\}$ and $D_d^+=D_d\cup(D_d+\tfrac12{\bf1})$ for $d=8,16$. Put
+\[
+ \E=D_8^+\oplus D_8^+=E_8\oplus E_8,\qquad \D=D_{16}^+.
+\]
+These are the even unimodular lattices in Milnor's example [1]. On $T_\Lambda=\R^{16}/\Lambda$ use volume one and the nonnegative Laplacian with eigenvalues $4\pi^2|\xi|^2$. Denote the heat kernel by $K_t^\Lambda$ and set
+\[
+ M_m^\Lambda(t)=\int_{T_\Lambda} K_t^\Lambda(0,x)^m\,dx .
+\]
+Homogeneity makes the base point immaterial. These are pointwise powers before integration. Composing heat operators instead would give only the usual spectral data.
+
+\begin{theorem}
+For $t>0$ and $1\le m\le4$, $M_m^\D(t)=M_m^\E(t)$. With $\tau=4\pi i t$ and $\eta$ the Dedekind eta function,
+\begin{align*}
+ M_5^\D(t)-M_5^\E(t)
+ &=10\,321\,920\,\eta(\tau)^{50}\eta(5\tau)^{14}\\
+ &\quad+129\,024\,000\,\eta(\tau)^{44}\eta(5\tau)^{20}>0 .
+\end{align*}
+\end{theorem}
+
+The minimum here concerns the indicated integer moments only. For comparison, Mohades [2, Theorem 5.1] considers integrals along primitive closed geodesics and asserts separation outside a countable set of times. The observable here averages over the entire torus. We do not claim priority for the modular identity.
+
+\section{From conservation of frequency to level five}
+Unimodularity identifies the dual lattice with $\Lambda$. Fourier expansion and integration at $t>0$ give, with $q=e^{2\pi i\tau}=e^{-8\pi^2t}$,
+\[
+ M_m^\Lambda(t)=\sum_{\substack{v_1,\ldots,v_m\in\Lambda\\\sum v_j=0}}
+ q^{\frac12\sum |v_j|^2}.
+\]
+Only the zero frequency contributes for $m=1$. For $m\ge2$ the displayed theta series belongs to the lattice $\Lambda\otimes A_{m-1}$, where $A_{m-1}$ is the integral sum-zero lattice in $\Z^m$. Taking the last coordinate to be the negative sum gives Gram matrix $G_\Lambda\otimes(I+{\bf J})$, with $\mathbf J$ the all-ones matrix of size $m-1$. This has rank $16(m-1)$ and determinant $m^{16}$. Its level divides $m$ because $(I+{\bf J})^{-1}=I-{\bf J}/m$ and $G_\Lambda^{-1}$ is even integral as a quadratic form. The even-lattice theta transformation theorem [3] therefore gives a holomorphic form on $\Gamma_0(m)$ of weight $8(m-1)$ with trivial character.
+
+At $m=5$ both eta products in Theorem 1 belong to that same space. For the exponents $(r,s)=(50,14),(44,20)$ the weight is $(r+s)/2=32$, both $r+5s$ and $5r+s$ are multiples of 24, and $5^s$ is a square. The eta product criterion [4] applies, with positive orders at both cusps. The respective orders at infinity are 5 and 6. By the modular vanishing bound [5], it suffices to compare coefficients through
+\[
+ N_m=\left\lfloor \frac{8(m-1)}{12}\,m
+      \prod_{p\mid m}(1+1/p)\right\rfloor .
+\]
+For $m=2,3,4,5$ these are $2,5,12,16$.
+
+\section{An exact small coefficient calculation}
+For $\eps,h\in\{0,1\}^m$ form the polynomial truncated at degree $8N_m$ in $z$,
+\[
+ P_{\eps,h}(z)=
+ \sum_{\substack{u\in\Z^m,\ u\equiv\eps\bmod2\\
+                  \sum u_i=0,\ \sum u_i^2\le8N_m}}
+ (-1)^{h\cdot(u-\eps)/2}z^{\sum u_i^2}.
+\]
+If $|\eps|$ is odd this vanishes. The series for $D_d^+$ alone, after $q=z^8$, is through this degree
+\[
+ B_d(z)=2^{-m}\sum_{\eps,h} P_{\eps,h}(z)^d.
+\]
+Double the coordinates of each vector. A row is now either all odd or all even. The vector $\eps$ records its parity for each row. Sum-zero holds in each column, so columns are independent before imposing the row constraints. Averaging the signs over $h$ requires each row after subtraction of its parity and division by two to have even sum. This is exactly membership in $D_d^+$. The desired difference is $B_{16}-B_8^2$.
+
+Construct each $P$ by starting with coefficient one at the pair $(0,0)$ and, at row $i$, adding $(u_i,u_i^2)$ to each pair, multiplying by $(-1)^{h_i(u_i-\eps_i)/2}$ and discarding total degree above $8N_m$. Retain first coordinate zero. Grouping row permutations by $r=|\eps|$, $a$ marks among the $r$ odd rows and $b$ among the others gives multiplicity $\binom mr\binom ra\binom{m-r}b$. Squaring three times gives the eighth power, once more the sixteenth.
+
+The differences are zero through $N_m$ for $m=2,3,4$. For $m=5$ they vanish through degree four. Degrees 5 and 6 give $10\,321\,920$ and $-387\,072\,000$. Since the first eta product starts $q^5(1-50q+\cdots)$, the second multiplier is $-387\,072\,000+50\cdot10\,321\,920$. The remaining common coefficients of the difference and the indicated combination are
+\[
+\begin{array}{r|r@{\qquad}r|r}
+ j &[q^j]&j &[q^j]\\\hline
+ 7&6451200000&12&57793720320000\\
+ 8&-60641280000&13&-245336555520000\\
+ 9&318173184000&14&553945190400000\\
+ 10&-456863662080&15&-196846735196160\\
+ 11&-6467198976000&16&-2719126351872000
+\end{array}
+\]
+The supplied \texttt{checks/milnor.py} uses only integer arithmetic, including the expansion of $\eta(\tau)^r\eta(5\tau)^s=q^{(r+5s)/24}\prod_{j\ge1}(1-q^j)^r(1-q^{5j})^s$. This completes the finite comparison. Both products are strictly positive on the positive imaginary axis. This proves Theorem 1.
+
+\section{The heat integral}
+Write $F(t)=M_5^\D(t)-M_5^\E(t)$. The eta transformation at zero and the expansion at infinity show that $F$ decays exponentially in $1/t$ at zero up to a power of $t$, and exponentially in $t$ at infinity. Thus
+\[
+ \Phi(s)=\int_0^\infty F(t)t^{s-1}\,dt
+\]
+is entire, strictly positive and strictly log-convex on the real axis. Indeed $(\log\Phi)''$ is the variance of $\log t$ under the normalized tilted measure. On a sufficiently far right half-plane,
+$\Phi(s)=\Gamma(s)(8\pi^2)^{-s}\sum_{j\ge1}a_jj^{-s}$, where $a_j$ are the difference coefficients. Consequently the continued Dirichlet series has derivative $\Phi(0)>0$ at zero. This is a relative zeta invariant of the two sum-zero lattices.
+
+A next question is which connected graphs detect a pair of tori when heat kernels are placed on their edges and all vertex positions are integrated out. Fourier expansion gives a lattice of conserved flows. Two vertices joined by five parallel edges give the present theorem. The cycle rank counts the independent lattice frequencies, while positivity at all times requires additional information about the resulting theta difference.
+
+\section*{References}
+[1] J. Milnor, Eigenvalues of the Laplace operator on certain manifolds, Proc. Natl. Acad. Sci. USA 51 (1964), 542.\par
+[2] H. Mohades, \href{https://arxiv.org/abs/2611.29403}{Fixed-Time Heat Kernel Integrals on Flat Tori: a Finer Invariant than the Heat Trace}, preprint, 2026.\par
+[3] T. Miyake, \emph{Modular Forms}, theta series of positive definite integral quadratic forms.\par
+[4] K. Ono, \emph{The Web of Modularity}, Theorems 1.64--1.65, eta-quotient criterion and cusp orders.\par
+[5] W. Stein, \emph{Modular Forms, a Computational Approach}, Corollary 9.20. See also the \href{https://www.lmfdb.org/knowledge/show/cmf.sturm_bound}{LMFDB statement of the bound}.
+\end{document}
