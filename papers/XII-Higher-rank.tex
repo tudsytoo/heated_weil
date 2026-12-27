@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -35,6 +36,10 @@ curve and a transfer curve sharing one endpoint recover the ordered
 pair and manifold generically throughout the class. The main steps
 are an ellipsoid extracted from first variations and an estimate of
 absolute restricted roots from the transverse Hessian of displacement.
+We also prove matching lower bounds for the finite-time sample counts
+($d+1$ for anchored two-channel or reflection-free return recovery and
+$2d+1$ for transfer recovery) and remove the rival identity-component
+restriction for irreducible lattices on products with a split factor.
 \end{abstract}
 
 \section{Questions and results}
@@ -77,9 +82,12 @@ The hypotheses are important. A closed quotient of
 $\mathrm{SL}_3(\R)/\mathrm{SO}(3)$ is included, whereas the standard
 nonuniform arithmetic quotient is treated separately in Section~\ref{cusps}.
 Section~\ref{counter} proves the lower bound by a pair of closed
-four-manifolds. Section~\ref{finite} addresses finite sampling.
-Section~\ref{split} also gives one-point rigidity for irreducible lattices on products with a split factor under an identity-component hypothesis. The argument uses no marked directions, joint invariant operators
-or control potentials.
+four-manifolds. Section~\ref{finite} addresses finite sampling and
+establishes matching lower bounds.
+Section~\ref{split} also gives one-point rigidity for irreducible
+lattices in $\Isom(X)^0$ on products with a split factor against
+arbitrary rivals in the full isometry group. The argument uses no
+marked directions, joint invariant operators or control potentials.
 
 \section{From scalar data to persistent equalities}\label{persistent}
 
@@ -490,41 +498,77 @@ because the hypotheses on the lattices now matter.
 
 \begin{theorem}\label{linked}
 Assume the cover X has at least two irreducible factors. Suppose
-$\Ga$ is an irreducible lattice in $G=\Isom(X)^0$, one simple
-factor of G is split over $\R$, and the rival group also lies in
-its own identity component. Then the one-point conclusion of
-Theorem~\ref{main}(2) for D holds. This includes the corresponding
-fixed-list finite-volume setting of Section~\ref{cusps}.
+$\Ga$ is an irreducible lattice in $G=\Isom(X)^0$ and one simple
+factor $G_1$ of G is split over $\R$. Then for any rival lattice
+$\La$ in the full isometry group $\Isom(Y)$ (with no
+identity-component restriction on $\La$), the one-point conclusion
+of Theorem~\ref{main}(2) for D holds, including from tail lift
+distances alone and in the corresponding fixed-list finite-volume
+setting of Section~\ref{cusps}.
 \end{theorem}
 \begin{proof}
-After the common-cover step, $P'=P\cap G$ contains both groups
-with finite index. Its projection to the specified split simple
-factor is injective. Indeed the kernel lies in the complementary
-product, where it is discrete and normalized by the dense projection
-of the irreducible lattice. It is thus normal in that connected
-product, hence central and trivial since the factors are adjoint.
-Here we use irreducibility in the standard dense-projection sense
-for every proper subproduct.
+After the common-cover step, both $\Ga$ and $\La$ have finite index
+in the discrete group $P<\Isom(X)$, with a finite-index normal core
+$L_0\triangleleft P$ contained in $\Ga\cap\La\cap G$ (so $L_0$ is
+irreducible in $G$). Let $P_{\mathrm{prod}}=P\cap\prod_{i=1}^m\Isom(X_i)$
+be the subgroup preserving each irreducible de Rham factor $X_i$ of
+$X=X_1\times\cdots\times X_m$.
 
-Repeat the coset construction of Section~\ref{hess}, now with
-$S=I$. The whole flat $F_j$ minimizes displacement of $g_j$, hence
-also of its partner $h_j$. Both act by translations on the flat.
-We show that in the split factor the two translation vectors agree
-\emph{exactly} up to sign.
+First, the projection $P_{\mathrm{prod}}\to\Isom(X_1)$ is injective.
+Indeed its kernel $K\subset\{1\}\times\prod_{i\ge2}\Isom(X_i)$ is
+discrete and normalized by $L_0$. Because $L_0$ has dense projection
+in the connected group $\prod_{i\ge2}G_i$, every element of $K$
+centralizes $\prod_{i\ge2}G_i$. On any symmetric space of noncompact
+type without Euclidean factor, an isometry commuting with the
+identity component of the isometry group has constant displacement
+and is therefore the identity; hence $K=\{1\}$.
 
-Fix a positive root $\alpha$ of the split factor. Its root tangent
-line together with the coroot direction gives the hyperbolic plane
-of the root $\mathfrak{sl}_2$ triple. The plane has curvature
-$-\kappa^2$, $\kappa=\|\alpha\|$, by the curvature formula.
-Together with the flat directions in $\ker\alpha$ (including the
-other factors) it gives a totally geodesic product: these directions
-commute with the triple. An element acting by translation B on the
-flat is its transvection times an element fixing the flat pointwise.
-The latter preserves the root tangent line and acts there by a sign
-$\epsilon$, since the split root multiplicity is one. It acts on
-the plane by identity or reflection in the flat geodesic.
-At distance s along the unit root normal through the origin, the
-squared displacement is therefore
+Second, if $g\in P\cap G$ and $h\in P$ have identical global
+displacement function $f_h=f_g$ on $X$, then $h\in P_{\mathrm{prod}}$.
+Indeed $f_g^2(x_1,\ldots,x_m)=\sum_{i=1}^m f_{g_i}(x_i)^2$ has
+identically zero mixed second derivatives between distinct factors.
+Suppose to the contrary that $h$ sends some factor $X_i$ to $X_k$
+with $k\ne i$, via an isometry $\phi:X_i\to X_k$. If $h$ does not
+also send $X_k$ to $X_i$, then $d_{X_k}(x_k,\phi(x_i))^2$ is the sole
+term in $f_h^2$ coupling $x_i$ and $x_k$, and its mixed Hessian at
+$x_k=\phi(x_i)$ is $-2D\phi\ne0$. If $h$ swaps $X_i$ and $X_k$, with
+isometries $\phi:X_i\to X_k$ and $\psi:X_k\to X_i$, then the coupled
+part of $f_h^2$ is $d_{X_k}(x_k,\phi(x_i))^2+d_{X_i}(x_i,\psi(x_k))^2$.
+If $\psi=\phi^{-1}$ its mixed Hessian at $x_k=\phi(x_i)$ is
+$-4D\phi\ne0$. If $\psi\ne\phi^{-1}$, pick $x_i$ with
+$y_i=\psi(\phi(x_i))\ne x_i$ and a unit vector $u_i\in T_{x_i}X_i$
+orthogonal to the geodesic $[x_i,y_i]$ in a strictly negatively curved
+sectional direction; at $x_k=\phi(x_i)$, the mixed second variation of
+$d_{X_k}(x_k,\phi(x_i))^2$ on $(u_i,D\phi(u_i))$ equals $-2$, whereas
+by strict convexity / Rauch comparison the mixed second variation of
+$d_{X_i}(x_i,\psi(x_k))^2$ has absolute value strictly less than $2$,
+so their sum is nonzero. This contradicts $\nabla_{X_i}\nabla_{X_k}(f_g^2)=0$,
+proving $h\in P_{\mathrm{prod}}$.
+
+Now fix any $b\in\Ga\subset G$ and repeat the coset construction of
+Section~\ref{hess} in $L_0 b$ with $S=I$, obtaining $g_j\in L_0 b$,
+$p_j\to p$, flats $F_j$ and translations $B_j$, together with
+$h_j\in\La$ satisfying $f_{h_j}=f_{g_j}$. By the preceding paragraph,
+$h_j\in P_{\mathrm{prod}}$. Since $f_{h_j}^2-f_{g_j}^2=0$ splits as a
+sum over factors, $f_{h_{j,i}}^2-f_{g_{j,i}}^2$ is constant on each
+$X_i$. Because the whole flat $F_j$ minimizes $f_{g_j}$, it also
+minimizes $f_{h_j}$, so $h_j$ acts on $F_j$ by a pure translation
+$C_j$ (an affine Euclidean isometry with constant displacement on
+all of $F_j$ has linear part $I$).
+
+We show that in the split factor $X_1$ the two translation vectors
+agree \emph{exactly} up to sign. Fix a positive root $\alpha$ of
+$G_1$. Its root tangent line together with the coroot direction gives
+the hyperbolic plane of the root $\mathfrak{sl}_2$ triple, of
+curvature $-\kappa^2$, $\kappa=\|\alpha\|$. Together with the flat
+directions in $\ker\alpha$ (including the other factors) it gives a
+totally geodesic product. Any element of $\Isom(X_1)$ acting by
+translation $B$ on the flat is its transvection times an element
+fixing the flat pointwise. The latter preserves the one-dimensional
+root tangent line $\pp_\alpha$ and acts there by a sign $\epsilon=\pm1$,
+so it acts on the hyperbolic plane by the identity or reflection in
+the flat geodesic. At distance $s$ along the unit root normal through
+the origin, the squared displacement is therefore
 \[
  |B_{\perp}|^2+\kappa^{-2}
  \operatorname{arcosh}^2\!\left(
@@ -533,28 +577,41 @@ squared displacement is therefore
 \]
 where $B_{\perp}$ is the projection onto $\ker\alpha$.
 This follows by taking the Lorentz inner product in hyperbolic
-Fermi coordinates. For large j the root evaluation is nonzero for
+Fermi coordinates. For large $j$ the root evaluation is nonzero for
 both translations by Lemma~\ref{trans}. As $s\to\infty$ the
 expression is
 \[
  |B_{\perp}|^2+(2s+c)^2+o(1),\qquad
  c=\kappa^{-1}\log\big((\cosh(\alpha(B))-\epsilon)/2\big).
 \]
-Compare first the linear and then the constant coefficients in s.
+Compare first the linear and then the constant coefficients in $s$.
 The functions agree, so the perpendicular squared lengths agree.
 Their values at zero give equal total squared lengths. Hence
 $|\alpha(B_j)|=|\alpha(C_j)|$ exactly. Connectedness of the simple
-diagram within the selected factor now gives a single sign there.
+diagram within the split factor $X_1$ gives a single sign there.
 
-After possibly inverting $h_j$, the element $h_j^{-1}g_j$ projects
-to the pointwise flat stabilizer in the split factor. That compact
-group is finite: its Lie algebra centralizes a split Cartan and
-has zero intersection with it. By injectivity the element has
-finite order globally. It acts on $F_j$ by a translation, which
-must therefore be zero. It fixes $p_j$, so discreteness and the
-choice of p force identity for all large j. This works in every
-coset in either direction since the same $P'$ and injection serve
-both groups.
+After possibly inverting $h_j$, the element $h_j^{-1}g_j\in P_{\mathrm{prod}}$
+projects to the pointwise flat stabilizer in $\Isom(X_1)$. That
+group is finite: its identity component lies in $Z_{G_1}(A_1)\cap K_1$,
+whose Lie algebra is zero because $G_1$ is $\R$-split, and
+$[\Isom(X_1):G_1]<\infty$. By injectivity of
+$P_{\mathrm{prod}}\to\Isom(X_1)$, the element $h_j^{-1}g_j$ has finite
+order globally. It acts on $F_j$ by a translation, which must
+therefore be zero. It fixes $p_j$, so discreteness and the choice of
+$p$ force $h_j^{-1}g_j=1$ for all large $j$. Thus $b\in\La$, giving
+$\Ga\subset\La$.
+
+For the reverse inclusion, take any $c\in\La$ and apply
+Lemma~\ref{regular} to $L_0 c$, obtaining $g_j'\in L_0 c$ and
+$h_j'\in\Ga\subset G$ with $f_{g_j'}=f_{h_j'}$. Since $h_j'\in G$,
+the mixed-Hessian argument above forces $g_j'\in P_{\mathrm{prod}}$.
+Moreover $h_j'\in G$ preserves $F_j$ and has regular displacement
+vector there by Lemma~\ref{trans}, so its Weyl-group linear part on
+$F_j$ is the identity; thus $h_j'$, and hence $g_j'$, acts on $F_j$
+by a pure translation. Applying the exact same split-factor
+Fermi-coordinate and injectivity argument to $(h_j')^{-1}g_j'\in P_{\mathrm{prod}}$
+gives $g_j'=h_j'\in\Ga$ for large $j$, hence $c\in\Ga$. Therefore
+$\Ga=\La$.
 \end{proof}
 
 For example the Hilbert modular lattice of a totally real field of
@@ -682,6 +739,80 @@ When $m=d+1$ the projected exceptional set in $(x,y)$ has
 dimension at most $2d-1$. Outside it the transfer curves agree
 identically as well. The two generic time conditions can use the
 same schedule by intersection. Apply Theorem~\ref{main}.
+\end{proof}
+
+\begin{theorem}[Sharp finite sample counts]\label{sharp-samples}
+Let $M=\Ga\backslash X$ be any closed locally symmetric manifold of
+noncompact type of dimension $d\ge2$. Even for the known manifold $M$
+compared against itself, and even if the time schedule may depend on $M$:
+\begin{enumerate}
+\item No schedule of $2d$ transfer times $T_{xy}$ can determine a
+generic unordered pair $\{x,y\}$ up to $\Isom(M)$. Thus $2d+1$ in
+Theorem~\ref{samples} is sharp on every such manifold.
+\item No schedule of $d$ shared times of $(D_x,T_{xy})$ can determine
+a generic ordered pair $(x,y)$ up to $\Isom(M)$. Thus $d+1$ in
+Theorem~\ref{samples}(2) is sharp on every such manifold.
+\item If $\Isom(M)$ contains no reflections (every nonidentity
+isometry of $M$ has fixed-point set of codimension at least $2$; in
+particular whenever $|\Isom(M)|$ is odd or $\Isom(M)\subset\Isom^+(M)$),
+then no schedule of $d$ return times $D_x$ can determine a generic
+point $x$ up to $\Isom(M)$. Thus $d+1$ in Theorem~\ref{samples}(1)
+is sharp on every such manifold.
+\end{enumerate}
+In all three cases there is a nonempty open set of inequivalent
+configurations with matching data.
+\end{theorem}
+\begin{proof}
+Let $N_{\mathrm{cfg}}$ be the compact configuration manifold of
+dimension $r$ ($M^2$ with $r=2d$ in~(1)--(2), and $M$ with $r=d$
+in~(3)), and let $H$ be the finite symmetry group acting smoothly on
+$N_{\mathrm{cfg}}$ ($\Isom(M)\times\mathbb Z/2$ with factor swap
+in~(1), diagonal $\Isom(M)$ in~(2), and $\Isom(M)$ in~(3)). Notice
+that $\Isom(M)$ is finite by negative Ricci curvature and Bochner's
+theorem. In every case the readings define a smooth $H$-invariant map
+$F:N_{\mathrm{cfg}}\to\R^r$ (padding with zeros if fewer than $r$
+readings are used).
+
+Let $S\subset N_{\mathrm{cfg}}$ be the union of the fixed-point sets
+of all nonidentity elements of $H$. We check that $S$ is a finite
+union of compact smooth submanifolds of dimension at most $r-2$:
+\begin{itemize}
+\item In~(2), for $\sigma\in\Isom(M)\setminus\{1\}$,
+$\operatorname{Fix}(\sigma)$ is a finite union of totally geodesic
+submanifolds of dimension at most $d-1$, so
+$\operatorname{Fix}(\sigma)\times\operatorname{Fix}(\sigma)$ has
+dimension at most $2(d-1)=2d-2$.
+\item In~(1), the diagonal elements $(\sigma,1)$ have the same bound
+$2d-2$, while any swap element $(\sigma,\mathrm{swap})$ has fixed set
+$\{(x,\sigma x):\sigma^2 x=x\}$ of dimension at most $d\le 2d-2$
+(as $d\ge2$).
+\item In~(3), the no-reflection hypothesis gives
+$\dim\operatorname{Fix}(\sigma)\le d-2$ directly.
+\end{itemize}
+
+If the maximal rank of $F$ on $N_{\mathrm{cfg}}\setminus S$ is below
+$r$, the constant rank theorem gives positive-dimensional fibers on a
+nonempty open subset of $N_{\mathrm{cfg}}\setminus S$, hence infinitely
+many inequivalent configurations since $H$ is finite. Otherwise, let
+$U=(N_{\mathrm{cfg}}\setminus S)/H$, a smooth $r$-manifold, and let
+$\bar F:U\to\R^r$ be the induced smooth map, which has full rank $r$
+on a nonempty open subset of $U$. Because $S$ has dimension at most
+$r-2$, its compact image $F(S)\subset\R^r$ has measure zero. Pick a
+regular value $y_0\in\bar F(U)\setminus F(S)$ and a point
+$y_1\in\R^r\setminus F(N_{\mathrm{cfg}})$. By transversality relative
+to endpoints, there is a smooth path $\gamma:[0,1]\to\R^r$ from $y_0$
+to $y_1$ transverse to $\bar F$ and disjoint from $F(S)$ (since
+$\dim S+1\le r-1<r$).
+
+The fiber product $\{(u,t)\in U\times[0,1]:\bar F(u)=\gamma(t)\}$ is a
+smooth $1$-manifold with boundary $\bar F^{-1}(y_0)\times\{0\}$ (as
+$\bar F^{-1}(y_1)=\emptyset$). It is compact: any sequence $(u_n,t_n)$
+lifts to $(z_n,t_n)\in N_{\mathrm{cfg}}\times[0,1]$, which has a
+convergent subsequence $(z,t)$ with $F(z)=\gamma(t)\notin F(S)$, so
+$z\in N_{\mathrm{cfg}}\setminus S$ projects to a limit in $U$. Thus
+$|\bar F^{-1}(y_0)|$ is even and positive, hence at least $2$. Local
+inversion at two distinct preimages in $U$ gives a nonempty open set
+of inequivalent ambiguity in $N_{\mathrm{cfg}}$.
 \end{proof}
 
 \paragraph{Varying the metric.}

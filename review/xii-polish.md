@@ -9,19 +9,14 @@ Paper XII already has *Annals*-caliber **ideas** (the John ellipsoid recovery of
 ## 1. Four Substantive Mathematical Upgrades
 
 ### A. Complete the classification of 1-point rigidity on products (close the gap in §7–§8)
-Right now there is an unfinished middle ground:
-* Irreducible cover $X$ $\implies$ 1-point $D_x$ succeeds (`Theorem 1(2)`).
-* Reducible cover $X$, reducible lattice $\implies$ 1-point $D_x$ fails (`Section 8`, cyclic gluing on $S_1 \times S_2$).
-* Reducible cover $X$, **irreducible lattice** $\Gamma$ $\implies$ `Theorem 6` only proves 1-point rigidity when **one simple factor is $\mathbb{R}$-split** *and* **the rival lies in $\mathrm{Isom}(X)^0$**.
+* **Update (27 Dec 2026 — partial closure in Paper XII §7):** `Theorem 6` now **drops the rival identity-component restriction** ($\Lambda < \mathrm{Isom}(Y)$ may lie in the full isometry group, including factor permutations and non-identity components, and even tail lift distances alone suffice). The proof uses vanishing mixed Hessians $\nabla_{X_i}\nabla_{X_k}(f_g^2) = 0$ to force $h_j \in P_{\mathrm{prod}}$, finiteness of the full pointwise flat stabilizer in $\mathrm{Isom}(X_1)$ for the $\mathbb{R}$-split factor, and injectivity of $P_{\mathrm{prod}} \to \mathrm{Isom}(X_1)$.
+* **Remaining open piece of 1A:** Drop the **$\mathbb{R}$-split factor** hypothesis (when every factor has positive-dimensional compact flat stabilizer $M_i$, e.g. $\mathbb{H}^3 \times \mathbb{H}^3$ with $\mathrm{PSL}_2(\mathbb{C})$), or prove an exact necessary-and-sufficient condition in terms of the commensurator $P$ and factor sign-flips.
 
-An *Annals* referee will immediately ask for the **complete dichotomy**:
-* **Drop the $\mathbb{R}$-split and identity-component hypotheses in `Theorem 6`** (or prove an exact necessary-and-sufficient condition in terms of the commensurator $P$ and factor sign-flips).
-* *Concrete angle:* On a product $X = X_1 \times X_2$, the global identity $f_{g_j}(x_1, x_2)^2 = f_{h_j}(x_1, x_2)^2$ splits additively as $f_{g_{j,1}}(x_1)^2 + f_{g_{j,2}}(x_2)^2 = f_{h_{j,1}}(x_1)^2 + f_{h_{j,2}}(x_2)^2$ on all of $X_1 \times X_2$, which forces $f_{g_{j,i}} \equiv f_{h_{j,i}}$ **separately on every factor** (not just split ones). Pushing that factorwise identity with Margulis/Borel density to classify exactly when independent factor signs can occur would turn XII into a **definitive classification theorem**.
-
-### B. Prove matching lower bounds for the finite sample counts in higher rank (`Theorem 7`)
-In Paper XI, the $d+1$ and $2d+1$ counts are **provably sharp** (via mod-2 degree / $\mathrm{Sym}^2(M)\setminus\Delta$ cobordism on Belolipetsky–Lubotzky trivial-isometry manifolds). In Paper XII, `Theorem 7` only gives **upper bounds**:
-* Prove that **$d+1$ return times** (for irreducible higher-rank quotients) and **$2d+1$ transfer times** cannot be lowered, using arithmetic higher-rank lattices with trivial isometry group (e.g., Belolipetsky–Lubotzky / Prasad–Yeung).
-* Test whether **$d+1$ shared times** for anchored $(D_x, T_{xy})$ on products is sharp (or whether $(D_x, T_{xy})$ beats $2d+1$ while still hitting a topological floor). Sharpness turns a clean theorem into a quotable headline.
+### B. Prove matching lower bounds for the finite sample counts in higher rank (`Theorem 7`) — **DONE**
+* **Closed in Paper XII §9 (`Theorem 8`, Sharp finite sample counts):** Using a codimension-$\ge 2$ fixed-point-locus / compact $1$-manifold path-transversality cobordism on $(N_{\mathrm{cfg}} \setminus S)/H$, Paper XII now proves:
+  1. **$2d+1$ transfer times ($T_{xy}$)** is universally sharp on **every** closed locally symmetric manifold $M$ of noncompact type ($d \ge 2$), with no restriction on $\mathrm{Isom}(M)$;
+  2. **$d+1$ shared times of $(D_x, T_{xy})$** is universally sharp on **every** closed locally symmetric manifold $M$ of noncompact type ($d \ge 2$), with no restriction on $\mathrm{Isom}(M)$;
+  3. **$d+1$ return times ($D_x$)** is sharp on every closed locally symmetric manifold $M$ whose isometry group contains no reflections ($\operatorname{codim}\operatorname{Fix}(\sigma) \ge 2$, e.g. odd $|\mathrm{Isom}(M)|$ or $\mathrm{Isom}(M) \subset \mathrm{Isom}^+(M)$).
 
 ### C. Drop the "prescribed countable list" restriction for finite-volume / cusped quotients (`Section 10`)
 Currently, `Theorem 1` handles *all* closed locally symmetric $d$-manifolds simultaneously (including variable factor scales and Teichmüller deformations of surface factors), whereas `Section 10` (cusps and torsion) restricts to a **fixed countable list** so it can skip the deformation argument.
