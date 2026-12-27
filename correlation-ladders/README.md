@@ -29,7 +29,7 @@ The program grew out of [Heated Weil forms, Papers VII–IX](https://github.com/
 
 ## First results
 
-- [X.A — Commuting probes](research/commuting.md) characterizes commuting-sign correlations, exact $\mathcal{CP}_8^{\mathrm{ds}} \subsetneq \mathcal{CPSD}_8^{\mathrm{ds}} \subsetneq \mathcal{DNN}_8^{\mathrm{ds}}$ separations, exact rational half-lag ($\epsilon < 0.01041$) and quarter-lag Hausdorff ($0.06288$, 33.9×) two-lag certificates with 16-state CTMC upper bound ($0.10111$), and the universal $L^2(\tau)$ local-rate chain locality bound ($c = 1$). [Output](results/commuting.txt) · [Extensions output](results/xa-extensions.txt)
+- [X.A — Commuting probes](research/commuting.md) characterizes commuting-sign correlations, exact $\mathcal{CP}_8^{\mathrm{ds}} \subsetneq \mathcal{CPSD}_8^{\mathrm{ds}} \subsetneq \mathcal{DNN}_8^{\mathrm{ds}}$ separations, exact rational half-lag ($\epsilon < 0.01041$) and quarter-lag Hausdorff ($0.06288$, 33.9×) two-lag certificates with corrected mixture upper bound ($0.101147$), and the universal $L^2(\tau)$ local-rate chain locality bound ($c = 1$). [Output](results/commuting.txt) · [Extensions output](results/xa-extensions.txt)
 - [X.B — Thermal inspection](research/thermal.md) compares 33,320 pattern and sensor configurations and records the drift/leakage baseline. [Output](results/thermal.txt)
 
 Run from this directory after installing the requirements.
@@ -41,3 +41,8 @@ OPENBLAS_NUM_THREADS=1 python checks/thermal.py
 ```
 
 The temperature model uses dimensionless units and synthetic data. The thermal design is exploratory. No instrument or physical specimen was used.
+
+## Further work
+
+- [X.A — Simultaneous probes](research/arity.md) gives a sharp rank-one theorem with nonzero leakage and a hierarchy for every number of signs from three onward. [Check](checks/arity.py) · [Results](results/arity.txt)
+- [Archived 3D inspection experiment](research/plate3d.md) compares patterned illumination against flash and simple half fields at new defect locations. This is separate from the X.A core. [Check](checks/plate3d.py) · [Results](results/plate3d.txt)

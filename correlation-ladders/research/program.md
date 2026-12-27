@@ -83,7 +83,7 @@ For $p$ jointly uniform commuting signs $Z_1, \dots, Z_p$ on $\{\pm 1\}^p$ gener
 
 In [commuting.md](commuting.md) §3, $A = B^2$ with $B = \bigl(\begin{smallmatrix}.86 & .18\\ .18 & .38\end{smallmatrix}\bigr)$ has individually feasible $A$ and $A^2$, yet forces $\operatorname{tr}(C_2 - A^2) \ge 0.0018536$.
 
-* **Status (updated in [commuting.md](commuting.md) §4):** Exact rational half-lag PSD dual yields $\operatorname{tr}(C_2 - A^2) \ge 0.0520488$ (**28.1×**) and certified operator-norm noise allowance $\epsilon < 0.01041$ (**26×**); exact rational quarter-lag Hausdorff $[0,1]$ dual pushes the point bound to $\operatorname{tr}(C_2 - A^2) \ge 0.06287548$ (**33.9×**, unrounded SDP $0.06404$); explicit 16-state reversible CTMC achieves $0.10111$, leaving a **$1.61\times$** gap.
+* **Status (updated in [commuting.md](commuting.md) §4):** Exact rational half-lag PSD dual yields $\operatorname{tr}(C_2 - A^2) \ge 0.0520488$ (**28.1×**) and certified operator-norm noise allowance $\epsilon < 0.01041$ (**26×**); exact rational quarter-lag Hausdorff $[0,1]$ dual pushes the point bound to $\operatorname{tr}(C_2 - A^2) \ge 0.06287548$ (**33.9×**, unrounded SDP $0.06404$); corrected mixture gives an upper bound of $0.101147$, leaving a **$1.61\times$** gap.
 
 ### X.A.3 · Local-rate locality bounds on interaction graphs (Q1)
 
@@ -124,7 +124,7 @@ To prevent scope sprawl, the following items from the initial brainstorm are **r
 ## 6. Milestone sequence (replacing the 12-week multi-domain sprint)
 
 1. **Completed (Paper VII polish):** Siegel theta / Schottky form $J_8$ context and references added to Paper VII; `checks/milnor.py` verified.
-2. **Completed (Track 2 / X.A core sprint):** Exact $\mathcal{CP}_8^{\mathrm{ds}} \subsetneq \mathcal{CPSD}_8^{\mathrm{ds}} \subsetneq \mathcal{DNN}_8^{\mathrm{ds}}$ separations on 4 signs and all 7 Walsh signs, universal $L^2$ local-rate Q1 bound ($c = 1$), exact rational half-lag ($\epsilon < 0.01041$) and quarter-lag Hausdorff ($0.06288$, **33.9×**) duals, and 16-state CTMC upper bound ($0.10111$).
+2. **Completed (Track 2 / X.A core sprint):** Exact $\mathcal{CP}_8^{\mathrm{ds}} \subsetneq \mathcal{CPSD}_8^{\mathrm{ds}} \subsetneq \mathcal{DNN}_8^{\mathrm{ds}}$ separations on 4 signs and all 7 Walsh signs, universal $L^2$ local-rate Q1 bound ($c = 1$), exact rational half-lag ($\epsilon < 0.01041$) and quarter-lag Hausdorff ($0.06288$, **33.9×**) duals, and corrected mixture upper bound ($0.101147$).
 3. **Completed (Track 3 / Paper IX math extension):** Theorem 2 extended to arbitrary affine images of compact down-closed domains in $\mathbb{R}_{\ge 0}^d$ with machine-precision verification.
 4. **Next (Open X.A targets & submission prep):** Resolve 3-sign collapse and continuous-time Lindbladian embeddability inside $\mathcal{CPSD}_{2^p}^{\mathrm{ds}}$; close the $1.61\times$ lag-2 gap; package Papers VII, VIII, and IX for submission; complete the adversarial audit of IV.H and Paper VI (branch `ant-core-audit`).
 

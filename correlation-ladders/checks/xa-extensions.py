@@ -236,13 +236,34 @@ assert np.allclose(G5, G5_direct) and np.allclose(G5.sum(1), 1.0)
 H5_np = np.array([[float(H5[i][j]) for j in range(5)] for i in range(5)])
 horn_val = float(np.sum(H5_np * G5))
 assert abs(horn_val - (2.0 - math.sqrt(5.0))) < 1e-12
-# Explicit Schoenberg lower bound for all commuting DFT-diagonal dephasing generators on M_5
-s5 = math.sqrt(5.0)
-x_star = ((s5 - 1.0) / (4.0 * (s5 + 1.0))) ** (1.0 / 3.0)
-schoenberg_min = 1.0 - 2.0 * (s5 - 1.0) * x_star + 2.0 * (s5 + 1.0) * (x_star ** 4)
-assert schoenberg_min > 0.151
-print(f"p=3 full A_3 (7 Walsh signs) EXACT CP_8^ds < CPSD_8^ds verified (Horn_5 on 31 faces >= 0): "
-      f"Tr(H5 G5) = {horn_val:.6f} = 2 - sqrt(5) < 0; Schoenberg dephasing min = {schoenberg_min:.6f} > 0.151")
+# Exact 256-bin upper bound for sum x_i - 2.618 sum y_i, on five-cycle.
+# y_i >= x_i^(1+1/r) x_(i+1)^(1+r) by weighted Young. Use the smaller
+# x in the first factor, r = 1,2,4,...,64. Directed rounding is downward.
+def horn_bound():
+    n,scale=256,2**24
+    lower=np.zeros((n,n),dtype=np.int64)
+    for i in range(n):
+        root=i*scale//n
+        for r in (1,2,4,8,16,32,64):
+            for j in range(i,n):
+                a=(root*i*j**(1+r))//(n**(2+r))
+                if a>lower[i,j]:
+                    lower[i,j]=lower[j,i]=a
+            root=math.isqrt(root*scale)
+    # Every entry is in units of 1/(1000*scale). Even 5 terms fit int64.
+    C=(np.arange(1,n+1,dtype=np.int64)[:,None]*(scale//n)*1000-2618*lower)
+    def square(M):
+        Z=np.full_like(M,-10**15)
+        for j in range(n):
+            np.maximum(Z,M[:,j,None]+M[j,:],out=Z)
+        return Z
+    upper=Fraction(int((square(square(C))+C.T).max()),1000*scale)
+    assert upper<=Fraction(515,256)
+    assert 22361**2>5*10000**2 and 2236**2<5*1000**2
+    assert 1-Fraction(2*12361,50000)*upper > Fraction(1,200)
+    return upper
+print('DFT dephasing cycle maximum upper bound',horn_bound(),'Horn trace > 1/200')
+print(f'Pentagon Horn trace {horn_val:.6f}')
 
 # ==============================================================================
 # 2. p=2 two-lag gap: exact half-lag AND quarter-lag Hausdorff duals + 16-state CTMC
@@ -321,7 +342,7 @@ detLh = Lh_f[0][0] * Lh_f[1][1] - Lh_f[0][1] * Lh_f[1][0]
 assert detLh < 0 and (trLh * trLh - 4 * detLh) < Fraction(9)
 eps_half = gaph_f / Fraction(5)
 assert gaph_f > Fraction(52, 1000) and eps_half > Fraction(1, 100)
-print(f"p=2 EXACT half-lag dual (noise-optimal, all Sylvester minors > 0):")
+print(f"p=2 EXACT half-lag dual (all Sylvester minors > 0):")
 print(f"  tr(C2 - A^2) >= {float(gaph_f):.8f} (exact {gaph_f}, {float(gaph_f)/0.001853638:.1f}x old), ||L||_1 < 3 => eps < {float(eps_half):.6f}")
 
 # 2b. Quarter-lag (m_sub=4) Hausdorff [0,1] PSD dual (tightest point bound at C1=A)
@@ -447,7 +468,7 @@ discLq = trLq * trLq - 4 * detLq
 assert detLq < 0 and discLq < Fraction(521, 100) ** 2
 eps_quarter = gapq_f / Fraction(721, 100)
 assert gapq_f > Fraction(62, 1000)
-print(f"p=2 EXACT quarter-lag Hausdorff dual (point-optimal, all Sylvester minors > 0):")
+print(f"p=2 EXACT quarter-lag Hausdorff dual (all Sylvester minors > 0):")
 print(f"  tr(C2 - A^2) >= {float(gapq_f):.8f} (exact {gapq_f}, {float(gapq_f)/0.001853638:.1f}x old)")
 print(f"  L_cert = {[[float(Lq_f[a][b]) for b in range(2)] for a in range(2)]}, c_cert = {float(cq_f):.6f}")
 print(f"  ||L_cert||_1 = {math.sqrt(float(discLq)):.6f} < 5.21 => eps < {float(eps_quarter):.6f}")
@@ -477,7 +498,31 @@ C2_16 = V16.T @ expm(2.0 * Q16) @ V16
 err_16 = float(np.linalg.norm(C1_16 - A_np, 'fro'))
 gap_16 = float(np.trace(C2_16 - A_np @ A_np))
 assert err_16 < 1e-6 and gap_16 < 0.1012
-print(f"p=2 16-state reversible CTMC upper bound verified (28 edges): "
+# Finite decimals as rationals. Horner evaluation of the degree-400 Taylor
+# polynomial applied to the two sign columns, with a spectral remainder.
+def exact_chain(t):
+    scale=10**8
+    Q=np.zeros((16,16),dtype=object)
+    for i,j,w in CTMC16_EDGES:
+        a=Fraction(str(w))*scale
+        assert a.denominator==1
+        Q[i,j]=Q[j,i]=int(a)
+        Q[i,i]-=int(a)
+        Q[j,j]-=int(a)
+    assert int(max(abs(Q).sum(1)))*t<=100*scale
+    rem=Fraction(100**401,math.factorial(401))
+    assert rem<Fraction(1,10**30)
+    Z=np.array([[1 if i<8 else -1,1 if (i//4)%2==0 else -1] for i in range(16)],dtype=object)
+    Y,den=Z,1
+    for j in range(400,0,-1):
+        den*=j*scale
+        Y=Z*den+t*(Q@Y)
+    return (Z.T@Y)*Fraction(1,16*den)
+target=np.array([[7720,2232],[2232,1768]],dtype=object)*Fraction(1,10000)
+assert ((exact_chain(1)-target)**2).sum()<Fraction(59,10**9)**2
+assert np.trace(exact_chain(2)-target@target)<Fraction(10110699,10**8)
+print('Rational Taylor enclosures: first error < 6e-8, second gap < .101107')
+print(f"p=2 16-state reversible CTMC candidate (28 edges): "
       f"tr(C2 - A^2) = {gap_16:.8f} (||C1 - A||_F = {err_16:.2e}, ratio UB/LB = {gap_16/float(gapq_f):.2f}x)")
 
 # ==============================================================================

@@ -1,0 +1,13 @@
+k 3 first coefficient 1/8 second 1/5 gap 3/80
+k 4 first coefficient 1/16 second 1/10 gap 1/40
+k 5 first coefficient 1/32 second 1/20 gap 1/64
+k 6 first coefficient 1/64 second 1/40 gap 3/320
+k 7 first coefficient 1/128 second 1/80 gap 7/1280
+k 8 first coefficient 1/256 second 1/160 gap 1/320
+k 9 first coefficient 1/512 second 1/320 gap 9/5120
+k 10 first coefficient 1/1024 second 1/640 gap 1/1024
+k 11 first coefficient 1/2048 second 1/1280 gap 11/20480
+k 12 first coefficient 1/4096 second 1/2560 gap 3/10240
+three-sign robust test passed
+binary exchange models passed
+rank-two fiber multiplicities verified
