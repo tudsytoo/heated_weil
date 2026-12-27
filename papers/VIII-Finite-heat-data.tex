@@ -17,10 +17,12 @@
 \begin{document}
 \noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER VIII \hfill 27 DECEMBER 2026}\par
 \vspace{8pt}\noindent{\color{ink}\LARGE\bfseries How many points determine a manifold\\from heat?}\par\vspace{4pt}
-\noindent{\small Andrew R. Sinton \quad / \quad Research draft for independent review}\par\medskip\hrule\medskip
+\noindent{\small Andrew R. Sinton \quad / \quad Preprint}\par\medskip\hrule\medskip
 
 \noindent\textbf{Abstract.}
 Two known distinct positive times suffice on arbitrary smooth closed connected manifolds of dimension $d\ge2$ using $d^2+2d+3$ vertices. We use the full joint set of heat matrices. At a single time a sharper statement holds. For closed connected real-analytic Riemannian manifolds of dimension $d$, we give a sufficient number of vertices for reconstruction from the set of all heat matrices. The bound is $d(d+1)/2+d+3$. We use a collapsing simplex to produce coordinates in a heat embedding. A dimension argument makes a single target frame work on a whole neighborhood. Analytic continuation and the heat semigroup then recover the Riemannian metric. The data have finite arity but can require infinitely many moments. For smooth metrics two vertices suffice at $d$ times under a local rank condition.
+
+\noindent{\small\textbf{MSC 2020:} 58J53, 58J35, 35R30, 53C24.\quad \textbf{Keywords:} inverse spectral geometry, heat embedding, heat kernel Gram matrices, unique continuation, finite-arity reconstruction.}
 
 \section{What is observed?}
 Let $M$ be a closed connected real-analytic Riemannian manifold, meaning both manifold and metric are analytic. Write $K_t$ for the kernel of $e^{-t\Delta}$ relative to Riemannian volume, with $\Delta\ge0$. Set
@@ -46,7 +48,7 @@ The law of the heat matrix of $n$ independent full-support samples determines th
 The support of the law is the entire compact image by continuity and full support. On the union of two compact images polynomials determine a finite measure by Stone--Weierstrass. Thus for any two nonisometric examples some monomial distinguishes them. This gives no uniform bound on its degree.
 \end{proof}
 
-Such monomials are products of heat kernels indexed by multigraphs with loops and repeated edges. Paper VII treats two vertices and five parallel edges on a special pair of tori. In this paper the number of vertices is bounded, while the allowed edge multiplicities are arbitrary. A single random matrix is not the input to the theorem.
+Such monomials are products of heat kernels indexed by multigraphs with loops and repeated edges. The companion note [7] (Paper VII in the repository) treats two vertices and five parallel edges on Milnor's isospectral flat tori. In this paper the number of vertices is bounded, while the allowed edge multiplicities are arbitrary. A single random matrix is not the input to the theorem.
 
 \section{The embedding and its coordinates}
 
@@ -125,7 +127,7 @@ Hence the maps coincide and are orthogonal. The third patch removes the ambiguit
 It follows that the full heat kernels coincide on $U_1\times U_1$ under $f_1$. The small-time distance formula $-4t\log K_t(x,y)\to d(x,y)^2$ makes $f_1$ a local isometry. Choose a small embedded geodesic sphere bounding a ball with closure in this patch. The identified orthonormal eigenfunctions have matching restrictions and normal derivatives there. The Cauchy spectral data theorem [4, Theorem 1.1] now gives global isometry.
 \end{proof}
 
-The rank assumption holds for simple spectrum. Take $d$ eigenfunctions with independent differentials at a point, possible by $C^1$ density. Move slightly so none vanishes, by unique continuation. The differentials of their squares are then independent. If the diagonal heat differentials over all times did not span at this point, a common nonzero annihilating tangent vector would annihilate every squared eigenfunction by uniqueness of the differentiated series. Thus $d$ times suffice for the rank test. Related simple-spectrum recovery from local counting functions is studied by Wang, Wyman and Xi [5]. The theorem here specifically allows repeated eigenvalues under the diagonal rank hypothesis. This hypothesis fails on homogeneous spaces, including the tori of Paper VII.
+The rank assumption holds for simple spectrum. Take $d$ eigenfunctions with independent differentials at a point, possible by $C^1$ density. Move slightly so none vanishes, by unique continuation. The differentials of their squares are then independent. If the diagonal heat differentials over all times did not span at this point, a common nonzero annihilating tangent vector would annihilate every squared eigenfunction by uniqueness of the differentiated series. Thus $d$ times suffice for the rank test. Related simple-spectrum recovery from local counting functions is studied by Wang, Wyman and Xi [5]. The theorem here specifically allows repeated eigenvalues under the diagonal rank hypothesis. This hypothesis fails on homogeneous spaces, including Milnor's flat tori [7].
 
 \section{Two snapshots for arbitrary smooth metrics}
 
@@ -244,11 +246,10 @@ The dimension count resembles finite-witness arguments for invariant embeddings 
 
 \section*{References}
 [1] P. B\'erard, G. Besson and S. Gallot, Embedding Riemannian manifolds by their heat kernel, Geom. Funct. Anal. 4 (1994), 373--398.\par
-[2] N. Dym and S. J. Gortler, \href{https://arxiv.org/abs/2205.02956}{Low Dimensional Invariant Embeddings for Universal Geometric Learning}.\par
-[3] C. B. Morrey Jr. and L. Nirenberg, On the analyticity of the solutions of linear elliptic systems of partial differential equations, Comm. Pure Appl. Math. 10 (1957), 271--290.
-\par
+[2] N. Dym and S. J. Gortler, \href{https://arxiv.org/abs/2205.02956}{Low-Dimensional Invariant Embeddings for Universal Geometric Learning}, Found. Comput. Math. (2024), arXiv:2205.02956.\par
+[3] C. B. Morrey Jr. and L. Nirenberg, On the analyticity of the solutions of linear elliptic systems of partial differential equations, Comm. Pure Appl. Math. 10 (1957), 271--290.\par
 [4] K. Krupchyk, Y. Kurylev and M. Lassas, \href{https://arxiv.org/abs/0709.2171}{Inverse spectral problems on a closed manifold}, J. Math. Pures Appl. 90 (2008), 42--59.\par
-[5] X. Wang, E. L. Wyman and Y. Xi, \href{https://doi.org/10.1112/blms.70255}{Hearing the shape of a drum by knocking around}, Bull. Lond. Math. Soc. 58 (2026), e70255.
-\par
-[6] N. Aronszajn, A unique continuation theorem for solutions of elliptic partial differential equations or inequalities of second order, J. Math. Pures Appl. 36 (1957), 235--249.
+[5] X. Wang, E. L. Wyman and Y. Xi, \href{https://doi.org/10.1112/blms.70255}{Hearing the shape of a drum by knocking around}, Bull. Lond. Math. Soc. 58 (2026), e70255.\par
+[6] N. Aronszajn, A unique continuation theorem for solutions of elliptic partial differential equations or inequalities of second order, J. Math. Pures Appl. 36 (1957), 235--249.\par
+[7] A. R. Sinton, The fifth heat moment distinguishes Milnor's tori at every positive time, companion preprint (Paper VII in this repository), 2026.
 \end{document}
