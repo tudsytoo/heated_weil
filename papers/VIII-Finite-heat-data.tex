@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\definecolor{ink}{RGB}{22,67,88}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\K}{\mathcal K}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{myheadings}
+\markright{\small Heated Weil forms \quad / \quad VIII \qquad Finite heat data}
+\begin{document}
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER VIII \hfill 27 DECEMBER 2026}\par
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries How many points determine an analytic manifold from heat?}\par\vspace{4pt}
+\noindent{\small Andrew R. Sinton \quad / \quad Research draft for independent review}\par\medskip\hrule\medskip
+
+\noindent\textbf{Abstract.}
+Fix one known positive time. For closed connected real-analytic Riemannian manifolds of dimension $d$, we give a sufficient number of vertices for reconstruction from the set of all heat matrices. The bound is $d(d+1)/2+d+3$. We use a collapsing simplex to produce coordinates in a heat embedding. A dimension argument makes a single target frame work on a whole neighborhood. Analytic continuation and the heat semigroup then recover the Riemannian metric. The data have finite arity but can require infinitely many moments. For smooth metrics a separate three-point argument uses multiple times and a local rank condition.
+
+\section{What is observed?}
+Let $M$ be a closed connected real-analytic Riemannian manifold, meaning both manifold and metric are analytic. Write $K_t$ for the kernel of $e^{-t\Delta}$ relative to Riemannian volume, with $\Delta\ge0$. Set
+\[
+ \K_n(M,t)=\left\{(K_t(x_i,x_j))_{i,j=1}^n:x_i\in M\right\}.
+\]
+Repeated points are allowed. Diagonal entries are included. The entries refer to the same ordered tuple. Permuting the points does not change the set of attainable matrices.
+
+\begin{theorem}\label{th:main}
+Let $M,N$ be as above of the same dimension $d\ge1$. Fix $t>0$ and put
+\[
+ D=d(d+1)/2,\qquad n=d+1+D+2.
+\]
+If $\K_n(M,t)\subseteq\K_n(N,t)$ then $M$ and $N$ are isometric.
+\end{theorem}
+
+For surfaces the bound is eight, and in dimension three it is twelve. No optimality is asserted. The following probabilistic version requires no registration of samples between experiments.
+
+\begin{corollary}
+The law of the heat matrix of $n$ independent full-support samples determines the isometry class in this category. In particular the integrals of all monomials in its entries, with independent normalized volume samples, suffice.
+\end{corollary}
+\begin{proof}
+The support of the law is the entire compact image by continuity and full support. On the union of two compact images polynomials determine a finite measure by Stone--Weierstrass. Thus for any two nonisometric examples some monomial distinguishes them. This gives no uniform bound on its degree.
+\end{proof}
+
+Such monomials are products of heat kernels indexed by multigraphs with loops and repeated edges. Paper VII treats two vertices and five parallel edges on a special pair of tori. In this paper the number of vertices is bounded, while the allowed edge multiplicities are arbitrary. A single random matrix is not the input to the theorem.
+
+\section{The embedding and its coordinates}
+
+Use a real orthonormal eigenbasis $(\phi_j)$ including the constant mode, with eigenvalues $\lambda_j$. The heat embedding [1] in the present normalization is
+\[
+ h(x)=(e^{-t\lambda_j/2}\phi_j(x))_j\in\ell^2,\qquad
+ \langle h(x),h(y)\rangle=K_t(x,y).
+\]
+The map is injective and immersive since eigenfunction expansions of smooth functions converge in $C^1$ by elliptic regularity and Sobolev embedding. It is an embedding by compactness. Even the span of the image of any nonempty open set is dense. Indeed its orthogonal complement gives analytic functions $\langle c,h(x)\rangle$ vanishing there, hence everywhere, and taking Fourier coefficients gives $c=0$.
+
+Here are details on analyticity. On the product with a real interval the series
+\[\sum_j c_j e^{-t\lambda_j/2}\phi_j(x)\cosh(r\sqrt{\lambda_j})\]
+is smooth and solves the elliptic equation $(\Delta_x-\partial_r^2)u=0$. Convergence with derivatives on compact intervals follows from exponential decay and elliptic estimates. Analytic elliptic regularity [3] gives the scalar assertion. Likewise the kernel is jointly analytic by using $\phi_j(x)\phi_j(y)$ and $\cosh(r\sqrt{2\lambda_j})$ for $\Delta_x+\Delta_y$. Finally $h$ is analytic as a Hilbert-valued map. In a chart the squared norm of each derivative is the corresponding mixed derivative of $K_t$ on the diagonal. Local analytic bounds on a smaller chart give $\|\partial^\alpha h\|\le C R^{|\alpha|}\alpha!$ by taking square roots, which suffices by Taylor's formula.
+
+Give the manifold the auxiliary metric induced by $h$. A heat frame $e$ consists of a point $p$ and an ordered orthonormal basis $e_i$ of the tangent space of the image at $h(p)$. Its bundle $\F$ is compact analytic of dimension $D$. Use projection coordinates
+\[
+ u_i=\langle h(x)-h(p),e_i\rangle.
+\]
+Their derivative at $p$ is an isomorphism. Write $h_e(u)$ for the resulting local parametrization of the image, centered at $h_e(0)=h(p)$. There are a common ball $U$ about zero and a common chord radius $\delta>0$ such that for all frames on either manifold the parametrization is analytic in $(e,u)$ on $U$, and points at chord distance below $\delta$ with coordinates in $U$ are on this branch. Indeed apply the inverse function theorem with parameters on finitely many frame neighborhoods and shrink the ball. A failure of a uniform chord radius would give a convergent sequence of frames and points with equal limiting image to the base point. Injectivity puts them eventually in the same uniqueness neighborhood. Shrink $U$ so all parametrized points are at chord distance below $\delta/2$.
+
+\section{How to synchronize the frame}
+
+\begin{lemma}\label{lem:fiber}
+Let $U\subset\R^d$ be a connected open ball, $P$ a second-countable analytic manifold of dimension $D$, and $F:P\times U\times U\to\R$ analytic and symmetric in the last arguments. Suppose no $F(p,\cdot,\cdot)$ vanishes identically. For $m>D+1$ the tuples $(u_1,\ldots,u_m)$ for which some $p$ satisfies
+$F(p,u_i,u_j)=0$ for all $i<j$ have Lebesgue measure zero.
+\end{lemma}
+\begin{proof}
+Consider the incidence set before projecting away $p$. First suppose some $u_i$ has a nonzero section $F(p,u_i,\cdot)$, meaning not identically zero. For each $j\ne i$ this section vanishes at $u_j$ to finite positive order by analyticity. Choose a derivative in its last variable of one order less which vanishes there and has a nonzero first partial derivative there. The resulting $m-1$ scalar equations have independent differentials, since each has its own $u_j$ block and otherwise depends only on $p,u_i$. They put the given point on a smooth submanifold of codimension $m-1$ wherever the selected minors are nonzero. Taking the countable union over all derivative choices covers this part, even where orders change.
+
+If every section is identically zero, choose $v$ in a fixed countable dense subset of $U$ with $F(p,\cdot,v)$ not identically zero. Such a $v$ exists by continuity. Now all $u_i$ are zeros of this single function. The same derivative argument gives $m$ independent equations. In both cases the incidence set is covered by countably many smooth coordinate patches of dimension at most $D+md-(m-1)<md$. Their projections have measure zero by local Lipschitz continuity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Fix one source frame $e$ on $M$. For arbitrary $m=D+2$ points $u_j\in U$, take the tuple consisting of the base point, the $d$ points with coordinates $\varepsilon b_i$ for the standard basis $b_i$ of $\R^d$, and the $m$ probes at $u_j$. Its Gram matrix occurs on $N$ by hypothesis. Take a subsequential limit of matching tuples as $\varepsilon\downarrow0$.
+
+The target base point converges to some $p'$. The $d$ target chords from the moving base to the matching simplex points, divided by $\varepsilon$, converge along a further subsequence to a tangent orthonormal frame $e'$ at $h_N(p')$. Indeed all their inner products converge to those of the source tangent basis. In a local chart the parameter increments are $O(\varepsilon)$ by a bounded local inverse for a tangent projection, so the normalized chords are tangent in the limit by first-order expansion. This argument avoids any appeal to compactness of an infinite-dimensional unit sphere.
+
+The chord inner products of each probe with the normalized simplex chords give precisely its limiting coordinates $u_j$. Chord distances to the base are preserved. Hence all target probes are in the specified branch and have images $h_{e'}(u_j)$. Thus every tuple admits a frame $e'$ solving the equations of Lemma~\ref{lem:fiber} for
+\[
+ F(e',u,v)=\langle h_e(u),h_e(v)\rangle
+           -\langle h_{e'}(u),h_{e'}(v)\rangle .
+\]
+The lemma implies there is one frame for which this function vanishes identically.
+
+Equality of the full local Gram kernels extends the linear map $h_e(u)\mapsto h_{e'}(u)$ to a surjective Hilbert-space isometry, by the dense-span property on both sides. Identify the two Hilbert spaces by this isometry. The two connected compact analytic embedded submanifolds now agree on a relatively open patch. They agree globally. Indeed the points of local agreement form an open set on the first image. At any limit point, closedness of the second image and continuity of both tangent bundles give the same point and tangent plane. Both images are locally analytic graphs over this plane. Their difference vanishes on a nonempty open subset of a common small ball and hence on the ball, testing against arbitrary continuous linear functionals. Local agreement is therefore closed. Connectedness, then compactness and connectedness of the other image, give equality.
+
+We obtain a diffeomorphism preserving $K_t$ pointwise. The Riemannian volume is uniquely determined by the equation $\int K_t(x,y)d\mu(y)=1$ among finite measures. For the difference of two solutions, integration against each eigenfunction in $x$ shows all eigenfunction coefficients vanish, and their span is uniformly dense in the continuous functions. Consequently the diffeomorphism preserves volume. It intertwines the two heat operators and hence the Laplacians by the injective spectral map $\lambda\mapsto e^{-t\lambda}$. Their principal symbols recover the original inverse metrics, proving isometry.
+\end{proof}
+
+\section{Trading time for vertices on smooth manifolds}
+
+Now assume only smoothness, in dimension $d\ge2$. In this section the data are the set of attainable triples of points with the whole heat matrix recorded at all times for the \emph{same} triple. A countable time set with an accumulation point inside $(0,\infty)$ suffices by analyticity in time. Equality of the corresponding joint laws for independent full-support samples also suffices by compactness in the product topology.
+
+\begin{theorem}\label{th:smooth}
+Suppose at some point of $M$ the map
+\[
+ x\longmapsto (K_{t_1}(x,x),\ldots,K_{t_d}(x,x))
+\]
+has rank $d$ for some positive times. If all triple data of $M$ occur on $N$, the two closed connected smooth manifolds are isometric. No simplicity assumption on the spectrum is required.
+\end{theorem}
+\begin{proof}
+Write $D_M,D_N$ for the two diagonal maps. There is a ball of values with a smooth inverse branch in $M$. By inclusion this ball is contained in the image of $D_N$. Choose a regular value of $D_N$ there by Sard's theorem. Compactness and the inverse function theorem give, after shrinking the ball, a finite list of smooth inverse branches exhausting its preimage in $N$. On the source patch $U$ this gives finitely many local diffeomorphisms $F_i$ exhausting the candidates for each point.
+
+The finitely many branch triples that match all heat entries define closed subsets covering $U^3$. Some one of them works throughout a product $U_1\times U_2\times U_3$ of nonempty open subsets, by Baire. Write $f_i$ for the three resulting maps. In particular for $i\ne j$,
+\[
+ K_t^M(x,y)=K_t^N(f_i(x),f_j(y))\qquad(x\in U_i,\ y\in U_j,\ t>0).
+\]
+Uniqueness of absolutely convergent exponential sums gives equality for each spectral projector kernel, taking absent projectors to be zero. Indeed multiply by the exponential of the lowest disputed eigenvalue and let time tend to infinity. For an eigenvalue on either side write its projector as $\Phi(x)^T\Phi(y)$ in a real orthonormal basis. The vectors on any open patch span the whole coefficient space by unique continuation. Thus the rank of a cross kernel is the multiplicity, as seen by choosing bases of evaluation vectors on the two patches. The multiplicities on the two manifolds therefore agree.
+
+At each eigenvalue write $v_i(x)=\Phi_M(x)$ and $w_i(x)=\Phi_N(f_i(x))$. There is an invertible matrix $A_i$ with $w_i=A_i v_i$ on $U_i$. Any linear dependence of the $v_i$ is preserved by testing against all $w_j$ on a second patch, and the converse follows in reverse. The three cross identities now give
+\[
+ A_1^TA_2=A_1^TA_3=A_2^TA_3=I.
+\]
+Hence the maps coincide and are orthogonal. The third patch removes the ambiguity between an invertible matrix and its inverse transpose.
+
+It follows that the full heat kernels coincide on $U_1\times U_1$ under $f_1$. The small-time distance formula $-4t\log K_t(x,y)\to d(x,y)^2$ makes $f_1$ a local isometry. Choose a small embedded geodesic sphere bounding a ball with closure in this patch. The identified orthonormal eigenfunctions have matching restrictions and normal derivatives there. The Cauchy spectral data theorem [4, Theorem 1.1] now gives global isometry.
+\end{proof}
+
+The rank assumption holds for simple spectrum. Take $d$ eigenfunctions with independent differentials at a point, possible by $C^1$ density. Move slightly so none vanishes, by unique continuation. The differentials of their squares are then independent. If the diagonal heat differentials over all times did not span at this point, a common nonzero annihilating tangent vector would annihilate every squared eigenfunction by uniqueness of the differentiated series. Thus $d$ times suffice for the rank test. Related simple-spectrum recovery from local counting functions is studied by Wang, Wyman and Xi [5]. The theorem here specifically allows repeated eigenvalues under the diagonal rank hypothesis. This hypothesis fails on homogeneous spaces, including the tori of Paper VII.
+
+\section{Scope and tests}
+The single-time result uses analytic continuation twice, in the incidence bound and in extending the patch. The proof does not cover arbitrary smooth metrics. It also takes limits of nearly coincident points. No noise tolerance follows from the arity bound. On any compact parameter family with continuous heat-data images in Hausdorff distance, injectivity on isometry classes yields a qualitative inverse modulus by compactness, provided the parameter quotient is compact Hausdorff and metrizable. Quantifying that modulus is a separate problem.
+
+The dimension count resembles finite-witness arguments for invariant embeddings [2]. Here the parameters are target frames and the equations share a probe. The distinction between a full law and a sample is important in applications. A diffusion MR sequence generally measures a Fourier transform of a path law, not this heat Gram matrix.
+
+\section*{References}
+[1] P. B\'erard, G. Besson and S. Gallot, Embedding Riemannian manifolds by their heat kernel, Geom. Funct. Anal. 4 (1994), 373--398.\par
+[2] N. Dym and S. J. Gortler, \href{https://arxiv.org/abs/2205.02956}{Low Dimensional Invariant Embeddings for Universal Geometric Learning}.\par
+[3] C. B. Morrey Jr. and L. Nirenberg, On the analyticity of the solutions of linear elliptic systems of partial differential equations, Comm. Pure Appl. Math. 10 (1957), 271--290.
+\par
+[4] K. Krupchyk, Y. Kurylev and M. Lassas, \href{https://arxiv.org/abs/0709.2171}{Inverse spectral problems on a closed manifold}, J. Math. Pures Appl. 90 (2008), 42--59.\par
+[5] X. Wang, E. L. Wyman and Y. Xi, \href{https://doi.org/10.1112/blms.70255}{Hearing the shape of a drum by knocking around}, Bull. Lond. Math. Soc. 58 (2026), e70255.
+\end{document}

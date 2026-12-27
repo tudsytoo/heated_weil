@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\definecolor{ink}{RGB}{22,67,88}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{myheadings}
+\markright{\small Heated Weil forms \quad / \quad IX \qquad Recovering motion from increments}
+\begin{document}
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER IX \hfill 27 DECEMBER 2026}\par
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries Recovering restricted motion from four positions\\ without an absolute origin}\par\vspace{4pt}
+\noindent{\small Andrew R. Sinton \quad / \quad Research draft and synthetic feasibility study}\par\medskip\hrule\medskip
+
+\noindent\textbf{Abstract.}
+The joint law of three successive displacements identifies a compact state space and a transition kernel up to translation, under full support and continuity assumptions. The argument conditions on displacements approaching a directional maximum. It needs neither equilibrium nor an infinite mixing interval. Six-site and connected reflecting simulations compare gradient waveforms for distinguishing two known candidates. The advantage depends strongly on orientation, phase information and the choice of baseline. This is not a scanner protocol or a clinical result.
+
+\section{What ideal diffusion encoding observes}
+
+Let $X_0,\ldots,X_3$ be positions at four times and $U_j=X_j-X_{j-1}$. Ideal narrow effective gradient impulses with vector areas in phase units
+\[
+           (-k_1,\ k_1-k_2,\ k_2-k_3,\ k_3)
+\]
+sum to zero. Up to the sign convention their normalized complex signal is
+\[
+ S(k_1,k_2,k_3)=\mathbb E\exp\left(i\sum_{j=1}^3 k_j\cdot U_j\right).
+\]
+This assumes a single motion law without position-dependent signal weights. The full complex function determines the increment law. Four positions do not mean four measurements. The domain of $S$ has dimension $3d$ for positions in $\R^d$. The signals are not the heat matrices considered in Paper VIII.
+
+Diffusion pore imaging and propagator recovery are established subjects. See [1--3] for double encoding, phase information and other strategies for acquiring the propagator. Here the question is what can be inferred solely from consecutive increments at fixed positive lags.
+
+\section{Recovery by an extreme displacement}
+\begin{theorem}
+Let $K\subset\R^d$ be compact and nonempty. Suppose $(X_0,X_1)$ has support $K^2$ and subsequent steps are Markov on $K$ with weakly continuous kernels $P$ from time 1 to 2 and $Q$ from time 2 to 3. Assume $P(x,\cdot)$ has support $K$ for each $x$. If some known direction $e$ has a unique maximizing point $b$ on $K$, the joint law of $(U_1,U_2,U_3)$ determines $K$ and $Q$ up to a common translation. This comparison uses the same direction for both candidate systems.
+\end{theorem}
+\begin{proof}
+The supremum $w$ of the support of $e\cdot U_1$ equals the width $\max_K e\cdot x-\min_K e\cdot x$. Each event $A_\epsilon=\{e\cdot U_1>w-\epsilon\}$ has positive probability. On it $e\cdot X_1>e\cdot b-\epsilon$, so $X_1$ tends uniformly to $b$ as $\epsilon\downarrow0$ by compactness and uniqueness. A unique minimizing point is unnecessary.
+
+For any continuous test $f$ on $(K-K)^2$, the conditional expectation of $f(U_2,U_2+U_3)$ given the past through time 1 equals
+\[
+ H_f(X_1),\qquad
+ H_f(x)=\int P(x,dy)\int Q(y,dz)f(y-x,z-x).
+\]
+This function is continuous by weak continuity and uniform continuity of the integrand on a compact set. Thus the observable conditional joint law given $A_\epsilon$ converges weakly to the image of $P(b,dy)Q(y,dz)$ under $(y,z)\mapsto(y-b,z-b)$. The first marginal has support exactly $K-b$. Disintegration identifies the translated $Q$ almost everywhere for this marginal. Weak continuity and full support extend it uniquely to every point.
+\end{proof}
+
+A common generic direction exists for any two candidates since their support functions are Lipschitz and differentiable almost everywhere, and differentiability implies a single supporting point. This gives uniqueness even when the direction is not prescribed in advance. Selecting a favorable direction stably from data is another problem. For a reversible diffusion with $Q=e^{-\tau A}$ at known lag $\tau$ and unique invariant probability, the probability is recovered from $Q$ and $A=-\tau^{-1}\log Q$ by self-adjoint functional calculus. There is no comparable generator assertion here for general nonreversible chains.
+
+\paragraph{The cost of conditioning.}
+On $A_\epsilon$ let the known cap radius bound be $r_\epsilon=\sup\{|x-b|:e\cdot x>e\cdot b-\epsilon,\ x\in K\}$. The bias for a given $f$ is at most the modulus of continuity of $H_f$ at $r_\epsilon$. For $|f|\le1$ an increment law error of at most $\delta$ in the dual norm against bounded tests changes the conditional mean by at most $2\delta/\Pr(A_\epsilon)$ for a fixed event with $\delta<\Pr(A_\epsilon)$. This follows by subtracting the numerators and then the denominators. It does not control the additional error in estimating $w$. A narrow cap can have tiny probability. Bounded frequency coverage with noise supplies no automatic small error in this norm.
+
+\section{A pair invisible to two ideal impulses}
+
+Consider two sets of positions in micrometres
+\[
+ A=(0,1,4,10,12,17),\qquad B=(0,1,8,11,13,17).
+\]
+These classical homometric sets [4] have identical signed pair-difference multisets but are neither translates nor reflections. Start uniformly and use generator $L=(\mathbf1\mathbf1^T/6-I)/\tau$ with positive exchange time $\tau$. At lag $t$ the transition matrix is $e^{-t/\tau}I+(1-e^{-t/\tau})\mathbf1\mathbf1^T/6$. Thus for either set $C$ the two-impulse signal is
+\[
+ e^{-t/\tau}+(1-e^{-t/\tau})\left|\tfrac16\sum_{x\in C} e^{ikx}\right|^2.
+\]
+No choice of lag or frequency distinguishes the pair in this ideal two-position model. At long mixing times the three-position signal instead involves the product of three Fourier amplitudes whose arguments sum to zero. Phase information can survive.
+
+The full four-position inversion is checked in \texttt{checks/diffusion.py} at three equal 20 ms intervals and $\tau=20$ ms. With positions on the specified unit grid, all displacements are integers from $-17$ through 17. A $35^3$ Fourier grid therefore inverts exactly in arithmetic without rounding. The slice $U_1=17$ has probability about $.01756$ and fixes $X_1=17$. Read the occupied $U_2$ values, then normalize each row for $(U_2,U_2+U_3)$. Numerical maximum entry error was below $4\cdot10^{-16}$. This is an algebra check on noiseless simulated data. The 42,875 grid values and large frequencies are a serious obstacle to direct use.
+
+\section{A smaller task with finite gradient lobes}
+Here the target is classification between the two fixed models, not inversion. Use a 60 ms encoding window, $\tau=20$ ms and a peak effective gradient of 80 mT/m. For a lobe of duration $w$ use a trapezoid with two 0.6 ms linear ramps. Place equal gaps between lobes. Propagate the row vector of complex weights by the time-ordered exponential with generator
+\[
+ L+i(2.67522\cdot10^{-4})G(s)\operatorname{diag}(x)
+\]
+using ms, micrometres and mT/m. This is the finite-state phase accumulation equation. The numerical constant is the assumed proton gyromagnetic ratio in the displayed units. For each equal-width pattern search all integer widths from 2 ms up to the available duration divided by the number of lobes. For the asymmetric pair search integer widths $2\le w_1\le w_2$ with sum at most 60, scaling amplitudes inversely by $w_i-0.6$ for balance and saturating the peak. Reversibility makes the reversed search redundant. These are restricted searches. Midpoint integration uses eight steps on each ramp. Repeating the equal-width winners with 64 steps changes each complex difference by less than $2\cdot10^{-5}$.
+
+\begin{center}
+\begin{tabular}{lrrr}
+Effective pattern & Widths (ms) & $|\Delta S|$ & Ideal accuracy\\\hline
+$(1,-1)$ & 23, 23 & .00502 & 63.1\%\\
+Unequal balanced pair & 16, 44 & .02745 & 96.6\%\\
+$(1/2,-1,1/2)$ & 19 each & .03386 & 98.8\%\\
+$(1,-1,-1,1)$ & 15 each & .01928 & 90.1\%\\
+$(1,-1,1,-1)$ & 15 each & .00077 & 52.0\%
+\end{tabular}
+\end{center}
+Accuracy is a calculation with equal priors, known means, no phase drift and 16 independent repeats with Gaussian noise of standard deviation .03 per quadrature per repeat. It equals $\Phi(\sqrt{16}|\Delta S|/(2\cdot.03))$, with $\Phi$ the standard normal distribution function. These are model-based discrimination probabilities. No clinical data or trained classifier was used.
+
+\paragraph{Two ways to lose the advantage.}
+First, mixed orientations matter. Mirroring conjugates the signal. Equal amounts of each candidate and its mirror leave only the real difference. The three-lobe winner then gives 54.9\% accuracy. Even reoptimizing its width for the mirror mixture yields a gap of only .00190 versus .00502 for the equal pair. Second, at 40 mT/m the optimized three-lobe gap is .00992 and the unequal pair gives .00889. Matching the 80 mT/m three-lobe separation in units of noise by repeating the 40 mT/m experiment would require roughly 12 times as many averages under these assumptions. Additional computation alone cannot restore the information lost from the likelihood.
+
+\section{A connected reflecting phantom}
+
+We next test whether the ranking survives a change in the physics of motion. Use a two-dimensional reflecting horizontal channel $[-.5,17.5]\times[-.25,.25]$ with the six rectangles $[x-.25,x+.25]\times[-2,2]$ attached at the positions $x$ of either candidate. All lengths are in micrometres. Both areas are $19.5$ square micrometres. The drawings are to the same scale.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(390,64)
+\color{ink}
+\put(4,28){\rule{180pt}{5pt}}
+\multiput(6.5,10)(10,0){2}{\rule{5pt}{40pt}}
+\put(46.5,10){\rule{5pt}{40pt}}\put(106.5,10){\rule{5pt}{40pt}}
+\put(126.5,10){\rule{5pt}{40pt}}\put(176.5,10){\rule{5pt}{40pt}}
+\put(206,28){\rule{180pt}{5pt}}
+\multiput(208.5,10)(10,0){2}{\rule{5pt}{40pt}}
+\put(288.5,10){\rule{5pt}{40pt}}\put(318.5,10){\rule{5pt}{40pt}}
+\put(338.5,10){\rule{5pt}{40pt}}\put(378.5,10){\rule{5pt}{40pt}}
+\put(4,53){\small Geometry A}\put(206,53){\small Geometry B}
+\end{picture}
+\end{center}
+Start at uniform equilibrium with diffusivity $D=1$ square micrometre per ms. Apply the effective gradient along the channel. In \texttt{checks/reflecting.py} a square finite-volume grid of spacing $h$ has jump rate $D/h^2$ across shared faces and zero flux at walls. Each step sandwiches Crank--Nicolson diffusion between half phase increments at the midpoint gradient. On the $h=.25$, time-step $.1$ ms grid, search two balanced lobes with widths $4,6,\ldots,30$ ms for the shorter one and even widths up to the time limit for the other, and three lobes of equal integer widths 4 through 20 ms as before. Retest the winners with time step $.05$ ms, at $h=.125$ and $.0625$.
+\[
+\begin{array}{c|c|r|rrr}
+ G &\text{pattern}&\text{width per lobe}&h=.25&h=.125&h=.0625\\\hline
+ 40&\text{equal pair}&30&.00277&.00293&.00300\\
+ 40&\text{three}&20&.00070&.00071&.00071\\
+ 80&\text{equal pair}&20&.00939&.00973&.00989\\
+ 80&\text{three}&20&.00429&.00431&.00432
+\end{array}
+\]
+These are complex gap magnitudes, with units as in Section 4. The best unequal pairs gave refined gaps .00271 and .00950. Here two lobes win at both strengths. The connected channels have no guarantee of equal two-position data. Mesh checks support the ranking, not high precision in the last digit.
+
+\subsection{When diffusion speed can imitate shape}
+Allow each candidate its own unknown diffusivity in $[.75,1.25]$. For two readouts define the criterion
+\[
+ \min_{D_A,D_B}\left(\tfrac12\sum_{j=1}^2
+ |S_{A,j}(D_A)-S_{B,j}(D_B)|^2\right)^{1/2}.
+\]
+The two observations share one diffusivity within a candidate. This is a distance between signal curves, not a classification accuracy. We search pairs with replacement from a smaller library. The two-lobe choices P use equal widths $8,12,16,20,24,28,30$ or unequal widths $(8,48),(16,44),(24,36)$ in ms. Three-lobe choices T use widths $8,12,16,18,20$. Use complex data or, for the equal mirror mixture, real parts.
+
+\begin{center}
+\begin{tabular}{lrrr}
+Peak and orientation & P + P & P + T & T + T\\\hline
+40, aligned & .000344 & .000433 & .000423\\
+40, mirror mixture & .000293 & .000309 & $<.00001$\\
+80, aligned & .001984 & .003173 & .002744\\
+80, mirror mixture & .001854 & .002476 & $<.00001$
+\end{tabular}
+\end{center}
+
+In \texttt{checks/paired-design.py}, choose designs on the coarse mesh with seven equally spaced diffusivities, then evaluate these choices on the $h=.125$ mesh with 17 diffusivities. At both stages interpolate individual complex trajectories by cubic splines before minimizing on a 5001-point grid per curve. Direct evaluation at the inferred worst aligned mixed pairs with half the time step checks the interpolation at these points. These are finite searches and numerical minima, not certified continuous optima. Tiny values are sensitive to grid resolution.
+
+At 80 the selected aligned mixed design uses equal widths of 20 ms in both patterns. Its gap is about 60\% larger than that of the selected pair-only design. At 40 the two best aligned classes are close. The mixed gap at 80 is still only about one tenth of the assumed per-quadrature noise for a single acquisition in Section 4. A relative gain alone does not establish feasibility. The next meaningful benchmark is discrimination under a time and energy budget on a physical phantom.
+
+\paragraph{Limits.}
+Future tests should vary orientation dispersion, relaxation and phase errors. Optimize against unequal two-lobe controls under the same echo time, slew and energy limits. Validate the actual waveform and noise on a physical phantom before making hardware claims. The present complete-graph jumps do not describe a local Brownian path in tissue. No RF design, relaxation, hardware response, imaging gradients or scanner safety constraints have been modeled. Nothing here establishes a cheaper scanner or an acquisition suitable for human use.
+
+\section*{Related work}
+[1] K. Demberg et al., \href{https://doi.org/10.1103/PhysRevE.95.022404}{NMR diffusion pore imaging: Experimental phase detection by double diffusion encoding}.\par
+[2] \href{https://arxiv.org/abs/2106.16181}{Magnetic resonance measurement and reconstruction of the diffusion propagator}.\par
+[3] \href{https://arxiv.org/abs/2301.00116}{Diffusion within pores fully revealed by magnetic resonance}.\par
+[4] G. S. Bloom, A counterexample to a theorem of S. Piccard, J. Combin. Theory Ser. A 22 (1977), 378--379.
+\end{document}

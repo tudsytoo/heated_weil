@@ -4,6 +4,8 @@ Use the identifier in the first column in issues and commit messages. Keep ident
 
 | ID | Current home | Origin and scope | Evidence |
 |---|---|---|---|
+| FINITE HEAT DATA | [VIII](../papers/VIII-Finite-heat-data.tex) | One-time analytic reconstruction and multi-time smooth theorem under a rank condition | Analytic draft |
+| INCREMENTS | [IX](../papers/IX-Diffusion-increments.tex) | Fixed-lag kernel recovery, finite pulse and unknown diffusivity experiments | [Signals](../results/diffusion.txt), [channels](../results/reflecting.txt), [design](../results/paired-design.txt) |
 | HEAT MOMENT | [VII](../papers/VII-Fifth-heat-moment.tex) | Milnor pair distinguished by the fifth spatial moment at every positive time | [Integer check](../checks/milnor.py) |
 | HEAT DECK | [Heat ladder note](../brainstorm/heat-ladders.md) | Four-point correlations for strongly regular graphs | [Enumeration](../checks/heat-deck.py) |
 | FINITE POLE | [Conductor note](../brainstorm/conductor-ladder.md) | Cancel integral poles before contour shift and account for phase losses | [Kummer signs](../checks/phase-rungs.py) |

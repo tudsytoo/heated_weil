@@ -1,0 +1,14 @@
+40 PP False (30, 30) (16, 44) coarse 0.0003312 refined 0.0003440 D1 0.75530 D2 0.75000
+40 PT False (30, 30) (20, 20, 20) coarse 0.0004149 refined 0.0004325 D1 0.75550 D2 0.75000
+40 TT False (20, 20, 20) (20, 20, 20) coarse 0.0004194 refined 0.0004233 D1 0.75020 D2 0.75000
+40 PP True (30, 30) (16, 44) coarse 0.0002784 refined 0.0002926 D1 0.75530 D2 0.75000
+40 PT True (30, 30) (20, 20, 20) coarse 0.0002867 refined 0.0003086 D1 0.75550 D2 0.75000
+40 TT True (16, 16, 16) (20, 20, 20) coarse 0.0000012 refined 0.0000015 D1 0.75030 D2 0.75000
+mixed check at half time step 0.0004325
+80 PP False (20, 20) (16, 44) coarse 0.0018920 refined 0.0019843 D1 0.76200 D2 0.75000
+80 PT False (20, 20) (20, 20, 20) coarse 0.0030500 refined 0.0031734 D1 0.76050 D2 0.75000
+80 TT False (20, 20, 20) (20, 20, 20) coarse 0.0027219 refined 0.0027438 D1 0.75010 D2 0.75000
+80 PP True (20, 20) (16, 44) coarse 0.0017558 refined 0.0018542 D1 0.76200 D2 0.75000
+80 PT True (20, 20) (20, 20, 20) coarse 0.0023311 refined 0.0024761 D1 0.76060 D2 0.75000
+80 TT True (8, 8, 8) (18, 18, 18) coarse 0.0000005 refined 0.0000004 D1 0.94000 D2 0.93840
+mixed check at half time step 0.0031734

@@ -6,6 +6,10 @@ Start with the [research audit](review/research-audit.md) and [result index](rev
 
 ## Latest revision
 
+[Paper VIII](pdf/VIII-Finite-heat-data.pdf) gives a fixed-time reconstruction argument using heat matrices on a bounded number of vertices for closed connected analytic manifolds. A separate three-point result for smooth metrics uses multiple times and a rank condition. The full attainable set or joint law is required.
+
+[Paper IX](pdf/IX-Diffusion-increments.pdf) treats ideal four-position diffusion encoding and its practical limits in MR. The [six-site model](checks/diffusion.py), [reflecting channels](checks/reflecting.py) and [two-readout design search](checks/paired-design.py) distinguish exact identifiability from discrimination in a restricted simulation. These are research drafts. No scanner or clinical validation has been performed.
+
 [Paper VII](pdf/VII-Fifth-heat-moment.pdf) studies Milnor’s isospectral tori. The first four spatial heat moments agree, and the fifth separates them at every positive time. The proof reduces to two positive eta products and [exact integer arithmetic](checks/milnor.py). The [heat ladder note](brainstorm/heat-ladders.md) gives a second example on graphs and experiments with transfer matrices and diffusion.
 
 [IV.H §35](pdf/H-Maass-ladders.pdf) excludes the continuous example of §34 by a [finite nonlinear moment test](checks/newton.py). It leaves the isolated zero problem open. [VI §8](pdf/VI-Hybrid-reductions.pdf) extends the positive-product argument to every fixed moment and transfers rare-event decay exponents above the exceptional-set scale. A [working note](brainstorm/conductor-ladder.md) treats finite pole cancellation, restrictions on the proposed Dirichlet examples and two corrected phase calculations. The new proofs and priority questions remain under review.
