@@ -1,0 +1,2 @@
+roots (0, 1, 2, 5, 6) normalized triple (2, 5, 6) points (18, 318) E1 E2 E3 [18, 924, 136296]
+roots (0, 1, 3, 7, 8) normalized triple (3, 7, 8) points (18, 318) E1 E2 E3 [18, 924, 136746]

@@ -1,5 +1,7 @@
 # Heated Weil forms
 
+[Beyond Paper XI — graphs, function fields and higher rank](brainstorm/XI-analogues.md) · [Exact genus-two curve check](checks/curve-echo.py) · [Counts](results/curve-echo.txt)
+
 **[XI. Hearing a negatively curved manifold from one generic point](pdf/XI-One-point.pdf)** · [Proof source](papers/XI-One-point.tex)
 
 Working proof. For closed real hyperbolic manifolds of curvature −1 in dimension d ≥ 3 the sharp counts are d+1 return-heat samples or 2d+1 samples between two points, at generic times, for almost every observation configuration. The paper also treats analytic families, missing short loops and high-frequency spectral discrepancies.
