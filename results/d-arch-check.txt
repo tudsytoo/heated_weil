@@ -1,0 +1,24 @@
+=== 1. GAMMA RECURRENCE POLE CANCELLATION & TUBE BOUND ===
+  Max relative error in Gamma-recurrence identity: 1.751e-34
+  Regularized factor finite at all 11 shifted poles n=0..10 (k=2): OK
+  k=1, K=14 Taylor error |T_K * R_w^k - 1| at z=0.35+iG: 1.024e-12
+  k=2, K=14 Taylor error |T_K * R_w^k - 1| at z=0.35+iG: 1.485e-8
+
+=== 2. SHIFTED CONTOUR ABSOLUTE CONVERGENCE & POLE AVOIDANCE ===
+  All half-integer double-line and single-residue L^1 exponents strictly < -1: OK
+
+=== 3. EXACT PHASE-GRADIENT LOWER BOUNDS ACROSS ALL CASES ===
+  w_4 Piece (i)  min (dPsi/dt)/(delta*logT)  = 0.7187 (theory >= 0.75)
+  w_4 Piece (ii) min (dPsi/dra)/(delta*logT) = 0.7775 (theory >= 1.00)
+  w_6 Double-res min (2*drj - drl)/(delta*logT) = 4.9271 (theory >= 6.00)
+  w_6 Case 4A    min (2*dt1 + dt2)/(delta*logT) = 4.6945 (theory >= 5.25)
+  w_6 Case 4C(i) min (dra + .5*dt2)/(delta*logT)= 2.4356 (theory >= 3.00)
+  w_6 Case 4C(ii)min (2*dt1 - drl)/(delta*logT) = 4.8180 (theory >= 5.625)
+  w_6 Case 4D(ii) II/III min |dra|/(delta*logT) = 2.8480 (theory >= 1.50)
+
+=== 4. DIRECT OSCILLATORY-INTEGRAL DECAY TEST WITH kappa_inf(ir)^k ===
+  k=0: |I(y_below)|/norm = 1.253e-14, |I(y_saddle)|/norm = 5.087e-01
+  k=1: |I(y_below)|/norm = 1.168e-14, |I(y_saddle)|/norm = 5.219e-01
+  k=2: |I(y_below)|/norm = 1.110e-14, |I(y_saddle)|/norm = 5.362e-01
+
+ALL (D-Arch) CHECKS PASSED.
