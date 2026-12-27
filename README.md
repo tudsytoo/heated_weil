@@ -1,5 +1,9 @@
 # Heated Weil forms
 
+**[XIII. Hearing a potential and magnetic field from one generic point](pdf/XIII-One-point-potential.pdf)** · [Proof source](papers/XIII-One-point-potential.tex) · [Transport & shadowing checks](checks/one-point-schrodinger.py) · [Output](results/one-point-schrodinger.txt)
+
+Working proof for review. On a known closed smooth negatively curved manifold of dimension d ≥ 2 (no real analyticity required), the return heat curve K_t^{\Delta+V}(x,x) at any point x with asymptotically simple unoriented loop-length spectrum (full-volume residual for real-analytic metrics; residual for C^\infty-generic metrics) uniquely determines any smooth real potential V globally on M, with every-octave high-frequency spectral discrepancy \Omega(R^{(d-1)/2}) when V_1 \ne V_2. On any smooth negatively curved manifold, the oriented complex transfer heat curve K_t^{A,V}(x,y) at almost every pair (x,y) uniquely determines (A,V) up to unitary gauge equivalence with u(x)=u(y).
+
 **[XII. Return heat in higher rank](pdf/XII-Higher-rank.pdf)** · [Proof source](papers/XII-Higher-rank.tex) · [Matrix checks](checks/higher-rank.py) · [Output](results/higher-rank.txt) · [Scalar potentials](brainstorm/XI-potential-proof.md)
 
 Working proof for review. A generic return curve recovers a pointed closed locally symmetric quotient with irreducible cover of noncompact type. Opposite cyclic gluings obstruct this on products. A return curve and a transfer curve sharing one site give ordered recovery throughout the class. Section 10 treats fixed countable finite-volume lists, including the standard SL(3) quotient.
