@@ -1,0 +1,15 @@
+lag 0 max error 2.22e-16
+lag 1 max error 7.06e-17
+lag 2 max error 1.11e-16
+lag 3 max error 1.66e-16
+lag 4 max error 1.94e-16
+lag 5 max error 2.78e-16
+lag 6 max error 3.33e-16
+defect eigenvalues [0.01761501 0.08861182]
+lag 2 closure error 0.088612 bound 0.088612
+lag 3 closure error 0.144719 bound 0.265835
+lag 4 closure error 0.181604 bound 0.531671
+lag 5 closure error 0.204794 bound 0.886118
+lag 6 closure error 0.217278 bound 1.329177
+two additional probes close the four-mode subspace
+commuting Z row bound 1.0 anticommuting example 1.15

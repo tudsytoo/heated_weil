@@ -6,6 +6,8 @@ Start with the [research audit](review/research-audit.md) and [result index](rev
 
 ## Latest revision
 
+[Research program X](brainstorm/X-correlation-program.md) develops finite correlation measurements, quantum realizations, physics applications and a twelve-week experimental plan. See the [qubit check](checks/quantum-ladder.py) and [results](results/quantum-ladder.txt).
+
 [Paper VIII](pdf/VIII-Finite-heat-data.pdf) gives two-time reconstruction on smooth closed connected manifolds in dimension d ≥ 2 using d² + 2d + 3 vertices. Two vertices suffice under a diagonal rank condition at d times. These are full joint data results. The paper also treats analytic one-time data, heat-smoothed waves and [noisy spectral estimation](results/heat-noise.txt).
 
 [Paper IX](pdf/IX-Diffusion-increments.pdf) recovers a Markov triple from two increments on finite sets and rectangular boxes under positivity and regularity hypotheses. Four positions cover more general supports. See the [three-position test](results/three-position.txt), [reflecting channels](checks/reflecting.py) and [robust design comparison](results/robust-mix.txt). No scanner or clinical validation has been performed.
