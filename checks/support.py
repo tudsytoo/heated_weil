@@ -43,6 +43,8 @@ def phase(row):
         l=r*z
         val=min(e+k*w-abs(h*u+l*v) for u,w,v,e in xs)
         value+=val*(1 if i in (0,N//2) else 2)
+    err_cos=Q((10**6+abs(t))*M+abs(s)*(M*M-1)+abs(r)*(M**3+2*M),10**6)*Q(2,D)
+    assert err_cos<Q(1,10**7)
     return -Q(value,N*D*10**24)+Q(hxx,8*10**12)+Q(htt,8*10**6)*(Q(22,7)/N)**2+Q(1,10**7)
 caps=['.696222','.6828','.6102','.649','.5637','.621','.4992']
 for row,cap in zip(rows,caps):
@@ -79,6 +81,7 @@ for j,c,B,depths in [(1,'.6964',Q(4,3),['.347','1.61','2.94']),
         val=lower(a,2*k,z)
         assert val>0
         print(j,k,d,float(val))
+assert 5*Q('.447214')**2>1
 for c,d in zip(caps[1:]+['.447214'],['.369','.501','.428','.598','.480','.752','.895']):
     val=lower(2*Q(c),2,Q(4,3)*Q(d))
     assert val>0

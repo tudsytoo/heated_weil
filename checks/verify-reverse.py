@@ -28,6 +28,8 @@ def test(rank,l,co):
             k=sum(val*cos((2*j+1)*i) for j,val in enumerate(co))-2000000*z
             v=min(E*D-abs(1000000*z*u*u+k*10**6)*u*10**9 for u,E in enumerate(even))
         value+=v*(1 if i in (0,N) else 2)
+    err_cos=Q(2*(10**6+sum(abs(x) for x in co)),10**6)*Q(2,D)
+    assert err_cos<Q(1,10**7)
     return -Q(value,2*N*D*10**24)+Q(500,8*10**6)+Q(140 if rank==2 else 32,8)*(Q(22,7)/N)**2+Q(1,10**7)
 rows= [(3,[1282593,-1288345,324771],[]),(3,[714310,-824920,241312],[201517,-46548]),(2,[-398601,271710,0],[]),(2,[254395,97532,0],[410368]),(2,[469658,31082,0],[594402,249933]),(2,[-73293,183211,0],[204644])]
 # Angle and trace interpolation constants are justified in IV.H section 13.
@@ -58,6 +60,7 @@ def reverse(d,z,R,cap,cost,coeff,mu,boxdata):
     gain=sum((-t)**i*moment(i)/factorial(i) for i in range(26))
     signal=(R*(gain-cap*integral(d*R))-cost)/coeff
     u=2*d*R
+    assert u<=13
     upper=sum(u**i/factorial(i) for i in range(25))+2*u**25/factorial(25)
     B=d+upper*(2/R+2*d+2*R*d*d)
     bound=box(mu,B,*boxdata)
