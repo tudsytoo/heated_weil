@@ -29,13 +29,14 @@ The program grew out of [Heated Weil forms, Papers VII–IX](https://github.com/
 
 ## First results
 
-- [X.A — Commuting probes](research/commuting.md) characterizes commuting-sign correlations, general-$p$ cone relaxations, two-lag gaps, and local-rate chain obstructions. [Output](results/commuting.txt)
+- [X.A — Commuting probes](research/commuting.md) characterizes commuting-sign correlations, exact $\mathcal{CP}_8^{\mathrm{ds}} \subsetneq \mathcal{CPSD}_8^{\mathrm{ds}} \subsetneq \mathcal{DNN}_8^{\mathrm{ds}}$ separations, exact rational half-lag ($\epsilon < 0.01041$) and quarter-lag Hausdorff ($0.06288$, 33.9×) two-lag certificates with 16-state CTMC upper bound ($0.10111$), and the universal $L^2(\tau)$ local-rate chain locality bound ($c = 1$). [Output](results/commuting.txt) · [Extensions output](results/xa-extensions.txt)
 - [X.B — Thermal inspection](research/thermal.md) compares 33,320 pattern and sensor configurations and records the drift/leakage baseline. [Output](results/thermal.txt)
 
 Run from this directory after installing the requirements.
 
 ```sh
 python checks/commuting.py
+python checks/xa-extensions.py
 OPENBLAS_NUM_THREADS=1 python checks/thermal.py
 ```
 
