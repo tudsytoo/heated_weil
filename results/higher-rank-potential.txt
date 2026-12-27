@@ -1,0 +1,23 @@
+=== Part 1: Exact H^3 x R Fermi displacement & |beta(v_a)| recovery ===
+  d2_num     = 4.126721005341, exact = 4.126721005219, err = 1.23e-10
+  asymp_corr = 0.571496626177, exact = 0.571493737737, err = 2.89e-06
+  u/sinh(u)  = 0.490781220972, exact = 0.490783063830, err = 1.84e-06
+  |beta(v)|  = 2.210006566036, exact = 2.210000000000, err = 6.57e-06
+
+=== Part 2: Irrational-ray ergodic averaging on T_F in H^2 x H^2 ===
+  Rational ray (k=30): geodesic avg = 3.227085 (single-axis avg = 3.400000, torus avg = 2.500000)
+  (p,q)=( 5, 3), L=  8.89: avg=2.484644, |err|=1.54e-02, int r^2=1.3814, int|dv|^2=0.1415 (<= 4D=3.8471)
+  (p,q)=( 8, 5), L= 14.06: avg=2.501577, |err|=1.58e-03, int r^2=1.3664, int|dv|^2=0.1415 (<= 4D=3.8471)
+  (p,q)=(13, 8), L= 22.32: avg=2.500898, |err|=8.98e-04, int r^2=1.3649, int|dv|^2=0.1433 (<= 4D=3.8471)
+  (p,q)=(21,13), L= 35.75: avg=2.501684, |err|=1.68e-03, int r^2=1.3677, int|dv|^2=0.1437 (<= 4D=3.8471)
+  (p,q)=(34,21), L= 57.45: avg=2.501213, |err|=1.21e-03, int r^2=1.3684, int|dv|^2=0.1442 (<= 4D=3.8471)
+  (p,q)=(55,34), L= 92.57: avg=2.500889, |err|=8.89e-04, int r^2=1.3692, int|dv|^2=0.1444 (<= 4D=3.8471)
+
+=== Part 3: Constructive 2^2 = 4-fold sign-flip addition on H^2 x H^2 ===
+  sign=(+1,+1): L=390.083594, avg=2.503719
+  sign=(+1,-1): L=390.083594, avg=2.500737
+  sign=(-1,+1): L=390.083594, avg=2.500737
+  sign=(-1,-1): L=390.083594, avg=2.503719
+  4-fold sign-flip weighted average = 2.502228 (exact torus avg = 2.500000)
+
+ALL CHECKS PASSED

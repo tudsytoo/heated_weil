@@ -1,0 +1,760 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Isom}{\operatorname{Isom}}
+\newcommand{\fraka}{\mathfrak a}
+\newcommand{\frakg}{\mathfrak g}
+\newcommand{\frakk}{\mathfrak k}
+\newcommand{\frakp}{\mathfrak p}
+
+\title{XV. Higher-rank Schr\"odinger rigidity\\and the periodic-flat Radon transform}
+\author{Heated Weil research program --- working proof for review}
+\date{27 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend the single-point Schr\"odinger potential rigidity of Paper~XIII
+from strictly negative curvature to closed higher-rank nonpositively curved
+manifolds, bridging Papers~XII and~XIII. In higher rank, a new geometric
+phenomenon intervenes: for a fixed basepoint $x$ outside a periodic maximal
+flat $T_F\subset M$, the geodesic loops $[x,a^k x]$ along powers of a single
+regular element $a\in\Stab_\Ga(F)$ exhibit an $O(1)$ transverse ribbon drift
+inside $F$ and fail to converge to a single closed geodesic. We overcome
+this by passing to sequences $b_n\in\Stab_\Ga(F)$ approaching an irrational
+regular ray $\theta\in S^{r-1}\subset\fraka^{\mathrm{reg}}$: combining a
+uniform $L^2$ Fermi-metric energy bound with Krylov--Bogolyubov and unique
+ergodicity on the flat $r$-torus $T_F$ extracts the exact
+\emph{periodic-flat Radon transform}
+$\cR f(T_F)=\Vol(T_F)^{-1}\int_{T_F}f\,d\Vol_{T_F}$.
+
+This yields three main results. First, on any closed irreducible
+higher-rank locally symmetric space $M=\Ga\backslash X$ of noncompact type
+(any rank $r\ge2$, reduced or $BC_r$), we prove via an exact $\mathbb H^3$
+Fermi-displacement identity on non-multipliable root spaces that a
+full-volume residual set of points $x\in M$ has simple unoriented loop
+lengths on all regular semisimple elements, and that
+$K_t^{V_1}(x,x)=K_t^{V_2}(x,x)$ on any open time interval forces
+$\cR(V_1-V_2)(T_F)=0$ for every periodic maximal flat $T_F\subset M$.
+Second, on any finite product $M=M_1\times\dots\times M_m$ ($m\ge2$) of
+closed smooth negatively curved manifolds, despite the universal
+$2^m$-fold sign-flip degeneracy of the loop-length spectrum, all $2^m$
+loops add constructively with identical positive Hadamard weights and
+iterated Croke--Sharafutdinov injectivity yields unconditional global
+one-point potential rigidity $V_1\equiv V_2$, as well as two-point magnetic
+and potential rigidity up to unitary gauge and every-octave
+$\Omega(R^{(d-1)/2})$ local spectral discrepancy. Third, we formulate the
+remaining injectivity problem for $\cR$ on irreducible higher-rank
+quotients.
+\end{abstract}
+
+\section{Introduction and main results}
+
+Paper~XII established that a single-point heat curve $K_t(x,x)$ determines
+the underlying locally symmetric geometry of a closed higher-rank locally
+symmetric space $M=\Ga\backslash X$, while Paper~XIII showed that on a
+fixed closed negatively curved manifold $(M,g)$, the diagonal heat curve
+$K_t^V(x,x)$ of $\Delta_g+V$ at a generic point determines the smooth
+potential $V\in C^\infty(M,\R)$ via $a^k$-averaging and the closed-geodesic
+X-ray transform.
+
+Moving Paper~XIII to higher rank ($r\ge2$) is not a routine adaptation,
+for two distinct geometric reasons:
+\begin{enumerate}
+\item \emph{Ribbon drift inside maximal flats.} When $r\ge2$ and $x$ lies at
+distance $D=d_X(x,F)>0$ from the invariant maximal flat $F=\Min(a)$ of a
+regular deck transformation $a\in\Ga$, the geodesic $\eta_k=[x,a^k x]$
+decays exponentially toward $F$ in the transverse directions, yet its
+projection $\pi_F(\eta_k)$ inside $F$ acquires a persistent $O(1)$
+transverse offset $(1-2s)w_\perp$ relative to the axis $[p,a^k p]$.
+Consequently, the loop integral $L_k^{-1}\int_0^{L_k}\tilde f(\eta_k(t))\,dt$
+does \emph{not} converge to the closed-geodesic X-ray transform along
+$\bar a$; instead it averages $f$ over a flat ribbon of width $2|w_\perp|$.
+\item \emph{Universal sign-flip degeneracy on products.} On a product
+$M=M_1\times\dots\times M_m$, every $a=(a_1,\dots,a_m)$ with $a_i\ne1$
+shares its loop length $d_X(x,ax)$ identically for all $x\in M$ with all
+$2^m$ sign flips $(a_1^{\pm1},\dots,a_m^{\pm1})$, so the unoriented
+loop-length spectrum is never simple for $m\ge2$.
+\end{enumerate}
+
+The main insight of this paper is that both obstructions resolve
+simultaneously by replacing powers $a^k$ of a single element with sequences
+$b_n\in\Stab_\Ga(F)$ inside the lattice of a periodic maximal flat
+$T_F=\Stab_\Ga(F)\backslash F$ whose directions $v(b_n)/|v(b_n)|$ approach
+an \emph{irrational regular ray} $\theta\in S^{r-1}\subset\fraka^{\mathrm{reg}}$.
+By a three-line energy bound derived from $L_n-|v(b_n)|\le2D$ and the
+Fermi metric around $F$, the empirical measure of $\pi_F(\eta_n)$ on $T_F$
+converges weakly to normalized Riemannian volume on $T_F$ by unique
+ergodicity, completely washing out the ribbon drift and recovering the
+\emph{periodic-flat Radon transform}
+\[
+ \cR f(T_F)\ :=\ \frac{1}{\Vol(T_F)}\int_{T_F}f\,d\Vol_{T_F}.
+\]
+On products $M_1\times\dots\times M_m$, all $2^m$ sign flips share the same
+periodic flat $T_F=\gamma_1\times\dots\times\gamma_m$ and identical
+positive leading Hadamard weights $\Theta^{-1/2}>0$, so they add
+constructively to $2^m\,\cR f(T_F)$ with zero cancellation.
+
+\subsection{Main theorems}
+
+Let $(M,g)$ be a closed smooth Riemannian manifold of dimension $d\ge2$
+and nonpositive sectional curvature $K\le0$, with universal cover
+$(X,\tilde g)$ and deck group $\Ga\cong\pi_1(M)$. For
+$V\in C^\infty(M,\R)$ and $A\in\Omega^1(M,\R)$, write
+$H_{A,V}=(d+iA)^*(d+iA)+V$, $K_t^{A,V}(x,y)$ for its heat kernel, and
+$K_t^V=K_t^{0,V}$.
+
+\begin{theorem}[Irreducible higher-rank reduction to the periodic-flat Radon transform]\label{thm:irred}
+Let $M=\Ga\backslash X$ be a closed locally symmetric space of noncompact
+type, where $X=G/K$ is irreducible of rank $r\ge1$ (reduced or $BC_r$
+root system) and $\Ga<G$ is a torsion-free cocompact lattice. There is a
+full-volume residual set $\Omega_{\mathrm{reg}}\subset M$ such that for
+every $x\in\Omega_{\mathrm{reg}}$ and all $V_1,V_2\in C^\infty(M,\R)$, if
+\[
+ K_t^{V_1}(x,x)=K_t^{V_2}(x,x)
+\]
+for all $t$ in some nonempty open interval $(t_1,t_2)\subset(0,\infty)$,
+then
+\[
+ \cR(V_1-V_2)(T_F)
+ =\frac{1}{\Vol(T_F)}\int_{T_F}(V_1-V_2)\,d\Vol_{T_F}=0
+\]
+for every periodic maximal flat $T_F\subset M$.
+\end{theorem}
+
+When $r=1$, periodic maximal flats are closed geodesics, and
+Theorem~\ref{thm:irred} together with Croke--Sharafutdinov \cite{cs}
+recovers Paper~XIII on rank-1 locally symmetric spaces. In higher rank
+$r\ge2$, Theorem~\ref{thm:irred} reduces one-point Schr\"odinger potential
+rigidity to the injectivity of $\cR$ on $C^\infty(M)$ (Open
+Problem~\ref{prob:radon}).
+
+On products of closed negatively curved manifolds (which have rank
+$r=m\ge2$ and need not be locally symmetric), $\cR$ is unconditionally
+injective and we obtain full global rigidity.
+
+\begin{theorem}[One-point Schr\"odinger rigidity on products]\label{thm:prod-pot}
+Let $M=M_1\times\dots\times M_m$ ($m\ge1$) be a product of closed smooth
+negatively curved manifolds $(M_i,g_i)$ of dimensions $d_i\ge2$, with
+product metric $g=g_1\oplus\dots\oplus g_m$. There is a set
+$\Omega_{\mathrm{prod}}\subset M$ --- full-volume and residual whenever
+each $g_i$ is real analytic, and residual in $M$ for a residual set of
+tuples $(g_1,\dots,g_m)\in\prod_{i=1}^m\mathcal G_{<0}^\infty(M_i)$ ---
+such that for every $x\in\Omega_{\mathrm{prod}}$ and all
+$V_1,V_2\in C^\infty(M,\R)$,
+\[
+ K_t^{V_1}(x,x)=K_t^{V_2}(x,x)\quad\text{on }(t_1,t_2)
+ \qquad\Longrightarrow\qquad V_1\equiv V_2\text{ on }M.
+\]
+\end{theorem}
+
+\begin{theorem}[Two-point magnetic and potential rigidity on products]\label{thm:prod-mag}
+Let $M=M_1\times\dots\times M_m$ ($m\ge1$) be as in
+Theorem~\ref{thm:prod-pot} (no real analyticity or metric genericity
+needed). For almost every ordered pair $(x,y)\in M^2$, if
+$A_k=\sum_{j=1}^m\pi_j^* A_{k,j}$ ($A_{k,j}\in\Omega^1(M_j,\R)$, $k=1,2$)
+are product-split magnetic $1$-forms and $V_1,V_2\in C^\infty(M,\R)$
+satisfy $K_t^{A_1,V_1}(x,y)=K_t^{A_2,V_2}(x,y)$ on $(t_1,t_2)$, then there
+exists $u\in C^\infty(M,S^1)$ with $u(x)=u(y)$ such that
+\[
+ A_2=A_1-iu^{-1}du\qquad\text{and}\qquad V_1\equiv V_2.
+\]
+More generally, for arbitrary $A_1,A_2\in\Omega^1(M,\R)$, the same data
+determine the factor-slice magnetic fields $(dA_k)|_{\{z'\}\times M_j}$
+for every $j\in\{1,\dots,m\}$ and every $z'\in\prod_{i\ne j}M_i$.
+\end{theorem}
+
+Writing $\mu_{V,x}=\sum_{\lambda>0}E_\lambda^V(x,x)\delta_{\sqrt\lambda}$,
+$\nu=\mu_{V_1,x}-\mu_{V_2,x}$ and $D(s)=\nu([0,s])$, the same Tauberian
+argument as Paper~XIII yields:
+
+\begin{corollary}[Every-octave spectral discrepancy on products]\label{cor:prod-bands}
+Under the hypotheses of Theorem~\ref{thm:prod-pot}, if $V_1\not\equiv V_2$,
+then there exist $c>0$ and $R_0>0$ such that for every $R\ge R_0$,
+\[
+ \int_R^{2R}|D(s)|\,ds\ge c R^{(d-1)/2},
+ \qquad |\nu|([R,2R])\ge c R^{(d-1)/2},
+ \qquad d=\sum_{i=1}^m d_i,
+\]
+even when $\Delta_g+V_1$ and $\Delta_g+V_2$ are globally isospectral.
+\end{corollary}
+
+\section{Hadamard transport on Cartan--Hadamard covers}
+
+Every closed nonpositively curved manifold $M=\Ga\backslash X$ has a
+Cartan--Hadamard universal cover $(X,\tilde g)$: by Cartan--Hadamard,
+$\exp_x:T_x X\to X$ is a global diffeomorphism for every $x\in X$, there
+are no conjugate points, and any two points $x,y\in X$ are joined by a
+unique unit-speed geodesic $\eta_{x,y}:[0,r]\to X$ of length $r=d_X(x,y)$.
+Therefore the global Hadamard parametrix of Paper~XIII (Lemma~2) holds
+without any strict negative curvature assumption.
+
+\begin{lemma}[Hadamard subleading potential difference]\label{lem:hadamard}
+Let $(M,g)=\Ga\backslash(X,\tilde g)$ be a closed nonpositively curved
+manifold of dimension $d\ge2$. If $K_t^{A_1,V_1}(x,y)=K_t^{A_2,V_2}(x,y)$
+on $(t_1,t_2)$, then the cosine wave kernels
+$W_{A_1,V_1}(\,\cdot\,;x,y)=W_{A_2,V_2}(\,\cdot\,;x,y)$ agree in
+$\mathcal D'(\R)$. At any radius $r>0$ attained by a finite set
+$S_r=\{\gamma\in\Ga:d_X(x,\gamma y)=r\}$, the leading and subleading
+Hadamard coefficients satisfy
+\begin{align}
+ \sum_{\gamma\in S_r} U_0^{A_1,V_1}(x,\gamma y)
+ &=\sum_{\gamma\in S_r} U_0^{A_2,V_2}(x,\gamma y), \label{eq:U0sum}\\
+ \sum_{\gamma\in S_r} U_1^{A_1,V_1}(x,\gamma y)
+ &=\sum_{\gamma\in S_r} U_1^{A_2,V_2}(x,\gamma y), \label{eq:U1sum}
+\end{align}
+where $U_0^{A,V}(x,z)=\Theta(x,z)^{-1/2}\exp(-i\int_0^r \tilde A(\dot\eta)\,dt)$
+and, whenever $A_1=A_2=A$,
+\begin{equation}\label{eq:U1diff}
+ U_1^{A,V_1}(x,z)-U_1^{A,V_2}(x,z)
+ =-\frac{U_0^{A,0}(x,z)}{4r}\int_0^r(\tilde V_1-\tilde V_2)(\eta_{x,z}(t))\,dt.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Analyticity of $K_t^{A,V}(x,y)=\sum_\lambda e^{-t\lambda}E_\lambda(x,y)$
+in $\{\Re t>0\}$ and exponential peeling as $t\to\infty$ give
+$E_\lambda^{(1)}(x,y)=E_\lambda^{(2)}(x,y)$ for every $\lambda$, hence
+equality of the cosine wave kernels $W_{A,V}(s;x,y)=\sum_\lambda
+E_\lambda(x,y)\cos(s\sqrt\lambda)$ in $\mathcal D'(\R)$. By finite
+propagation speed, $W_{A,V}(s;x,y)=\sum_{d_X(x,\gamma y)<S}
+\widetilde W_{\tilde A,\tilde V}(s;x,\gamma y)$ on $|s|<S$. Since $X$ has
+no conjugate points, the global Hadamard expansion of Paper~XIII (Lemma~2)
+holds on $\{0<s<S,\,d_X(x,y)<S\}$, and extracting the singular parts of
+orders $\partial_s\chi_+^{(1-d)/2}(s^2-r^2)$ and
+$\partial_s\chi_+^{(3-d)/2}(s^2-r^2)$ at $s=r$ yields \eqref{eq:U0sum},
+\eqref{eq:U1sum} and \eqref{eq:U1diff}.
+\end{proof}
+
+\section{Generic simplicity on irreducible higher-rank spaces}
+
+We first establish that on an irreducible higher-rank locally symmetric
+space, generic points have simple unoriented loop lengths on all regular
+semisimple deck transformations.
+
+\begin{proposition}[Regular-element single-point simplicity]\label{prop:irred-simple}
+Let $M=\Ga\backslash X$ be a closed locally symmetric space of noncompact
+type with $X=G/K$ irreducible of rank $r\ge1$ (reduced or $BC_r$) and
+$\Ga<G$ torsion-free. For every regular semisimple $a\in\Ga$ and every
+$\gamma\in\Ga\setminus\{a,a^{-1}\}$, the real-analytic function
+$x\mapsto d_X(x,ax)^2-d_X(x,\gamma x)^2$ is not identically zero on $X$.
+Consequently, the set $\Omega_{\mathrm{reg}}\subset M$ of points $x$ such
+that for every regular semisimple $a\in\Ga$,
+\[
+ d_X(x,\gamma x)=d_X(x,ax)\quad\Longrightarrow\quad \gamma\in\{a,a^{-1}\}
+\]
+is full-volume and residual in $M$.
+\end{proposition}
+
+\begin{proof}
+Suppose $d_X(x,ax)=d_X(x,\gamma x)$ for all $x\in X$, where $a\in\Ga$ is
+regular semisimple and $\gamma\in\Ga$. Since $\Ga$ is cocompact, $\gamma$
+is semisimple. Equality of displacement functions implies equality of
+minimum sets: $\Min(\gamma)=\Min(a)=F$, the unique maximal flat
+translated by $a$. Choosing a basepoint $p\in F$ and Cartan decomposition
+$\frakg=\frakk\oplus\frakp$ at $p$ with $\fraka=T_p F\subset\frakp$, both
+$a$ and $\gamma$ preserve $F$ and therefore write as
+\[
+ a=\exp(v_a)m_a,\qquad \gamma=\exp(v_\gamma)m_\gamma,
+\]
+with $v_a,v_\gamma\in\fraka$ ($v_a\in\fraka^{\mathrm{reg}}$) and
+$m_a,m_\gamma\in M_K=Z_K(\fraka)$.
+
+Let $\Phi\subset\fraka^*$ be the restricted root system of $(\frakg,\fraka)$
+and let $\Phi_{\mathrm{nm}}=\{\beta\in\Phi:2\beta\notin\Phi\}$ be the
+subset of non-multipliable roots. Since $X$ is irreducible, $\Phi_{\mathrm{nm}}$
+is an irreducible reduced root system spanning $\fraka^*$, with connected
+Dynkin diagram. Fix any $\beta\in\Phi_{\mathrm{nm}}$ and a unit vector
+$w\in\frakp_\beta$. The Lie triple system
+$\R H_\beta\oplus\frakp_\beta\subset\frakp$ (where $H_\beta\in\fraka$ is
+dual to $\beta$) integrates to a totally geodesic rank-$1$ symmetric space
+$X_\beta\subset X$ of constant sectional curvature $-|\beta|^2$, and the
+orthogonal complement $\ker\beta\subset\fraka$ commutes with
+$\frakg_\beta\oplus\frakg_{-\beta}$. Thus $X$ contains the totally geodesic
+Riemannian product $\exp(\ker\beta)\cdot p\times X_\beta$.
+
+Decomposing $v_a=v_a^\parallel+v_a^\perp$ with
+$v_a^\parallel=(\beta(v_a)/|\beta|^2)H_\beta$ and $v_a^\perp\in\ker\beta$,
+Pythagoras gives, for every $s\in\R$,
+\[
+ d_X\bigl(\exp_p(sw),\,a\exp_p(sw)\bigr)^2
+ =|v_a^\perp|^2+d_{X_\beta}\bigl(\exp_p(sw),\,\exp(v_a^\parallel)m_a\exp_p(sw)\bigr)^2.
+\]
+Inside $X_\beta$ (constant curvature $-|\beta|^2$), the geodesic
+$[p,\exp(v_a^\parallel)p]$ and the two orthogonal rays $\exp_p(sw)$ and
+$\exp_{\exp(v_a^\parallel)p}(s\,m_a w)$ lie in a totally geodesic
+$\mathbb H^3$ (or $\mathbb H^2$) of curvature $-|\beta|^2$, where the
+hyperbolic law of cosines gives the exact identity
+\begin{equation}\label{eq:h3-fermi}
+ \cosh\bigl(|\beta|\,d_{X_\beta}(s)\bigr)
+ =\cosh\bigl(\beta(v_a)\bigr)\cosh^2(|\beta|s)
+ -\langle m_a w,w\rangle\sinh^2(|\beta|s).
+\end{equation}
+From \eqref{eq:h3-fermi} we extract two invariants of $s\mapsto d_X(s)$:
+\begin{align*}
+ \frac12\left.\frac{d^2}{ds^2}\right|_{s=0}d_X(s)^2
+ &=2|\beta(v_a)|\,\frac{\cosh(|\beta(v_a)|)-\langle m_a w,w\rangle}
+   {\sinh(|\beta(v_a)|)},\\
+ \lim_{s\to+\infty}\bigl(d_X(s)-2s\bigr)
+ &=\frac{1}{|\beta|}\log\frac{\cosh(|\beta(v_a)|)-\langle m_a w,w\rangle}{2}.
+\end{align*}
+(Note that $d_X(s)=d_{X_\beta}(s)+O(s^{-1})$ as $s\to+\infty$, so
+$|v_a^\perp|$ drops out of the limit.) Taking the ratio of the first
+quantity to $4\exp(|\beta|\lim_{s\to\infty}(d_X(s)-2s))$ cancels the
+compact-twist factor $\cosh(|\beta(v_a)|)-\langle m_a w,w\rangle>0$ and
+recovers $|\beta(v_a)|/\sinh(|\beta(v_a)|)$. Since $u\mapsto u/\sinh u$ is
+strictly decreasing on $(0,\infty)$, we obtain
+\[
+ |\beta(v_\gamma)|=|\beta(v_a)|\qquad\text{for all }\beta\in\Phi_{\mathrm{nm}}.
+\]
+For any pair of adjacent simple roots $\beta_1,\beta_2$ in the Dynkin
+diagram of $\Phi_{\mathrm{nm}}$, $\beta_1+\beta_2\in\Phi_{\mathrm{nm}}$, so
+$|\beta_1(v_\gamma)+\beta_2(v_\gamma)|=|\beta_1(v_a)+\beta_2(v_a)|$ forces
+$\beta_1(v_\gamma)\beta_2(v_\gamma)=\beta_1(v_a)\beta_2(v_a)$. By
+connectedness of the Dynkin diagram, there is a single sign
+$\varepsilon\in\{\pm1\}$ with $\beta(v_\gamma)=\varepsilon\beta(v_a)$ for
+all $\beta\in\Phi_{\mathrm{nm}}$, hence $v_\gamma=\varepsilon v_a$.
+Replacing $\gamma$ by $\gamma^{-1}$ if $\varepsilon=-1$, we have
+$v_\gamma=v_a$, so $a\gamma^{-1}\in\Ga\cap Z_K(\fraka)$. Because
+$Z_K(\fraka)$ is compact and $\Ga$ is discrete and torsion-free,
+$a\gamma^{-1}=1$, i.e.\ $\gamma=a^{\pm1}$.
+
+Since $d_X(x,ax)^2-d_X(x,\gamma x)^2$ is real analytic on $X$ and not
+identically zero, its zero locus is a closed analytic subvariety of
+measure zero and empty interior. Taking the countable intersection over
+all regular semisimple $a\in\Ga$ and $\gamma\in\Ga\setminus\{a,a^{-1}\}$
+gives the full-volume residual set $\Omega_{\mathrm{reg}}$.
+\end{proof}
+
+On a product $M=M_1\times\dots\times M_m$ ($m\ge2$) of closed negatively
+curved manifolds, the $2^m$ sign flips $(a_1^{\pm1},\dots,a_m^{\pm1})$
+always collide, but generically nothing else does.
+
+\begin{proposition}[Product sign-flip simplicity]\label{prop:prod-simple}
+Let $M=M_1\times\dots\times M_m$ ($m\ge2$) be as in
+Theorem~\ref{thm:prod-pot}. Define $\Omega_{\mathrm{prod}}\subset M$ to be
+the set of points $x=(x_1,\dots,x_m)$ such that for every
+$a=(a_1,\dots,a_m)\in\Ga=\prod_{i=1}^m\Ga_i$ with $a_i\ne1$ for all $i$,
+\[
+ d_X(x,\gamma x)=d_X(x,ax)\quad\Longrightarrow\quad
+ \gamma=(a_1^{\varepsilon_1},\dots,a_m^{\varepsilon_m})
+ \text{ for some }\varepsilon\in\{\pm1\}^m.
+\]
+Then $\Omega_{\mathrm{prod}}$ is full-volume and residual whenever each
+$g_i$ is real analytic, and residual in $M$ for a residual set of metrics
+$(g_1,\dots,g_m)\in\prod_{i=1}^m\mathcal G_{<0}^\infty(M_i)$.
+\end{proposition}
+
+\begin{proof}
+Write $F_{a,\gamma}(x)=\sum_{i=1}^m\bigl(d_{X_i}(x_i,\gamma_i x_i)^2
+-d_{X_i}(x_i,a_i x_i)^2\bigr)$. If $\gamma$ is not a sign flip of $a$,
+then $\gamma_j\notin\{a_j,a_j^{-1}\}$ for some $j$. Varying $x_j$ while
+holding $x_i$ ($i\ne j$) fixed, $F_{a,\gamma}(x)$ is constant in $x_j$ iff
+$d_{X_j}(x_j,\gamma_j x_j)^2-d_{X_j}(x_j,a_j x_j)^2$ is constant on $X_j$.
+In strictly negative curvature, if $\gamma_j=1$ then $d_{X_j}(x_j,a_j x_j)$
+is unbounded as $x_j$ moves off $\operatorname{Axis}(a_j)$; if
+$\gamma_j\ne1$, moving $x_j$ transversely off $\operatorname{Axis}(a_j)$
+(or comparing minimum sets) shows the difference is nonconstant whenever
+$\gamma_j\notin\{a_j,a_j^{-1}\}$. Thus for real-analytic $g_i$, the zero
+set $\{F_{a,\gamma}=0\}$ has measure zero and empty interior, giving a
+full-volume residual set $\Omega_{\mathrm{prod}}$. In the $C^\infty$
+category, the same conformal bump perturbation as Paper~XIII
+(Proposition~4(3)) applied to the factor $g_j$ near the midpoint of
+$[x_j,a_j x_j]$ makes $\{F_{a,\gamma}=0\}$ nowhere dense for a residual
+set of tuples $(g_1,\dots,g_m)$, and Baire category finishes the proof.
+\end{proof}
+
+\section{Irrational-ray ergodic averaging on periodic maximal flats}
+
+This section contains the core analytic mechanism of the paper: how to
+eliminate ribbon drift and extract the periodic-flat Radon transform
+$\cR f(T_F)$ from a single basepoint $x\in X$.
+
+Let $M=\Ga\backslash X$ be either a closed locally symmetric space of
+noncompact type (rank $r\ge2$) or a product $M_1\times\dots\times M_m$
+($m\ge2$) of closed negatively curved manifolds (rank $r=m$). Let
+$T_F=\Stab_\Ga(F)\backslash F\subset M$ be a periodic maximal flat, where
+$F\subset X$ is a totally geodesic flat of dimension $r$ and
+$\Ga_F=\Stab_\Ga(F)$ acts cocompactly on $F$. By Bieberbach's theorem,
+$\Ga_F$ contains a finite-index normal subgroup $\Ga_F^0\cong\Z^r$ acting
+on $F$ by pure translations $p\mapsto p+v(b)$ ($v(b)\in\R^r\cong\fraka$).
+Write $T_F^0=\Ga_F^0\backslash F$ for the finite torus cover of $T_F$.
+
+A unit vector $\theta\in S^{r-1}\subset\fraka$ is \emph{regular} if
+$\alpha(\theta)\ne0$ for every root $\alpha\in\Phi$ (in the locally
+symmetric case) or $\theta_i\ne0$ for all $1\le i\le m$ (in the product
+case). It is \emph{irrational for $T_F^0$} if the linear flow
+$\phi_s^\theta(q)=q+s\theta$ on $T_F^0$ is uniquely ergodic (equivalently,
+no nonzero dual lattice vector in $(\Ga_F^0)^*$ is orthogonal to $\theta$).
+Such vectors $\theta$ are dense (in fact full-measure) in $S^{r-1}$.
+
+\begin{lemma}[Fermi metric lower bound around $F$]\label{lem:fermi}
+Fix a compact neighborhood $K_\theta\subset S^{r-1}$ of a regular unit
+vector $\theta$ staying uniformly away from all singular walls, and fix
+$D>0$. Let $\pi_F:X\to F$ be the nearest-point orthogonal projection onto
+$F$ and $r(q)=d_X(q,F)$. There exists a constant $c=c(X,K_\theta,D)>0$ such
+that for every smooth unit-speed curve $\eta(t)$ in $\{q\in X:r(q)\le D\}$
+whose projection $\sigma(t)=\pi_F(\eta(t))$ has
+$\dot\sigma(t)/|\dot\sigma(t)|\in K_\theta$ (with $|\dot\sigma(t)|>0$),
+\begin{equation}\label{eq:fermi-lb}
+ 1=|\dot\eta(t)|^2\ \ge\ |\dot\sigma(t)|^2\bigl(1+c\,r(\eta(t))^2\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At $q=\exp_p(r u)$ with $p\in F$, $u\in T_p^\perp F$ unit, and $0\le r\le D$,
+decompose $\dot\eta(t)$ orthogonally into its radial component along
+$\nabla r$ and its horizontal/angular components. For any tangent vector
+$w\in T_p F$ with $w/|w|\in K_\theta$, the lift of $w$ to $T_q X$ under
+$(d\pi_F)_q^{-1}$ (horizontal relative to the radial geodesic
+$\gamma(s)=\exp_p(su)$) is the value $J(r)$ of the Jacobi field along
+$\gamma$ with $J(0)=w$ and $J'(0)=0$. In both the locally symmetric and
+product cases, every sectional curvature $K(w,u)$ along $\gamma$ is bounded
+above by $-\kappa_0^2<0$ uniformly for $w/|w|\in K_\theta$ (in the
+symmetric case $K(w,u)=-\sum_{\alpha\in\Phi^+}\alpha(w/|w|)^2|u_\alpha|^2$;
+in the product case $K(w_i,u_i)\le-\kappa_i^2<0$ on each factor with
+$|w_i|/|w|\ge c'>0$). By Rauch comparison,
+$|J(r)|^2\ge|w|^2\cosh^2(\kappa_0 r)\ge|w|^2(1+\kappa_0^2 r^2)$. Applying
+this to $w=\dot\sigma(t)$ yields \eqref{eq:fermi-lb} with $c=\kappa_0^2$.
+\end{proof}
+
+\begin{lemma}[Irrational-ray ergodic averaging]\label{lem:ergodic}
+Let $T_F\subset M$ be a periodic maximal flat, $\theta\in S^{r-1}$ a
+regular unit vector irrational for $T_F^0$, and $b_n\in\Ga_F^0$ a sequence
+of regular elements with $|v(b_n)|\to\infty$ and
+$\hat v_n:=v(b_n)/|v(b_n)|\to\theta$. Fix any $x\in X$, let
+$\eta_n:[0,L_n]\to X$ be the unit-speed geodesic from $x$ to $b_n x$, and
+let $f\in C^\infty(M,\R)$ with lift $\tilde f$. Then
+\[
+ \lim_{n\to\infty}\frac{1}{L_n}\int_0^{L_n}\tilde f(\eta_n(t))\,dt
+ =\frac{1}{\Vol(T_F)}\int_{T_F}f\,d\Vol_{T_F}.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $p=\pi_F(x)\in F$ and $D=d_X(x,F)$. Since $b_n\in\Ga_F^0$ preserves
+$F$ and acts on $F$ by translation by $v_n=v(b_n)$, we have
+$\pi_F(b_n x)=p+v_n$ and $d_X(b_n x,F)=D$. By CAT(0) convexity of
+$q\mapsto d_X(q,F)$, $r_n(t):=d_X(\eta_n(t),F)\le D$ for all
+$t\in[0,L_n]$. Moreover, comparing $\eta_n$ with the piecewise geodesic
+$[x,p]\cup[p,p+v_n]\cup[p+v_n,b_n x]$ gives $|v_n|\le L_n\le |v_n|+2D$.
+
+Let $\sigma_n(t)=\pi_F(\eta_n(t))\in F$. Since $\pi_F$ is $1$-Lipschitz,
+$|\dot\sigma_n(t)|\le1$, and
+$\int_0^{L_n}\langle\dot\sigma_n(t),\hat v_n\rangle\,dt
+=\langle\sigma_n(L_n)-\sigma_n(0),\hat v_n\rangle=|v_n|$.
+Therefore
+\begin{equation}\label{eq:vel-L2}
+ \frac12\int_0^{L_n}|\dot\sigma_n(t)-\hat v_n|^2\,dt
+ \ \le\ \int_0^{L_n}\bigl(1-\langle\dot\sigma_n(t),\hat v_n\rangle\bigr)\,dt
+ \ =\ L_n-|v_n|\ \le\ 2D.
+\end{equation}
+Choose $\varepsilon_0>0$ small enough that the $\varepsilon_0$-ball around
+$\theta$ in $\R^r$ avoids $0$ and projects into a compact regular
+neighborhood $K_\theta\subset S^{r-1}$. For all sufficiently large $n$ we
+have $|\hat v_n-\theta|<\varepsilon_0/2$. Split $[0,L_n]=G_n\sqcup B_n$
+where $B_n=\{t:|\dot\sigma_n(t)-\hat v_n|\ge\varepsilon_0/2\}$. By
+\eqref{eq:vel-L2} and Markov's inequality, $|B_n|\le 16D/\varepsilon_0^2$.
+On $G_n$, $\dot\sigma_n(t)/|\dot\sigma_n(t)|\in K_\theta$ and
+$|\dot\sigma_n(t)|\ge1-\varepsilon_0/2$, so Lemma~\ref{lem:fermi} gives
+\[
+ 1-|\dot\sigma_n(t)|
+ \ge\frac{1-|\dot\sigma_n(t)|^2}{2}
+ \ge\frac{c}{2}|\dot\sigma_n(t)|^2 r_n(t)^2
+ \ge c'\,r_n(t)^2
+\]
+for $c'=\frac{c}{2}(1-\varepsilon_0/2)^2>0$. Integrating over $G_n$ and
+using $\int_{G_n}(1-|\dot\sigma_n(t)|)\,dt\le L_n-|v_n|\le2D$ gives
+\begin{equation}\label{eq:r-L2}
+ \int_0^{L_n}r_n(t)^2\,dt
+ \le \int_{G_n}r_n(t)^2\,dt + D^2|B_n|
+ \le \frac{2D}{c'}+\frac{16D^3}{\varepsilon_0^2}=:C_0,
+\end{equation}
+uniformly in $n$.
+
+Because $\tilde f$ is $C^1$ with bounded gradient $\|\nabla\tilde f\|_\infty<\infty$,
+Cauchy--Schwarz and \eqref{eq:r-L2} yield
+\[
+ \left|\frac{1}{L_n}\int_0^{L_n}\bigl(\tilde f(\eta_n(t))-\tilde f(\sigma_n(t))\bigr)\,dt\right|
+ \le \frac{\|\nabla\tilde f\|_\infty}{L_n}\int_0^{L_n}r_n(t)\,dt
+ \le \|\nabla\tilde f\|_\infty\sqrt{\frac{C_0}{L_n}}\longrightarrow0.
+\]
+Finally, let $\mu_n$ be the probability measure on the flat torus $T_F^0$
+defined by $\int_{T_F^0}\varphi\,d\mu_n=L_n^{-1}\int_0^{L_n}\varphi(\bar\sigma_n(t))\,dt$,
+where $\bar\sigma_n(t)$ is the image of $\sigma_n(t)$ in $T_F^0$. For any
+fixed $s\in\R$ and $\varphi\in C^\infty(T_F^0)$,
+\begin{align*}
+ \left|\int_{T_F^0}(\varphi\circ\phi_s^\theta-\varphi)\,d\mu_n\right|
+ &\le \frac{1}{L_n}\int_0^{L_n-|s|}
+   \bigl|\varphi(\bar\sigma_n(t)+s\theta)-\varphi(\bar\sigma_n(t+s))\bigr|\,dt
+   +\frac{2|s|\|\varphi\|_\infty}{L_n}\\
+ &\le \frac{\|\nabla\varphi\|_\infty}{L_n}
+   \int_0^{L_n-|s|}\int_t^{t+|s|}|\dot\sigma_n(u)-\theta|\,du\,dt
+   +\frac{2|s|\|\varphi\|_\infty}{L_n}\\
+ &\le |s|\|\nabla\varphi\|_\infty\left(|\hat v_n-\theta|+\sqrt{\frac{4D}{L_n}}\right)
+   +\frac{2|s|\|\varphi\|_\infty}{L_n}\longrightarrow0,
+\end{align*}
+by \eqref{eq:vel-L2} and Cauchy--Schwarz. Thus every weak-$*$ cluster point
+of $\{\mu_n\}$ is a $\phi_s^\theta$-invariant probability measure on
+$T_F^0$. By unique ergodicity of the irrational linear flow $\phi_s^\theta$,
+$\mu_n$ converges weakly to normalized volume on $T_F^0$. Applying this to
+the pullback of $f|_{T_F}$ to $T_F^0$ finishes the proof.
+\end{proof}
+
+\section{Proofs of the main theorems}
+
+\begin{proof}[Proof of Theorem~\ref{thm:irred}]
+Let $x\in\Omega_{\mathrm{reg}}$ be as in Proposition~\ref{prop:irred-simple},
+and suppose $K_t^{V_1}(x,x)=K_t^{V_2}(x,x)$ on $(t_1,t_2)$. Set
+$f=V_1-V_2\in C^\infty(M,\R)$. Let $T_F\subset M$ be any periodic maximal
+flat, choose a regular irrational unit vector $\theta\in S^{r-1}$ for
+$T_F^0$, and choose a sequence $b_n\in\Ga_F^0$ of regular semisimple
+elements with $|v(b_n)|\to\infty$ and $v(b_n)/|v(b_n)|\to\theta$.
+
+By Proposition~\ref{prop:irred-simple}, at radius $r_n=d_X(x,b_n x)$ the
+only deck elements attaining $r_n$ are $S_{r_n}=\{b_n,b_n^{-1}\}$. Since
+$A=0$, $U_0^{0,0}(x,b_n x)=\Theta(x,b_n x)^{-1/2}=\Theta(x,b_n^{-1}x)^{-1/2}>0$,
+and the geodesics $[x,b_n x]$ and $[x,b_n^{-1}x]$ are translates of one
+another with reversed orientation, so they have the same integral of
+$\tilde f$. Hence Lemma~\ref{lem:hadamard} (\eqref{eq:U1sum}--\eqref{eq:U1diff})
+gives
+\[
+ 0=-\frac{2\,\Theta(x,b_n x)^{-1/2}}{4r_n}\int_0^{r_n}\tilde f(\eta_n(t))\,dt
+ \quad\Longrightarrow\quad
+ \frac{1}{r_n}\int_0^{r_n}\tilde f(\eta_n(t))\,dt=0
+\]
+for every $n$. Letting $n\to\infty$ and applying Lemma~\ref{lem:ergodic}
+yields $\cR f(T_F)=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:prod-pot}]
+Let $x\in\Omega_{\mathrm{prod}}$ be as in Proposition~\ref{prop:prod-simple},
+and set $f=V_1-V_2$. Fix any tuple of closed geodesics
+$\gamma_1\subset M_1,\dots,\gamma_m\subset M_m$, represented by primitive
+elements $a_i\in\Ga_i\setminus\{1\}$ of translation lengths $\ell_i>0$.
+Then $T_F=\gamma_1\times\dots\times\gamma_m$ is a periodic maximal flat
+with lattice $\Ga_F^0=\langle a_1\rangle\times\dots\times\langle a_m\rangle$.
+Choose a unit vector $\theta\in S^{m-1}$ with all $\theta_i>0$ and
+$(\theta_1/\ell_1,\dots,\theta_m/\ell_m)$ rationally independent over
+$\mathbb Q$, and pick positive integer tuples $(p_1^{(n)},\dots,p_m^{(n)})$
+such that $b_n=(a_1^{p_1^{(n)}},\dots,a_m^{p_m^{(n)}})$ satisfies
+$|v(b_n)|\to\infty$ and $v(b_n)/|v(b_n)|\to\theta$.
+
+By Proposition~\ref{prop:prod-simple}, the set of deck elements attaining
+$r_n=d_X(x,b_n x)$ is precisely the $2^m$-element sign-flip orbit
+$S_{r_n}=\{b_n^\varepsilon=(a_1^{\varepsilon_1 p_1^{(n)}},\dots,
+a_m^{\varepsilon_m p_m^{(n)}}):\varepsilon\in\{\pm1\}^m\}$.
+Because $X=X_1\times\dots\times X_m$ is a Riemannian product, the normal
+volume density factors as
+\[
+ \Theta(x,b_n^\varepsilon x)
+ =\prod_{i=1}^m\Theta_i\bigl(x_i,a_i^{\varepsilon_i p_i^{(n)}}x_i\bigr)
+ =\prod_{i=1}^m\Theta_i\bigl(x_i,a_i^{p_i^{(n)}}x_i\bigr)
+ =\Theta(x,b_n x)>0,
+\]
+independent of $\varepsilon\in\{\pm1\}^m$ (since $\Theta_i(x_i,g x_i)
+=\Theta_i(g^{-1}x_i,x_i)=\Theta_i(x_i,g^{-1}x_i)$ by symmetry of the
+volume density). Therefore Lemma~\ref{lem:hadamard} gives
+\[
+ 0=\sum_{\varepsilon\in\{\pm1\}^m}
+ \frac{1}{r_n}\int_0^{r_n}\tilde f(\eta_n^\varepsilon(t))\,dt.
+\]
+For every $\varepsilon\in\{\pm1\}^m$, the ray
+$\theta^\varepsilon=(\varepsilon_1\theta_1,\dots,\varepsilon_m\theta_m)$ is
+still regular and irrational for $T_F$, so Lemma~\ref{lem:ergodic} applies
+to every term individually and yields
+\[
+ 0=\sum_{\varepsilon\in\{\pm1\}^m}\cR f(T_F)=2^m\,\cR f(T_F),
+\]
+hence $\int_{\gamma_1\times\dots\times\gamma_m}f\,ds_1\cdots ds_m=0$ for
+all closed geodesics $\gamma_i\subset M_i$.
+
+We deduce $f\equiv0$ by induction on $m$: for $m=1$ this is
+Croke--Sharafutdinov \cite{cs}. For $m\ge2$, fix any closed geodesics
+$\gamma_2\subset M_2,\dots,\gamma_m\subset M_m$ and define
+$h_{\gamma_2,\dots,\gamma_m}(z_1)=\int_{\gamma_2\times\dots\times\gamma_m}
+f(z_1,z_2,\dots,z_m)\,ds_2\cdots ds_m\in C^\infty(M_1,\R)$. Since
+$\int_{\gamma_1}h_{\gamma_2,\dots,\gamma_m}\,ds_1=0$ for every closed
+geodesic $\gamma_1\subset M_1$, Croke--Sharafutdinov on $M_1$ gives
+$h_{\gamma_2,\dots,\gamma_m}\equiv0$ on $M_1$. Fixing any $z_1\in M_1$,
+the slice $f(z_1,\cdot)\in C^\infty(M_2\times\dots\times M_m,\R)$ now has
+zero integral over all $\gamma_2\times\dots\times\gamma_m$, so the
+induction hypothesis gives $f(z_1,\cdot)\equiv0$. Thus $V_1\equiv V_2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:prod-mag}]
+On any closed Riemannian manifold $M$, the set of ordered pairs
+$(x,y)\in M^2$ with completely simple directed distance spectrum
+$\{d_X(x,\gamma y):\gamma\in\Ga\}$ is full-volume and residual (Paper~XIII,
+Proposition~4(1), whose proof uses only $d_X(x,\gamma_1 y)\equiv
+d_X(x,\gamma_2 y)\implies\gamma_1=\gamma_2$, valid on every manifold).
+Fix such a pair $(x,y)$ and set $\alpha=A_1-A_2\in\Omega^1(M,\R)$. By
+Lemma~\ref{lem:hadamard}, for every $\gamma\in\Ga$,
+\[
+ \int_{\eta_{x,\gamma y}}\tilde\alpha\ \in\ 2\pi\Z.
+\]
+Fix a factor $j\in\{1,\dots,m\}$ and a primitive element
+$a_j\in\Ga_j\setminus\{1\}$ representing a closed geodesic
+$\gamma_j\subset M_j$ of length $\ell_j>0$, and define
+$c_j\in C^\infty(M',\R)$ on $M'=\prod_{i\ne j}M_i$ by
+\[
+ c_j(z')\ :=\ \int_{\gamma_j}\alpha(z',\cdot).
+\]
+For any $b'\in\Ga'=\prod_{i\ne j}\Ga_i$, consider the deck elements
+$\gamma_k=(b',a_j^k)\in\Ga$ (placing $a_j^k$ in factor $j$ and $b'$ in the
+remaining factors). Along $\eta_{x,\gamma_k y}$, the $j$-th component
+winds $k$ times along $[x_j,a_j^k y_j]$ (which approaches $\gamma_j$
+exponentially fast away from the endpoints) while the $M'$-component
+traverses the fixed geodesic $\zeta_{x',b' y'}:[0,1]\to X'$ at speed
+$O(1/k)$. Subtracting $\gamma_k$ from $\gamma_{k+1}$ as $k\to\infty$ gives
+\begin{equation}\label{eq:cj-quant}
+ \int_0^1 \tilde c_j\bigl(\zeta_{x',b' y'}(s)\bigr)\,ds
+ =\lim_{k\to\infty}\left(
+   \int_{\eta_{x,\gamma_{k+1}y}}\tilde\alpha
+   -\int_{\eta_{x,\gamma_k y}}\tilde\alpha\right)
+ \ \in\ 2\pi\Z
+\end{equation}
+for every $b'\in\Ga'$.
+
+We claim that $c_j$ is identically constant on $M'$ with value in $2\pi\Z$.
+Indeed, applying \eqref{eq:cj-quant} to any sequence $b_n'\in\Ga'$ along
+an irrational ray of any periodic maximal flat $T_{F'}\subset M'$ (or, for
+$m=2$, along powers of a single primitive element $a_i^n$ in $M'$) and
+invoking Lemma~\ref{lem:ergodic} yields
+\[
+ \cR'(c_j)(T_{F'})\ \in\ 2\pi\Z
+\]
+for every periodic maximal flat $T_{F'}=\prod_{i\ne j}\gamma_i\subset M'$.
+Holding $\gamma_i$ ($i\notin\{j,l\}$) fixed and varying $\gamma_l\subset M_l$,
+the function
+$h_l(z_l)=\prod_{i\notin\{j,l\}}\ell(\gamma_i)^{-1}
+\int_{\prod_{i\notin\{j,l\}}\gamma_i}c_j\,ds$
+on the negatively curved manifold $M_l$ satisfies
+$\ell(\gamma_l)^{-1}\int_{\gamma_l}h_l\,ds_l\in2\pi\Z$ for every closed
+geodesic $\gamma_l\subset M_l$. If two closed geodesics
+$\gamma_l,\gamma_l'\subset M_l$ had distinct averages
+$\bar h\ne\bar h'\in2\pi\Z$, then by the Anosov closing lemma (shadowing
+$p$ traversals of $\gamma_l$ followed by $q$ traversals of $\gamma_l'$),
+there would exist closed geodesics in $M_l$ whose averages approach
+$\frac{p\ell(\gamma_l)\bar h+q\ell(\gamma_l')\bar h'}
+{p\ell(\gamma_l)+q\ell(\gamma_l')}\notin2\pi\Z$, a contradiction.
+Hence $\cR'(c_j)(T_{F'})=2\pi k_j$ is a single integer multiple of $2\pi$
+independent of $T_{F'}$. By the injectivity of $\cR'$ established in the
+proof of Theorem~\ref{thm:prod-pot}, $c_j-2\pi k_j\equiv0$, i.e.
+\[
+ \int_{\gamma_j}\alpha(z',\cdot)=2\pi k_j\in2\pi\Z
+ \qquad\text{for all }z'\in M'\text{ and all closed geodesics }\gamma_j\subset M_j.
+\]
+
+By the $S^1$-Liv\v{s}ic theorem on each negatively curved slice
+$\{z'\}\times M_j$ (Paper~XIII, Section~4), the restriction
+$\alpha|_{\{z'\}\times M_j}$ is closed with $2\pi\Z$ periods, so
+$(dA_1)|_{\{z'\}\times M_j}=(dA_2)|_{\{z'\}\times M_j}$ for every $j$ and
+every $z'\in M'$. When $A_k=\sum_{j=1}^m\pi_j^* A_{k,j}$ are product-split,
+$\alpha_j=A_{1,j}-A_{2,j}\in\Omega^1(M_j,\R)$ is closed with $2\pi\Z$
+periods on $M_j$, hence $\alpha_j=-iu_j^{-1}du_j$ for some
+$u_j\in C^\infty(M_j,S^1)$. Setting $u(z_1,\dots,z_m)=\prod_{j=1}^m u_j(z_j)
+\in C^\infty(M,S^1)$ gives $\alpha=-iu^{-1}du$ globally on $M$. Matching
+$U_0$ at $\gamma=1$ forces $u(x)=u(y)$. Finally, gauge-transforming
+$(A_2,V_2)$ to $(A_1,V_2)$ reduces to $A_1=A_2$, where the irrational-ray
+argument of Theorem~\ref{thm:prod-pot} (now with simple directed spectrum
+and no sign-flip collision) yields $V_1\equiv V_2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:prod-bands}]
+Identical to Paper~XIII (Corollary~5): by Theorem~\ref{thm:prod-pot},
+$V_1\not\equiv V_2$ implies there exists a regular $b\in\Ga$ whose
+$2^m$-fold sign-flip sum $\sum_{\varepsilon\in\{\pm1\}^m}
+(U_1^{V_1}-U_1^{V_2})(x,b^\varepsilon x)\ne0$ at radius $r=d_X(x,bx)$.
+Pairing $W_{V_1}(s;x,x)-W_{V_2}(s;x,x)$ against a rescaled Schwartz window
+$\psi_R$ supported in $[R,2R]$ on the Fourier side extracts the
+$\partial_s\chi_+^{(3-d)/2}(s^2-r^2)$ singularity of amplitude
+$\Omega(R^{(d-1)/2})$ for all $R\ge R_0$.
+\end{proof}
+
+\section{Open problem: injectivity of the periodic-flat Radon transform}
+
+\begin{problem}[Periodic-flat Radon transform in irreducible higher rank]\label{prob:radon}
+Let $M=\Ga\backslash X$ be a closed locally symmetric space of noncompact
+type and rank $r\ge2$ with $X$ irreducible (or an irreducible quotient of
+a product). Is the periodic-flat Radon transform
+\[
+ \cR:C^\infty(M,\R)\longrightarrow \R^{\mathcal F_{\mathrm{per}}(M)},
+ \qquad \cR f(T_F)=\frac{1}{\Vol(T_F)}\int_{T_F}f\,d\Vol_{T_F},
+\]
+injective?
+\end{problem}
+
+By Theorem~\ref{thm:irred}, an affirmative answer to
+Problem~\ref{prob:radon} immediately yields full $C^\infty$ one-point
+Schr\"odinger potential rigidity on every closed irreducible higher-rank
+locally symmetric space. Note that on a flat torus $\mathbb T^r$ ($r\ge2$),
+there is only one periodic maximal flat ($\mathbb T^r$ itself) and $\cR$
+has infinite-dimensional kernel, whereas on a closed irreducible
+higher-rank locally symmetric space periodic maximal flats are dense in
+the space of all maximal flats $G/MA$ (Mostow \cite{mostow},
+Prasad--Raghunathan \cite{pr}) and equidistribute.
+
+\section{Numerical verification}
+
+The script \texttt{checks/higher-rank-potential.py} (saved output in
+\texttt{results/higher-rank-potential.txt}) independently verifies three
+key steps of this paper:
+\begin{enumerate}
+\item \emph{Exact $\mathbb H^3\times\R$ Fermi recovery} (Proposition~\ref{prop:irred-simple}):
+for $|\beta|=1.3$, $|\beta(v_a)|=2.21$, compact twist $\theta=1.15$, and
+orthogonal flat shift $|v_a^\perp|=0.9$, the 4th-order central difference
+of $\frac12\frac{d^2}{ds^2}d_X(s)^2$ matches the exact formula to
+$1.23\times10^{-10}$, and Richardson extrapolation of $d_X(s)-2s$ recovers
+$|\beta(v_a)|=2.2100066$ (error $6.57\times10^{-6}$).
+\item \emph{Ribbon drift vs.\ irrational-ray ergodic averaging} (Lemma~\ref{lem:ergodic}):
+on $\mathbb H^2\times\mathbb H^2$ with $\ell_1=1.3$, $\ell_2=1.7$,
+$D_1=0.85$, $D_2=0.45$, a rational power $a^{30}$ gives average $3.2271$
+(distinct from both the single-axis average $3.4000$ and the torus average
+$2.5000$), whereas Fibonacci approximants $(p,q)=(5,3)\to(55,34)$ satisfy
+$\int_0^{L_n}r_n^2\,dt\le1.3814$ uniformly,
+$\int_0^{L_n}|\dot\sigma_n-\hat v_n|^2\,dt\le0.1444\le4D=3.8471$, and
+converge to the torus average $2.5000$ within $8.89\times10^{-4}$.
+\item \emph{Constructive $4$-fold sign-flip addition} (Theorem~\ref{thm:prod-pot}):
+at $(p,q)=(233,144)$ ($L=390.08$), all four sign flips
+$(a_1^{\pm p},a_2^{\pm q})$ have identical $\Theta$ and yield a weighted
+average $2.5022$ against the exact torus average $2.5000$.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{cs} C.~B.~Croke and V.~A.~Sharafutdinov,
+\emph{Spectral rigidity of a compact negatively curved manifold},
+Topology \textbf{37} (1998), 1265--1273.
+
+\bibitem{mostow} G.~D.~Mostow,
+\emph{Strong Rigidity of Locally Symmetric Spaces},
+Ann.\ of Math.\ Studies \textbf{78}, Princeton Univ.\ Press, 1973.
+
+\bibitem{pr} G.~Prasad and M.~S.~Raghunathan,
+\emph{Cartan subgroups and lattices in semi-simple groups},
+Ann.\ of Math.\ \textbf{96} (1972), 296--317.
+\end{thebibliography}
+
+\end{document}
