@@ -12,10 +12,12 @@
 \begin{document}
 \noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER IX \hfill 27 DECEMBER 2026}\par
 \vspace{8pt}\noindent{\color{ink}\LARGE\bfseries Recovering restricted motion from increments\\ without an absolute origin}\par\vspace{4pt}
-\noindent{\small Andrew R. Sinton \quad / \quad Research draft and synthetic feasibility study}\par\medskip\hrule\medskip
+\noindent{\small Andrew R. Sinton \quad / \quad Preprint and synthetic feasibility study}\par\medskip\hrule\medskip
 
 \noindent\textbf{Abstract.}
 The joint law of three successive displacements identifies a compact state space and a transition kernel up to translation, under full support and continuity assumptions. The argument conditions on displacements approaching a directional maximum. It needs neither equilibrium nor an infinite mixing interval. On finite sets and on any affine image of a compact down-closed domain in $\R_{\ge0}^d$ (including rectangular boxes, $d$-simplices, non-convex notched boxes and curved orthant bodies) with positive regular densities, two displacements already identify the entire Markov triple law up to translation. Six-site and connected reflecting simulations compare gradient waveforms for distinguishing two known candidates. The advantage depends strongly on orientation, phase information and the choice of baseline. This is not a scanner protocol or a clinical result.
+
+\noindent{\small\textbf{MSC 2020:} 60J05, 45D05, 62G05, 92C55.\quad \textbf{Keywords:} Markov increments, translation-invariant identifiability, Volterra operators, down-closed domains, diffusion magnetic resonance.}
 
 \section{What ideal diffusion encoding observes}
 
@@ -27,7 +29,7 @@ sum to zero. Up to the sign convention their normalized complex signal is
 \[
  S(k_1,k_2,k_3)=\mathbb E\exp\left(i\sum_{j=1}^3 k_j\cdot U_j\right).
 \]
-This assumes a single motion law without position-dependent signal weights. The full complex function determines the increment law. Four positions do not mean four measurements. The domain of $S$ has dimension $3d$ for positions in $\R^d$. The signals are not the heat matrices considered in Paper VIII.
+This assumes a single motion law without position-dependent signal weights. The full complex function determines the increment law. Four positions do not mean four measurements. The domain of $S$ has dimension $3d$ for positions in $\R^d$. The signals are not the multi-point heat Gram matrices considered in the companion preprint [5] (Paper VIII in the repository).
 
 Diffusion pore imaging and propagator recovery are established subjects. See [1--3] for double encoding, phase information and other strategies for acquiring the propagator. Here the question is what can be inferred solely from consecutive increments at fixed positive lags.
 
@@ -223,9 +225,10 @@ For a gap $g>0$ a midpoint threshold tolerates per-coordinate absolute errors st
 \paragraph{Limits.}
 Future tests should vary orientation dispersion, relaxation and phase errors. Expand the unequal two-lobe library and impose scanner-specific echo time and slew constraints. Validate the actual waveform and noise on a physical phantom before making hardware claims. The present complete-graph jumps do not describe a local Brownian path in tissue. No RF design, relaxation, hardware response, imaging gradients or scanner safety constraints have been modeled. Nothing here establishes a cheaper scanner or an acquisition suitable for human use.
 
-\section*{Related work}
-[1] K. Demberg et al., \href{https://doi.org/10.1103/PhysRevE.95.022404}{NMR diffusion pore imaging: Experimental phase detection by double diffusion encoding}.\par
-[2] \href{https://arxiv.org/abs/2106.16181}{Magnetic resonance measurement and reconstruction of the diffusion propagator}.\par
-[3] \href{https://arxiv.org/abs/2301.00116}{Diffusion within pores fully revealed by magnetic resonance}.\par
-[4] G. S. Bloom, A counterexample to a theorem of S. Piccard, J. Combin. Theory Ser. A 22 (1977), 378--379.
+\section*{References}
+[1] K. Demberg et al., \href{https://doi.org/10.1103/PhysRevE.95.022404}{NMR diffusion pore imaging: Experimental phase detection by double diffusion encoding}, Phys. Rev. E 95 (2017), 022404.\par
+[2] A. M. Ordinola Santisteban and E. \"Ozarslan, \href{https://arxiv.org/abs/2106.16181}{Magnetic resonance measurement and reconstruction of the diffusion propagator}, arXiv:2106.16181 (2021).\par
+[3] E. \"Ozarslan, C. Yolcu, A. M. Ordinola, D. Boito, T. Dela Haije, M. H. Jensen and M. Herberthson, \href{https://arxiv.org/abs/2301.00116}{Diffusion within pores fully revealed by magnetic resonance}, J. Chem. Phys. 158 (2023), 161102 (arXiv:2301.00116).\par
+[4] G. S. Bloom, A counterexample to a theorem of S. Piccard, J. Combin. Theory Ser. A 22 (1977), 378--379.\par
+[5] A. R. Sinton, How many points determine a manifold from heat?, companion preprint (Paper VIII in this repository), 2026.
 \end{document}
