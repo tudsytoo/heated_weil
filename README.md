@@ -6,6 +6,8 @@ Start with the [research audit](review/research-audit.md) and [result index](rev
 
 ## Latest revision
 
+[IV.H §§31–32](pdf/H-Maass-ladders.pdf) gives two necessary conditions for a high standard zero. Below depth 0.420 with fixed slack, a common prime oscillation detects both short coefficient sums. At depth at most 0.420 the critical-line modulus must reach at least $t^{1/5}$ on more than 34% of the unit interval centered at the ordinate. The latter argument also treats shrinking intervals on lines approaching 1. It depends on the single-zero comparison in §20 and does not require the short coefficient estimates. [Numerical check](checks/bridge.py) covers the final constants only.
+
 [IV.H §30](pdf/H-Maass-ladders.pdf) applies the two-height and isolation estimates to the sharp sum of Hecke traces over primes weighted by log prime. At most one conjugate pair contributes above an error of order $X\exp(-2\sqrt{0.420\log X})$. If the limiting lower zero depth is below 0.420, the exponential rate of the oscillations of either sign recovers it. This deduction depends on the individual-zero proofs, independently of the five-jump calculation.
 
 The §28 check previously halved the endpoint samples before applying an interpolation stencil that already accounts for endpoints. The corrected [integer calculation](results/fifth-jump.txt) gives margin 0.00470141879, still above 0.0047. The intermediate bounds have been revised.

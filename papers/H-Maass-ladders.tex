@@ -25,10 +25,10 @@
 \renewcommand{\labelitemii}{$\circ$}
 \begin{document}
 \heading{IV.H}{Maass ladders}{Edge density, companion zeros and\\ Schatten spectra at the Maass edge}
-\noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass form we derive asymptotic lower bounds $.348,.200,.111$ for $(1-\beta)\log|\gamma|$ at zeros of the standard, symmetric-square and symmetric-cube functions. At most one positive-ordinate standard zero of depth at most $.420$ occurs between $T$ and $T^2$ for sufficiently large $T$. We divide out a proposed zero from a paired entire limit and compare its compact Laplace support with a positive convolution. A weighted phase constraint treats two zeros at bounded scaled separation. A surviving zero requires local reflection asymmetry and a sine bias in a partial sum over primes up to $t^{1/5}$. A complex test below $t^{.13}$ also forces large partial sums for both the Hecke coefficients and their Dirichlet inverse. We quantify the asymmetry, couple the phases of three ranks on a common prime interval, and bound variation over prime intervals outside an exceptional set of heights. We also derive cross-rank companion conditions, growing-strip zero counts and the unconditional Schatten convergence threshold of the limiting zero expansion. The prime sum is given by at most one conjugate pair up to an error $O_f(X\exp(-2\sqrt{.420\log X}))$. The results permit isolated bounded-depth sequences.
+\noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass form we derive asymptotic lower bounds $.348,.200,.111$ for $(1-\beta)\log|\gamma|$ at zeros of the standard, symmetric-square and symmetric-cube functions. At most one positive-ordinate standard zero of depth at most $.420$ occurs between $T$ and $T^2$ for sufficiently large $T$. We divide out a proposed zero from a paired entire limit and compare its compact Laplace support with a positive convolution. A weighted phase constraint treats two zeros at bounded scaled separation. A surviving zero requires local reflection asymmetry and a sine bias in a partial sum over primes up to $t^{1/5}$. A complex test below $t^{.13}$ also forces large partial sums for both the Hecke coefficients and their Dirichlet inverse. We quantify the asymmetry, couple the phases of three ranks on a common prime interval, and bound variation over prime intervals outside an exceptional set of heights. We also derive cross-rank companion conditions, growing-strip zero counts and the unconditional Schatten convergence threshold of the limiting zero expansion. The prime sum is given by at most one conjugate pair up to an error $O_f(X\exp(-2\sqrt{.420\log X}))$. A zero of depth at most $.420$ forces critical-line values of modulus at least $t^{1/5}$ on more than $.34$ of the unit interval centered at its ordinate $t$. The results permit isolated bounded-depth sequences.
 
 \paragraph{Reading guide.}
-For the strongest individual results read Section 2, the phase inputs of Sections 7 and 13, then Sections 18--30. Earlier companion calculations are retained for their explicit radii and methods. In (1) below the first three rows are now vacuous, as are the shallow triggers of Sections 9 and 15. Section 18 gives new, nonvacuous ranges in the sense that the individual bounds alone do not rule out their hypotheses. The existence of such zeros is unknown.
+For the strongest individual results read Section 2, the phase inputs of Sections 7 and 13, then Sections 18--32. Earlier companion calculations are retained for their explicit radii and methods. In (1) below the first three rows are now vacuous, as are the shallow triggers of Sections 9 and 15. Section 18 gives new, nonvacuous ranges in the sense that the individual bounds alone do not rule out their hypotheses. The existence of such zeros is unknown.
 
 \section{Main implications}
 Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter as in IV.F--G. Let $L=\log|t|$ and write $L_j$ for its finite symmetric power $L$-function of degree $j+1$, $j=1,2,3$. A channel $(j,k)$ uses $L_j$ at height $kt$, $k$ a fixed positive integer. A zero $\beta+i\gamma$ there has coordinate
@@ -1400,6 +1400,118 @@ For the upper bound use $d_\rho\ge D-\epsilon$ eventually in (26). For the rever
 \end{proof}
 
 Thus for $0<d<.420$ the estimate $\Theta_f(X)\ll_f X\exp(-2\sqrt{d\log X})$ would imply $D\ge d$. The density conclusion alone cannot supply the uniform estimate.
+\section{Short Hecke sums in a common prime oscillation}
+
+Use the notation of Sections 27--30 and put
+\[
+ A_\pm(X;N,Y)=\sum_{N<n\le Y}a_\pm(n)\Theta_f(X/n),\qquad N\le Y\le2N.
+\]
+The coefficients are real. The same phase can detect both sums, even though the blocks and their complex arguments can differ.
+
+\begin{theorem}
+Fix $\kappa>0$. For a sufficiently high standard zero $\rho=\beta+it$ with
+$d=(1-\beta)L\le.420-\kappa$, put $X_0=\exp(L^2/d)$ and $X=X_0e^{\theta/t}$, $0\le\theta\le2\pi$. For any fixed $B>0$, uniformly for $2N\le t^B$ and some $\nu=\nu(\kappa)>0$,
+\[
+ A_\pm(X;N,Y)=-2\Re\left(\frac{X_0^\rho e^{i\theta}}{\rho}
+       \sum_{N<n\le Y}a_\pm(n)n^{-\rho}\right)
+       +O_{f,B,\kappa}\left(\frac{X_0^\beta}{t}t^{-\nu}\right).
+\]
+For any fixed parameters of Section 29 there are blocks as there and endpoints $Y_\pm$ such that on a common interval of angles of length $\pi/6$,
+\[
+ |A_\pm(X;N_\pm,Y_\pm)|\gg
+ \frac{X_0^\beta}{tL}|Z_t|^{\pm1}.
+\]
+Constants here may also depend on the parameters of Section 29.
+\end{theorem}
+\begin{proof}
+Write $s_0=L/\sqrt d$. Throughout the sum $\sqrt{\log(X/n)}=s_0+O_B(1)$, so $B_\rho$ there is $2\sqrt d+o(1)$ uniformly. The slack below $C$ is bounded away from zero. Apply (26) termwise. The absolute coefficient sums $\sum_{n\le t^B}|a_\pm(n)|/n$ are polynomially bounded in $L$. Indeed shift the exponent to $1+1/L$ at cost $e^B$, then majorize both Euler products by exponentiating the absolute logarithmic series of Section 2. Since
+\[
+ X_0e^{-Cs_0}/(X_0^\beta/t)=e^{-(C-2\sqrt d)s_0},
+\]
+this absorbs all summation losses. Replacing $e^{\beta\theta/t}$ by one costs a further $O_B(t^{-1})$ times a polynomial in $L$ relative to $X_0^\beta/t$, using $n^{1-\beta}\le e^{.420B}$.
+
+Use the two blocks of Section 29. Partial summation with $n^\beta$ bounds the unweighted twisted maximum of Section 27 before division by $N$ by $2(2N)^\beta$ times the maximum modulus of the corresponding $\rho$-weighted sum. Thus the latter exceeds or equals $\delta|Z_t|^{\pm1}/(4L)$ for suitable endpoints. Bisect the two required rotations modulo $\pi$ along the shorter arc. At distance at most $\pi/12$ from this midpoint both projections have absolute cosine at least $1/2$. Choose a representative interval in $[0,2\pi]$. Both $Z_t$ and its reciprocal are polynomially bounded in $L$, so the errors are negligible.
+\end{proof}
+
+In particular the evaluations at $0,\pi/2$ recover the two components of each rotated sum up to the stated error. There is also a formulation with no zero ordinate in the statistic.
+
+\begin{corollary}
+Fix $\epsilon>0$, $r>(1+\sqrt5)/2$. Let $\mathcal M(X)$ be the maximum of
+\[\sqrt{|A_+(X;N_+,Y_+)A_-(X;N_-,Y_-)|}/X\]
+over dyadic blocks and endpoints as above with
+\[
+ e^{\sqrt s}\le N_\pm\le e^{.085s},\quad
+ |\log N_+-\log N_-|\le\epsilon s,\quad
+ r^{-1}\le\log N_+/\log N_-\le r .
+\]
+For $D$ as in Section 30,
+\[
+ \min\left\{C,-\limsup_{X\to\infty}\frac{\log\mathcal M(X)}s\right\}
+ =2\sqrt{\min\{D,.420\}} .
+\]
+\end{corollary}
+\begin{proof}
+For any positive $\eta$, (26) bounds $|\Theta_f(V)|/V$ by a constant times
+$\exp(-(2\sqrt{\min\{D,.420\}}-\eta)\sqrt{\log V})$ for large $V$, by the eventual depth bound. Here $\sqrt{\log(X/n)}=s+O(1)$ and the absolute sums cost only powers of $s$ by the preceding argument with $t=e^s$. This proves the lower bound on the capped decay rate. If $D<.420$, take $d\to D$ in the theorem with fixed slack. The blocks qualify since $L/s=\sqrt d+o(1)$, $.13\sqrt{.420}<.085$, and the lower exponent of Section 29 is fixed positive. The normalizations cancel in the geometric mean, yielding $\mathcal M(X)\gg e^{-2\sqrt d\,s_0}/L$. This gives the other direction.
+\end{proof}
+
+\section{Large values near the ordinate on interior lines}
+
+Allow $0<h=h(t)\le1/2$ with $R=hL\to\infty$. Set
+\[
+ K(u)=\frac\pi4\operatorname{sech}^2(\pi u/2),\quad
+ V_t(u)=\frac{|L_1(1-h+i(t+hu))|}{|Z_t|},\quad
+ G(t)=\int_\R K(u)\frac{\log^+V_t(u)}{R}\,du .
+\]
+Here $K$ is a probability density. This section uses the single-zero bound of Section 20 independently of the coefficient tests and the prime number theorem of Sections 27--31.
+
+\begin{theorem}
+Along any sequence of positive standard zero ordinates $t\to\infty$ with depths tending to a finite $d_*$,
+\[
+                 \liminf G(t)>\frac{.232}{d_*}.
+\]
+For sufficiently high zeros of depth at most $.420$,
+\[
+ \left|\left\{v\in[-h,h]:
+ |L_1(1-h+i(t+v))|\ge |Z_t|t^{2h/5}\right\}\right|>.34(2h).
+\]
+The outer bars denote Lebesgue measure. If $R/\log L\to\infty$, both assertions also hold with $|Z_t|$ replaced by one. In particular at $h=1/2$ the absolute threshold is $t^{1/5}$ on a unit interval.
+\end{theorem}
+\begin{proof}
+We have $V_t(u)=|H_t(-R+iRu)|$. Before taking the limit in the three-lines argument of Section 2, for each fixed $\eta>0$ one has
+\[
+ \log^+ V_t(u)\le N\log(2+R(1+|u|))+O_{f,\eta}(1)
+ +\frac{1+R}{1+L/2}\left((1/3+\eta)L+O_f(\log L)\right).
+\]
+Indeed divide by $(2-z)^N$ as there and interpolate the two boundary suprema. Thus after division by $R$ the bound is $2/3+2\eta+o(1)$ on compact sets with an integrable majorant against any exponentially decaying density. The same estimates after division hold for the absolute version when $\log L=o(R)$ since $|\log|Z_t||=O_f(\log L)$. In that case the averages differ by $o(1)$. Pass to a subsequence attaining the lower limit $g\in[0,2/3]$ and a profile $H$ of Section 2.
+
+We claim the support contracts to $[0,g]$. Apply the strip Poisson majorant to $\log^+|H_t|$ between $-hL$ and 1 in the scaled coordinate. Polynomial vertical growth for each fixed $t$ suffices, by truncation on rectangles whose horizontal sides have exponentially small harmonic measure. At a fixed point $\sigma+i\tau$, $a=1-\sigma>0$, $W=1+hL>a$, the left kernel at vertical offset $y$ is
+\[
+ \frac{\sin(\pi a/W)}{2W(\cosh(\pi y/W)+\cos(\pi a/W))}.
+\]
+It has mass $a/W$ by linear interpolation. Divide by this mass and change variables to $u=(y+\tau)/R$. The resulting densities converge to $K(u)$ and are dominated by $O_{a,\tau}(e^{-c|u|})$ for large $R$ and some absolute $c>0$. By the preceding bound replacing the densities by $K$ costs $o(1)$ in the normalized average, even for these varying integrands. The left contribution is therefore $(aR/W)(G(t)+o(1))=ag+o(1)$.
+
+The right kernel has a minus in place of the plus and is $\ll a/(a^2+y^2)$ for $W\ge2a$, by the quadratic lower bounds for $\cosh x-1$ and $1-\cos(\pi a/W)$. Section 2 bounds the right contribution by $O_f(1+\log(2+|\tau|+a))$, by substituting $y=au$. Thus with constants independent of the fixed point after passage to the limit,
+\[
+ |H(z)|\le C_f(2+|z|)^N\exp(g(1-\Re z)_+),
+\]
+using Section 2 directly on $\Re z\ge1$. Paley--Wiener gives the claim.
+
+If $g=0$, $H$ is a polynomial, constant by (3) and $|H(x)|\le x^{.696222}$ for real $x\ge1$, contradicting $H(1)=1$ and $H(-d_*)=0$. Otherwise put $b=g$. Then $H(z/b)/H(1/b)$ has unit support bound, density $P(bu)$ in (3) of modulus at most $.696222$, and a zero at $-bd_*$. The first comparison of Section 20, equation (16) and the first row following it, uses only these normalized data and excludes $bd_*\le.232$. This proves the strict inequality.
+
+For depths at most $.420$ let $E$ denote the large-value set without the interval restriction, and $m=\int_E K$ in the $u$ coordinate. The pointwise estimate above gives
+\[
+ G(t)\le 2/5+(2/3-2/5)m+o(1)
+\]
+in the upper-limit sense, first keeping $\eta$ and then sending it to zero. By compactness of the depths and the first assertion, $\liminf m>4/7$. Returning to $v=hu$, outside $[-h,h]$ the available mass is $1-\tanh(\pi/2)$. Inside, a set of length $2hq$ has mass at most $\tanh(\pi q/2)$ by centering it. Consequently
+\[
+ \liminf q\ge\frac2\pi\operatorname{artanh}
+ \left(4/7-1+\tanh(\pi/2)\right)>.34 .
+\]
+\end{proof}
+
+A uniform bound $G(t)\le .232/.420+o(1)$ for even one admissible choice of $h$ would exclude all sufficiently high zeros in the indicated range. Interpolation gives only $2/3$. The proof needs $R\to\infty$ and does not give this measure estimate at a fixed multiple of $1/L$.
+
 \section*{Sources}
 \small
 [1] M. Jutila and Y. Motohashi, \href{https://arxiv.org/abs/math/0505399}{Uniform Bound for Hecke $L$-Functions}, (1.1).\\[3pt]
