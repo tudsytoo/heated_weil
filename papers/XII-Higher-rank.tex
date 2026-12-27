@@ -38,10 +38,14 @@ are an ellipsoid extracted from first variations and an estimate of
 absolute restricted roots from the transverse Hessian of displacement.
 We also prove matching lower bounds for the finite-time sample counts
 ($d+1$ for anchored two-channel or reflection-free return recovery and
-$2d+1$ for transfer recovery) and establish one-point rigidity for
+$2d+1$ for transfer recovery), establish one-point rigidity for
 irreducible lattices on products with an $\R$-split or
-$\mathrm{PSL}_2(\mathbb C)$ factor against arbitrary rivals in the
-full isometry group.
+$\mathrm{PSL}_2(\mathbb C)$ factor against arbitrary rivals, extend
+all full-curve rigidity statements simultaneously to all finite-volume
+(cusped and orbifold) locally symmetric quotients of dimension $d$,
+and deduce every-octave $\Omega(R^{(d+1)/2})$ local spectral
+discrepancy on globally isospectral higher-rank pairs as well as
+unification with Paper~XI via Rank Rigidity.
 \end{abstract}
 
 \section{Questions and results}
@@ -974,34 +978,79 @@ transform's $L^1$ norm times that variation, and use rapid decay
 off the octave with polynomial spectral growth. The constant and
 threshold depend on the observations.
 
-\section{Cusps, torsion and the arithmetic example}\label{cusps}
+\section{Cusps, torsion and finite-volume quotients}\label{cusps}
 
-\begin{corollary}
-For a prescribed countable list of fixed effective finite-volume
-locally symmetric quotients of noncompact type, allowing lattices
-with torsion, the positive implications of Theorem~\ref{main} and
-the sample bounds of Theorem~\ref{samples} remain valid. The additional
-pointed recovery of Theorem~\ref{linked} also holds under its stated
-hypotheses, using the same $d+1$ return times. Use orbifold
-isometries, the natural quotient volume and the full heat kernel.
-\end{corollary}
+\begin{theorem}[All finite-volume locally symmetric quotients]\label{thm:cusps}
+Fix any effective finite-volume locally symmetric orbifold
+$M=\Ga\backslash X$ of noncompact type of dimension $d\ge2$ (allowing
+cusps, torsion, and independent factor scales). The positive
+implications of Theorem~\ref{main}, Theorem~\ref{linked} and
+Theorem~\ref{linked-complex} hold simultaneously against \emph{all}
+effective finite-volume locally symmetric quotients $N=\La\backslash Y$
+of noncompact type of dimension $d$, using orbifold isometries, the
+natural quotient volume and the full heat kernel. For any prescribed
+countable list of fixed finite-volume quotients (with fixed factor
+scales), the finite-time sample bounds of Theorem~\ref{samples}
+remain valid as well.
+\end{theorem}
 \begin{proof}
-We spell out the changes. With fixed metrics one omits the
-deformation argument in Section~\ref{persistent}. Work upstairs
-in countably many charts, allowing stabilizers even at target
-points. The heat kernel downstairs is the lattice sum with each
-element counted, including stabilizer multiplicities. For the wave
-kernel this formula is local in bounded time by finite propagation,
-using uniqueness for invariant solutions. Equivalently pass to a
-finite torsion-free normal cover by the linear lattice version of
-Selberg's lemma and sum over the finite quotient. The local leading
-terms still add. At zero distance omit the finitely many zero
-branches, which have no positive arrival. Critical values of
-projections in lifted charts remain null downstairs and singular
-source strata are null.
+We explain the two modifications needed beyond the closed case:
+(a) the countable reduction of all finite-volume rivals, and (b) the
+continuous spectrum and stabilizer bookkeeping.
+
+\paragraph{(a) Countable reduction in finite volume.}
+Every finite-covolume lattice $\La<\Isom(Y)$ in a symmetric space $Y$
+of noncompact type is finitely presented \cite{rag}. Passing to a
+torsion-free finite-index subgroup of $\La\cap\Isom(Y)^0$ via Selberg's
+lemma and then to a finite-index product subgroup
+$\La''=\prod_r\La_r$ of irreducible finite-covolume lattices yields
+the same countable list of marked finite-index decompositions and
+ambient representation charts as in Section~\ref{persistent}.
+
+On any ambient analytic patch carrying persistent tail equalities,
+compare two valid finite-volume configurations. For every nonidentity
+$b\in\La''$, the powers $b^k$ ($k\ge1$) are distinct because $\La''$
+is torsion-free, so proper discontinuity forces $d_Y(y,b^k y)\to\infty$
+even when $b$ is parabolic. Hence $b^k$ exceeds any tail threshold $L$
+for all sufficiently large $k$, and the triangle-inequality comparison
+gives identical translation lengths
+$\ell_Y(b)=\lim_{k\to\infty}d_Y(y,b^k y)/k=\inf_Y f_b$ on both
+configurations (matching parabolics, where $\ell=0$, to parabolics
+and hyperbolics to hyperbolics).
+
+On every irreducible block not isomorphic to $\mathrm{PSL}_2(\R)$,
+Mostow--Prasad strong rigidity \cite{mostow,prasad} fixes the
+normalized action of $\La_r$ up to conjugacy, and Lemma~\ref{regular}
+(which requires only finite covolume) fixes every factor scale $c_i>0$.
+On a punctured hyperbolic surface block ($G^{(r)}\cong\mathrm{PSL}_2(\R)$),
+the exponential growth rate of primitive marked closed-geodesic
+lengths recovers the curvature scale $-1/c^2$, and after
+normalization the marked length spectrum determines the finite-area
+hyperbolic surface up to isometry (e.g.\ via Fenchel--Nielsen lengths
+of simple closed curves \cite{buser}). Thus the finite-volume product
+cover $\La''\backslash Y$ is fixed up to isometry. Passing to the
+normal core $N\triangleleft\La$ of $\La''$ (one of countably many
+finite covers), the orbifold isometry group $\Isom(N\backslash Y)
+=N_{\Isom(Y)}(N)/N$ is finite: by Borel density \cite{rag} the
+identity component of $N_{\Isom(Y)}(N)$ centralizes $\Isom(Y)^0$ and
+is therefore trivial, so $N_{\Isom(Y)}(N)$ is discrete and contains
+the finite-covolume lattice $N$ with finite index. Thus all
+finite-volume rivals reduce to a countable list of fixed quotients.
+
+\paragraph{(b) Continuous spectrum and torsion.}
+Work upstairs in countably many charts, allowing finite stabilizers
+even at target points. The heat kernel downstairs is the lattice sum
+with each element counted, including stabilizer multiplicities. For
+the wave kernel this formula is local in bounded time by finite
+propagation, using uniqueness for invariant solutions (equivalently
+pass to a finite torsion-free normal cover by Selberg's lemma and
+sum over the finite quotient). The local leading terms still add. At
+zero distance omit the finitely many zero branches, which have no
+positive arrival. Critical values of projections in lifted charts
+remain null downstairs and singular source strata are null.
 
 For continuous spectrum use the local spectral measure of the
-self-adjoint Laplacian. For example, the spectral measure of
+self-adjoint Laplacian. The spectral measure of
 $e^{-\epsilon\Delta/2}\delta_x$ paired with
 $e^{-\epsilon\Delta/2}\delta_y$ is finite since the heat vectors
 have squared norms $K_\epsilon(x,x)$ and $K_\epsilon(y,y)$.
@@ -1018,9 +1067,9 @@ off heat vectors at both ends.
 
 Mixing, Borel density and finite generation hold for the lattices
 in question \cite{hm,rag}. Lemma~\ref{regular} requires only
-finite covolume, and the point of trivial stabilizer for P is chosen
+finite covolume, and the point of trivial stabilizer for $P$ is chosen
 independently of the observation. In Section~\ref{common} parabolics
-may occur, but only elements with infimum displacement above L enter
+may occur, but only elements with infimum displacement above $L$ enter
 the collection. The elements constructed in Lemma~\ref{regular}
 are axial. Their partners attain the same minimum by the function
 identity. The argument that a discrete overgroup of a lattice has
@@ -1033,10 +1082,89 @@ $X=\mathrm{SL}_3(\R)/\mathrm{SO}(3)$ by
 $\mathrm{SL}_3(\mathbb Z)$ and all its finite-index subgroups,
 with one fixed metric normalization. This is a countable list and
 $\dim X=5$. Six generic return times suffice for a generic point
-against any point of any quotient on this list. The pointwise heat
-kernel is essential here. Neither a cuspidal sum in isolation nor a
-regularized heat trace supplies the stated data. No zero restriction
-for automorphic L-functions is inferred.
+against any point of any quotient on this list; and the full return
+curve $D_x$ at a generic point distinguishes it against \emph{every}
+finite-volume locally symmetric quotient of noncompact type of
+dimension $5$. The pointwise heat kernel is essential here. Neither
+a cuspidal sum in isolation nor a regularized heat trace supplies
+the stated data. No zero restriction for automorphic L-functions is
+inferred.
+
+\section{Higher-rank isospectrality and Rank Rigidity}\label{corollaries}
+
+We record two immediate consequences connecting Paper~XII to
+higher-rank isospectrality and the Rank Rigidity theorem.
+
+\begin{corollary}[Breaking higher-rank isospectrality locally]\label{cor:iso}
+Let $M=\Ga\backslash X$ and $N=\La\backslash X$ be non-isometric
+closed locally symmetric manifolds with irreducible cover $X$ of
+noncompact type of dimension $d$---in particular, any globally
+isospectral (or representation-equivalent / weakly commensurable)
+higher-rank pair as in Sunada, Vign\'eras, Lubotzky--Samuels--Vishne
+\cite{lsv} or Prasad--Rapinchuk \cite{pr-ihes}. Outside a null,
+meagre set of $x\in M$, for every $y\in N$ there exist $c>0$ and
+$R_0>0$ such that the difference $\nu=\mu_{M,x}-\mu_{N,y}$ of local
+spectral projector measures in square-root frequency (and
+$D(s)=\nu([0,s])$) satisfies
+\[
+ \int_R^{2R}|D(s)|\,ds\ \ge c R^{(d+1)/2},
+ \qquad |\nu|([R,2R])\ \ge c R^{(d+1)/2}
+ \qquad\forall\,R\ge R_0.
+\]
+Moreover, on arbitrary products, equality of $D_x$ at a generic point
+implies genuine commensurability of $\Ga$ and $\La$
+(Theorem~\ref{main}(1)), strictly stronger than the weak
+commensurability deduced from global isospectrality \cite{pr-ihes}.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{main}(2), outside a null meagre set of $x\in M$, no
+$y\in N$ can share the tail of $\cL_M(x)$ with $x$. Hence there is a
+positive arrival present on only one side, and the localized wave
+estimate in Section~\ref{finite} (as in Paper~XI, Corollary~9,
+applied to $\phi$ and $\phi(t)/(it)$) yields both lower bounds.
+\end{proof}
+
+\begin{corollary}[Unification via Rank Rigidity]\label{cor:rank}
+Let $\mathcal F$ be any prescribed countable union of
+finite-dimensional real-analytic families of closed strictly
+negatively curved $d$-manifolds ($d\ge2$), and let $\mathcal H_d$
+denote the class of \emph{all} closed, irreducible, smooth
+non-positively curved $d$-manifolds of rank at least $2$. Let $M$ be
+any closed, irreducible, real-analytic non-positively curved
+$d$-manifold that is either strictly negatively curved or of rank at
+least $2$. Then outside a null, meagre set of $x\in M$, equality of
+the return heat curve $D_x(t)=K_t^M(x,x)$ on any open positive time
+interval with $D_y(t)=K_t^N(y,y)$ for any $N\in\mathcal F\cup\mathcal H_d$
+and any $y\in N$ implies a pointed isometry $(M,x)\cong(N,y)$.
+\end{corollary}
+\begin{proof}
+By the Rank Rigidity theorem of Ballmann \cite{ballmann} and
+Burns--Spatzier \cite{bs}, every manifold in $\mathcal H_d$ is
+locally symmetric of noncompact type with irreducible cover (hence
+real analytic, and by Mostow rigidity $\mathcal H_d$ consists of
+countably many normalized manifolds up to a single positive scale
+parameter). The case $M,N\in\mathcal F$ is Paper~XI, and the case
+$M,N\in\mathcal H_d$ is Theorem~\ref{main}(2).
+
+It remains to exclude a cross-match between a strictly negatively
+curved $M$ and $N\in\mathcal H_d$ (or vice versa). Because both
+$\mathcal F$ and $\mathcal H_d$ are countable unions of
+finite-dimensional real-analytic families, the countable reduction
+and freezing steps (using Guillarmou--Lefeuvre as in Paper~XI when
+the rival is in $\mathcal F$, and Mostow rigidity plus scaling as in
+Section~\ref{persistent} when the rival is in $\mathcal H_d$) produce,
+at any generic matching point $x\in M$, a local diffeomorphism $F$
+between open neighborhoods $U\subset M$ and $V\subset N$ preserving
+cofinite lists of squared lift distances. Comparing first-variation
+supremum norm balls $B_M$ and $B_N$, the unique maximum-volume
+inscribed ellipsoid of the strictly negatively curved ball is the
+Riemannian ball of radius $1/2$ itself (Paper~XI, Section~4), while
+for the higher-rank locally symmetric side it is likewise the
+Riemannian ball of radius $1/2$ by Lemma~\ref{ball}. Hence $F$ is a
+local Riemannian isometry from $U$ to $V$. This is impossible: every
+point of a higher-rank manifold has a $2$-plane of zero sectional
+curvature, whereas a strictly negatively curved manifold has none.
+\end{proof}
 
 \section{Checks and remaining questions}
 
@@ -1063,11 +1191,15 @@ matching argument does not give a reconstruction algorithm for noisy
 data.
 
 \begin{thebibliography}{99}
+\bibitem{ballmann} W. Ballmann, Nonpositively curved manifolds of
+higher rank, Ann. of Math. 122 (1985), 597--609.
 \bibitem{bgs} W. Ballmann, M. Gromov and V. Schroeder,
 \emph{Manifolds of Nonpositive Curvature}, Birkh\"auser, 1985.
 \bibitem{berard} P. B\'erard, On the wave equation on a compact
 Riemannian manifold without conjugate points, Math. Z. 155 (1977),
 249--276.
+\bibitem{bs} K. Burns and R. Spatzier, Manifolds of nonpositive
+curvature and their buildings, Publ. Math. IH\'ES 65 (1987), 35--59.
 \bibitem{buser} P. Buser, \emph{Geometry and Spectra of Compact
 Riemann Surfaces}, Birkh\"auser, 1992.
 \bibitem{hel} S. Helgason, \emph{Differential Geometry, Lie Groups,
@@ -1078,6 +1210,9 @@ unitary representations, J. Funct. Anal. 32 (1979), 72--96.
 \href{https://www.math.mcgill.ca/jakobson/papers/weyl.pdf}{Estimates
 from below for the spectral function and for the remainder in local
 Weyl's law}, Section 3.
+\bibitem{lsv} A. Lubotzky, B. Samuels and U. Vishne, Division
+algebras and noncommensurable isospectral manifolds, Duke Math. J.
+135 (2006), 361--379.
 \bibitem{margulis} G. A. Margulis, \emph{Discrete Subgroups of
 Semisimple Lie Groups}, Springer, 1991.
 \bibitem{mostow} G. D. Mostow, \emph{Strong Rigidity of Locally
@@ -1086,6 +1221,11 @@ Symmetric Spaces}, Annals of Mathematics Studies 78, 1973.
 surfaces \`a courbure n\'egative, Ann. of Math. 131 (1990), 151--162.
 \bibitem{pr} V. Platonov and A. Rapinchuk, \emph{Algebraic Groups
 and Number Theory}, Academic Press, 1994.
+\bibitem{prasad} G. Prasad, Strong rigidity of $\mathbb Q$-rank $1$
+lattices, Invent. Math. 21 (1973), 255--286.
+\bibitem{pr-ihes} G. Prasad and A. S. Rapinchuk, Weakly commensurable
+arithmetic groups and isospectral locally symmetric spaces, Publ.
+Math. IH\'ES 109 (2009), 113--184.
 \bibitem{rag} M. S. Raghunathan, \emph{Discrete Subgroups of Lie
 Groups}, Springer, 1972.
 \bibitem{wx} E. L. Wyman and Y. Xi,
