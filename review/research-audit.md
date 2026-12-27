@@ -2,6 +2,8 @@
 
 21 December 2026 · Revision for independent review
 
+> **27 December 2026 addendum:** See the [adversarial ANT core audit](ant-core-audit.md). The unconditional core of IV.H (§§1–4, 7, 13–14, 16, 18–20, 30) passed line-by-line review with no fatal gaps (12 minor fixes applied). In Paper VI, Theorem 6 (hybrid centered zero density), Lemmas 7–11, §7.1, Corollary 16, and §8 Proposition 17 are unconditionally solid; however, **Theorems 12–15** are now explicitly marked conditional on hypothesis **(D-Arch)** because the dual AFEs $M_1^{(-)}$ and $M_{1,1}^{(-)}$ carry the oscillating phase $\kappa_\infty(\mu)^k = (G_{-\mu}(\frac12)/G_\mu(\frac12))^k$ outside Lemma 4(2) (finding **C1**), and unused Lemma 2 has been removed (finding **C2**).
+
 ## Editorial assessment
 
 I would send IV.G and IV.H together for independent analytic review first. Their most interesting interaction is that a forced standard companion at three times the height must lie deeper. This constrains a proposed iteration. IV.D is the strongest family project if the spectral estimates survive review. V contains reusable local calculations. VI is now a research note with explicit hypotheses. None of the drafts has been independently certified for publication or priority.

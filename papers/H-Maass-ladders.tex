@@ -28,7 +28,7 @@
 \noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass form we derive asymptotic lower bounds $.348,.200,.111$ for $(1-\beta)\log|\gamma|$ at zeros of the standard, symmetric-square and symmetric-cube functions. At most one positive-ordinate standard zero of depth at most $.420$ occurs between $T$ and $T^2$ for sufficiently large $T$. We divide out a proposed zero from a paired entire limit and compare its compact Laplace support with a positive convolution. A weighted phase constraint treats two zeros at bounded scaled separation. A surviving zero requires local reflection asymmetry and a sine bias in a partial sum over primes up to $t^{1/5}$. A complex test below $t^{.13}$ also forces large partial sums for both the Hecke coefficients and their Dirichlet inverse. We quantify the asymmetry, couple the phases of three ranks on a common prime interval, and bound variation over prime intervals outside an exceptional set of heights. We also derive cross-rank companion conditions, growing-strip zero counts and the unconditional Schatten convergence threshold of the limiting zero expansion. The prime sum is given by at most one conjugate pair up to an error $O_f(X\exp(-2\sqrt{.420\log X}))$. A zero of depth at most $.420$ forces critical-line values of modulus at least $t^{1/5}$ on more than $.34$ of the unit interval centered at its ordinate $t$. On each side it also forces at least $.0028 U$ deeper companions at scaled vertical distances between $U/3$ and $U$ on every intermediate scale, with depth below half their distance. Two distinct companions are forced at scaled vertical distances in $(2.7,9)$ and $(9,27)$ with depths below $5.625$ and $18$, respectively. The results permit isolated bounded-depth sequences.
 
 \paragraph{Reading guide.}
-For the strongest individual results read Section 2, the phase inputs of Sections 7 and 13, then Sections 18--35. Earlier companion calculations are retained for their explicit radii and methods. In (1) below the first three rows are now vacuous, as are the shallow triggers of Sections 9 and 15. Section 18 gives new, nonvacuous ranges in the sense that the individual bounds alone do not rule out their hypotheses. The existence of such zeros is unknown.
+For the strongest individual results read Section 2, the phase inputs of Sections 7 and 13, then Sections 18--35. Earlier companion calculations are retained for their explicit radii and methods. In (1) below the first three rows are now vacuous, as are the shallow triggers of Sections 9 and 15 and the reverse-companion regimes of Sections 12--14 ($L_3\le.045$, $L_2\le.13$, excluded by Theorem~\ref{th:single}). Section 18 gives new, nonvacuous ranges in the sense that the individual bounds alone do not rule out their hypotheses. The existence of such zeros is unknown.
 
 \section{Main implications}
 Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter as in IV.F--G. Let $L=\log|t|$ and write $L_j$ for its finite symmetric power $L$-function of degree $j+1$, $j=1,2,3$. A channel $(j,k)$ uses $L_j$ at height $kt$, $k$ a fixed positive integer. A zero $\beta+i\gamma$ there has coordinate
@@ -52,7 +52,7 @@ Suppose $\beta_0+it$ is a zero of $L_1$. For each row there exist finite constan
 \end{array}                                                     \tag{1}
 \]
 \end{theorem}
-There is no claim that the companions have identical coordinates, that $D$ is small, or that any of the hypotheses are realized. For the first three rows one may take $D=600$ by the rectangle theorem below, and $D=300$ for the first row. The first row is compatible with the improved bound $.192$ of IV.G only in a narrow interval.
+There is no claim that the companions have identical coordinates, that $D$ is small, or that any of the hypotheses are realized. For the first three rows one may take $D=600$ by the rectangle theorem below, and $D=300$ for the first row. The first three rows are superseded unconditionally by the later individual bounds ($.347$ in Theorem~\ref{th:single} and $.348$ in Section 20).
 
 \paragraph{A restriction on the forced companion.}
 Let $x_0=(1-\beta_0)L\le .205$. The first row and the general pair inequality of IV.G together give a zero $\beta'+i\gamma'$ of the same standard function with
@@ -72,7 +72,7 @@ Let $M>0$. There are constants $0<\delta<B<2/3$, $c>0$ and a finite set $\mathca
 Thus a sequence-uniform cancellation estimate for these short prime ranges would improve the order of the unrestricted logarithmic region. We do not prove such cancellation. The finite shifts and the lower bound can be chosen in terms of $M$ alone for the limiting class below. The uncontrolled starting height may depend on $f$.
 
 \section{The limiting entire function}
-Put $\mu_1=1/3,\mu_2=3/5,\mu_3=1$ and $b_j=2\mu_j$. We use the critical-line bounds and lifting hypotheses in IV.G, Section 2, from [1,2] and convexity. For each channel consider
+Put $\mu_1=1/3,\mu_2=3/5,\mu_3=1$ and $b_j=2\mu_j$. We use the critical-line bounds and lifting hypotheses in IV.G, Section 2, from [1,2] and convexity: cuspidality of $\mathrm{Sym}^2 f$ (Gelbart--Jacquet, 1978) and $\mathrm{Sym}^3 f$ (Kim--Shahidi, \emph{Duke Math.\ J.} 112 (2002), 177--197, and [7]), together with Rankin--Selberg poles and nonvanishing on $\Re s=1$ (Jacquet--Shalika, 1981). For both even and odd level-one Maass forms, $(\operatorname{sgn}^\epsilon)^2=1$ ensures $\mathrm{Sym}^2 f$ is spherical at $\infty$, so [2] applies unconditionally. For each channel consider
 \[
  H_t(s)=\frac{L_j(1+ikt+s/L)}{L_j(1+ikt+1/L)},\qquad
  \mathcal P_t=\frac1L\sum_{p,r\ge1}
@@ -94,10 +94,10 @@ The positive scaled measures formed from $1$ and $X_j^2$ in place of the twisted
 
 On $\Re s\ge1$ the logarithm is bounded in modulus by $O_f(1+\log(2+|s|))$: split at $1/(1+|s|)$ and 1, use the linear mass bound and sum dyadically in between. On the line $\Re s=-L/2$, the critical-line estimate bounds $|H_t(s)|$ by
 \[
-  C_{f,\epsilon} L^{O_f(1)} e^{(\mu_j+\epsilon)L}
+  C_{f,k,\epsilon} L^{O_f(1)} e^{(\mu_j+\epsilon)L}
                  (1+|\Im s|)^{\mu_j+\epsilon}
 \]
-since the inverse of the denominator is polynomial in $L$ by the absolute logarithmic series. Apply three-lines to $H_t(s)/(2-s)^N$ with a fixed sufficiently large $N$ on the intervening strip. Polynomial growth for each fixed $t$ justifies interpolation. The exponent on the left boundary bound is $(1-\Re s)/(1+L/2)$. This gives normality, and after passage to a subsequence gives
+since the inverse of the denominator is polynomial in $L$ by the absolute logarithmic series. Apply three-lines to $H_t(s)/(2-s)^N$ with a fixed sufficiently large $N$ depending only on $f$ on the intervening strip. Polynomial growth for each fixed $t$ justifies interpolation. The exponent on the left boundary bound is $(1-\Re s)/(1+L/2)$. This gives normality, and after passage to a subsequence gives
 \[
  |H(s)|\le C_f(1+|s|)^N\exp(b_j(1-\Re s)_+).
 \]
@@ -123,7 +123,7 @@ Indeed the script bounds the first integral by $h$ times the sum of absolute nod
  \le \frac4R\sum_w\Re\frac1{R+iq+w}
  \le \frac4R(1+1/R).
 \]
-The first inequality uses $|R+iq+w|\le2|iq+w|$ and $\Re w\ge0$. The same bound controls the absolute derivative of $\mathcal L(s,q)$ in $s>0$ by (10). Comparing with $s'=\sqrt D/3$ gives, for $s=1/8000$,
+The first inequality uses $|R+iq+w|\le2|iq+w|$ and $\Re w\ge0$. The same bound controls the absolute derivative of $\mathcal L(s,q)$ in $s>0$ by IV.G (10). Comparing with $s'=\sqrt D/3$ gives, for $s=1/8000$,
 \[
  |\mathcal L(s,q)|\le 1/s'+(4s'/R)(1+1/R)<6/\sqrt D .
 \]
@@ -277,7 +277,7 @@ First, for $L=\log t$, the measures
     \sum_p\frac{\log p}{Lp}\delta_{(\log p/L,\,t\log p\bmod 2\pi)}
 \]
 converge vaguely on $v>0$ times the circle to $dv\,d\theta/(2\pi)$. For each nonzero fixed harmonic $k$, the Laplace transform in $v$ at a fixed $s>0$ is $o(1)$ by
-$\zeta'/\zeta(1+s/L+ikt)=o(L)$, since prime powers $r\ge2$ cost $O(1/L)$ in the normalized sum. For the complex estimate, compare with the point at real part $1+L^{-4/5}$. There the absolute series costs $O(L^{4/5})$. In the Hadamard difference, zeros within height one have horizontal gap at least $h\gg L^{-2/3}(\log L)^{-1/3}$ by [6]. The sum of squared reciprocal distances at the reference point is $O(L/h)$ there, by the positive real-part formula. Distances at the two points are comparable. The cost is $O(L^{-4/5}L/h)=o(L)$, and distant zeros contribute $O(L^{1/5})$. Pole and gamma differences are harmless. This also holds for bounded changes in height. The zero harmonic uses the zeta pole. Exponential tilting and Fourier approximation give the asserted convergence.
+$\zeta'/\zeta(1+s/L+ikt)=o(L)$, since prime powers $r\ge2$ cost $O(1/L)$ in the normalized sum. For the complex estimate, compare with the point at real part $1+L^{-4/5}$. There the absolute series costs $O(L^{4/5})$. In the Hadamard difference, zeros within height one have horizontal gap at least $h\gg L^{-2/3}(\log L)^{-1/3}$ by [6]. The sum of squared reciprocal distances at the reference point is $O(L/h)$ there, by the positive real-part formula. Distances at the two points are comparable. The cost is $O(L^{-4/5}L/h)=o(L)$, and distant zeros contribute $O(L^{1/5})$. Pole and gamma differences are harmless. This also holds for bounded changes in height, and the same comparison shift $\delta=L_1^{-4/5}$ applies uniformly to every frequency $\omega\in[2,t_1^C]$ for fixed $C>0$ (used in Section~19). The zero harmonic uses the zeta pole. Exponential tilting and Fourier approximation give the asserted convergence.
 
 Take for example $L_n=2^{n^2}$, $t_n=e^{L_n}$, starting at $n=2$. The bands $L_n/n\le\log p\le nL_n$ are disjoint. On the $n$th band independently draw $X_p$ with probability law
 \[
@@ -293,7 +293,7 @@ For each fixed rank and each continuous compactly supported test in $v\ge a>0$, 
 The example simultaneously satisfies the right-half-plane prime limits, the entire limiting support bound, all fixed local symmetric-power identities and the resulting limiting Schatten tests. Its Euler ratios are only shown to converge to these profiles on $\Re s>0$. The construction produces no finite-height zero, global functional equation, automorphic form, or spectral expansion. The negative real zero belongs to the continued \emph{limit}. It would be invalid to use Hurwitz outside the convergence domain. In particular a proof that distinguishes genuine forms must use information beyond the listed limiting data.
 
 \section{What remains}
-The useful extra condition would be a bound that uses the same automorphic form at all scales before passage to the limit. In the short prime matrix one can target the mixed products of cell sums by expanding $\Tr((A_t^*A_t)^2)$. Decay at fixed resolution needs an arithmetic estimate, since the synthetic model has nonvanishing compressions. A different possible input is a global bound on the simultaneous presence of near-edge zeros of the three lifts at $t,2t,3t$. Even exclusion of the first configuration in (1) would improve the constant to $.187$, not change its logarithmic order. We have not derived either extra estimate here.
+The useful extra condition would be a bound that uses the same automorphic form at all scales before passage to the limit. In the short prime matrix one can target the mixed products of cell sums by expanding $\Tr((A_t^*A_t)^2)$. Decay at fixed resolution needs an arithmetic estimate, since the synthetic model has nonvanishing compressions. A different possible input is a global bound on the simultaneous presence of near-edge zeros of the three lifts at $t,2t,3t$ (the original $.187$ target from the first row of (1) is now superseded unconditionally by $.348$ in Section~20, without changing the logarithmic order). We have not derived either extra estimate here.
 
 \section{Separate confinement of depth and ordinate}
 \begin{theorem}
@@ -448,7 +448,7 @@ The standard, square and cube lower limiting depths exceed $.193,.083,.0438$, re
 Here $L_j(kt)$ labels a channel centered at ordinate $kt$.
 \end{theorem}
 \begin{proof}
-Write $P_{j,k}$ for the real limiting prime density of $X_j(X)\cos(k\theta)$, with $X$ the Hecke trace, $\theta=t\log p$, $X_1=X$, $X_2=X^2-1$, $X_3=X^3-2X$. Use IV.G's scales, including the enlarged scale at a realizing sequence. For each row below put
+Write $P_{j,k}$ for the real limiting prime density of $X_j(X)\cos(k\theta)$, with $X=\alpha_p^r+\beta_p^r$ and $\theta=r t\log p$ summed over all prime powers $p^r$ ($r\ge1$) as in Section~2, $X_1=X$, $X_2=X^2-1$, $X_3=X^3-2X$. Use IV.G's scales, including the enlarged scale at a realizing sequence. For each row below put
 \[
  f=X_j\cos\theta+\sum_{\ell=1}^2 b_\ell X_i\cos(k_\ell\theta)
  +A_2(X^2-1)+A_4(X^4-2)+A_6(X^6-5).
@@ -482,7 +482,7 @@ At a putative lower limit rescale to depth $d$ as in IV.G, Section 10. Rows one,
 \]
 for $(r,d)=(.334,.0438),(.355,.082),(.393,.083)$ respectively. In row six the second square channel also has depth at least $d$ in the limit since $\log|2t|/\log|t|\to1$. Apply IV.G (11) to both with the same tilt, retaining only the original target. For the standard limit use IV.G (12) with tilts $(.193,.193,.082,.0438)$ at rescaled depth $.193$. The certificate \texttt{feedback.json} at mesh $.235$ gives excess $>.00016$ by \texttt{verify-tilted.py}.
 
-Return to the original scale. Use $U=e^{dv}F(v/R)$ with $d=.0438$ or $.083$ and $R=8,7.85,4.2,3.85$ in destination order. In row two bound the same-height standard term from above by $1/3$ before multiplication by $b_1$ using (11). Thus some destination has absolute integral against $U$ at least
+Return to the original scale. Use $U=e^{dv}F(v/R)$ with $d=.0438$ or $.083$ and $R=8,7.85,4.2,3.85$ in destination order. In row two bound the same-height standard term from above by $1/3$ before multiplication by $b_1$ using IV.G (11). Thus some destination has absolute integral against $U$ at least
 \[
  \frac{R\int_0^2F(u)(e^{-(Z-d)Ru}-ce^{dRu})\,du-C}{b},
 \]
@@ -502,7 +502,7 @@ The standard, symmetric-square, and symmetric-cube lower limiting depths exceed 
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Fix a target channel $(j_0,1)$ and a finite list of coupled channels $\{(j_r,k_r)\}_{r=0}^{m-1}$ with $j_r\in\{1,2,3\}$, $k_r\ge1$, and known lower limiting depths $d_{j_r}$ (taking $d_{j_0}$ as the putative lower limiting depth of $L_{j_0}$ at a realizing sequence, and noting that every channel $(j_r,k_r)$ with $j_r=j_0$ also has limiting depth at least $d_{j_0}$ since $\log|k_r t|/\log|t|\to1$). On a uniform grid $v_i=ih$ ($0\le i\le n$), choose piecewise-linear nodal weights $w_r(v)$ approximating $e^{d_{j_r}v}K_r(v)$ (with $w_r(nh)=0$) and piecewise-linear moment coefficients $A_2(v),A_4(v),A_6(v)$ (vanishing at $nh$), and define
+Fix a target channel $(j_0,1)$ and a finite list of coupled channels $\{(j_r,k_r)\}_{r=0}^{m-1}$ with $j_r\in\{1,2,3\}$, $k_r\ge1$, and known lower limiting depths $d_{j_r}$ (taking $d_{j_0}$ as the putative lower limiting depth of $L_{j_0}$ at a realizing sequence, and noting that every channel $(j_r,k_r)$ with $j_r=j_0$ also has limiting depth at least $d_{j_0}$ since $\log|k_r t|/\log|t|\to1$). On a uniform grid $v_i=ih$ ($0\le i\le n$), choose piecewise-linear nodal weights $w_r(v)$ approximating $e^{d_{j_r}v}K_r(v)$ (with $w_r(nh)=0$) and piecewise-linear moment coefficients $A_2(v),A_4(v),A_6(v)$ (vanishing at $nh$), and define (evaluated over all prime powers $p^r$ with $X=\alpha_p^r+\beta_p^r$, $\theta=rt\log p$ as in Section~2)
 \[
  f_v(X,\theta)=\sum_{r=0}^{m-1}w_r(v)X_{j_r}(X)\cos(k_r\theta)+A_2(v)(X^2-1)+A_4(v)(X^4-2)+A_6(v)(X^6-5),
 \]
@@ -698,7 +698,7 @@ For the standard channel the sufficient range is $V>4/(3p)$. In particular the H
 We now give a different argument for individual zeros. It uses Section 2 and the phase moments of Section 13 directly. Sections 14--17 are unnecessary for the proof. In particular several very shallow hypotheses of the earlier companion tests are now excluded.
 
 \begin{theorem}[Individual depths and multiplicities]\label{th:single}
-In each row the lower limit of $(1-\beta)\log|\gamma|$ as $|\gamma|\to\infty$ through zeros of multiplicity at least $r$ strictly exceeds the indicated entry.
+In each row the lower limit of $(1-\beta)\log|\gamma|$ as $|\gamma|\to\infty$ through zeros of multiplicity at least $r$ (vacuously $+\infty$ if only finitely many such zeros exist) strictly exceeds the indicated entry.
 \[
 \begin{array}{c|ccc}
  &r=1&r=2&r=3\\\hline
@@ -1384,7 +1384,7 @@ by removing the factor $1/n$ and using $\log p\le\log Y$. Thus the higher powers
 Average the full sum through $Xe^{hu}$ against a fixed smooth probability density supported in $0<u<1$, with $h=e^{-4s}$. The cost is $O_f(X\log X\sqrt h)$ by the same square bound. Write $W(z)$ for the average of $e^{huz}$. Mellin inversion gives the integral of
 $(-L_1'/L_1)(z)X^z W(z)/z$ on the two-line with measure $dz/(2\pi i)$. Move to $\Re z=-1/4$. On the new line the functional equation and absolute convergence on the reflected line bound the logarithmic derivative by $O_f(\log(2+|\Im z|))$. For horizontal sides take heights tending to infinity at distance $\gg_f 1/\log(2+|\Im z|)$ from the zero ordinates by the unit-interval count. The local partial fraction formula then costs at most a squared logarithm. Throughout the strip $W(z)\ll_N(1+h|\Im z|)^{-N}$ by integration by parts. Hence the horizontal integrals vanish, the new integral is $O_f(X^{-1/4}(1+s)^2)$, and the origin and possible trivial zeros on the imaginary axis cost $O_f(1+\log X)$ including coincidences. The remaining residues are $-X^\rho W(\rho)/\rho$ at the nontrivial zeros.
 
-Set $T=e^{10s}$. Above $T$ in absolute height the unit-interval count and $N=2$ give $O_f(X(1+s)(hT)^{-2})$. Through $T$ the zeros with $1-\beta>3/s$ cost $O_f(Xe^{-3s}(1+s)^2)$ by summing reciprocal heights. The rest number $O_f(1)$ by Section 16 at fixed $M=30$, or independently by [3, Theorem 1.2] with fixed conductor bound. Thus each inactive term and its conjugate cost $O_f(Xe^{-Cs})$, since $|W|\le e^h$. The bounded ordinates are absent from this last set eventually. For the active pair $W(\rho)=1+O(h|\rho|)$, giving (26). The uniform bound follows from $B_\rho(s)\ge 2\sqrt{d_\rho}$.
+Set $T=e^{10s}$. Above $T$ in absolute height the unit-interval count and $N=2$ give $O_f(X(1+s)(hT)^{-2})$. Through $T$ the zeros with $1-\beta>3/s$ cost $O_f(Xe^{-3s}(1+s)^2)$ by summing reciprocal heights (the finitely many zeros with $|\gamma|\le1$, including any real zeros, eventually satisfy $1-\beta>3/s$ by nonvanishing at $1$ and contribute $O_f(X^{1-c})$ for fixed $c>0$). The rest number $O_f(1)$ by Section 16 at fixed $M=30$, or independently by [3, Theorem 1.2] with fixed conductor bound. Thus each inactive term and its conjugate cost $O_f(Xe^{-Cs})$, since $|W|\le e^h$. The bounded ordinates are absent from this last set eventually. For the active pair, activity implies $l/s<C$, hence $|\rho|\ll e^{Cs}=o(h^{-1})$ since $C<4$, so $W(\rho)=1+O(h|\rho|)$, giving (26). The uniform bound follows from $B_\rho(s)\ge 2\sqrt{d_\rho}$.
 \end{proof}
 
 \begin{corollary}[Recovery of the limiting depth below isolation]

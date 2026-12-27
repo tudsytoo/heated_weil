@@ -61,11 +61,14 @@ def bound(case):
         lo,hi=r(i)/1000,r(j)/1000
         d=D(Q(j,1000)) if case==1 else hi*(r(".006") if case==2 else r(".0008"))
         # sinh(d/2)^2 * 2
-        C=((iv.exp(d/2)-iv.exp(-d/2))**2/2).b
+        C=(iv.exp(d/2)-iv.exp(-d/2))**2/2
         if case==3:
-            C+=(r('.49')*(iv.exp(d)-iv.exp(-d))/2).b
+            C+=r('.49')*(iv.exp(d)-iv.exp(-d))/2
         if hi>1:
-            C=min(C,(8*hi**r('1.4')).b)
+            assert lo>=1
+            C=min(C.b,(8*hi**r('1.4')).b)
+        else:
+            C=C.b
         if i:
             sinc=min(r(1),(abs(iv.sin(h*iv.mpf([lo.a,hi.b])))/(h*lo)).b)
             vol=(hi-lo)*lo**(c-1)*sinc**n

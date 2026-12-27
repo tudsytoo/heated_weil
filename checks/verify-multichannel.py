@@ -274,6 +274,7 @@ if __name__ == "__main__":
         gain = sum((-t)**i * moment(i) / factorial(i) for i in range(26))
         sig = (Rq * (gain - capq * integral(d * Rq)) - Q(".6")) / cq
         u = 2 * d * Rq
+        assert u <= 13
         up = sum(u**i / factorial(i) for i in range(25)) + 2 * u**25 / factorial(25)
         B = d + up * (2 / Rq + 2 * d + 2 * Rq * d * d)
         bnd = box(Q(".6"), B, *bdata)
