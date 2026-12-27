@@ -25,6 +25,8 @@ Use the identifier in the first column in issues and commit messages. Keep ident
 | RATIO | [V](../papers/V-Prime-phases.tex) and [VI](../papers/VI-Hybrid-reductions.tex) | One and two denominators for the mixed moment | [Torus quadrature](../checks/haar.py) |
 | ORDINARY | [VI §7](../papers/VI-Hybrid-reductions.tex) | Positive proportion in a sharp ball via residue comparison | Depends on hybrid moments, numerical fraction lost |
 | COUPLED PHASE | [IV.H §§21–22](../papers/H-Maass-ladders.tex) | Common interval and quantitative unmatched companion | [Interval checks](../checks/short-phase.py) |
+| FIVE JUMPS | [IV.H §28](../papers/H-Maass-ladders.tex) | Two vanishing identities and complex prime test below 0.13 | [Integer check](../checks/fifth-jump.py) and [results](../results/fifth-jump.txt) |
+| SYNCHRONIZATION | [IV.H §29](../papers/H-Maass-ladders.tex) | Nearby logarithmic scales and weighted reciprocal convolution | Analytic deduction from support |
 | FOUR JUMPS | [IV.H §26](../papers/H-Maass-ladders.tex) | Complex prime test below exponent 3/20 | [Check](../checks/fourth.py) and [data](../results/fourth.txt) |
 | INVERSE | [IV.H §27](../papers/H-Maass-ladders.tex) | Short Hecke sums and their Dirichlet inverse, simultaneous detection | Analytic consequence of the support gap argument |
 | FIFTH | [IV.H §25](../papers/H-Maass-ladders.tex) | Three jumps and a frequency-free prime prefix test up to the fifth root | [Interval checks](../checks/fifth.py) and [results](../results/fifth.txt) |

@@ -25,10 +25,10 @@
 \renewcommand{\labelitemii}{$\circ$}
 \begin{document}
 \heading{IV.H}{Maass ladders}{Edge density, companion zeros and\\ Schatten spectra at the Maass edge}
-\noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass form we derive asymptotic lower bounds $.348,.200,.111$ for $(1-\beta)\log|\gamma|$ at zeros of the standard, symmetric-square and symmetric-cube functions. At most one positive-ordinate standard zero of depth at most $.420$ occurs between $T$ and $T^2$ for sufficiently large $T$. We divide out a proposed zero from a paired entire limit and compare its compact Laplace support with a positive convolution. A weighted phase constraint treats two zeros at bounded scaled separation. A surviving zero requires local reflection asymmetry and a sine bias in a partial sum over primes up to $t^{1/5}$. A complex test below $t^{3/20}$ also forces large partial sums for both the Hecke coefficients and their Dirichlet inverse. We quantify the asymmetry, couple the phases of three ranks on a common prime interval, and bound variation over prime intervals outside an exceptional set of heights. We also derive cross-rank companion conditions, growing-strip zero counts and the unconditional Schatten convergence threshold of the limiting zero expansion. The results permit isolated bounded-depth sequences.
+\noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass form we derive asymptotic lower bounds $.348,.200,.111$ for $(1-\beta)\log|\gamma|$ at zeros of the standard, symmetric-square and symmetric-cube functions. At most one positive-ordinate standard zero of depth at most $.420$ occurs between $T$ and $T^2$ for sufficiently large $T$. We divide out a proposed zero from a paired entire limit and compare its compact Laplace support with a positive convolution. A weighted phase constraint treats two zeros at bounded scaled separation. A surviving zero requires local reflection asymmetry and a sine bias in a partial sum over primes up to $t^{1/5}$. A complex test below $t^{.13}$ also forces large partial sums for both the Hecke coefficients and their Dirichlet inverse. We quantify the asymmetry, couple the phases of three ranks on a common prime interval, and bound variation over prime intervals outside an exceptional set of heights. We also derive cross-rank companion conditions, growing-strip zero counts and the unconditional Schatten convergence threshold of the limiting zero expansion. The results permit isolated bounded-depth sequences.
 
 \paragraph{Reading guide.}
-For the strongest individual results read Section 2, the phase inputs of Sections 7 and 13, then Sections 18--27. Earlier companion calculations are retained for their explicit radii and methods. In (1) below the first three rows are now vacuous, as are the shallow triggers of Sections 9 and 15. Section 18 gives new, nonvacuous ranges in the sense that the individual bounds alone do not rule out their hypotheses. The existence of such zeros is unknown.
+For the strongest individual results read Section 2, the phase inputs of Sections 7 and 13, then Sections 18--29. Earlier companion calculations are retained for their explicit radii and methods. In (1) below the first three rows are now vacuous, as are the shallow triggers of Sections 9 and 15. Section 18 gives new, nonvacuous ranges in the sense that the individual bounds alone do not rule out their hypotheses. The existence of such zeros is unknown.
 
 \section{Main implications}
 Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter as in IV.F--G. Let $L=\log|t|$ and write $L_j$ for its finite symmetric power $L$-function of degree $j+1$, $j=1,2,3$. A channel $(j,k)$ uses $L_j$ at height $kt$, $k$ a fixed positive integer. A zero $\beta+i\gamma$ there has coordinate
@@ -1267,6 +1267,83 @@ If the asserted uniform constants failed, exhaust the open interval by nested cl
 \end{proof}
 
 Thus it would suffice to prove $M_+(t)M_-(t)=o((\log t)^{-2})$ uniformly at the candidate heights for all fixed interior ranges. Neither a mean estimate allowing exceptional intervals nor the formal Dirichlet convolution identity gives this bound. The argument detects short sums over integers without requiring a separate estimate for primes, but does not prove cancellation at an isolated zero.
+\section{Five jumps via two simultaneous vanishing identities}
+
+\begin{theorem}\label{th:five}
+Sections 26 and 27 hold with $3/20$ replaced by $.13$.
+\end{theorem}
+\begin{proof}
+Suppose the limiting density vanishes up to $U=.195$ in the $u$ coordinate, so $bU=.13$. Keep $p,f,x,z$ from Section 26, put $R=1+\Re p$, and let $\mathcal E(g)=\delta_0+\sum_{j\ge1}g^{*j}/j!$. All jump densities below start at $U$. On shifting the argument by $-x$, $J(s-x)$ is a nonzero constant times the transform of $\mathcal E(fp)$ on a sufficiently far right line. This distribution is supported on $[0,1]$ and has total mass zero. Thus the real part of the mass formula in Section 26 vanishes, now including the fifth term.
+
+There is another identity with the same $p$. The primitive of $\mathcal E(fp)$ vanishing to the left of zero is a bounded function supported on $[0,1]$. Convolve it with its complex conjugate. The resulting continuous function vanishes at two. Factoring the convolution exponential gives
+\[
+ 0=(K*\mathcal E(2fR))(2),\qquad
+ K(y)=\big(y_+*\mathcal E(-2f)\big)(y),                       \tag{23}
+\]
+where $y_+$ denotes the positive-part function. All series here are locally finite. The numerical bounds justified below are
+\[
+ K\ge0\quad(0\le y\le 2-U),\qquad
+ K\ge 1/40\quad(2U\le y\le 2-2U).
+\]
+Put $E=\int_U^{1-U}fR$. Keeping the first two jump terms in (23), restricting their variables to $[U,1-U]$, gives
+\[
+ \int_U^{1-U} f(u)R(u) K(2-u)du+E^2/40\le -K(2)/2.
+\]
+In particular, by the tangent at $E=.085$,
+\[
+ \int_U^{1-U} fR\,(20 K(2-u)+.085)du\le -10K(2)+.085^2/2.     \tag{24}
+\]
+This allows more than the original single-term budget in (21), at a controlled cost. Add the left side of (24) to the first identity and subtract its upper bound to obtain a lower bound for the original real mass. In (21) use $a=w(u)/g(u)$ and $b'=w(v)/g(v)$ with $g(u)=1.085+20K(2-u)$. Define $T_j$ as the integral of $\prod f(u_i)$ over $\sum u_i\le1$ divided by $j!$. If $D$ is the integrated loss in (21), including the pair factor $1/2$, the lower bound is
+\[
+ 1-T_1+T_2-T_3-T_4-T_5-D+10K(2)-.085^2/2.                  \tag{25}
+\]
+The integer calculation below gives a lower bound greater than $.0047$, contradicting vanishing. The compactness and coefficient arguments now apply unchanged.
+\end{proof}
+
+\paragraph{Verification of (25).}
+Here are details to reproduce \texttt{checks/fifth-jump.py}. Put $h=10^{-4}$ and $B=10^{14}$. For the paired calculation truncate $2f$ at two, and for the single calculation truncate $f$ at $1+5h$. Replace each density by linear interpolation on this closed grid interval, zero outside. The $L^1$ error is at most $40h^2/8$ since both densities are convex with derivative variation at most 40 (integrate the linear interpolation remainder against the second derivative). Move the interpolant to grid points by rounding each variable independently to its two adjacent nodes with probabilities preserving its mean. The resulting nodal masses are the integrals against linear hats, hence the interior stencil $(1,4,1)/6$ on the values times $h$, with endpoint stencil $(2,1)/6$.
+
+The script uses integer floors at scale $B$, evaluating $e^{zu}$ through degree 16. On $0\le zu\le.56$ the omitted tail is below $10^{-17}$. Thus each final nodal mass is low by at most $10/B$. The convolution recurrence divides by the order $j$ and rounds down by less than $1/B$ per node. Packing integers into base $2^{128}$ is exact by the checked total mass bounds. Including interpolation and input rounding, the mass norm perturbation before barycentric rounding is below $6\cdot10^{-8}$, with total mass below 4.2. More precisely, compare the two densities before rounding, then their projections, then the floored masses. Projection contracts total variation. In the exponential the accumulated mass error is at most
+\[
+ e^{4.2}\big(6\cdot10^{-8}+10(20001)/B\big)<5\cdot10^{-6}
+\]
+by telescoping the powers and propagating each recurrence error with subsequent factorial denominators. This estimate compares rounded variables with rounded variables.
+
+For the change from continuous to rounded variables in $K$, a ramp is affine except at its kink. At order $j$ conditional mean preservation is exact outside $|y-\sum u_i|\le jh$ and the pointwise error is at most $jh$ inside. The continuous sum density before division by $j!$ is bounded by $8(4.2)^{j-1}$ by the supremum bound on $2f$. Hence the error summed over orders is at most $16h^2(1+4.2)e^{4.2}$. Adding twice the mass error still costs less than $.0001$. The discrete ramp convolution is linear between nodes. Subtracting $.0001$ throughout gives a lower envelope on $[U,2]$, and below $U$ use $K(y)=y$. For the single identity shift the sum cutoff to $1-jh$ for the positive pair and $1+jh$ for the negative terms. This bounds the effect of rounding the variables without any regularity assumption on a step function. Allow another $.0001$ for mass error.
+
+Finally use cells of width $5h$ on $[U,1-U]$, upper rectangles for $f,w$ and the minimum lower envelope for $K$ on each reflected cell. Round the ratios up to multiples of $1/B$. They are below one, so the monotonicity from Section 26 applies. Include all cells meeting the open pair triangle. The single expression before its $.0001$ allowance exceeds $.08245$, $D<.02889$, and $K(2)>-.004511$. The script compares the combined bound by integer arithmetic.
+
+\section{Synchronizing the two coefficient ranges}
+
+\begin{theorem}
+For any $\epsilon>0$ and $r>(1+\sqrt5)/2$, the conclusion of Section 27 holds with $D<.13$ and witnessing blocks $N_+,N_-$ satisfying
+\[
+ |\log N_+-\log N_-|<\epsilon L,\qquad
+ r^{-1}<\frac{\log N_+}{\log N_-}<r .
+\]
+The constants and the starting height may depend on both parameters.
+\end{theorem}
+\begin{proof}
+Consider the positive parts $S_\pm$ of the supports of $B_\pm$ in $(0,.13)$. They are nonempty by Theorem~\ref{th:five}. They have the same infimum. Indeed if either has a gap at zero, Section 27 implies that its distribution starts with a nonzero atom and has no other terms in the gap. The convolution identity $B_+*B_-=\delta_0$ then forces the reciprocal atom and the same gap for the other distribution. A positive common infimum gives a common point by relative closedness.
+
+Suppose both accumulate at zero. We show that in every sufficiently small initial interval there are points of opposite supports within factor $r$. Otherwise work in an interval where every opposite pair has ratio of larger to smaller at least $r$. There are then consecutive points $a<b$ of opposite colors in the union, meaning no point lies strictly between them. To obtain these, start with two oppositely colored points, take the first occurrence of the upper color after the lower point and then the last lower color before that occurrence. Relative closedness and the separation give both extrema.
+
+Cut both distributions in the common gap $(a,b)$, retaining their initial parts. One truncated support ends at $a$, the other at most at $a/r$. Their convolution agrees with $\delta_0$ below $b$ by causality. But its support ends at most at $a+a/r<ra\le b$. Thus these compact distributions would be exact inverses. Their entire transforms have exponential type and no zeros, hence are exponentials of affine functions by Hadamard factorization. Polynomial growth on vertical lines makes the slopes real, so both distributions are point masses. This contradicts accumulation at zero.
+
+Choose such a pair in an interval of length less than $\epsilon$, or take the common positive first point. Small neighborhoods preserve both strict inequalities. Choose a smooth test in each neighborhood with nonzero pairing against its corresponding distribution. To obtain uniformity, if the conclusion failed, exhaust $(0,.13)$ as in Section 27, send the proposed lower constant to zero and pass to a limiting profile. The two tests for this limit give the two lower bounds simultaneously by (22) and dyadic partial summation, since all intersecting blocks lie in slightly enlarged neighborhoods for large heights. This contradicts failure.
+\end{proof}
+
+\paragraph{Reciprocal cancellation after weighting.}
+Unweighted convolution cancels identically away from one. With one logarithm on each factor there is instead the exact identity
+\[
+ (v B_+)*(v B_-)=- (P\,dv)*(P\,dv).
+\]
+It follows by multiplying the differentiated transforms from Section 27. The right side cannot vanish on $(0,.26)$ by the Titchmarsh convolution theorem applied to $P$ cut off at $.26$: its support starts at twice the initial support point of $P$, which is strictly below $.13$ before doubling. There is no atom at zero. Consequently some smooth $\psi$ supported in $(0,.26)$ has a nonzero subsequential limit of
+\[
+ \sum_{m,n\ge1}\frac{a_+(m)a_-(n)}{(mn)^{1+it}}
+ \frac{\log m\log n}{L^2}\psi\left(\frac{\log(mn)}L\right).
+\]
+Indeed (22) passes to tensor products on a compact box containing the contributing triangle, by Fourier inversion in both variables, and the normalizations cancel. This gives a bilinear cancellation target. It does not identify the two blocks, give constants uniform as $\epsilon\downarrow0$, or rule out the exceptional ordinate.
 \section*{Sources}
 \small
 [1] M. Jutila and Y. Motohashi, \href{https://arxiv.org/abs/math/0505399}{Uniform Bound for Hecke $L$-Functions}, (1.1).\\[3pt]
