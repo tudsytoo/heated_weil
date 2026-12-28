@@ -1552,28 +1552,122 @@ This argument uses abelian phases on a trivial line bundle.
 
 \end{proof}
 
-\paragraph{What survives for unitary connections.}
-On the same product, fix Hermitian fibers and their endpoint
-identifications on a known smooth Hermitian bundle. Equality of the
-full matrix heat transfer curves of two unitary connection Laplacians
-(with arbitrary smooth Hermitian zeroth-order terms) at a directed
-simple pair implies conjugate holonomies around every regular closed
-product geodesic. Indeed, in a unitary frame the leading transport
-equation in Lemma~\ref{lem:hadamard} replaces $iA(\dot\eta)$ by the
-connection matrix on $\dot\eta$. Its solution is the scalar volume
-factor times parallel transport, by the defining matrix ODE.
-Thus transports agree along every directed geodesic between the sites.
-For the two corrected paths above, replacing each by its straightened
-geodesic changes its transport by $O(D^2\delta)$ in operator norm:
-differentiate transport along the fixed-endpoint homotopy, commuting
-the two covariant derivatives to insert the curvature between unitary
-propagators, and integrate the curvature bound against swept area.
-For connection $j$, the transport of the inserted path times the
-inverse transport of the direct path equals
-$B_j\operatorname{Hol}_j(c)B_j^{-1}$, where $B_j$ is transport
-on the second leg. The two conjugates approach one another, so
-compactness of the unitary group gives conjugacy. The conjugating
-maps may depend on $c$. This does not yield a common gauge.
+\paragraph{Canonical flow-intertwining gauge for unitary connections.}
+The insertion argument extends to non-abelian unitary connections and
+resolves the orbitwise compatibility question on the regular unit-product
+bundle. Let $E\to M$ be a smooth Hermitian vector bundle over
+$M=M_1\times\dots\times M_m$ with fixed fibers at $x$ and $y$, and let
+$\nabla^{(1)},\nabla^{(2)}$ be two unitary connections on $E$ whose
+connection Laplacians (with arbitrary smooth Hermitian zeroth-order terms)
+have equal matrix heat transfer curves $K_t^{(1)}(x,y)=K_t^{(2)}(x,y)$ on
+$(t_1,t_2)$ at a directed simple pair $(x,y)$.
+
+\begin{proposition}[Canonical flow-intertwining gauge and flat/CKT-free descent]\label{prop:unitary-gauge}
+Under the hypotheses above, for every regular speed tuple
+$s=(s_1,\dots,s_m)\in\R_{>0}^m$ there exists a unique smooth unitary
+section $U_s\in C^\infty(S_s M,U(\pi^* E))$ on
+$S_s M=S_{s_1}M_1\times\dots\times S_{s_m}M_m$ such that:
+\begin{enumerate}
+\item $U_s(x,\hat v)=\mathrm{Id}_{E_x}$ for all $\hat v$ and
+$U_s(y,\hat w)=\mathrm{Id}_{E_y}$ for all $\hat w$;
+\item along every geodesic segment $\sigma(t)=\varphi_t^s(p,\hat v)$
+($t\in[0,\tau]$) of speed $s$,
+\[
+ U_s(\varphi_\tau^s(p,\hat v))\,P^{(1)}_\sigma\,U_s(p,\hat v)^{-1}
+ =P^{(2)}_\sigma,
+ \qquad\text{equivalently}\qquad
+ \nabla^{(1,2)}_{X_s}U_s=0;
+\]
+\item in particular, all closed regular product geodesics of speed $s$
+have simultaneously conjugate holonomies via the single smooth map $U_s$.
+\end{enumerate}
+Moreover, $\nabla^{(1)}$ and $\nabla^{(2)}$ are globally gauge equivalent
+via a smooth $U\in C^\infty(M,U(E))$ with $U(x)=\mathrm{Id}_{E_x}$ and
+$U(y)=\mathrm{Id}_{E_y}$ in each of the following cases:
+\begin{enumerate}
+\item[(a)] $\nabla^{(1)},\nabla^{(2)}$ are flat unitary connections on
+any product $M=M_1\times\dots\times M_m$ ($m\ge1$);
+\item[(b)] $m=1$ and the induced connection $\nabla^{(1,2)}$ on
+$\operatorname{End}(E)$ has no nontrivial twisted conformal Killing
+tensors (in particular, when the connections have small curvature in any
+dimension $d\ge2$, or generically in $d\ge3$ \cite{gpsu,cl}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In a unitary frame, the leading Hadamard transport equation in
+Lemma~\ref{lem:hadamard} replaces $iA(\dot\eta)$ by the connection
+$1$-form on $\dot\eta$, so its solution is the scalar volume factor times
+parallel transport. Directed simplicity therefore gives
+$P^{(1)}_{\eta_{x,\gamma y}}=P^{(2)}_{\eta_{x,\gamma y}}$ for every
+$\gamma\in\Ga$. As in the abelian straightening argument, replacing any
+piecewise-smooth $C^1$ path of duration $D$ and total integrated
+covariant acceleration $O(\delta)$ by its straightened geodesic changes
+parallel transport by at most $\|F\|_\infty\cdot O(D^2\delta)$ in
+operator norm: differentiate parallel transport along the fixed-endpoint
+homotopy, commute the two covariant derivatives to insert curvature
+between unitary propagators, and integrate against the swept area
+$O(D^2\delta)$.
+
+Fix $s\in\R_{>0}^m$ and $(p,\hat v)\in S_s M$. Let $L_1$ be any corrected
+geodesic leg from $x$ to $(p,s\hat v)$ of duration $T_1\ge T_0$ (error
+$\delta_1=T_1^{-4}$) with transports $A_j(L_1):E_x\to E_p$, and let $L_2$
+be any corrected leg from $(p,s\hat v)$ to $y$ of duration $T_2\ge T_0$
+(error $\delta_2=T_2^{-4}$) with transports $B_j(L_2):E_p\to E_y$.
+Concatenating $L_1$ and $L_2$ gives
+$B_1(L_2)A_1(L_1)=B_2(L_2)A_2(L_1)+O((T_1+T_2)^2(T_1^{-4}+T_2^{-4}))$,
+and hence
+\begin{equation}\label{eq:cauchy-leg}
+ A_2(L_1)A_1(L_1)^{-1}
+ =B_2(L_2)^{-1}B_1(L_2)+O\bigl((T_1+T_2)^2(T_1^{-4}+T_2^{-4})\bigr).
+\end{equation}
+Because $L_1$ and $L_2$ are chosen independently, alternating doublings
+$T_k=2^k T$ ($L_1^{(k)}$ paired with $L_2^{(k)}$, then $L_1^{(k+1)}$
+paired with $L_2^{(k)}$, then $L_2^{(k+1)}$) produce a Cauchy sequence in
+$U(E_p)$ with step sizes $O((2^k T)^{-2})$. Thus the limit
+$U_s(p,\hat v):=\lim_{T\to\infty}A_2(L_1(T))A_1(L_1(T))^{-1}
+=\lim_{T\to\infty}B_2(L_2(T))^{-1}B_1(L_2(T))\in U(E_p)$ exists uniquely,
+independent of the choice of legs.
+
+Inserting any geodesic segment $\sigma(t)=\varphi_t^s(p,\hat v)$
+($t\in[0,\tau]$) between a leg $L_1(T)$ to $(p,s\hat v)$ and a leg
+$L_2(T)$ from $(\varphi_\tau^s(p,\hat v))$ adds zero covariant
+acceleration and yields
+$B_1(L_2)P^{(1)}_\sigma A_1(L_1)=B_2(L_2)P^{(2)}_\sigma A_2(L_1)+O(T^{-2})$;
+rearranging and letting $T\to\infty$ proves~(2). Taking $p=x$ without
+$L_1$ (flowing along $\sigma$ from $(x,s\hat v)$ and then along $L_2(T)$)
+gives $U_s(\varphi_\tau^s(x,\hat v))P^{(1)}_\sigma=P^{(2)}_\sigma$; letting
+$\tau\to0$ gives $U_s(x,\hat v)=\mathrm{Id}_{E_x}$, and symmetrically
+$U_s(y,\hat w)=\mathrm{Id}_{E_y}$, proving~(1).
+
+For smoothness, if $(p',\hat v')\in W^s(p,\hat v)$ lies in the product
+stable leaf, flowing forward by $R=\frac{4}{\lambda}\log T$ brings
+$\varphi_R^s(p,\hat v)$ and $\varphi_R^s(p',\hat v')$ within $O(T^{-4})$,
+so the same leg $L_2(T)$ serves both points and~(2) expresses
+$U_s(p',\hat v')$ as the exact $C^\infty$ stable holonomy of
+$\nabla^{(1,2)}$ applied to $U_s(p,\hat v)$. Symmetrically, $U_s$ is
+$C^\infty$ along every unstable leaf $W^u$ and along the flow $X_s$. By
+Journ\'e's regularity lemma \cite{journe}, $U_s\in C^\infty(S_s M,U(\pi^*E))$.
+
+Finally, in case~(a) (flat connections), parallel transport depends only
+on homotopy classes, so for every $\gamma\in\pi_1(M,x)\cong\Ga$ the
+monodromy $(P^{(j)}_{\eta_{x,y}})^{-1}P^{(j)}_{\eta_{x,\gamma y}}$ agrees
+for $j=1,2$, whence $U(p)=P^{(2)}_\zeta(P^{(1)}_\zeta)^{-1}$ (along any
+path $\zeta$ from $x$ to $p$) is well defined, smooth, and satisfies
+$U(x)=\mathrm{Id}_{E_x}$, $U(y)=\mathrm{Id}_{E_y}$ and
+$\nabla^{(2)}=U\nabla^{(1)}U^{-1}$. In case~(b) ($m=1$, no nontrivial
+twisted conformal Killing tensors), Theorem~1.3 of \cite{gpsu} forces
+any smooth solution of $\nabla^{(1,2)}_X U=0$ to have Fourier degree~$0$
+in $v$, so $U(p,v)=U(p)$ descends to a global smooth gauge on $M$.
+\end{proof}
+
+Descending $U_s(p,\hat v)$ to a velocity-independent gauge $U(p)$ on a
+product $M$ ($m\ge2$) for general non-flat connections reduces precisely
+to ruling out nontrivial twisted conformal Killing tensors for the
+product geodesic flow $X_s$ (note that at the level of $U_0$ alone,
+transparent $\mathrm{SU}(2)$ connections on negatively curved surfaces
+already exhibit nontrivial velocity-dependent intertwiners).
+
 \begin{proof}[Proof of Corollary~\ref{cor:prod-bands}]
 Identical to Paper~XIII (Corollary~5): by Theorem~\ref{thm:prod-pot},
 $V_1\not\equiv V_2$ implies there exists a regular $b\in\Ga$ whose
@@ -1786,7 +1880,14 @@ $(a_1^{\pm p},a_2^{\pm q})$ have identical $\Theta$ and yield a weighted
 average $2.5022$ against the exact torus average $2.5000$.
 \end{enumerate}
 
-\begin{thebibliography}{9}
+The script \texttt{checks/matrix-gauge-cauchy.py} (\texttt{results/matrix-gauge-cauchy.txt})
+verifies the $O(T^{-2})$ Cauchy-chain convergence of
+$A_2(L_1)A_1(L_1)^{-1}$ and segment intertwining in $\mathrm{SU}(2)$, the
+exact $O(\mathrm{Area})$ swept-area parallel-transport bound via matrix
+ODE integration, and exact monodromy recovery for flat $\mathrm{SU}(2)$
+bundles.
+
+\begin{thebibliography}{99}
 \bibitem{liv} C. Liverani, \emph{On contact Anosov flows},
 Annals of Mathematics 159 (2004), 1275--1312.
 \bibitem{gui} C. Guillarmou, \emph{Invariant distributions and
@@ -1798,6 +1899,15 @@ Subgroups}, Section 3.7.
 \bibitem{cs} C.~B.~Croke and V.~A.~Sharafutdinov,
 \emph{Spectral rigidity of a compact negatively curved manifold},
 Topology \textbf{37} (1998), 1265--1273.
+\bibitem{gpsu} C.~Guillarmou, G.~P.~Paternain, M.~Salo and G.~Uhlmann,
+\emph{The X-ray transform for connections in negative curvature},
+Comm.\ Math.\ Phys.\ \textbf{343} (2016), 83--127 (arXiv:1502.04720).
+\bibitem{cl} M.~Ceki\'c and T.~Lefeuvre,
+\emph{The holonomy inverse problem},
+J.\ Eur.\ Math.\ Soc.\ (arXiv:2105.06376).
+\bibitem{journe} J.-L.~Journ\'e,
+\emph{A regularity lemma for functions of several variables},
+Rev.\ Mat.\ Iberoamericana \textbf{4} (1988), 187--193.
 
 \bibitem{mostow} G.~D.~Mostow,
 \emph{Strong Rigidity of Locally Symmetric Spaces},

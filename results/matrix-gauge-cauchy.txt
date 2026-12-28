@@ -1,0 +1,19 @@
+=== Part 1: Cauchy-chain canonical intertwiner U_s(p, v) in SU(2) ===
+  T=  8.0: ||A2 A1^-1 - U_p||_2 = 6.103e-03
+  T= 16.0: ||A2 A1^-1 - U_p||_2 = 8.921e-04
+  T= 32.0: ||A2 A1^-1 - U_p||_2 = 2.238e-04
+  T= 64.0: ||A2 A1^-1 - U_p||_2 = 4.347e-05
+  T=128.0: ||A2 A1^-1 - U_p||_2 = 2.797e-05
+  T=256.0: ||A2 A1^-1 - U_p||_2 = 6.088e-06
+  Segment intertwining ||U_q P1 U_p^-1 - P2||_2 = 8.575e-06
+
+=== Part 2: Non-abelian SU(2) swept-area transport bound ===
+  eps=1e-01, area=1.273e-01: ||P_bow - P_str||_2 = 7.710e-02, ratio/area = 0.6055
+  eps=1e-02, area=1.273e-02: ||P_bow - P_str||_2 = 7.713e-03, ratio/area = 0.6057
+  eps=1e-03, area=1.273e-03: ||P_bow - P_str||_2 = 7.713e-04, ratio/area = 0.6057
+  eps=1e-04, area=1.273e-04: ||P_bow - P_str||_2 = 7.713e-05, ratio/area = 0.6057
+
+=== Part 3: Flat non-abelian SU(2) global gauge recovery ===
+  Monodromy recovery max ||rho2 - rho1||_2 = 2.08e-16
+
+ALL CHECKS PASSED
