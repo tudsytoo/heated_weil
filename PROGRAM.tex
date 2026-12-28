@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\title{Research program and publication plan}
+\author{}
+\date{28 December 2026}
+
+\begin{document}
+\maketitle
+\begin{center}
+\href{README.md}{Manuscripts and starting points} $\cdot$ \href{review/lineage.md}{Result-level provenance}
+\end{center}
+
+\section*{Editorial decision}
+
+Lead the collection with a question that can be asked without introducing the machinery.
+
+\begin{quote}
+If I release heat at a single point and watch what returns, can I tell where I am and what potential surrounds me?
+\end{quote}
+
+The first arrival time measures geometry. At a fixed nonzero arrival the leading singular coefficient sees the geometric weight. Subtracting the known geometric contribution from the next coefficient gives a weighted sum of integrals of the potential. Coincident paths explain why a product geometry can hide information. XV asks how much survives even after those paths are summed.
+
+For a first talk, begin with two opposite cyclic gluings from \href{papers/XII-Higher-rank.tex}{XII}. Give the audience the ambiguity before the uniqueness theorem. Then introduce the generic point, show a single transport equation from \href{papers/XIII-One-point-potential.tex}{XIII}, and draw the two intersecting time diagonals in \href{papers/XV-Higher-rank-potential.tex}{XV}. Finish with the precise common-cover conclusion. Reserve the arithmetic torus argument for a second talk.
+
+\section*{Four independent reading paths}
+
+\subsection*{1. Inverse geometry and potentials}
+
+\textbf{Main claim to review first.} On a fixed compact quotient of $\mathrm{SL}_3(\mathbb R)/\mathrm{SO}(3)$, does one generic return curve determine an arbitrary smooth real potential? XV gives a working proof. This case needs neither the arithmetic coupling of distinct simple factors nor the Anosov argument for isolated rank-one factors. It is the best place to falsify or validate the new mechanism.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}L{0.10\textwidth} X L{0.34\textwidth}@{}}
+\toprule
+Reading & What the reader should take away & Dependency or qualification \\
+\midrule
+\href{papers/XI-One-point.tex}{XI} & How to pass from unlabelled arrivals to persistent geometric identities & Check the rival families in each theorem \\
+\addlinespace[3pt]
+\href{papers/XII-Higher-rank.tex}{XII} & Higher-rank alignment and product counterexamples & Sections 2--5 precede the use of XVII \\
+\addlinespace[3pt]
+\href{papers/XVII-Root-synchronization.tex}{XVII} & Recovery of root magnitudes, synchronization of signs, finite inversion counts & The local root estimate stands alone. The global argument uses XII and generic tori \\
+\addlinespace[3pt]
+\href{papers/XIII-One-point-potential.tex}{XIII} & How subleading coefficients reveal integrals and how directed observations see magnetic phases & Known metric and specified loop separation \\
+\addlinespace[3pt]
+\href{papers/XV-Higher-rank-potential.tex}{XV} & One-point potential recovery, energy bound, simultaneous recovery on a common cover & See \href{review/XV-fluctuations.md}{proof dependencies and failure tests} \\
+\addlinespace[3pt]
+\href{papers/XIV-Boundary-correlators.tex}{XIV} & A boundary analogue using projective recovery & Born data give closed-geodesic periods. Potential injectivity on the convex core is unresolved \\
+\addlinespace[3pt]
+\href{papers/XVI-Stability-tomography.tex}{XVI} & Conditioning of fixed measurements and an obstruction for the whole potential & Distinguish exact identifiability, stable coefficient extraction and reconstruction \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Publication plan.} Keep XI independent. Prepare XII and the global sections of XVII as one geometric paper, ordered by logical dependency. Retain the sharp root estimate and the resolvent identity as a self-contained section or short companion if the independent phase-retrieval literature supports that choice. Combine the common transport argument of XIII with the scalar rigidity proof of XV for an inverse-problems audience. Give the main irreducible-cover proof before products. Put the split magnetic and variable-curvature product extensions in a separate part. Treat XIV as its own paper. Hold XVI as a technical companion until the constants for long loops can be tracked.
+
+\textbf{The next decisive estimate.} Bound the error in the observed loop energy at finite length on a fixed spectral subspace. Keep track of the endpoint neighborhood, sampling length, arrival separation and noise amplification. XV estimates the energy after exact coefficient extraction. XVI treats a fixed arrival. Neither currently controls the cost of collecting enough long arrivals from noisy data.
+
+\subsection*{2. Arithmetic and the original heated Weil program}
+
+Start with the \href{archive/history/originals/Heated-Weil-Forms.pdf}{original manuscript} for motivation, \href{papers/III-Schatten-ladder.tex}{III} for the moment method and the \href{REVISIONS.md\#current-manuscripts}{arithmetic catalog} for individual sources. The earlier sharp subleading rate remains flagged for review.
+
+\begin{itemize}
+\item \textbf{Individual zeros.} Present \href{papers/G-Edge-density.tex}{IV.G} and \href{papers/H-Maass-ladders.tex}{IV.H} together. State the current limiting depth bound and its normalization once. Distinguish the lower bound 0.348 from the test regime up to 0.420. In the latter regime the companion restrictions are necessary conditions. A companion may lie deeper, so iteration alone does not exclude the original zero. Extract the shortest proof of the current bound and put the progressively superseded constants, discrete models and computational certificates in an appendix.
+\item \textbf{Families.} Publish \href{papers/D-Centered-density.tex}{IV.D} and \href{papers/VI-Hybrid-reductions.tex}{VI} as a separate argument with a table of harmonic versus ordinary weights, smoothing and uniform parameter ranges. Put the \href{review/d-arch-reading.md}{D-Arch correction} next to the proposition that uses it. Ask for an independent reconstruction of the dual phase and short-cell estimates before relying on the central nonvanishing conclusion.
+\item \textbf{Tools.} Keep IV.A--C and V as references with explicit pointers to the results actually invoked. IV.E--F document the route to the current edge bounds. The \href{review/lineage.md}{result index} preserves their provenance.
+\end{itemize}
+
+The honest link to the geometry work is a shared interest in extracting information from spectral averages. XVII gives a particularly concrete instance through a Dirichlet resolvent trace and its Schatten powers. That identity supplies no new zero exclusion by itself.
+
+\subsection*{3. Finite observations of heat and motion}
+
+Lead with \href{papers/VII-Fifth-heat-moment.tex}{VII}. Milnor's pair gives a concrete experiment in which several spatial moments agree and the next one distinguishes the spaces. Explain the difference between moment degree and graph cycle rank. Follow with \href{papers/VIII-Finite-heat-data.tex}{VIII} on finite heat configurations. A set of attainable joint matrices can encode many placements, even at one time. A single fixed sensor in XI--XV observes a different object.
+
+Give \href{papers/IX-Diffusion-increments.tex}{IX} a separate applied probability audience. Present the ambiguity with one increment before the two-increment reconstruction. List the domain assumptions and the laws actually observed. Move the finite-pulse and mixture experiments after the ideal theorem. The next practical test is a blind comparison against a baseline at matched acquisition time and noise, with held-out physical data before making any imaging claim.
+
+\subsection*{4. Classical and quantum reversibility}
+
+Begin with the \href{correlation-ladders/research/pentagon.md}{five-outcome pentagon}, followed by its \href{correlation-ladders/research/kms-pentagon.md}{finite-temperature extension}. Give the classical comparison class, readout convention and sampling model before the witness. Keep the adjacency crossing, exact total variation and the sufficient condition for a minimax adjacency test separate.
+
+Use \href{correlation-ladders/research/trine.md}{trine}, \href{correlation-ladders/research/arity.md}{simultaneous probes} and \href{correlation-ladders/research/commuting.md}{commuting probes} for a second paper on which observations have to share a realization. Distinguish a mathematical witness from a laboratory protocol. The meaningful low-temperature target requires an active thermal readout and constraints on degeneracy.
+
+\section*{How to use arity}
+
+Arity is useful when the number of arguments sharing a realization is the variable under study. Record the other costs separately. For instance, a single spatial site with an exact continuous-time curve carries infinitely many temporal constraints.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}L{0.19\textwidth} L{0.31\textwidth} X@{}}
+\toprule
+Example & Held fixed & Resource that changes \\
+\midrule
+Milnor pair & Two locations and heat time & Spatial moment degree \\
+\addlinespace[3pt]
+Opposite gluings & Class of product manifolds & A transfer measurement anchored at the return site \\
+\addlinespace[3pt]
+XV & One point and a known metric & Which normalized fluctuations are retained in processing the full curve \\
+\addlinespace[3pt]
+Pentagon & One lag and detailed-balance classical competitors & Number of readout outcomes \\
+\addlinespace[3pt]
+Diffusion & Fixed lags and model class & Jointly observed increments \\
+\addlinespace[3pt]
+Maass edge & Form and asymptotic normalization & Which channels and scales must obey a common constraint \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Use the word \emph{ladder} only when successive steps have a specified mathematical relation. For each proposed ladder write the map between steps, the information lost there and the obstruction to inversion. See the \href{correlation-ladders/research/arity-theme.md}{arity note}.
+
+\section*{Release order and maintenance}
+
+\begin{enumerate}
+\item \textbf{Independent review now.} Send the simple higher-rank case of XV, the product extension and the arithmetic papers to separate readers. The review questions differ. The \href{correlation-ladders/research/pentagon.md}{pentagon} and VII are compact examples suitable for parallel review.
+\item \textbf{Consolidate after review.} Freeze a theorem statement, hypotheses, examples and exact proof dependencies before merging manuscripts. Keep the Roman numerals as permanent citations and update the \href{review/lineage.md}{lineage table} for each move.
+\item \textbf{Release reproducibly.} Give each submission a short abstract, a dependency list, a counterexample or boundary case, a script manifest and a dated limitations paragraph. Label exact certificates separately from floating-point diagnostics and simulated examples.
+\item \textbf{Keep an audit trail.} The \href{review/dec28-audit.md}{December review}, \href{review/XV-fluctuations.md}{XV guide}, \href{review/ant-core-audit.md}{arithmetic audit} and \href{REVISIONS.md}{chronological notes} have different dates and scopes. None constitutes external peer review.
+\end{enumerate}
+
+These are editorial priorities. The numbering and authoritative TeX locations remain stable while the arguments are being checked.
+
+\end{document}
