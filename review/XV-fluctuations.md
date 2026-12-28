@@ -56,6 +56,6 @@ Each row uses 4,096 accepted pairs. The shorter runs visibly overshoot. Both lon
 
 ## Priority after review
 
-1. Bound the smallest singular value for a specified heat schedule on a spectral subspace as the cutoff increases. Theorem 11 gives existence on each compact model. XVI explains why deterioration matters.
+1. Audit [XVI §3](../papers/XVI-Stability-tomography.tex). It bounds sensitivity from above for all fixed-window schedules and gives matching optimal spatial designs. A lower bound for the best single-site schedule on a generic XV geometry is still missing.
 2. Seek an independent audit of the insertion argument and a common gauge for matrix connections. Orbitwise conjugacy leaves a compatibility question.
 3. Test periodic-flat means alone against cancellation between spherical representations. The fluctuation theorem uses richer data.

@@ -1,0 +1,12 @@
+Predicted grid limit R^2 sigma_min = 0.3183099
+R   modes   readings  grid_min   scaled_grid   two_site_min
+ 2      5        10   5.7676e-02 0.2307041     3.745e-04
+ 4      9        18   2.5464e-02 0.4074291     1.753e-05
+ 6     13        26   1.0429e-02 0.3754467     8.633e-07
+ 8     17        34   5.3794e-03 0.3442793     1.272e-08
+12     25        50   2.2779e-03 0.3280184     4.874e-12
+16     33        66   1.2638e-03 0.3235372     below 1e-14
+32     65       130   3.1208e-04 0.3195681     below 1e-14
+64    129       258   7.7788e-05 0.3186217     below 1e-14
+Single site at zero kills every sine mode by symmetry.
+Two-site values below the reporting floor are unresolved.
