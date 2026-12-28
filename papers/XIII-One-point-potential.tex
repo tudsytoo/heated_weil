@@ -20,7 +20,9 @@
 \title{XIII. Hearing a potential and magnetic field\\from one generic point}
 \author{Heated Weil research program --- working proof for review}
 \date{27 December 2026}
+\renewcommand{\labelitemi}{$\bullet$}
 \begin{document}
+\emergencystretch=3em
 \maketitle
 \begin{abstract}
 Fix a known closed smooth negatively curved manifold $(M,g)$ of
@@ -91,7 +93,7 @@ simple directed distance spectrum} if for every primitive
 $a\in\Ga\setminus\{1\}$ there exist infinitely many integers $k\ge1$
 such that both $d_X(x,a^{k}y)$ and $d_X(x,a^{k+1}y)$ are attained
 uniquely (by $\gamma=a^k$ and $\gamma=a^{k+1}$, respectively).
-Both conditions are independent of the choice of lifts, and hold
+Use fixed lifts witnessing the directed condition. Both conditions hold
 automatically whenever the full (unoriented or directed) distance
 spectrum is simple.
 
@@ -102,11 +104,11 @@ $L^2(M,d\Vol_g)$,
  =\Delta_g-2i\langle A,d\,\cdot\,\rangle+(|A|_g^2+i\delta_g A+V),
 \]
 where $\Delta_g=d^*d\ge0$ and $\delta_g=d^*$. Write
-$K_t^{A,V}(x,y)$ for the heat kernel of $e^{-tH_{A,V}}$, and
+$K_t^{A,V}(x,y)$ for the heat kernel (source $x$, target $y$, also for all wave and projector kernels) of $e^{-tH_{A,V}}$, and
 $K_t^{V}(x,y)=K_t^{0,V}(x,y)$ when $A=0$. For any smooth unitary
 gauge $u\in C^\infty(M,S^1)$, the conjugated operator
 $u^{-1}H_{A,V}u=H_{A-iu^{-1}du,V}$ has heat kernel
-$K_t^{A-iu^{-1}du,V}(x,y)=u(x)^{-1}u(y)K_t^{A,V}(x,y)$.
+$K_t^{A-iu^{-1}du,V}(x,y)=u(y)^{-1}u(x)K_t^{A,V}(x,y)$.
 
 \begin{theorem}[One-point Schr\"odinger potential rigidity]\label{thm:pot}
 Let $(M,g)$ be a closed $C^\infty$ negatively curved manifold of
@@ -243,8 +245,8 @@ the lifted cosine wave kernel admits the global Hadamard expansion
 \]
 where $r=d_X(x,y)$, $c_d\ne0$ is a universal constant,
 $\chi_+^a(v)=v_+^a/\Gamma(a+1)$ by distributional continuation, and
-$R_J\in C^{J-(d+3)/2}$ (in particular $R_J$ can be made arbitrarily
-smooth by choosing $J$ large). Letting $\eta:[0,r]\to X$ be the unique
+for each integer $k\ge0$ we have $R_J\in C^k$ for sufficiently large
+$J$ on compact subsets. Letting $\eta:[0,r]\to X$ be the unique
 unit-speed geodesic from $x$ to $y$ and $\Theta(x,y)=\det(D\exp_x(r\dot\eta(0)))>0$
 the normal-coordinate volume density, the first two coefficients are
 \begin{align}
@@ -351,9 +353,9 @@ $t_y=\sigma^{-1}(\pi_{L_a}(y))$. Set
 $D=\max(d_X(x,L_a),d_X(y,L_a))$. Then $|r_k-(k\ell+t_y)|\le 2D$.
 
 Let $f_k(s)=d_X(\eta_k(s),L_a)$. Comparing the geodesic triangles
-$(x,\pi_{L_a}(x),a^ky)$ and $(\pi_{L_a}(x),\pi_{L_a}(a^ky),a^ky)$ with
-constant-curvature $-\kappa_1^2$ hyperbolic triangles via Toponogov
-comparison gives
+$(x,\pi_{L_a}(x),a^ky)$ and
+\allowbreak  $(\pi_{L_a}(x),\pi_{L_a}(a^ky),a^ky)$ with
+constant-curvature $-\kappa_1^2$ hyperbolic triangles via CAT comparison gives
 \begin{equation}\label{eq:expdecay}
  f_k(s)\le C(\kappa_1,D)\bigl(e^{-\kappa_1 s}+e^{-\kappa_1(r_k-s)}\bigr)
  \qquad\forall s\in[0,r_k].
@@ -427,7 +429,7 @@ and $\tilde V_i$, both $a^{k_j}$ and $a^{-k_j}$ have the same
 volume density $\Theta(x,a^{k_j}x)>0$ and the same potential integral.
 Hence on $I_j$,
 \[
- 0=W_{V_1}(s;x,x)-W_{V_2}(s;x,x)
+ 0
  =-\frac{c_d\Theta(x,a^{k_j}x)^{-1/2}}{2r_j}
  \Bigl(\int_{\eta_{k_j}}(\tilde V_1-\tilde V_2)\,ds\Bigr)
  \partial_s\chi_+^{(3-d)/2}(s^2-r_j^2)
@@ -501,21 +503,21 @@ $\psi\in C^\infty(SM,\R)$ satisfying $X\psi=B'(v)$. Consequently
 $\int_{\bar a}B'=0$ for every closed geodesic $\bar a$. By the
 Croke--Sharafutdinov theorem for $1$-forms \cite{cs} (and
 Guillemin--Kazhdan \cite{gk} in $d=2$), $B'=df$ for some
-$f\in C^\infty(M,\R)$. Setting $u_1=u_0e^{-if}\in C^\infty(M,S^1)$
+$f\in C^\infty(M,\R)$. Setting $u_1=u_0^{-1}e^{-if}\in C^\infty(M,S^1)$
 gives $A_2=A_1-iu_1^{-1}du_1$.
 
 Conjugating $H_{A_1,V_1}$ by $u_1$ gives $H_{A_2,V_1}$ with heat
-kernel $K_t^{A_2,V_1}(x,y)=u_1(x)^{-1}u_1(y)K_t^{A_1,V_1}(x,y)
-=u_1(x)^{-1}u_1(y)K_t^{A_2,V_2}(x,y)$. Comparing the nonzero leading
+kernel \[K_t^{A_2,V_1}(x,y)=u_1(y)^{-1}u_1(x)K_t^{A_1,V_1}(x,y)
+=u_1(y)^{-1}u_1(x)K_t^{A_2,V_2}(x,y).\] Comparing the nonzero leading
 Hadamard coefficients $U_0^{A_2}(x,a^{k_j}y)$ at any simple arrival
-forces $u_1(x)^{-1}u_1(y)=1$, i.e. $u_1(x)=u_1(y)$. Hence
+forces $u_1(y)^{-1}u_1(x)=1$, i.e. $u_1(x)=u_1(y)$. Hence
 $W_{A_2,V_1}(s;x,y)=W_{A_2,V_2}(s;x,y)$ identically.
 
 Finally, on a small interval around each simple arrival
 $r_j=d_X(x,a^{k_j}y)$, the $j=0$ terms cancel and \eqref{eq:U1diff}
 gives
 \[
- 0=W_{A_2,V_1}(s;x,y)-W_{A_2,V_2}(s;x,y)
+ 0
  =-\frac{c_d U_0^{A_2}(x,a^{k_j}y)}{4r_j}
  \Bigl(\int_{\eta_{k_j}}(\tilde V_1-\tilde V_2)\,ds\Bigr)
  \partial_s\chi_+^{(3-d)/2}(s^2-r_j^2)
@@ -577,30 +579,13 @@ for each $m$ and each $\gamma_1\notin\{\gamma_2,\gamma_2^{-1}\}$ let
 \]
 Each $\mathcal U_{m,\gamma_1,\gamma_2}$ is open in
 $\mathcal G_{<0}^\infty(M)$ by continuity of $d_g$ in $g$. To prove
-density, fix $g\in\mathcal G_{<0}^\infty(M)$ and any $x\in B_m$ with
-$d_g(x,\gamma_1 x)=d_g(x,\gamma_2 x)=L>0$. Let $\bar\eta_1,\bar\eta_2$
-be the projected unit-speed geodesic loops on $M$ from $\pi(x)$ to
-$\pi(x)$ of length $L$ representing $\gamma_1$ and $\gamma_2$.
-Because $\gamma_1\notin\{\gamma_2,\gamma_2^{-1}\}$, the two unit
-tangent vectors $\dot{\bar\eta}_1(0)$ and $\pm\dot{\bar\eta}_2(0)$
-cannot coincide (otherwise uniqueness of geodesics of length $L$
-would force $\gamma_1=\gamma_2^{\pm1}$). Hence $\bar\eta_1$ and
-$\bar\eta_2$ intersect at only finitely many points in $M$, so there
-exists $p\in\bar\eta_1((0,L))\setminus\bar\eta_2([0,L])$. Choose a
-nonnegative $\chi\in C_c^\infty(M)$ supported in a small ball around
-$p$ disjoint from $\bar\eta_2([0,L])$ with $\chi(p)>0$. For small
-$\varepsilon>0$, the perturbed metric $g_\varepsilon=(1+\varepsilon\chi)g$
-lies in $\mathcal G_{<0}^\infty(M)$, leaves $d_{g_\varepsilon}(x,\gamma_2 x)=L$
-unchanged (since $\bar\eta_2$ misses $\operatorname{supp}\chi$ and is
-the unique geodesic in its homotopy class), and strictly increases
-$d_{g_\varepsilon}(x,\gamma_1 x)$ by first variation:
-\[
- \left.\frac{d}{d\varepsilon}\right|_{\varepsilon=0}
- d_{g_\varepsilon}(x,\gamma_1 x)
- =\frac{1}{2}\int_0^L\chi(\bar\eta_1(s))\,ds>0.
-\]
-Thus $g_\varepsilon\in\mathcal U_{m,\gamma_1,\gamma_2}$, proving
-density. By the Baire category theorem, for every $g$ in the residual
+density, choose a compatible real analytic structure and a real analytic
+embedding of the compact manifold in Euclidean space. Extend a given
+smooth metric as a smooth compactly supported ambient tensor by a tubular
+projection and cutoff. Gaussian convolution and pullback approximate it
+in every finite smooth norm by analytic metrics, preserving negative
+curvature for small smoothing times. Part (2) puts every such metric
+in this open set. By Baire, for every $g$ in the residual
 intersection $\bigcap_{m,\gamma_1,\gamma_2}\mathcal U_{m,\gamma_1,\gamma_2}$,
 each closed set $Z(\gamma_1,\gamma_2)$ has empty interior in $X$, so
 $X\setminus\bigcup Z(\gamma_1,\gamma_2)$ is residual in $X$.

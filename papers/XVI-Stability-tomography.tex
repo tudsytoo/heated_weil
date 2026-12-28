@@ -24,378 +24,180 @@
 \author{Heated Weil research program --- working proof for review}
 \date{27 December 2026}
 
+\renewcommand{\labelitemi}{$\bullet$}
 \begin{document}
+\emergencystretch=3em
 \maketitle
-
 \begin{abstract}
-Papers~XI--XV established sharp uniqueness theorems for recovering
-geometry and Schr\"odinger potentials from single-point heat kernels,
-wave kernels, and Euclidean $\mathrm{AdS}_3/\mathrm{CFT}_2$ boundary
-correlators. Here we establish the \emph{quantitative stability} and
-\emph{algorithmic conditioning} of these single-sensor inverse problems.
-
-First, we prove a sharp stability dichotomy for single-point potential
-tomography on a closed negatively curved manifold $(M,g)$ of dimension
-$d\ge2$: (a) from band-limited wave echoes $W_V^{(R)}(s;x,x)$ with
-relative noise $\delta$ on the leading geometric echo, optimizing the
-bandwidth at $R=\delta^{-1/2}$ yields universal $O(\delta^{1/2})$
-H\"older stability for every simple geodesic loop average in every
-dimension $d\ge2$, and combining this with quantitative finite-time
-Liv\v{s}ic / X-ray stability gives an end-to-end Sobolev bound on
-$\|V_1-V_2\|_{H^{-1/2}(M)}$; (b) in sharp contrast, from the diffusive
-heat curve $K_t^V(x,x)$ on a fixed positive time window $[t_1,t_2]$ with
-noise $\varepsilon$, stability is logarithmic,
-$O((\log(1/\varepsilon))^{-\alpha})$, and we prove via high-frequency
-localized perturbations that logarithmic stability is
-information-theoretically optimal. Second, for holographic
-$\mathrm{AdS}_3/\mathrm{CFT}_2$ bulk tomography (Paper~XIV), we prove
-local Lipschitz stability from finitely many scaling dimensions governed
-by $\|(D\Phi_z)^+\|_2$, together with a Vandermonde conditioning bound
-$(h\,\delta_{\min})^{-(M-1)}$ for Matrix-Pencil (Prony) recovery of the
-leading renormalized geodesic lengths. Third, for finite-mode potentials
-$V=\sum_{j=1}^N\theta_j\varphi_j$, we prove explicit Lipschitz
-reconstruction from $K\ge N$ noisy single-point loop echoes. All three
-regimes are demonstrated and verified in an end-to-end numerical
-tomography suite (\texttt{checks/single-sensor-tomography.py}).
+For a fixed isolated loop, a multi-scale wave estimator cancels any
+prescribed finite number of nuisance coefficients. Analytic continuation
+gives a fixed-window heat bound for the same observable. A separate
+nonlinear obstruction rules out H\"older recovery of the whole potential
+on Sobolev balls. We also give a finite Hankel pencil perturbation bound.
+The simulations illustrate distinct parts of these arguments.
 \end{abstract}
 
-\section{Introduction and main results}
+\section{Loop estimates}
+Use a known closed smooth negatively curved $d$-manifold and a fixed
+point with asymptotically simple unoriented spectrum as in XIII.
+Fix one isolated positive arrival $r$ with just the two reversed
+lifts. Work with potentials in a bounded subset of $C^\infty$,
+adding a known common constant so $H=\Delta+V\ge1$. Heat data are
+rescaled accordingly and wave data below refer to the shifted operator.
+Write $I(V)$ for the arclength integral along this loop,
+$W_V(s)$ for the diagonal cosine kernel and $D_V(t)$ for diagonal heat.
+Choose a Schwartz function $\psi$ with nonzero nonnegative Fourier
+transform supported inside $(1,2)$, with forward phase $e^{-is\xi}$.
+Define $E_R(V)=\langle W_V,R\psi(R(s-r))\rangle$ using bilinear pairing.
+Its window has zero integral. Use $a=(d-1)/2$.
 
-Uniqueness theorems in spectral geometry and holography leave open the
-central question of inverse problems: \emph{how stably can geometry or a
-potential actually be reconstructed from noisy single-sensor data?}
-Papers~XI--XV showed that the local heat curve $K_t^V(x,x)$, the local
-wave kernel $W_V(s;x,x)$, and the Euclidean $\mathrm{AdS}_3/\mathrm{CFT}_2$
-boundary correlator $G_\Delta(z,z)$ carry the same information in the
-noiseless limit. Under measurement noise, however, they separate into
-three sharply distinct stability regimes:
-\begin{center}
-\begin{tabular}{@{}llll@{}}
-\toprule
-Observable & Inverse step & Stability modulus & Conditioning bottleneck \\
-\midrule
-Band-limited wave $W_V^{(R)}(s;x,x)$ & Hadamard echo + X-ray & $O(\delta^{1/2})$ H\"older (universal in $d$) & Bandwidth $R=\delta^{-1/2}$ \\
-Fixed-window heat $K_t^V(x,x)$ & Inverse Laplace + echo & $O((\log(1/\varepsilon))^{-\alpha})$ (optimal) & $e^{-t_1\lambda}$ spectral decay \\
-Boundary correlator $G_\Delta(z,z)$ & Nonlinear LS / Prony & Lipschitz $C_K\varepsilon$ ($\varepsilon<\varepsilon_{\mathrm{crit}}$) & $(h\delta_{\min})^{-(M-1)}$ Vandermonde \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\subsection{Main theorems}
-
-Let $(M,g)=\Ga\backslash(X,\tilde g)$ be a closed smooth negatively
-curved manifold of dimension $d\ge2$, and let $x\in M$ be a point with
-simple unoriented loop-length spectrum (Paper~XIII). For
-$V\in C^\infty(M,\R)$ and a Schwartz window $\psi$ with
-$\hat\psi\in C_c^\infty([1,2])$ and $\int\psi=1$, define the band-limited
-wave kernel at bandwidth $R\ge1$ by
+\begin{theorem}\label{thm:dichotomy}
+Fix an integer $m\ge1$. For $j=1,\ldots,m$ suppose
+$|E_{jR}(V)-E_{jR}(U)|\le\delta(jR)^{a+1}$. Then
 \[
- W_V^{(R)}(s;x,x)\ :=\ \bigl(W_V(\,\cdot\,;x,x)*\psi_R\bigr)(s),
- \qquad \psi_R(s)=R\psi(Rs),
+ |I(V-U)|\le C_m(R^{-m}+R\delta).
 \]
-where $W_V(s;x,x)=\sum_\lambda E_\lambda^V(x,x)\cos(s\sqrt\lambda)$.
-For a nonidentity $\gamma\in\Ga$ with simple loop length
-$r_\gamma=d_X(x,\gamma x)$, write
+With freely chosen bands this yields $O_m(\delta^{m/(m+1)})$.
+If instead $\sup_{[t_1,t_2]}|D_V-D_U|\le\varepsilon$ for
+$0<t_1<t_2$ and $L=\log(1/\varepsilon)$ large, then
 \[
- I_\gamma(f)\ :=\ \frac{1}{r_\gamma}\int_0^{r_\gamma}
- \tilde f\bigl(\eta_{x,\gamma x}(t)\bigr)\,dt
+ |I(V-U)|\le C_m(\log L/L)^{m/2}.
 \]
-for the geodesic-loop average of $f\in C^\infty(M,\R)$.
-
-\begin{theorem}[Sharp Wave vs.\ Heat Stability Dichotomy]\label{thm:dichotomy}
-Fix $(M,g,x)$ as above and a priori smoothness bound
-$\|V_1\|_{C^m(M)},\|V_2\|_{C^m(M)}\le M_0$ ($m\ge d+5$).
-\begin{enumerate}
-\item[(a)] \emph{(Band-limited wave tomography: universal $O(\delta^{1/2})$ H\"older stability.)}
-Let $\gamma\in\Ga\setminus\{1\}$ have simple unoriented loop length
-$r=d_X(x,\gamma x)$ separated from all other loop lengths by
-$\rho_\gamma>0$. Suppose the noisy band-limited observation
-$\widetilde W_j^{(R)}(r)$ satisfies the relative noise bound
-\[
- \bigl|\widetilde W_j^{(R)}(r)-W_{V_j}^{(R)}(r;x,x)\bigr|
- \ \le\ \delta\,|U_0(x,\gamma x)|\,R^{(d+1)/2}
- \qquad (j=1,2).
-\]
-Then there exist constants $C_\gamma,R_0>0$ (depending only on
-$M,g,x,\gamma,\rho_\gamma,M_0$) such that for all $R\ge R_0$,
-\begin{equation}\label{eq:wave-tradeoff}
- \bigl|I_\gamma(V_1-V_2)\bigr|
- \ \le\ C_\gamma\left(R^{-1}+R\delta
- +\frac{|\widetilde W_1^{(R)}(r)-\widetilde W_2^{(R)}(r)|}
-       {|U_0(x,\gamma x)|\,R^{(d-1)/2}}\right).
-\end{equation}
-In particular, when $\widetilde W_1^{(R)}(r)=\widetilde W_2^{(R)}(r)$
-(or agrees to $O(\delta|U_0|R^{(d+1)/2})$), choosing the optimal
-bandwidth $R=\delta^{-1/2}$ yields universal $O(\delta^{1/2})$ H\"older
-stability in every dimension $d\ge2$:
-\begin{equation}\label{eq:wave-holder}
- \bigl|I_\gamma(V_1-V_2)\bigr|\ \le\ 2C_\gamma\,\delta^{1/2}.
-\end{equation}
-Moreover, if \eqref{eq:wave-holder} holds for all deck elements
-$\gamma=a^k$ needed to approximate closed geodesics of length $\le L$ to
-accuracy $O(L^{-1})$ with uniform noise $\delta$, then by the
-quantitative finite-time X-ray stability theorem of
-Guillarmou--Lefeuvre \cite{gl21},
-\begin{equation}\label{eq:global-sobolev}
- \|V_1-V_2\|_{H^{-1/2}(M)}\ \le\ C\bigl(C(L)\,\delta^{1/2}+L^{-\beta}\bigr)
-\end{equation}
-for a geometric exponent $\beta>0$ depending only on $(M,g)$.
-
-\item[(b)] \emph{(Fixed-window diffusive heat tomography: optimal logarithmic stability.)}
-Fix a compact time window $[t_1,t_2]\subset(0,\infty)$ ($0<t_1<t_2$) and
-suppose
-\[
- \sup_{t\in[t_1,t_2]}\bigl|K_t^{V_1}(x,x)-K_t^{V_2}(x,x)\bigr|\ \le\ \varepsilon.
-\]
-Then for every simple loop $\gamma$, there exist $C_\gamma,\alpha>0$
-such that for all sufficiently small $\varepsilon>0$,
-\begin{equation}\label{eq:heat-log}
- \bigl|I_\gamma(V_1-V_2)\bigr|
- \ \le\ C_\gamma\bigl(\log(1/\varepsilon)\bigr)^{-\alpha}.
-\end{equation}
-Conversely, logarithmic stability is optimal: for every $s>0$, there
-exist $c_0,c_1>0$ and a family of smooth perturbations
-$f_\Lambda\in C^\infty(M,\R)$ ($\Lambda\to\infty$) with
-$\|f_\Lambda\|_{H^s(M)}\le M_0$ and $\|f_\Lambda\|_{L^2(M)}\ge c_0\Lambda^{-s}$
-such that the linearized single-point heat response $DK_t^0(x,x)[f_\Lambda]$
-satisfies
-\begin{equation}\label{eq:heat-lb}
- \sup_{t\in[t_1,t_2]}\bigl|DK_t^{0}(x,x)[f_\Lambda]\bigr|
- \ \le\ C\,e^{-c_1 t_1 \Lambda^{1/2}}.
-\end{equation}
-In particular, the singular values of the linearized single-point heat
-map $L^2(M)\to L^2([t_1,t_2])$ decay sub-exponentially, ruling out any
-H\"older stability modulus on $[t_1,t_2]$.
-\end{enumerate}
+Constants depend on the arrival, separation, prior and windows.
+No uniform bound as $m$ or loop length tends to infinity is asserted.
 \end{theorem}
+\begin{proof}
+By XIII the first uncancelled singularity in the wave difference
+is a known nonzero multiple of
+$I(V-U)\partial_s\chi_+^{(3-d)/2}(s^2-r^2)$.
+Localize near $r$. Away from this neighborhood the Schwartz tails
+are negligible in every required tempered seminorm, using the uniform
+positive spectral mass bound $\mu_V([0,B])\le C(1+B)^d$ in square
+root frequency by heat domination. Taylor expansion of the smooth
+factors of the conormal terms gives
+\[
+ R^{-a}(E_R(V)-E_R(U))=b I(V-U)+
+ \sum_{k=1}^{m-1} b_k R^{-k}+O_m(R^{-m}).
+\]
+Indeed the leading homogeneous distribution in $s-r$ has degree $-a$,
+with Fourier transform on the sampled half-line a nonzero constant
+times $|\xi|^{a-1}$, so $b\ne0$. Higher terms raise the degree by
+integers. Smooth terms vanish to the required order by the window
+moments. Uniformity follows by taking sufficiently many transport
+terms on a fixed compact time interval, with bounded coefficient
+derivatives and a uniform finite Sobolev energy estimate for the
+remainder. Interpolate at $1/j$, $1\le j\le m$, evaluating at zero
+to cancel powers $1$ through $m-1$. The remaining noise is $O_m(R\delta)$.
 
-Next we quantify holographic boundary-to-bulk tomography (Paper~XIV).
-Let $\cS_g$ be the Schottky space of marked genus-$g$ convex cocompact
-hyperbolic $3$-manifolds $M_\Ga=\Ga\backslash\mathbb H^3$, and for
-$(\Ga,c)\in\cS_g\times\R$ let
+For heat write $D=D_V-D_U$ and $\sigma=R^{-2}$. On
+$\Re z>\sigma/2$, $|D(z)|\le M=C\sigma^{-d/2}$ by spectral positivity
+for each kernel and real heat domination. In this half-plane slit
+along $[t_1,t_2]$ use the harmonic barrier
 \[
- G_\Delta^{\Ga,c}(z,z)
- =e^{c\Delta}\sum_{\gamma\in\Ga\setminus\{1\}}
- \frac{|\gamma'(z)|^\Delta}{|z-\gamma(z)|^{2\Delta}}
- =e^{c\Delta}\sum_{\gamma\in\Ga\setminus\{1\}}e^{-\Delta\ell_\gamma(z)}
+ B(z)=c_0\int_{t_1}^{t_2}\log\left|\frac{z+t-\sigma}{z-t}\right|\,dt .
 \]
-be the single-point boundary correlator with unknown conformal factor
-$e^{c\Delta}$.
+It vanishes on the vertical boundary and at infinity, is positive
+inside, and is at most one on the slit for sufficiently small fixed
+$c_0$ by integrability of the logarithm. At $z=\sigma+iy$,
+$|y|\le1$, it is at least $c\sigma$ by subtracting the squared
+distances in the ratio. The maximum principle applied to
+$\log(|D|/M)+B\log(M/\varepsilon)$ yields
+$|D(\sigma+iy)|\le M e^{-c\sigma L}$ there.
 
-\begin{theorem}[Lipschitz Stability and Prony Conditioning in $\mathrm{AdS}_3/\mathrm{CFT}_2$]\label{thm:ads3-stab}
-\begin{enumerate}
-\item[(a)] \emph{(Local Lipschitz stability from finitely many scaling dimensions.)}
-Fix a boundary array $z_1,\dots,z_P\in\Omega(\Ga_0)$ ($P\ge1$) and
-scaling dimensions $\Delta_1<\dots<\Delta_N$ ($N\ge 6g-3$ when $P=1$, or
-$PN\ge 6g-5$) such that the log-correlator map
-$\Phi(\Ga,c)=(\log G_{\Delta_j}^{\Ga,c}(z_p,z_p))_{p,j}$ has full column
-rank Jacobian $J=D\Phi(\Ga_0,c_0)$ (generic by Paper~XIV, Theorem~2).
-Then on a neighborhood $U$ of $(\Ga_0,c_0)$ in $\cS_g\times\R$,
-\[
- d_{\cS_g}(\Ga_1,\Ga_2)+|c_1-c_2|
- \ \le\ 2\|J^+\|_2\,\bigl\|\Phi(\Ga_1,c_1)-\Phi(\Ga_2,c_2)\bigr\|_2.
-\]
-\item[(b)] \emph{(Matrix-Pencil / Prony conditioning for leading loop lengths.)}
-Suppose $y_k=e^{-c\Delta_k}G_{\Delta_k}(z,z)=\sum_{m=1}^M a_m u_m^k + e_k$
-on an arithmetic grid $\Delta_k=\Delta_0+kh$ ($k=0,\dots,2L-1$, $L\ge M$)
-with $u_m=e^{-h\ell_m(z)}$ distinct, $a_m>0$, and perturbation
-$\|e\|_\infty\le\varepsilon$ (combining measurement noise and the tail
-$\sum_{m>M}$). Let $H_0,H_1\in\R^{L\times L}$ be the Hankel matrices
-$(H_0)_{ij}=y_{i+j}$, $(H_1)_{ij}=y_{i+j+1}$ and $V_M\in\R^{L\times M}$
-the Vandermonde matrix $(V_M)_{im}=u_m^i$. Then the generalized
-eigenvalues $\hat u_m$ of $(H_1,H_0)$ (truncated to rank $M$) satisfy
-\[
- |\hat\ell_m(z)-\ell_m(z)|
- \ \le\ \frac{C_L\,\varepsilon}{h\,u_m\,(\min_j a_j)\,\sigma_{\min}(V_M)^2},
-\]
-where $\sigma_{\min}(V_M)\ge c_{L,M}\prod_{j\ne m}|u_m-u_j|
-\asymp (h\,\delta_{\min})^{M-1}$ for $\delta_{\min}=\min_{i\ne j}|\ell_i(z)-\ell_j(z)|$.
-\end{enumerate}
-\end{theorem}
-
-Theorem~\ref{thm:ads3-stab}(b) explains a striking numerical phenomenon
-documented in Section~4: while $P=1$ boundary point suffices for
-\emph{uniqueness} on genus-$2$ Schottky space $\cS_2$ (7 unknowns), the
-single-point Jacobian suffers from the $7$-term Vandermonde bottleneck
-($\cond(J)\approx 5.04\times10^7$), whereas deploying just $P=3$ boundary
-points breaks the Prony bottleneck and drops $\cond(J)$ by a factor of
-over $5000$ (to $9.5\times10^3$), yielding clean Lipschitz recovery.
-
-Finally, for finite-dimensional potential expansions observed at a single
-sensor, linear inversion is well-posed:
-
-\begin{theorem}[Finite-Mode Single-Sensor Potential Tomography]\label{thm:finite-mode}
-Let $(M,g,x)$ be as in Theorem~\ref{thm:dichotomy} and let
-$\mathcal V_N=\operatorname{span}\{\varphi_1,\dots,\varphi_N\}\subset C^\infty(M,\R)$
-be an $N$-dimensional subspace of potentials. There exist $K\ge N$ simple
-geodesic loops $\gamma_1,\dots,\gamma_K$ based at $x$ such that the
-loop-average design matrix $A_{kj}=I_{\gamma_k}(\varphi_j)$ has full
-column rank ($\sigma_{\min}(A)>0$). Consequently, the least-squares
-estimator $\hat\theta=A^+ y^{\mathrm{obs}}$ from noisy loop averages
-$y^{\mathrm{obs}}=A\theta+\eta$ obeys the explicit Lipschitz bound
-\[
- \|\hat\theta-\theta\|_2\ \le\ \frac{\|\eta\|_2}{\sigma_{\min}(A)}.
-\]
-\end{theorem}
-
-\section{Proofs of the stability theorems}
-
-\begin{proof}[Proof of Theorem~\ref{thm:dichotomy}]
-\textbf{Part (a).}
-By the global Hadamard expansion of Paper~XIII (Lemma~2) on the
-universal cover $X$, in a neighborhood $|s-r|<\rho_\gamma$ of the simple
-loop length $r=d_X(x,\gamma x)$, the difference of cosine wave kernels
-$\Delta W(s)=W_{V_1}(s;x,x)-W_{V_2}(s;x,x)$ has the expansion
-\[
- \Delta W(s)
- =2c_d\bigl(U_1^{V_1}-U_1^{V_2}\bigr)(x,\gamma x)\,
-  \partial_s\chi_+^{(3-d)/2}(s^2-r^2)
- +2c_d\bigl(U_2^{V_1}-U_2^{V_2}\bigr)(x,\gamma x)\,
-  \partial_s\chi_+^{(5-d)/2}(s^2-r^2)
- +R_{\mathrm{rem}}(s),
-\]
-where the factor $2$ accounts for $\{\gamma,\gamma^{-1}\}$,
-$U_1^{V_1}-U_1^{V_2}=-\frac14 U_0(x,\gamma x)I_\gamma(V_1-V_2)$, and
-$R_{\mathrm{rem}}$ is smoother than $\partial_s\chi_+^{(5-d)/2}(s^2-r^2)$
-with seminorms bounded uniformly by the $C^m$ a priori bound $M_0$.
-Convolving with $\psi_R(s)=R\psi(Rs)$ and evaluating at $s=r$:
-\begin{itemize}
-\item Near $s=r$, $s^2-r^2=2r(s-r)+O((s-r)^2)$, so changing variables
-$u=R(s-r)$ gives
-\[
- \bigl\langle \partial_s\chi_+^{(3-d)/2}(s^2-r^2),\,\psi_R(r-\cdot)\bigr\rangle
- =c_0\,(2r)^{(1-d)/2}\,R^{(d-1)/2}\bigl(1+O(R^{-1})\bigr)
-\]
-with $c_0\ne0$ (since $\hat\psi$ is supported in $[1,2]$ and positive on
-an open subinterval).
-\item The subleading $U_2$ term and remainder scale at most as
-$O(R^{(d-3)/2})=O(R^{(d-1)/2}\cdot R^{-1})$, with constant controlled by
-$M_0$ and $\rho_\gamma^{-1}$.
-\end{itemize}
-Therefore,
-\[
- \bigl|W_{V_1}^{(R)}(r;x,x)-W_{V_2}^{(R)}(r;x,x)\bigr|
- \ge c_1\,|U_0(x,\gamma x)|\,R^{(d-1)/2}
- \Bigl(\bigl|I_\gamma(V_1-V_2)\bigr|-C_1 R^{-1}\Bigr)
-\]
-for all $R\ge R_0$. By the triangle inequality with the noisy
-observations $\widetilde W_j^{(R)}(r)$,
-\[
- \bigl|W_{V_1}^{(R)}(r;x,x)-W_{V_2}^{(R)}(r;x,x)\bigr|
- \le |\widetilde W_1^{(R)}(r)-\widetilde W_2^{(R)}(r)|
- +2\delta\,|U_0(x,\gamma x)|\,R^{(d+1)/2}.
-\]
-Dividing both sides by $c_1|U_0(x,\gamma x)|R^{(d-1)/2}$ yields
-\eqref{eq:wave-tradeoff}. Setting $R=\delta^{-1/2}$ minimizes
-$R^{-1}+R\delta$ at $2\delta^{1/2}$, proving \eqref{eq:wave-holder}.
-Finally, for each closed geodesic $\bar a$ of length $\le L$, Paper~XIII
-(Lemma~3(1)) gives $|I_{a^k}(f)-I_{\bar a}(f)|\le C_a/k$, so choosing
-$k\asymp L$ transfers \eqref{eq:wave-holder} to all closed geodesics of
-length $\le L$, and the quantitative finite-time X-ray stability theorem
-of Guillarmou--Lefeuvre \cite{gl21} gives \eqref{eq:global-sobolev}.
-
-\medskip\noindent\textbf{Part (b).}
-Let $h(t)=K_t^{V_1}(x,x)-K_t^{V_2}(x,x)=\int_{-M_0}^\infty e^{-t\lambda}\,d\nu(\lambda)$,
-where $\nu=\mu_{V_1,x}-\mu_{V_2,x}$ has polynomial Weyl growth
-$|\nu|([-M_0,\Lambda])\le C(1+\Lambda)^{d/2}$. Thus $h(z)$ is holomorphic
-in the right half-plane $\{\Re z>0\}$ with uniform bound
-$|h(z)|\le C(\Re z)^{-d/2}$ on $\{\Re z\in(0,t_2]\}$. By Hadamard's
-three-lines theorem (applied after conformal mapping of the strip/sector
-containing $[t_1,t_2]$ to a vertical strip, or standard quantitative
-analytic continuation from $[t_1,t_2]$ to the ray $[t_0,\infty)$ and into
-the half-plane $\{\Re z\ge \eta\}$), the bound $|h(t)|\le\varepsilon$ on
-$[t_1,t_2]$ propagates to
-\[
- |h(z)|\ \le\ C\,\varepsilon^{\theta(\eta)}
- \qquad\text{on }\{\Re z=\eta,\,|\Im z|\le T\}
-\]
-with $\theta(\eta)\asymp \eta^{\gamma_0}$ as $\eta\to0^+$ and
-$T\asymp\log(1/\varepsilon)^{c}$. Writing the band-limited wave kernel
-$W^{(R)}$ via the inverse Laplace / Mellin representation of
-$\cos(s\sqrt\lambda)\hat\psi(\sqrt\lambda/R)$ along the contour
-$\Re z=\eta=R^{-2}$ gives
-$|\Delta W^{(R)}(r)|\le C e^{R^2\eta}\,\varepsilon^{\theta(R^{-2})}
-+O(R^{-N})$. Balancing $R$ so that
-$\theta(R^{-2})\log(1/\varepsilon)\asymp R^2$ yields
-$R\asymp (\log(1/\varepsilon))^{\alpha'}$, and plugging into
-\eqref{eq:wave-tradeoff} produces the logarithmic stability bound
-\eqref{eq:heat-log}.
-
-To prove the optimality bound \eqref{eq:heat-lb}, consider the Fr\'echet
-derivative of $V\mapsto K_t^V(x,x)$ at $V=0$, given by Duhamel's formula:
-\[
- DK_t^0(x,x)[f]
- =-\int_0^t\int_M K_{t-\tau}^0(x,y)\,K_\tau^0(y,x)\,f(y)\,dy\,d\tau
- =-\sum_{j,k}
-   \phi_j(x)\phi_k(x)\,\langle f,\phi_j\phi_k\rangle_{L^2(M)}
-   \int_0^t e^{-(t-\tau)\lambda_j-\tau\lambda_k}\,d\tau,
-\]
-where $\{\phi_j\}$ is an orthonormal eigenbasis of $\Delta_g$ with
-eigenvalues $0=\lambda_0<\lambda_1\le\cdots$. By Weyl's law, the spectral
-band $E_\Lambda=\operatorname{span}\{\phi_j:\lambda_j\in[\Lambda^2,2\Lambda^2]\}$
-has dimension $\dim E_\Lambda\asymp \Lambda^d$, whereas the number of
-ordered pairs $(j,k)$ with $\lambda_j,\lambda_k<\Lambda^{1/2}$ is
-$O\bigl((\Lambda^{1/4})^d\cdot(\Lambda^{1/4})^d\bigr)=O(\Lambda^{d/2})
-\ll\dim E_\Lambda$ for large $\Lambda$. Hence there exists a unit-norm
-$u_\Lambda\in E_\Lambda$ strictly orthogonal in $L^2(M)$ to $\phi_j\phi_k$
-for every pair $(j,k)$ with $\max(\lambda_j,\lambda_k)<\Lambda^{1/2}$.
-Set $f_\Lambda=\Lambda^{-s}u_\Lambda$; then $\|f_\Lambda\|_{L^2}=\Lambda^{-s}$
-and $\|f_\Lambda\|_{H^s}\le C$ uniformly. Every surviving term in
-$DK_t^0(x,x)[f_\Lambda]$ has $\max(\lambda_j,\lambda_k)\ge\Lambda^{1/2}$,
-and since $\max(t-\tau,\tau)\ge t/2\ge t_1/2$ for all $\tau\in[0,t]$ and
-$t\in[t_1,t_2]$, the polynomial Weyl growth of $|\phi_j(x)\phi_k(x)|$
-yields $|DK_t^0(x,x)[f_\Lambda]|\le C e^{-c_1 t_1\Lambda^{1/2}}$ uniformly
-on $[t_1,t_2]$, proving \eqref{eq:heat-lb}.
+In the eigenvalue variable $\lambda$, the wave test at $S=jR$
+has multiplier $\frac12 e^{-ir\sqrt\lambda}\widehat\psi(\sqrt\lambda/S)$.
+Multiply by $e^{\sigma\lambda}$, extending by zero off the band.
+The resulting function has $k$th derivative of $L^1$ norm
+$O_{k,m}(R^{2-k})$ by scaling. Fourier inversion against $D(\sigma+iy)$
+therefore bounds the echo difference by
+$C_m R^{d+2}e^{-cL/R^2}+O_{N,m}(R^{-N})$ for arbitrary $N$,
+integrating by parts on $|y|>1$. Take $R^2=c_m L/\log L$ with
+$c_m>0$ sufficiently small and use the interpolation above.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:ads3-stab}]
-\textbf{Part (a).}
-Because $\Phi(\Ga,c)$ is real analytic on $\cS_g\times\R$ and
-$J=D\Phi(\Ga_0,c_0)$ has full column rank, the inverse function theorem
-on the image manifold (or Taylor expansion
-$\Phi(\theta_1)-\Phi(\theta_2)=J(\theta_1-\theta_2)+O(|\theta_1-\theta_2|^2)$)
-gives $\|\theta_1-\theta_2\|_2\le \|J^+\|_2(\|\Phi(\theta_1)-\Phi(\theta_2)\|_2
-+C\|\theta_1-\theta_2\|_2^2)$. Shrinking the neighborhood $U$ so that
-$C\|J^+\|_2\operatorname{diam}(U)\le\frac12$ yields the factor-$2$
-Lipschitz bound.
-
-\medskip\noindent\textbf{Part (b).}
-Write the noiseless Hankel matrices as $H_0^0=V_M D_a V_M^T$ and
-$H_1^0=V_M D_a D_u V_M^T$, where $D_a=\operatorname{diag}(a_1,\dots,a_M)$
-and $D_u=\operatorname{diag}(u_1,\dots,u_M)$. In the rank-$M$ SVD
-subspace of $H_0^0$, $(H_0^0)^+ H_1^0$ is similar to $D_u$, with
-smallest nonzero singular value
-$\sigma_M(H_0^0)\ge(\min_j a_j)\sigma_{\min}(V_M)^2$. By Weyl's
-perturbation bound and the Bauer--Fike / Wedin subspace perturbation
-theorem for the pencil $(H_1,H_0)$ with $\|H_k-H_k^0\|_2\le L\varepsilon$,
-the perturbed eigenvalues satisfy
-$|\hat u_m-u_m|\le C_L\varepsilon/\sigma_M(H_0^0)$. Since
-$\hat\ell_m=-h^{-1}\log\hat u_m$, the mean value theorem gives
-$|\hat\ell_m-\ell_m|\le (h u_m)^{-1}|\hat u_m-u_m|$ for small
-$\varepsilon$. The lower bound $\sigma_{\min}(V_M)\ge c_{L,M}\prod_{j\ne m}|u_m-u_j|$
-is standard for real Vandermonde matrices via Lagrange interpolation
-polynomials, and $|u_m-u_j|=|e^{-h\ell_m}-e^{-h\ell_j}|\asymp h|\ell_m-\ell_j|$.
+\begin{corollary}[Finite modes]\label{thm:finite-mode}
+On any fixed finite-dimensional real smooth potential space finitely
+many simple loop integrals give an injective matrix $A$. The previous
+bounds transfer to coefficient errors, with the Euclidean vector of
+loop errors divided by $\sigma_{\min}(A)$.
+\end{corollary}
+\begin{proof}
+The common kernel of all such integrals is zero by averaging along
+powers and closed-geodesic injectivity as in XIII. Select a basis of
+the dual from this spanning list and apply the pseudoinverse.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:finite-mode}]
-Suppose no finite set of simple loops $\gamma_1,\dots,\gamma_K$ gives a
-design matrix $A$ of rank $N$. Then the nested subspaces
-$W_K=\bigcap_{k=1}^K\ker(I_{\gamma_k}|_{\mathcal V_N})\subset\mathcal V_N$
-are all nonzero; since $\dim\mathcal V_N=N<\infty$, their intersection
-$\bigcap_{\gamma\in\Ga\setminus\{1\}}\ker(I_\gamma|_{\mathcal V_N})$ is
-nonzero, yielding a nonzero $V\in\mathcal V_N$ with $I_\gamma(V)=0$ for
-every simple loop $\gamma$, contradicting Paper~XIII (Theorem~1). Hence
-$\sigma_{\min}(A)>0$ for sufficiently large $K$, and
-$\|\hat\theta-\theta\|_2=\|A^+\eta\|_2\le\|A^+\|_2\|\eta\|_2
-=\sigma_{\min}(A)^{-1}\|\eta\|_2$.
+\section{A nonlinear obstruction}
+\begin{theorem}
+On a fixed positive-radius $H^s$ ball about zero, $s>d/2$, for
+every sufficiently large $n$ there are two smooth real potentials
+with $L^2$ distance at least $c n^{-s/d}$ and diagonal heat data
+within $C e^{-c'n}$ on the fixed time interval. In particular the
+worst-case inverse modulus into $L^2$ is at least
+$c''(\log(1/\varepsilon))^{-s/d}$ for small $\varepsilon$.
+\end{theorem}
+\begin{proof}
+On the span of the first $n+1$ real Laplace eigenfunctions take
+the $L^2$ sphere of radius $c n^{-s/d}$. Weyl growth puts it in the
+ball. Sobolev embedding gives uniformly bounded potentials, so the
+heat curves are holomorphic and uniformly bounded on a common
+Bernstein ellipse about the interval in the right half-plane by
+spectral expansion and real heat domination after a common shift.
+Their first $n$ real Chebyshev coefficients depend continuously on
+the potential by the heat perturbation formula. Borsuk--Ulam gives
+an antipodal pair with the same coefficients. The remaining series
+is uniformly exponentially small by the ellipse bound (Cauchy's
+estimate under the Joukowski map). Choose $n$ the next integer
+above $\log(C/\varepsilon)/c'$.
 \end{proof}
+This argument avoids treating a high-frequency perturbation as
+spectrally diagonal. The upper and lower statements concern different
+outputs and priors. They do not establish a sharp infinite-dimensional rate.
 
-\section{End-to-end single-sensor numerical tomography suite}
+\section{Boundary data}
+\begin{theorem}\label{thm:ads3-stab}
+For a smooth finite observation map with full column rank at a
+parameter, the local inverse on its image is Lipschitz with constant
+at most twice the reciprocal smallest singular value there.
+Separately suppose $y_k=\sum_{i=1}^M a_i u_i^k+e_k$ for
+$0\le k<2l$, $l\ge M$, with distinct positive nodes, positive weights,
+and real errors bounded by $\epsilon$ including omitted terms.
+Let $H_b=(y_{i+j+b})_{0\le i,j<l}$ and let $\sigma$ be the smallest
+positive eigenvalue of the noiseless $H_0$. Compress both matrices to
+the top $M$ eigenvectors of observed $H_0$. For $2l\epsilon<\sigma$
+the ordered generalized eigenvalues approximate the ordered nodes
+within
+\[
+ \frac{l\epsilon(1+\max u_i)}{\sigma-2l\epsilon}.
+\]
+\end{theorem}
+\begin{proof}
+For the first assertion integrate the derivative along segments
+in a ball where its variation from the center is below half the
+smallest singular value. Full rank is an assumption.
+For the second each perturbation has norm at most $l\epsilon$.
+The compressed observed denominator is bounded below by
+$\sigma-l\epsilon$, hence its true counterpart by $\sigma-2l\epsilon$.
+The noiseless pair factors through the Vandermonde columns
+$(u_i^k)_{0\le k<l}$ with weights $a_i$ and $a_i u_i$.
+These columns after compression are invertible by positivity,
+so the exact compressed spectrum is the node list. Subtract the
+Rayleigh quotients and apply min--max to obtain the bound.
+\end{proof}
+For $U=\max u_i$, Lagrange interpolation on the first $M$ rows
+bounds $\sigma$ below by
+\[
+ \frac{\min_i a_i}{M}
+ \left(\frac{\min_i\prod_{j\ne i}|u_i-u_j|}{(1+U)^{M-1}}\right)^2
+\]
+by bounding the coefficient norms of the cardinal polynomials.
+For $u_i=e^{-h\ell_i}$, node errors below half the minimum node
+give length errors at most $2/(h\min u_i)$ times the node bound.
+This concerns calibrated exponents. An unknown scale shifts all lengths.
 
-All three regimes are implemented and verified in
-\texttt{checks/single-sensor-tomography.py} (saved output in
-\texttt{results/single-sensor-tomography.txt}):
-
+\section{Numerical illustrations}
+See \texttt{checks/single-sensor-tomography.py}. These are truncated
+or synthetic models. They do not simulate the full geometric PDE.
 \begin{enumerate}
 \item \emph{Experiment 1: Holographic $\mathrm{AdS}_3/\mathrm{CFT}_2$
 boundary-to-bulk tomography} (Theorem~\ref{thm:ads3-stab}).
@@ -406,17 +208,17 @@ scaling dimensions $\Delta\in[1.2,5.5]$): Levenberg--Marquardt
 reconstructs the truth from a perturbed initial guess to
 $2.20\times10^{-13}$ (noiseless), with $\cond(J)=1.37\times10^4$ and
 $\|J^+\|_2=672.9$. Under additive log-correlator noise
-$\varepsilon\in\{10^{-7},10^{-6},10^{-5}\}$, the error scales linearly
+$\varepsilon\in\{10^{-7},10^{-6},10^{-5}\}$, the measured errors are
 ($1.09\times10^{-5}$, $2.61\times10^{-4}$, $3.88\times10^{-5}$), with
-nonlinear breakdown at $\varepsilon\sim10^{-4}$ where noise swamps the
+nonlinear breakdown at $\varepsilon\sim10^{-4}$ in this trial involving the
 subleading $k=2$ exponential.
-\item \textbf{[1B] Full $7$-parameter genus-$2$ Schottky group}
-($\log|\lambda_1|,\arg\lambda_1,\log|\lambda_2|,\arg\lambda_2,
+\item \textbf{[1B] Genus two}
+($\log|\lambda_1|,\arg\lambda_1,$ $\log|\lambda_2|,\arg\lambda_2,
 \operatorname{Re}p_2,\operatorname{Im}p_2,c$): at a single boundary point
-$z_0$, the Prony bottleneck gives $\cond(J)=5.04\times10^7$, whereas a
+$z_0$, the fitted Jacobian gives $\cond(J)=5.04\times10^7$, whereas a
 $3$-point boundary array drops $\cond(J)$ by a factor of $5288$ to
 $9531.0$, achieving noiseless error $2.69\times10^{-13}$ and noisy
-Lipschitz errors $1.09\times10^{-3}$ ($\varepsilon=10^{-5}$) and
+fit errors $1.09\times10^{-3}$ ($\varepsilon=10^{-5}$) and
 $2.51\times10^{-2}$ ($\varepsilon=10^{-4}$).
 \item \textbf{[1C] Matrix-Pencil (Prony) recovery}: from 16 uniform
 samples on $\Delta\in[1.0,3.25]$ ($h=0.15$) with relative noise
@@ -425,8 +227,7 @@ lengths $[2.995437,\,4.026104,\,4.687180]$ to maximum error
 $3.22\times10^{-3}$.
 \end{itemize}
 
-\item \emph{Experiment 2: Sharp Wave vs.\ Heat stability dichotomy}
-(Theorem~\ref{thm:dichotomy}).
+\item \emph{Experiment 2. Synthetic wave and heat models.}
 \begin{itemize}
 \item Band-limited wave echo inversion at $R_{\mathrm{opt}}=\delta^{-1/2}$
 across $\delta\in[10^{-6},10^{-2}]$ ($200$ Monte Carlo trials each) gives
@@ -435,23 +236,14 @@ fitted log--log slope $0.4973$ against the theoretical exponent $0.5000$.
 \item Fixed-window heat inversion on $[0.2,1.5]$ via oracle Tikhonov SVD
 gives $L^2$ errors $0.4304, 0.2443, 0.1824, 0.1615, 0.1631$ across
 $\varepsilon=10^{-2},10^{-4},10^{-6},10^{-8},10^{-10}$: eight orders of
-magnitude of noise reduction yield less than a factor of $3$ error
-improvement, tracking $(\log(1/\varepsilon))^{-1}$.
+magnitude of noise reduction yield less than a factor of three improvement in this example.
 \end{itemize}
 
-\item \emph{Experiment 3: Single-sensor potential tomography}
-(Theorem~\ref{thm:finite-mode}).
-Recovering a $6$-mode smooth potential from $K=24$ simple geodesic loops
-around $x$ gives $\sigma_{\max}(A)=5.068$, $\sigma_{\min}(A)=0.5022$,
+\item Fitting a $6$-mode smooth potential from $K=24$ synthetic parametrized
+curve averages (not geodesics or arclength integrals)
+gives $\sigma_{\max}(A)=5.068$, $\sigma_{\min}(A)=0.5022$,
 $\cond(A)=10.1$, and least-squares errors $1.01\times10^{-4}$,
-$9.45\times10^{-4}$, $2.47\times10^{-2}$ at loop-integral noise levels
+$9.45\times10^{-4}$, $2.47\times10^{-2}$ at curve-average noise levels
 $10^{-4},10^{-3},10^{-2}$, all strictly within $\|\eta\|_2/\sigma_{\min}(A)$.
 \end{enumerate}
-
-\begin{thebibliography}{9}
-\bibitem{gl21} C.~Guillarmou and T.~Lefeuvre,
-\emph{Classical and microlocal analysis of the X-ray transform on Anosov
-manifolds}, Anal.\ PDE \textbf{14} (2021), 2299--2340.
-\end{thebibliography}
-
 \end{document}

@@ -9,10 +9,10 @@ Working proof and finite-temperature pilot · Program X.A · 27 December 2026
 
 We give an explicit, strictly mixing, finite-temperature KMS-reversible Lindbladian on $\mathbb C^5 \otimes \mathbb C^2$ with a non-invasive ($[\sigma, F_i] = 0$) five-outcome projective readout:
 * **Necessity of five outcomes persists at all temperatures:** whenever $[\sigma, F_i] = 0$ and $T_t$ is KMS-reversible, the experimental Lüders joint table $J(t)_{ij} = \operatorname{Tr}(F_i \sigma F_i T_t(F_j)) = \langle T_{t/2}(F_i), T_{t/2}(F_j) \rangle_{\mathrm{KMS}}$ is entrywise nonnegative and PSD; for $\le 4$ outcomes, $\mathcal{DNN}_n = \mathcal{CP}_n$ and high-rate classical Poisson resampling attains the closure with arbitrary equilibrium marginals.
-* **Sufficiency and natural mixing for $\beta > 0$:** without adding any extra global reset, the KMS register-reset semigroup $T_t = e^{t(E_\beta - I)}$ is **strictly mixing** (unique stationary state $\sigma$) for every $\beta > 0$, and exceeds the universal classical reversible edge bound $p \le 1/2$ for all inverse temperatures
+* **Sufficiency and natural mixing for $\beta > 0$:** without adding any extra global reset, the KMS register-reset semigroup $T_t = e^{t(E_\beta - I)}$ is **strictly mixing** (unique stationary state $\sigma$) for every $\beta > 0$, and exceeds the universal classical reversible edge bound $p \le 1/2$ at inverse temperatures
   $$0 \le \beta\omega < (\beta\omega)_c \approx 0.60826855$$
-  at an explicit closed-form optimal lag $t_*(\beta)$.
-* **Exact TV distance and minimax optimality:** throughout $0 \le \beta\omega \le (\beta\omega)_{\mathrm{TV}} \approx 0.46775210$, the distance-two mass satisfies $f/(2(1-p)) \le 1/8$, so the total-variation distance to the entire classical reversible HMM closure equals **exactly** $p_*(\beta) - 1/2$ and counting adjacent pairs is Neyman–Pearson minimax-optimal. At $\beta\omega = 0.2$ with adversarial TV radius $\varepsilon = 0.002$ per side, size $0.01$ and power $0.95$ require **$115{,}538$ pairs**.
+  at an explicit closed-form optimal lag (a limiting supremum at zero) $t_*(\beta)$.
+* **Exact TV distance and minimax optimality:** whenever $p>1/2$ and the distance-two mass satisfies $f/(2(1-p)) \le 1/8$, the total-variation distance to the entire classical reversible HMM closure equals **exactly** $p_*(\beta) - 1/2$ and counting adjacent pairs is Neyman–Pearson minimax-optimal. At $\beta\omega = 0.2$ with adversarial TV radius $\varepsilon = 0.002$ per side, size $0.01$ and power $0.95$ require **$115{,}538$ independent pairs**.
 
 ## Hamiltonian, Gibbs state, and KMS-reversible Lindbladian
 
@@ -35,7 +35,7 @@ Define the Heisenberg-picture register-reset channel
 $$
  E_\beta(B) = I_5 \otimes \Bigl(\frac{2}{5}\sum_{j=0}^4 \rho_j^{1/2} B_{jj} \rho_j^{1/2}\Bigr).
 $$
-1. **Complete positivity and unitality:** $E_\beta$ has explicit Kraus operators $K_{k,j} = \sqrt{2/5}\,|k\rangle\langle j|\otimes\rho_j^{1/2}$, and $\sum_j u_j = 0$ gives $\frac{2}{5}\sum_j \rho_j = I_2$, so $E_\beta(I_{10}) = I_{10}$.
+1. **Complete positivity and unitality:** $E_\beta$ has explicit Kraus operators $K_{k,j} = \sqrt{2/5}\,|k\rangle\langle j|\otimes\rho_j^{1/2}$, using $E(B)=\sum K B K^*$, and $\sum_j u_j = 0$ gives $\frac{2}{5}\sum_j \rho_j = I_2$, so $E_\beta(I_{10}) = I_{10}$.
 2. **Exact KMS-reversibility:**
    $$
    \langle A, E_\beta(B) \rangle_{\mathrm{KMS}}
@@ -48,6 +48,7 @@ $$
    \qquad
    \eta(\beta) = \frac{1 + \operatorname{sech}(\beta\omega/2)}{2} \in (\tfrac{1}{2}, 1].
    $$
+   The remaining Pauli direction $Y$ anticommutes with every chord and has eigenvalue $\sqrt{1-\gamma^2}$. The range is contained in the four-dimensional register-independent space, so there are no other nonzero eigenvalues. Assume $\omega>0$.
    For every $\beta > 0$, $\eta(\beta) < 1$ strictly, so $\ker\mathcal L_\beta = \mathbb C I_{10}$ (spectral gap $1 - \eta(\beta) > 0$) and $\sigma$ is the unique stationary state without any auxiliary depolarization channel.
 
 ## Exact closed-form joint table and phase transition
@@ -60,7 +61,7 @@ $$
  \qquad
  v = \cos^2\!\Bigl(\frac{\pi}{10}\Bigr) = \frac{5+\sqrt{5}}{8}.
 $$
-Notice the thermal tradeoff: cooling increases the readout polarization $\|w_i(\beta)\|^2 = v + \gamma^2(1-v) \to 1$, while KMS detailed balance contracts the qubit Bloch vector by $\eta(\beta) < 1$ per reset. Because $E_\beta^n(F_j) = I_5 \otimes \frac{1}{5}(I + \eta^{n-1} w_j(\beta)\cdot\sigma)$ for all $n \ge 1$, the exact joint probability table $J(\beta, t)_{ij} = \operatorname{Tr}(\sigma F_i T_t(F_j))$ is
+Here $n_i^\perp$ denotes clockwise rotation by $\pi/2$. Notice the thermal tradeoff: cooling increases the readout polarization $\|w_i(\beta)\|^2 = v + \gamma^2(1-v) \to 1$, while KMS detailed balance contracts the qubit Bloch vector by $\eta(\beta) < 1$ per reset. Because $E_\beta^n(F_j) = I_5 \otimes \frac{1}{5}(I + \eta^{n-1} w_j(\beta)\cdot\sigma)$ for all $n \ge 1$, the exact joint probability table $J(\beta, t)_{ij} = \operatorname{Tr}(\sigma F_i T_t(F_j))$ is
 $$
  J(\beta, t)_{ij}
  = \frac{e^{-t}}{5}\delta_{ij}
@@ -81,16 +82,32 @@ $$
 
 | $\beta\omega$ | Gap $1 - \eta$ | Optimal lag $t_*$ | Peak $p_*$ | $f/(2(1-p_*))$ | Exact TV $= p_* - 1/2$? | Minimax $N_{\min}$ ($\varepsilon=0.002$) |
 |---:|---:|---:|---:|---:|---|---:|
-| $0.0$ | $0$ (needs reset) | $\infty$ | $0.51180340$ | $0.111268$ | Yes | $64{,}737$ |
+| $0.0$ | $0$ (needs reset) | $\infty$ | $0.51180340$ | $0.109889$ | Yes | $64{,}737$ |
 | $0.2$ | $0.002490$ | $7.53281$ | $0.50984126$ | $0.113899$ | Yes | $115{,}538$ |
 | $0.4$ | $0.009836$ | $6.19290$ | $0.50562900$ | $0.121874$ | Yes | $1{,}485{,}692$ ($299{,}361$ at $\varepsilon=0.001$) |
-| $0.467752$ | $0.013375$ | $5.88783$ | $0.50385704$ | $0.125000$ | Boundary | — |
-| $0.6$ | $0.021686$ | $5.44637$ | $0.50023837$ | $0.131395$ | Lower bound only ($\mathrm{TV} > p_* - 1/2$) | — |
-| $0.608269$ | $0.022274$ | $5.42197$ | $0.50000000$ | $0.131819$ | Edge crossing | — |
+| $0.467752$ | $0.013370$ | $5.90002$ | $0.50389864$ | $0.125000$ | Yes (testing boundary) | — |
+| $0.485918$ | $0.014403$ | $5.82952$ | $0.50341574$ | $0.125860$ | TV boundary (rounded) | — |
+| $0.6$ | $0.021686$ | $5.44637$ | $0.50023837$ | $0.131395$ | Strict inequality ($\mathrm{TV} > p_* - 1/2$) | — |
+| $0.608269$ | $0.022265$ | $5.42197$ | $0.50000000$ | $0.131802$ | Edge crossing | — |
 
-The script [kms-pentagon.py](../checks/kms-pentagon.py) verifies all of these identities by explicit $100 \times 100$ superoperator exponentiation (`kms_err <= 1.55e-16`, `|num - cf| <= 8.88e-16`, nullity $1$ for all $\beta > 0$).
+The script [kms-pentagon.py](../checks/kms-pentagon.py) checks three positive temperatures by explicit $100 \times 100$ superoperator exponentiation (`kms_err <= 1.55e-16`, `|num - cf| <= 8.88e-16`, nullity $1$ at those three temperatures).
 
 ## Physical scope and open questions
 
 1. **Classical comparison at finite temperature:** The classical upper bound $p \le 1/2$ holds for *every* stationary detailed-balance classical HMM regardless of equilibrium marginal $\pi$ or hidden-state dimension (by midpoint conditioning and $\max_{q\in\Delta_5} 2\sum_i q_i q_{i+1} = 1/2$).
-2. **Low-temperature regime ($\beta\omega > 0.6083$):** In this specific register-reset model, KMS contraction $(1 - \eta)$ eventually dominates the polarization boost $w^2 \to 1$. Whether a different KMS-reversible (or GNS-reversible Davies) Lindbladian can preserve single-lag pentagon separation at arbitrarily low temperature $\beta \to \infty$ remains an open question.
+
+The optimized edge probability decreases strictly. Write $g=1-\eta$, so $A=(v+4g(1-g)(1-v))\cos(2\pi/5)$. At fixed lag the temperature-dependent term is proportional to
+$$
+ A\int_0^t e^{-gs+s-t}\,ds.
+$$
+Its logarithmic derivative in $g$ is $A'/A$ minus the weighted mean of $s$, which is at least $t/2$ because the weight increases. At the optimum $t_*>\log 5$ from $\eta\ge1/2$, $A<0.31$, $g\le1/2$, whereas $A'/A\le4(1-v)/v<0.43$. Apply the envelope derivative. The endpoint at $g=0$ is the tracial supremum and the sample at $0.6$ is still above half. Substitution at $0.7$ gives less than half. This proves uniqueness of the edge crossing.
+
+## Two different thresholds
+
+For $p>1/2$ the exact TV distance equals $p-1/2$ **if and only if** $f\le1/8$. Indeed, equality forces the classical comparator to attain the edge maximum and dominate the observed table on all nonedges. Every midpoint distribution in an attaining mixture must itself maximize adjacency. At a maximum each occupied vertex has neighboring mass $1/2$ by the simplex multiplier equation. Full support is impossible by summation. On the remaining paths this forces an edge or a three-vertex path with center mass $1/2$ and leaf masses $a,1/2-a$ (four consecutive positive vertices contradict the endpoint equations). The distance-two mass is at most $2a(1/2-a)\le1/8$. Conversely, choose this product to give the observed $f$ and average the path distribution's outer product over rotations. This classical closure table has edge mass $1/2$, identical distance-two mass and all surplus on the diagonal, giving equality.
+
+To make the likelihood ratio depend only on adjacency we instead need a classical table with distance-two mass $f/[2(1-p)]$. When this is at most $1/8$ the same construction works. For independent identically distributed pair draws and TV contamination of each one-pair law by at most $\varepsilon$, move mass between the two events preserving both conditional distributions. This yields least favorable Bernoulli parameters $1/2+\varepsilon$ and $p-\varepsilon$ when ordered. The randomized upper-tail test is uniformly valid by monotonicity and optimal on that simple pair by Neyman–Pearson. If the parameters overlap there is no such discrimination in this regime. Sample counts use numerical binomial tails. The two scalar equations have numerical crossings near **0.46775210** (conditional matching) and **0.48591791** (TV equality). Use the inequalities directly, without assuming uniqueness of either numerical crossing.
+
+## Low temperature
+
+With unrestricted degeneracy the low-temperature existence question has a simple solution. Add an independent thermal two-level system to a zero-energy tracial pentagon. Use the sum of the independent generators, with a small tracial depolarizing reset on the pentagon and a Gibbs reset on the thermal factor. Each generator is self-adjoint for its stationary inner product and their product semigroup is mixing and KMS reversible. Read only the pentagon. At a fixed finite lag giving strict tracial violation, continuity allows sufficiently small positive reset rate, independently of temperature. This leaves open the physically stronger question of a fixed nondegenerate Hamiltonian with an active thermal readout.

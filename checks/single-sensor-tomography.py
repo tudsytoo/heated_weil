@@ -1,23 +1,7 @@
 #!/usr/bin/env python3
-"""
-Numerical verification and single-sensor tomography suite for Paper XVI:
-  Experiment 1: Holographic AdS_3/CFT_2 single-point boundary-to-bulk tomography.
-    - Reconstructs a 2-generator Schottky group (l1, l2, theta1, theta2, cross-ratio)
-      plus unknown boundary conformal factor c from noisy 1-point boundary correlator
-      G_Delta(z, z) at N = 12 scaling dimensions via Gauss-Newton / LM.
-    - Verifies exact Lipschitz stability ||theta_hat - theta_true|| ~ C * eps.
-    - Demonstrates Matrix-Pencil (Prony) recovery of leading renormalized loop lengths
-      directly from noisy uniform-grid G_Delta(z, z).
-  Experiment 2: Sharp Wave vs. Heat Stability Dichotomy (Theorem 1).
-    - Band-limited wave echo inversion at optimal bandwidth R = delta^{-1/2}:
-      verifies empirical slope ~ 0.50 (O(delta^{1/2}) Holder stability).
-    - Fixed-window diffusive heat inversion on [t1, t2] via Tikhonov SVD:
-      verifies optimal logarithmic stability ~ (log(1/eps))^{-alpha}.
-  Experiment 3: Single-sensor potential tomography on a hyperbolic geodesic loop network.
-    - Recovers a 6-mode smooth potential V from 24 noisy single-point loop echoes
-      via SVD/Tikhonov inversion and verifies Lipschitz scaling with sigma_min(A).
-"""
-
+"""Paper XVI illustrations. Truncated correlator fitting, synthetic echo model,
+oracle heat regularization and parametrized curve averages. No PDE simulation
+or test of infinite-dimensional optimality is implied."""
 import math
 import numpy as np
 
@@ -271,11 +255,11 @@ def run_experiment1():
 
 
 # ---------------------------------------------------------------------------
-# Experiment 2: Sharp Wave vs. Heat Stability Dichotomy (Theorem 1)
+# Experiment 2: Synthetic wave and heat models (Theorem 1)
 # ---------------------------------------------------------------------------
 
 def run_experiment2():
-    print("\n=== Experiment 2: Wave O(delta^{1/2}) vs. Heat Logarithmic Stability Dichotomy ===")
+    print("\n=== Experiment 2: Synthetic wave and heat models ===")
     rng = np.random.default_rng(123)
 
     # Part 2A: Band-limited wave echo inversion at optimal bandwidth R = delta^{-1/2}
@@ -302,7 +286,7 @@ def run_experiment2():
         print(f"  Wave (d=2) delta={delta:.0e}, R_opt={R_opt:6.1f}: RMS |U1_hat - U1| = {rms_err:.3e}")
 
     slope_wave, _ = np.polyfit(np.log10(deltas), np.log10(errs_wave), 1)
-    print(f"  Fitted Wave log-log slope = {slope_wave:.4f} (theoretical Theorem 1(a) = 0.5000)")
+    print(f"  Fitted Wave log-log slope = {slope_wave:.4f} (single-band model = 0.5000)")
     assert abs(slope_wave - 0.5) < 0.05
 
     # Part 2B: Fixed-window diffusive heat inversion on [t1, t2] = [0.2, 1.5]
@@ -342,7 +326,7 @@ def run_experiment2():
 # ---------------------------------------------------------------------------
 
 def run_experiment3():
-    print("\n=== Experiment 3: Single-Sensor Potential Tomography (6 modes, 24 loops) ===")
+    print("\n=== Experiment 3: Single-Sensor Potential Tomography (6 modes, 24 synthetic curves) ===")
     rng = np.random.default_rng(7)
     # 6 smooth basis functions on a hyperbolic neighborhood around x = (0, 0) in normal coords
     def basis_funcs(X, Y):
@@ -359,19 +343,19 @@ def run_experiment3():
 
     theta_true = np.array([1.2, -0.8, 0.65, 0.9, -0.5, -0.4])
 
-    # 24 geodesic loops based at x=(0,0) with distinct lengths r_k in [1.2, 4.5] and angles phi_k
+    # 24 synthetic curves based at x=(0,0) with distinct lengths r_k in [1.2, 4.5] and angles phi_k
     K = 24
     r_loops = np.linspace(1.2, 4.5, K)
     phi_loops = np.linspace(0.0, 2.0 * np.pi, K, endpoint=False) + 0.17 * np.sin(np.arange(K))
 
     # Build exact X-ray / loop-average design matrix A_{k,j} = (1/r_k) int_0^{r_k} phi_j(eta_k(t)) dt
-    # (geodesic loops modeled as radial-returning smooth curves in normal coordinates)
+    # (synthetic curves modeled as radial-returning smooth curves in normal coordinates)
     A = np.zeros((K, 6))
     s_quad = np.linspace(0.0, 1.0, 2001)
     for k in range(K):
         rk = r_loops[k]
         pk = phi_loops[k]
-        # Smooth geodesic loop returning to x=0 with chord length rk and curvature deflection
+        # Synthetic curve returning to x=0 with chord length rk and curvature deflection
         rad = (rk / 2.0) * np.sin(np.pi * s_quad)
         ang = pk + 0.45 * np.sin(2.0 * np.pi * s_quad) * (rk / 4.5)
         X = rad * np.cos(ang)
@@ -389,7 +373,7 @@ def run_experiment3():
         theta_hat, _, _, _ = np.linalg.lstsq(A, y_noisy, rcond=None)
         err = float(np.linalg.norm(theta_hat - theta_true))
         bound = float(np.linalg.norm(y_noisy - y_clean) / svals[-1])
-        print(f"  loop-integral noise={noise_lvl:.0e}: ||theta_hat - theta||_2 = {err:.3e} "
+        print(f"  curve-average noise={noise_lvl:.0e}: ||theta_hat - theta||_2 = {err:.3e} "
               f"(Lipschitz bound ||dy||/sigma_min = {bound:.3e})")
         assert err <= bound + 1e-12
     assert cond_A < 1e3

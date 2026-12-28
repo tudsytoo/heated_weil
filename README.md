@@ -1,8 +1,22 @@
 # Heated Weil forms
 
+[28 December proof audit and scope changes](review/dec28-audit.md) · [Result index](review/lineage.md)
+
+**[XVII. Root synchronization](pdf/XVII-Root-synchronization.pdf)** · [Source](papers/XVII-Root-synchronization.tex) · [Checks](checks/root-synchronization.py) · [Output](results/root-synchronization.txt)
+
+A sharp factor-three estimate, a fourth-derivative Dirichlet trace formula, and a finite inversion-orbit classification of generic return heat matches after alignment for sources in the identity component.
+
+**[XVI. Stability and tomography](pdf/XVI-Stability-tomography.pdf)** · [Source](papers/XVI-Stability-tomography.tex) · [Checks](checks/single-sensor-tomography.py) · [Output](results/single-sensor-tomography.txt)
+
+Multi-band wave and fixed-window heat estimates for a fixed loop, a nonlinear instability lower bound for the whole potential, and finite pencil conditioning.
+
+**[XV. Periodic flats and potentials](pdf/XV-Higher-rank-potential.pdf)** · [Source](papers/XV-Higher-rank-potential.tex) · [Checks](checks/higher-rank-potential.py) · [Output](results/higher-rank-potential.txt)
+
+Regular rays recover periodic-flat averages on closed locally symmetric quotients. On products of negatively curved manifolds these averages determine the potential under the stated genericity conditions.
+
 **[XIV. Hearing a Euclidean AdS3 bulk from one generic boundary point](pdf/XIV-Boundary-correlators.pdf)** · [Proof source](papers/XIV-Boundary-correlators.tex) · [Schottky checks](checks/ads3-boundary.py) · [Output](results/ads3-boundary.txt)
 
-Working proof for review. For any convex cocompact hyperbolic 3-manifold M = Gamma \ H^3 (genus-g Euclidean AdS_3 handlebodies and multiboundary wormholes), the renormalized CFT coincidence correlator W_M(z; Delta) at one generic boundary point z (even up to an unknown local conformal factor) determines M and z up to bulk isometry against all convex cocompact hyperbolic 3-manifolds simultaneously, via exact harmonic factorization ell_ren(z,a(z)) = 2 log|gamma| + 2 log|z-a^+| + 2 log|z-a^-|, Kim's marked length rigidity, and algebraic Mobius recovery. Sharp finite scaling-dimension counts are 3 (or 5 for pairs) on countable lists, and 6g-3 / 12g-9 on genus-g Schottky space; the O(1/Delta) Born term recovers compactly supported bulk potentials on the convex core.
+Working proof for torsion-free non-elementary convex cocompact groups with nonempty ordinary set. The projective argument treats one and two boundary points up to conformal scale. Finite schedules use fixed invariant representatives and require smooth dependence in varying families. The normalized Born response gives closed-geodesic periods. General recovery of a potential on the convex core remains open.
 
 **[XIII. Hearing a potential and magnetic field from one generic point](pdf/XIII-One-point-potential.pdf)** · [Proof source](papers/XIII-One-point-potential.tex) · [Transport & shadowing checks](checks/one-point-schrodinger.py) · [Output](results/one-point-schrodinger.txt)
 
@@ -10,7 +24,7 @@ Working proof for review. On a known closed smooth negatively curved manifold of
 
 **[XII. Return heat in higher rank](pdf/XII-Higher-rank.pdf)** · [Proof source](papers/XII-Higher-rank.tex) · [Matrix checks](checks/higher-rank.py) · [Output](results/higher-rank.txt) · [Scalar potentials](brainstorm/XI-potential-proof.md) · [Polish roadmap](review/xii-polish.md)
 
-Working proof for review. A generic return curve recovers a pointed closed locally symmetric quotient with irreducible cover of noncompact type. Opposite cyclic gluings obstruct this on products for reducible lattices, whereas Section 7 establishes complete one-point rigidity for every irreducible lattice in Isom(X)^0 on an arbitrary product (all Lie types, split or non-split, reduced or BC_r) against arbitrary rivals in the full isometry group. A return curve and a transfer curve sharing one site give ordered recovery throughout the class in d+1 shared times (provably sharp on every closed quotient, alongside sharp 2d+1 transfer and reflection-free d+1 return counts). Section 10 extends full-curve rigidity simultaneously to all finite-volume (cusped/orbifold) locally symmetric quotients of dimension d (6 return times on finite-index subgroups of SL_3(Z)); and Section 11 breaks higher-rank isospectrality locally in every octave and unifies Papers XI and XII via Rank Rigidity.
+Generic return heat gives a common cover, and pointed recovery for irreducible covers or irreducible lattices in the identity component. Opposite cyclic gluings obstruct general product uniqueness. Anchored return and transfer give ordered recovery in d+1 shared times on countable lists of closed quotients. See XVII for product classification and the separate scope of tail distance sets.
 
 [Beyond Paper XI — graphs, function fields and higher rank](brainstorm/XI-analogues.md) · [Exact genus-two curve check](checks/curve-echo.py) · [Counts](results/curve-echo.txt)
 

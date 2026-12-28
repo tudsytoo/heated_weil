@@ -1,0 +1,2 @@
+24 independent fourth-jet vs Dirichlet trace comparisons below 1e-48
+A3 grid: 117649 pairs, 48 nonzero sharp cases

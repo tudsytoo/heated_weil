@@ -1,5 +1,7 @@
 # Highest-Leverage Next Moves for the Heated Weil Program
 
+> Historical roadmap. The [28 December audit](../review/dec28-audit.md) supersedes its status assessments. The product proof now uses XVII, and XIV claims Born periods only. Journal ratings were speculative.
+
 *Snapshot as of commit `ae98735` (Papers X.A, XI, XII, XIII, XIV).*
 
 Current portfolio calibration (1–10 peer-review scale):

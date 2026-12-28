@@ -218,7 +218,7 @@ def geodesic_integrals(z1, z2):
 
     v_val, _ = integrate.quad(v_integrand, th1, th2, epsabs=1e-12, epsrel=1e-12, limit=200)
     v_val *= sgn
-    a_val, _ = integrate.quad(a_integrand, th1, th2, epsabs=1e-12, epsrel=1e-12, limit=200)
+    a_val, _ = integrate.quad(a_integrand, th1, th2, epsabs=1e-10, epsrel=1e-10, limit=200)
     return length, v_val, a_val
 
 

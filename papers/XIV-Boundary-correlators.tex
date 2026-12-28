@@ -22,7 +22,9 @@
 \title{XIV. Hearing a Euclidean $\mathrm{AdS}_3$ bulk\\from one generic boundary point}
 \author{Heated Weil research program --- working proof for review}
 \date{27 December 2026}
+\renewcommand{\labelitemi}{$\bullet$}
 \begin{document}
+\emergencystretch=3em
 \maketitle
 \begin{abstract}
 We establish a holographic boundary analogue of Papers~XI--XIII for
@@ -37,28 +39,23 @@ $\mathcal W_M(z;\Delta)=\sum_{\gamma\in\Ga\setminus\{1\}}
 |\gamma'(z)|^\Delta/|z-\gamma(z)|^{2\Delta}$ is a Dirichlet series
 whose exponents are the renormalized bulk geodesic chord lengths
 $\ell_{\mathrm{ren}}(z,\gamma(z))=2\log|\gamma_a|+2\log|z-a^+|
-+2\log|z-a^-|$. Using this exact harmonic factorization, Ahlfors--Bers
-deformation theory, Kim's marked length spectrum rigidity, and the
-axis-recovery lemma of Paper~XI, we prove that for almost every
++2\log|z-a^-|$. Using this factorization, marked lengths and
+projective recovery of the boundary variables, we argue that for almost every
 boundary point $z\in\partial_\infty M$, the curve
 $\Delta\mapsto\mathcal W_M(z;\Delta)$ on any open interval of scaling
 dimensions determines the bulk manifold $M$ and boundary point $z$ up
 to bulk isometry against \emph{all} convex cocompact hyperbolic
 $3$-manifolds simultaneously---even when the local boundary conformal
-factor at $z$ is unknown. We also prove sharp finite-dimension sample
-counts ($3$ scaling dimensions on countable lists of reflection-free
-handlebodies; $6g-3$ fixed-source and $12g-9$ universal dimensions on
-genus-$g$ Schottky space), and show how the $O(1/\Delta)$ large-$\Delta$
-Born correction encodes the closed-geodesic X-ray transform of a
-compactly supported bulk potential $V$ on the convex core.
+factor at $z$ is unknown. We give finite sample bounds and recover
+closed-geodesic periods from the normalized linearized Born curve.
+Throughout we require torsion-free non-elementary groups in
+$\PSL_2(\C)$ with nonempty ordinary set.
 \end{abstract}
 
 \section{Introduction and main results}
 
-In Papers~XI and~XII we showed that a single generic interior point's
-return heat curve $K_t(x,x)$ recovers a closed (or finite-volume)
-negatively curved or locally symmetric manifold up to pointed
-isometry. In Euclidean $\mathrm{AdS}_3/\mathrm{CFT}_2$, however, an
+We study a boundary counterpart of the interior inverse problems
+in XI--XII. In Euclidean $\mathrm{AdS}_3/\mathrm{CFT}_2$, an
 observer lives on the conformal boundary $\partial_\infty M$ rather
 than in the bulk, and probes the bulk through boundary correlation
 functions as a function of the conformal scaling dimension $\Delta$
@@ -133,7 +130,7 @@ forgetting multiplicities.
 
 \begin{theorem}[Finite scaling-dimension counts and sharpness]\label{thm:finite}
 Fix a threshold $\Delta_0>\sup\delta(\La)$ over the competitor class
-and a fixed boundary conformal representative (so $c=0$).
+and a smooth bulk-isometry-invariant boundary representative (so $c=0$).
 \begin{enumerate}
 \item For any countable list of fixed convex cocompact hyperbolic
 $3$-manifolds, almost every schedule of $3$ scaling dimensions
@@ -145,25 +142,23 @@ any trivial-isometry handlebody), $2$ scaling dimensions fail on an
 open set of boundary points, so $3$ is sharp; $4$ scaling dimensions
 fail for pairs on every convex cocompact manifold, so $5$ is sharp.
 \item On the Schottky space $\mathcal S_g$ of genus-$g$ Euclidean
-$\mathrm{AdS}_3$ handlebodies ($g\ge2$, real dimension $6g-6$), for
-each fixed source $M\in\mathcal S_g$ almost every schedule of $6g-3$
+$\mathrm{AdS}_3$ handlebodies ($g\ge2$, real dimension $6g-6$),
+assume jointly smooth data in marked charts, including the chosen scales. Then
+for each fixed source $M\in\mathcal S_g$ almost every schedule of $6g-3$
 scaling dimensions works for almost every $z\in\partial_\infty M$
 against all $N\in\mathcal S_g$; universally across all
 $M,N\in\mathcal S_g$, $12g-9$ generic scaling dimensions suffice.
 \end{enumerate}
 \end{theorem}
 
-\begin{proposition}[Linearized bulk-potential recovery on the convex core]\label{prop:born}
-Let $M=\Ga\backslash\HH^3$ be a known convex cocompact hyperbolic
-$3$-manifold and let $z\in\partial_\infty M$ be a boundary point with
-asymptotically simple unoriented chord-length spectrum (full-volume
-and residual in $\partial_\infty M$). For any compactly supported
+\begin{proposition}[Linearized recovery of periods]\label{prop:born}
+On a known manifold as above let $z$ be generic as specified below.
+For any compactly supported
 smooth bulk potential $V\in C_c^\infty(M,\R)$, the first-order Born
 perturbation $\delta\mathcal W_M(z;\Delta;V)$ of the boundary
 coincidence correlator on any open interval $(\Delta_1,\Delta_2)$
 uniquely determines the closed-geodesic X-ray transform
-$\int_{\bar a}V\,ds$ on every closed bulk geodesic $\bar a$ of $M$,
-and hence uniquely determines $V$ on the convex core of $M$.
+$\int_{\bar a}V\,ds$ on every closed bulk geodesic $\bar a$ of $M$.
 \end{proposition}
 
 \section{Exact harmonic factorization and marked lengths}
@@ -218,165 +213,179 @@ In the $w$-coordinate, $|w_0-e^{k(\ell+i\theta)}w_0|^2/e^{k\ell}
 $\ell_{\mathrm{ren}}$ only by the fixed additive constant
 $\log|T'(z)|^2$ at $z$ (and $a^k(z)\to a^+$), taking logs gives~(1).
 
-For~(2), since $\gamma\ne0$ and $a^{-1}(\infty)=-\delta/\gamma\in\Lambda(\Ga)$,
-the isometric sphere of $a$ has center $p_a=-\delta/\gamma\in\Lambda(\Ga)$
-and radius $R_a=|\gamma|^{-1}$, so $|a'(z)|=R_a^2/|z-p_a|^2$. Because
-$z,z'\in\Omega(\Ga)$ lie at positive distance from the compact limit
-set $\Lambda(\Ga)$, both $|z-p_a|/|z'-p_a|$ and $|z-a(z)|/|z'-a(z')|$
-are uniformly bounded above and below for all but finitely many
-$a\in\Ga$ (as $a(z),a(z')$ accumulate only on $\Lambda(\Ga)$). Taking
-logarithms gives~(2).
+For (2) use \eqref{eq:factor} and compactness of the limit set.
+More generally put $v_z=(z,1)^t$ and $L_a(z,w)=\det(v_z,av_w)$.
+Then $\exp\ell_{\rm ren}=|L_a|^2$ also for pairs. On compact
+ordinary charts $|L_a|\asymp\|a\|$ outside a finite set. Indeed
+any escaping sequence normalized by matrix norm has subsequential
+rank-one limit with image and kernel in the limit set (apply the
+matrices and their inverses to a generic ordinary point).
+Thus both comparison and the power asymptotic hold for pairs,
+the latter also directly by diagonalization. Note that
+$a^{-1}\infty$ is in the ordinary set.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:ads}}
 
-\paragraph{Step 1: From correlators to renormalized chord lengths.}
-For $\Delta>\delta(\Ga)$, the Poincaré series \eqref{eq:1pt}
-converges absolutely and uniformly on $\{\Re\Delta\ge\delta(\Ga)+\varepsilon\}$
-(since $\sum_{\gamma\in\Ga}|\gamma'(z)|^{\Delta_0}<\infty$ for every
-$\Delta_0>\delta(\Ga)$ and $|z-\gamma(z)|$ is bounded below on
-$\Ga\setminus\{1\}$). Hence equality
-$\mathcal W_M(z;\Delta)=e^{c\Delta}\mathcal W_N(w;\Delta)$ on any
-open interval $(\Delta_1,\Delta_2)$ extends by analyticity to all
-$\Delta>\max(\delta(\Ga),\delta(\La))$. Peeling off successive
-smallest exponents as $\Delta\to+\infty$ gives exact equality of the
-multisets $\{\ell_{\mathrm{ren}}(z,a(z))\}$ and
-$\{\ell_{\mathrm{ren}}(w,b(w))-c\}$. The same holds for
-$\mathcal G_M(z_1,z_2;\Delta)$.
+\paragraph{Freezing the rival.}
+The comparison just proved gives normal convergence on compact
+subsets of $\Re\Delta>\delta$ by the orbit series, since
+$2\log\|a\|=d(o,ao)+O(1)$. Analytic continuation and successive
+smallest exponents give the multiset, shifted by the unknown scale.
+We use only cofinite set matching below.
 
-\paragraph{Step 2: Countable reduction of all convex cocompact rivals.}
-There are countably many isomorphism classes of finitely presented
-torsion-free groups $\La$. For each marked group $\La$, work in
-ambient coordinate charts for the images of its finitely many
-generators in $\PSL_2(\C)$ (a finite-dimensional real-analytic
-manifold), the boundary points $z,w\in\C$, and the shift $c\in\R$.
-By the countable analytic reduction lemma of Paper~XI, every tail
-match lies on one of countably many connected ambient analytic patches
-on which a cofinite list of identities
-$\ell_{\mathrm{ren}}(z,a(z))=\ell_{\mathrm{ren}}(w,b(w))-c$ holds.
-Compare any two valid convex cocompact configurations on the same
-patch: for every $b\in\La\setminus\{1\}$, Lemma~\ref{lem:asymp}(2)
-bounds the source difference $|\ell_{\mathrm{ren}}(z,a_k(z))
--\ell_{\mathrm{ren}}(z',a_k(z'))|$ uniformly in $k$, so dividing by
-$k$ and applying Lemma~\ref{lem:asymp}(1) yields identical marked
-hyperbolic translation lengths $\ell_{\La_1}(b)=\ell_{\La_2}(b)$ for
-all $b\in\La$. By Kim's marked length spectrum rigidity theorem
-\cite{kim}, $\La_1$ and $\La_2$ are conjugate in $\Isom(\HH^3)$.
-Hence only countably many rival bulk isometry classes can participate.
+Work with generator matrices for each of countably many finite
+presentations (compact cores), lifts of the points, and a positive
+scale variable. Each possible equality of squared moduli up to scale
+is real polynomial, using matrix adjugates for inverses. At any match
+the ideal of the selected equations in both directions is generated
+by a finite subset by Noetherianity. There are countably many such
+subsets. On each resulting locus supporting this list of identities
+any two valid rival markings have identical marked translation lengths.
+Indeed compare the matches of the powers of each rival word at the
+two points, divide by the power and use the source comparison and
+rival power limit of Lemma~\ref{lem:asymp}. The corresponding source
+words escape by properness. This works also for pairs.
 
-Applying the countable analytic reduction anew with each rival $N$
-fixed and discarding critical values of the projections to $z$ (a
-countable union of null meagre sets by Sard) produces, at every
-remaining match, a smooth local map $F:U\to V$ between open
-neighborhoods $U\subset\Omega(\Ga)$ and $V\subset\Omega(\La)$ and a
-smooth function $c:U\to\R$ satisfying
-\begin{equation}\label{eq:local-match}
- \ell_{\mathrm{ren}}(F(z),\delta_a(F(z)))=\ell_{\mathrm{ren}}(z,a(z))+c(z)
- \qquad(\forall z\in U)
-\end{equation}
-for a cofinite set of $a\in\Ga$ (and symmetrically in the reverse
-direction).
-
-\paragraph{Step 3: Algebraic recovery of the M\"obius map $F$.}
-Fix one matched pair $(a_0,b_0)$ and subtract its identity in
-\eqref{eq:local-match} from every other matched pair $(a,b)$ to
-eliminate the unknown conformal factor $c(z)$:
-\begin{equation}\label{eq:diff-match}
- \ell_{\mathrm{ren}}(F(z),b(F(z)))-\ell_{\mathrm{ren}}(F(z),b_0(F(z)))
- =\ell_{\mathrm{ren}}(z,a(z))-\ell_{\mathrm{ren}}(z,a_0(z))
- \qquad(\forall z\in U).
-\end{equation}
-By \eqref{eq:factor}, both $u_b(w):=\ell_{\mathrm{ren}}(w,b(w))
--\ell_{\mathrm{ren}}(w,b_0(w))$ and the right-hand side of
-\eqref{eq:diff-match} are harmonic on $V$ and $U$, respectively.
-Applying $\Delta_z$ to $u_b\circ F$ gives
+For clarity, marked lengths determine the group here by an elementary
+version of marked rigidity (compare \cite{kim}). For independent
+loxodromics $a,b$, let $P_a,P_b$ project to attracting eigenlines
+along repelling ones. Then
 \[
- 0=4(u_b)_{ww}F_z F_{\bar z}+4(u_b)_{\bar w\bar w}\bar F_z\bar F_{\bar z}
-  +2(u_b)_w\Delta F+2(u_b)_{\bar w}\Delta\bar F.
+ \lim_{n\to\infty}\exp((\ell(a^nb^n)-n\ell(a)-n\ell(b))/2)
+ =|\operatorname{tr}(P_aP_b)|.
 \]
-Since fixed-point pairs $(b^+,b^-)$ are dense in
-$\Lambda(\La)\times\Lambda(\La)$ and $\Lambda(\La)$ is an infinite
-perfect set, the four functions $(u_b)_{ww},(u_b)_{\bar w\bar w},
-(u_b)_w,(u_b)_{\bar w}$ are linearly independent at every $w\in V$.
-Hence $F_z F_{\bar z}=0$ and $\Delta F=0$ on $U$, so $F$ is either
-holomorphic or anti-holomorphic on $U$. Replacing $F$ by $\bar F$
-(conjugating $\La$ by an orientation-reversing reflection of $\HH^3$)
-if necessary, assume $F$ is holomorphic on $U$.
+Divide each power by its dominant eigenvalue and use continuity of
+spectral radius. The right side is the absolute cross ratio
+$|[a^+,b^-][b^+,a^-]/([a^+,a^-][b^+,b^-])|$,
+where brackets denote determinants. The marking induces an
+equivariant homeomorphism of limit sets by the orbit quasi-isometries
+of the convex hulls and boundary extension for hyperbolic spaces.
+Ordered loxodromic endpoint pairs are dense in distinct limit pairs
+(by north--south products). Hence all absolute cross ratios agree.
+Normalize three points to $0,1,\infty$. Absolute cross ratios give
+distances to zero and one and all mutual Euclidean distances. This
+determines the remaining points up to simultaneous conjugation,
+even for a real limit set. Equivariance on three points gives group
+conjugacy. Thus only countably many fixed rivals are needed.
 
-Exponentiating \eqref{eq:diff-match} via \eqref{eq:factor}, the
-moduli of two holomorphic functions agree on $U$, so for each matched
-pair $(a,b)$ there exists a nonzero complex constant $C_a$ such that
-\begin{equation}\label{eq:rat}
- \frac{(F(z)-b^+)(F(z)-b^-)}{(F(z)-b_0^+)(F(z)-b_0^-)}
- =C_a\,\frac{(z-a^+)(z-a^-)}{(z-a_0^+)(z-a_0^-)}
- \qquad(\forall z\in U).
-\end{equation}
-Write $R_0(w)=(w-b_0^+)(w-b_0^-)$ and
-$\lambda_a(z)=C_a(z-a^+)(z-a^-)/((z-a_0^+)(z-a_0^-))$. Taking two
-matched pairs $(a_1,b_1)$ and $(a_2,b_2)$ and eliminating $F(z)^2$
-between $F(z)^2-(b_i^++b_i^-)F(z)+b_i^+b_i^-=\lambda_{a_i}(z)R_0(F(z))$
-expresses $F(z)$ as a rational function on $\widehat\C$ (choosing
-$(a_1,b_1),(a_2,b_2)$ so the linear coefficient does not vanish
-identically). In particular, $F$ extends to a meromorphic rational
-map $F:\widehat\C\to\widehat\C$ satisfying \eqref{eq:rat} globally.
+Repeat the polynomial reduction with each fixed rival. Stratify
+each locus smoothly and semialgebraically. Discard critical values
+of the projection to the source configuration (null and meagre by
+Sard and compact exhaustion). A local section through the match
+now gives a smooth map $F$ of source variables to rival variables
+and a common positive multiplier $\rho$ on an open patch with
+\[
+ |L_b(F)|^2=\rho |L_a|^2
+\]
+for every matched pair of labels, cofinitely in both directions.
+Use $w=z$ for the one-point problem. No separation of variables
+in $F$ has been assumed.
 
-For every matched pair $(a,b)$ with $\{b^+,b^-\}\cap\{b_0^+,b_0^-\}=\emptyset$,
-\eqref{eq:rat} shows that the zeros of $(F(z)-b^+)(F(z)-b^-)$ on
-$\widehat\C$ are precisely $\{a^+,a^-\}$ (each simple, as $a^+\ne a^-$).
-Hence every $b^+\in\Lambda(\La)\setminus\{b_0^+,b_0^-\}$ has at most
-one preimage under $F$ (since $b^+$ and $b^-$ are distinct and
-together have only two preimages). A nonconstant rational map on
-$\widehat\C$ that is injective on an infinite set must have degree
-$1$; therefore $F\in\PSL_2(\C)$ is a M\"obius transformation!
-(When $c(z)\equiv0$, \eqref{eq:factor} directly gives
-$(F(z)-b^+)(F(z)-b^-)=C_a(z-a^+)(z-a^-)$, so eliminating $F(z)^2$
-immediately yields a Euclidean similarity $F(z)=\alpha_1 z+\alpha_0$.)
+\paragraph{Recovering the variables.}
+Take $e=(1,z,z^2)^t$ or $(1,z,w,zw)^t$, of size $n=3$ or $4$.
+Write $L_a=l_a^t e$. In circle-preserving groups normalize the
+circle to the real line, so the coefficients are real up to phase.
+In this case the lines $[l_a]$ are Zariski dense in real projective
+space. Otherwise they are real-Zariski dense in complex projective
+space. Indeed a non-elementary group is complex Zariski dense since
+proper complex algebraic subgroups of $\PSL_2$ are virtually solvable.
+Its real algebraic closure has Lie algebra projecting after
+complexification onto both copies of $\mathfrak{sl}_2$, so is full
+or a graph by simplicity. In the graph case the real form is compact
+(impossible by discreteness) or conjugate to $\mathfrak{sl}_2(\R)$,
+whose normalizer preserves the real circle. In either case projective
+invertible matrices are dense algebraically, and the coefficient
+map is invertible linear for pairs and surjective linear for the
+diagonal. Finite omissions do not change density.
 
-\paragraph{Step 4: Recovering the bulk group $\Ga=\La$.}
-Extend the M\"obius map $F$ to a global bulk isometry
-$\widetilde F\in\Isom(\HH^3)$, and conjugate $\La$ by $\widetilde F$
-so both $\Ga$ and $\La$ act on $\HH^3$ with $F=\mathrm{id}$. For
-every matched pair $(a,b)$, \eqref{eq:rat} gives
-$\{b^+,b^-\}=\{a^+,a^-\}$, so $a$ and $b$ share the exact same
-unoriented bulk geodesic axis in $\HH^3$. Moreover, by
-Lemma~\ref{lem:asymp}(1), $\ell(b)=\ell(a)$. Thus $\Ga$ and $\La$
-have the exact same set of pairs (unoriented axis, translation length)
-above some $L>0$.
+The forms $|L_a|^2$ thus span the space of Hermitian forms evaluated
+at $e$, or real symmetric forms in the circle case. Evaluation is
+injective on forms by independence of the monomials in variables and
+their conjugates. Projectivized values recover $[e]$ in the complex
+case from $ee^*$ and up to conjugation in the real case from
+$\Re(ee^*)$ (two-column real Gram factorization up to $O(2)$).
+This is a local immersion off the real locus, by smooth rank-two
+factorization there. Exclude that exceptional source locus.
+Ratios of the matching equations force $F$ to have full rank, hence
+open image. Thus the two spans are isomorphic by pullback divided
+by $\rho$, so their dimensions $n^2$ or $n(n+1)/2$ agree.
+The target real locus in the real case is also excluded by rank,
+since its imaginary derivatives vanish in real coordinates.
 
-Now apply the axis-recovery argument of Paper~XI, Lemma~5: the group
-$P<\Isom(\HH^3)$ preserving the common labelled axes above $L$ is
-closed by proper discontinuity of $\Ga$. Its identity component $P^0$
-fixes every axis setwise, hence fixes every point of $\Lambda(\Ga)$
-(an infinite non-collinear set in $\widehat\C$, or a circle whose
-pointwise stabilizer in $\Isom(\HH^3)$ has order $2$); hence
-$P^0=\{1\}$ and $P$ is discrete. Choose an open ball $U_0$ in the
-convex hull of $\Lambda(\Ga)$ with trivial $P$-stabilizer. For any
-$g\in\Ga$, choose $a\in\Ga$ with axis meeting $U_0$, $\ell(a)>L$, and
-$g(a^+)\ne a^-$ (possible by density of axis endpoints in
-$\Lambda(\Ga)^2\setminus\Delta$). The north--south words
-$w_k=a^k g a^k$ have axes tending to that of $a$ and lengths
-diverging, so $w_k\in\La$ for large $k$, whence
-$g=a^{-k}w_k a^{-k}\in\La$. Reversing $\Ga$ and $\La$ gives
-$\Ga=\La$.
+The isomorphism takes the projective rank-one coefficient varieties
+onto each other by density in both directions. It is induced up to
+scalar by a change of basis and possibly conjugation. Here are details.
+Complexification gives the quadratic Veronese in the symmetric case
+and the Segre of two projective spaces in the Hermitian case (the
+real points are Zariski dense by polynomial continuation). In the
+first case the induced automorphism of projective space is linear
+and real by descent. In the second the maximal linear spaces are the
+two rulings, since sums of two decomposable tensors with independent
+factors on both sides have rank two. After possible exchange the
+automorphism acts separately on each factor, linearly by restriction
+to the rulings. The real structure interchanges the factors with
+conjugation, forcing the two maps to be conjugate. These actions
+determine the ambient projectivity since the variety is irreducible
+and spans (a pointwise fixer has it in a single eigenspace).
 
-For part~(2) (two boundary points), the same reduction produces a
-local map $(F_1(z_1),F_2(z_2))$ (up to swap) preserving cofinite
-identities $\log|F_1(z_1)-b(F_2(z_2))|^2-\log|b'(F_2(z_2))|
-=\log|z_1-a(z_2)|^2-\log|a'(z_2)|+c(z_1,z_2)$. Fixing $z_2$ shows
-$F_1$ is harmonic-preserving hence M\"obius, and fixing $z_1$ shows
-$F_2$ is M\"obius; setting $z_1=a(z_2)$ on the global meromorphic
-extension forces $F_1 a=b F_2$, so the coset $F_1\Ga F_2^{-1}$ agrees
-cofinitely with $\La$, hence equals $\La$ as in Paper~XI, Section~4.
+Dualizing and using the Gram recovery above, $[e(F)]$ is projectively
+linear in $[e]$ up to simultaneous conjugation, locally choosing one
+branch. The projectivity preserves the conic or quadric by openness.
+On the conic it acts by a M\"obius transformation, on the quadric by
+two M\"obius transformations up to exchange by the same ruling
+argument. Thus the maps have common orientation type.
+
+\paragraph{Recovering the group.}
+For pairs absorb exchange by inversion of labels. Clearing the common
+M\"obius denominators, ratios of matched holomorphic polynomials
+agree up to unit constants by the open mapping theorem (conjugate
+both target coordinates first if necessary). There is no common
+nonconstant factor on either list since the bilinear graphs are
+distinct and irreducible. Unique factorization therefore identifies
+the individual graphs, giving $F_1 a F_2^{-1}=b$ cofinitely.
+Taking quotients of two cofinite elements gives
+$F_1\Ga F_1^{-1}=\La$, and one match then gives
+$F_1 F_2^{-1}\in\La$, as required.
+
+For the diagonal align by the recovered boundary map. The same
+ratio argument applies to the quadratics since their roots have
+no common point. Consequently matched axes coincide and their
+polynomial moduli differ by one common constant factor. On any
+axis each group stabilizing its ordered endpoints is cyclic by
+discreteness and torsion freeness. Its positive powers have squared
+coefficient scales proportional to
+$\cosh(k\ell)-\cos(k\vartheta)$ by diagonalization, with primitive
+translation length $\ell$ and angle $\vartheta$. The lists on that
+axis agree cofinitely up to scaling, are eventually strictly increasing,
+and successive ratios tend to $e^\ell$. Hence primitive lengths agree
+on every axis. This does not identify angles directly.
+
+The common collection of axes labelled by primitive lengths has
+discrete stabilizer $P$ in $\PSL_2(\C)$. Indeed bounded labels
+meeting a compact ball give finitely many axes by properness, so
+the stabilizer is closed, and its identity component fixes all
+endpoints, hence is trivial. Both groups lie in $P$. Every axis
+meeting the open free locus of $P$ has identical primitive generators
+up to inversion, since their quotient after orientation fixes that
+axis pointwise. For $g\in\Ga$ choose an axis of $a\in\Ga$ meeting
+this locus with $ga^+\ne a^-$. Such pairs exist by endpoint density,
+since only countably many geodesics can be fixed pointwise by
+nonidentity elements of $P$, and each other geodesic has free points
+by countability. Then $a^kga^k$ has endpoints tending to those of
+$a$ by north--south dynamics, hence also lies in $\La$ for large $k$.
+Cancel the outer powers and reverse the argument for equality.
 \hfill$\square$
 
 \section{Finite scaling-dimension schedules (Theorem~\ref{thm:finite})}
 
 \begin{proof}[Proof of Theorem~\ref{thm:finite}]
-For fixed conformal representative ($c=0$), the Poincaré series
-$\mathcal W_M(z;\Delta)$ is jointly smooth in the metric parameters
-and $z$ and real analytic in $\Delta>\Delta_0$ (by uniform
-convergence of all derivatives on compact subsets of
-$\{\Re\Delta>\Delta_0\}$). In a parameter family of real dimension
+Use a smooth invariant representative (for instance the uniformizing
+metric on each boundary component). On a fixed group, smoothness in
+ordinary coordinates follows from the normalized matrix comparison,
+which bounds all derivatives locally after division by matrix norm.
+For varying groups we explicitly assume joint smoothness of the curves
+with their scaling-dimension derivatives. In a family of real dimension
 $q$ (with $q=0$ for a countable list of fixed manifolds, and
 $q=6g-6$ for genus-$g$ Schottky space $\mathcal S_g$) and boundary
 configuration dimension $r$ ($r=2$ for one point, $r=4$ for one
@@ -395,54 +404,66 @@ $\partial_\infty M$ (for $r=2$, assuming $\Isom(M)$ acts without
 boundary reflections) and to $(\partial_\infty M)^2$ (for $r=4$,
 unconditionally, since both diagonal fixed sets and swap fixed sets
 have codimension $\ge2$ in $(\partial_\infty M)^2$).
+For pairs remove the diagonal. The sample map is proper there because
+all its coordinates diverge positively on approach to the diagonal.
+The boundary action is effective on every open set by M\"obius or
+anti-M\"obius continuation in lifts. Thus the singular image still
+has codimension at least two. Join a regular value in the image to
+a negative vector by a transverse path avoiding that image of singular
+orbits. Properness gives the same compact parity cobordism as in XII.
 \end{proof}
 
-\section{Linearized bulk-potential recovery (Proposition~\ref{prop:born})}
-
+\section{Born periods}
 \begin{proof}[Proof of Proposition~\ref{prop:born}]
-Let $V\in C_c^\infty(M,\R)$ have support in a compact subset of $M$.
-The first-order Born variation of the bulk Green's function
-$G_\Delta^{\Delta_{\HH^3}+V}$ is
+Use the normalized linear response, dividing out the known free
+Green constants, with $P(z,(u,x))=u/(u^2+|x-z|^2)$.
+Unfolding one factor of the product of the two automorphic Poisson
+sums against $V$ gives the negative of
 \[
- \delta G_\Delta(X,Y;V)
- =-\int_M G_\Delta^0(X,Z)\,V(Z)\,G_\Delta^0(Z,Y)\,d\mathrm{vol}(Z).
+ \sum_{a\in\Ga}\int_{\HH^3}
+ (|a'(z)|P(z,Z)P(az,Z))^\Delta\,\tilde V(Z)\,dZ .
 \]
-Lifting to $\HH^3$ and passing to the renormalized boundary limit
-$u\to0^+$ at $z\in\partial_\infty M$ gives
+This follows by changing variables in one image sum using the
+Poisson transformation law. Absolute convergence for real $\Delta>2$
+follows already before unfolding by compact support and orbit
+comparison on compact sets. Take the observation interval in this
+half-line or its connected domain of analytic continuation.
+
+For $a\ne1$, the base of the power is $e^{-\ell_a}\cosh^{-2}r$
+in Fermi coordinates about the chord, by moving its endpoints to
+zero and infinity, with $\ell_a=\ell_{\rm ren}(z,az)$.
+Set $t=\ell_a+2\log\cosh r$. Since the volume element is
+$\sinh r\cosh r\,dr\,ds\,d\theta$, the inverse Laplace density
+for this term is
 \[
- \delta\mathcal W_M(z;\Delta;V)
- =-\sum_{\gamma\in\Ga\setminus\{1\}}
-  \int_{\HH^3} P_\Delta(z,Z)\,\tilde V(Z)\,P_\Delta(\gamma(z),Z)\,d\mathrm{vol}(Z),
+ {\bf1}_{t>\ell_a}\tfrac12 e^{t-\ell_a}
+ \int_{\R\times S^1}\tilde V(s,r(t),\theta)\,ds\,d\theta .
 \]
-where $P_\Delta(z,Z)=(u/(u^2+|x-z|^2))^\Delta$ is the Poisson kernel
-of $\HH^3$. Writing $Z$ in Fermi coordinates $(s,r,\theta)$ along the
-unique bulk geodesic $\eta_\gamma$ from $z$ to $\gamma(z)$
-($d\mathrm{vol}=\sinh r\cosh r\,ds\,dr\,d\theta$), one has
-\[
- P_\Delta(z,Z)\,P_\Delta(\gamma(z),Z)
- =e^{-\Delta\,\ell_{\mathrm{ren}}(z,\gamma(z))}\,(\cosh r)^{-2\Delta}.
-\]
-Evaluating the transverse integral
-$\int_0^\infty(\cosh r)^{-2\Delta}\sinh r\cosh r\,dr=(2\Delta-2)^{-1}$
-by Laplace's method as $\Delta\to+\infty$ gives, for each $\gamma$,
-\[
- \int_{\HH^3} P_\Delta(z,Z)\,\tilde V(Z)\,P_\Delta(\gamma(z),Z)\,d\mathrm{vol}(Z)
- =\frac{\pi}{\Delta}\,e^{-\Delta\,\ell_{\mathrm{ren}}(z,\gamma(z))}
-  \Bigl(\int_{\eta_\gamma}\tilde V\,ds+O(\Delta^{-1})\Bigr).
-\]
-Because $\delta\mathcal W_M(z;\Delta;V)$ is analytic in
-$\Delta>\delta(\Ga)$ and $z$ has asymptotically simple unoriented
-chord-length spectrum, peeling off successive exponents as
-$\Delta\to+\infty$ (using the leading $O(\Delta^{-1})$ coefficient at
-each simple arrival $\ell_{\mathrm{ren}}(z,a^{k_j}(z))$) uniquely
-extracts $\int_{\eta_{a^{k_j}}}\tilde V\,ds$ (the $\gamma$ and
-$\gamma^{-1}$ geodesics are exact reversals and add with equal sign).
-Dividing by $k_j$ and letting $j\to\infty$, hyperbolic shadowing
-(Paper~XIII, Lemma~6) gives $\int_{\bar a}V\,ds$ for every closed
-bulk geodesic $\bar a$ of $M$. By Guillarmou's injectivity theorem
-for the closed-geodesic X-ray transform on convex cocompact
-hyperbolic manifolds \cite{guillarmou}, $V$ is uniquely determined on
-the convex core of $M$.
+On bounded $t$ intervals the support in these coordinates is compact
+because both ideal ends are ordinary and the lifted compact support
+accumulates only on the limit set. The identity term, if retained,
+is smooth by horospherical coarea for $-2\log P$ (bounded levels
+accumulate only at $z$). The sum is locally finite and has unique
+inverse by Fourier uniqueness after exponential weighting.
+Its jump at each threshold is $\pi$ times the sum of chord integrals.
+
+Exclude accidental equalities by analyticity. Identical quadratics
+in modulus have the same axis, so only powers of one primitive
+generator can collide, and sufficiently large powers separate up to
+inversion by eventual increase and divergence. Reversed chords
+contribute equally. For a fixed primitive $a$ normalize its action to
+a rotating dilation of ratio $e^\ell$. The chord from $z$ to $a^kz$
+is a semicircle of radius comparable to $e^{k\ell}$. In arclength
+$s$ from its top toward the near end its height is radius times
+$\operatorname{sech}s$ and its horizontal distance to the near endpoint
+is radius times $1-\tanh s$. Thus on $0\le s\le k\ell$
+its hyperbolic distance to the axis at equal height is
+$O(e^{-s}+e^{s-k\ell})$. Log height has speed $\tanh s$ with bounded
+integrated deficit. The remaining ends contribute $O(1)$ by ordinary
+endpoints (translate the far end back by $a^{-k}$, then the tails
+enter fixed support-free neighborhoods uniformly). Bounded gradient
+now gives $k\int_{\bar a}V+O(1)$. Divide the recovered integral by $k$.
+No injectivity on the convex core is inferred from periods.
 \end{proof}
 
 \section{Numerical check and outlook}
@@ -452,7 +473,7 @@ explicit genus-$2$ Schottky handlebody: (i) the exact harmonic
 factorization \eqref{eq:factor} to machine precision ($<10^{-14}$),
 (ii) exponential convergence of $\ell_{\mathrm{ren}}(z,a^k(z))-k\ell(a)$
 in Lemma~\ref{lem:asymp}(1), (iii) exact algebraic recovery of a
-M\"obius map $F$ from two matched pairs in \eqref{eq:rat}, and (iv)
+M\"obius map $F$ from two matched pairs in a synthetic example, and (iv)
 nonsingularity of the $2\times2$ boundary Jacobian of
 $(\mathcal W_M(z;\Delta_1),\mathcal W_M(z;\Delta_2))$. Extending
 Theorem~\ref{thm:ads} to higher-dimensional $\mathrm{AdS}_{d+1}/\mathrm{CFT}_d$

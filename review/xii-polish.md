@@ -1,5 +1,7 @@
 # Pushing Paper XII to *Annals* / *Inventiones* Territory
 
+> Historical roadmap. The [28 December audit](../review/dec28-audit.md) supersedes its status assessments. The product proof now uses XVII, and XIV claims Born periods only. Journal ratings were speculative.
+
 Review & polish roadmap · 27 December 2026 · Companion to [Paper XII](../papers/XII-Higher-rank.tex) (`25704ad`)
 
 Paper XII already has *Annals*-caliber **ideas** (the John ellipsoid recovery of the metric in higher rank, the transverse restricted-root Hessian + Dynkin connectedness argument, and the sharp opposite-cyclic-gluing counterexample). What separates a top specialist paper (*GAFA / JDG*) from an ***Annals* / *Inventiones*** paper is completeness of the classification, removal of artificial hypotheses, sharpness of bounds, and airtight referee-proofing.

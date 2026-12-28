@@ -9,7 +9,7 @@ and Gibbs state sigma = exp(-beta H) / Z:
 3. Exact match between 100x100 superoperator exponential exp(t L_beta) and the
    closed-form joint table J(beta, t) and adjacent-pair probability p(beta, t).
 4. Closed-form optimal lag t*(beta), critical inverse temperature (beta*omega)_c,
-   exact TV distance condition f / (2(1-p)) <= 1/8, and minimax pilot sample counts.
+   conditional matching condition f / (2(1-p)) <= 1/8, and minimax pilot sample counts.
 """
 
 import math
@@ -200,7 +200,7 @@ def main():
 
     print("\n=== Part 2: Critical inverse temperatures ===")
     bw_c = brentq(lambda bw: closed_form_p_and_f(bw, optimal_lag(bw))[0] - 0.5, 0.5, 0.7, xtol=1e-14)
-    bw_tv = brentq(
+    bw_np = brentq(
         lambda bw: (
             lambda pf: pf[1] / (2.0 * (1.0 - pf[0])) - 0.125
         )(closed_form_p_and_f(bw, optimal_lag(bw))),
@@ -208,6 +208,18 @@ def main():
         0.6,
         xtol=1e-14,
     )
+    bw_tv = brentq(lambda bw: closed_form_p_and_f(bw, optimal_lag(bw))[1] - 0.125, 0.4, 0.6)
+    assert bw_np < bw_tv < bw_c
+    for bw in (bw_np, 0.48, bw_tv):
+        p, f, *_ = closed_form_p_and_f(bw, optimal_lag(bw))
+        a = (1-math.sqrt(max(0, 1-8*f)))/4
+        q = np.array([a, 0.5, 0.5-a, 0., 0.])
+        C = sum(np.outer(np.roll(q,i), np.roll(q,i)) for i in range(5))/5
+        j, k = np.indices((5,5))
+        Q = np.select([j == k, (j-k)**2 % 5 == 1], [(1-p-f)/5, p/10], f/10)
+        assert abs(np.abs(Q-C).sum()/2 - (p-.5)) < 1e-12
+        print(f"bw={bw:.10f} gap={1-closed_form_p_and_f(bw, optimal_lag(bw))[2]:.8f} lag={optimal_lag(bw):.8f} p={p:.8f} f={f:.8f} conditional={f/(2*(1-p)):.8f}")
+    print(f"(beta*omega)_NP (conditional matching) = {bw_np:.12f}")
     t_c = optimal_lag(bw_c)
     g_c = math.tanh(bw_c / 2.0)
     print(f"(beta*omega)_c  (edge threshold p*=1/2)       = {bw_c:.12f}")
