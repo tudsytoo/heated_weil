@@ -1,0 +1,9 @@
+1 blocks, T=512: 7.6187185, limit 7.7355923, errors decreasing
+2 blocks, T=512: 1.0912841, limit 1.0912841, errors decreasing
+3 blocks, T=512: 0.4000340, limit 0.3964144, errors decreasing
+4 blocks, T=512: 0.1688600, limit 0.1650465, errors decreasing
+SL3, T=2: maximum proxy error 0.0152013
+SL3, T=4: maximum proxy error 0.0064093
+SL3, T=6: maximum proxy error 0.0027856
+SL3, T=8: maximum proxy error 0.0012285
+Zero central density, positive mean hyperplane integral 0.44311346

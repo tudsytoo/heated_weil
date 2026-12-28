@@ -28,9 +28,9 @@
 \newcommand{\frakk}{\mathfrak k}
 \newcommand{\frakp}{\mathfrak p}
 
-\title{XV. Higher-rank Schr\"odinger rigidity\\and the periodic-flat Radon transform}
+\title{XV. Recovering a potential from one point\\by fluctuations of long geodesic loops}
 \author{Heated Weil research program --- working proof for review}
-\date{27 December 2026}
+\date{28 December 2026}
 
 \renewcommand{\labelitemi}{$\bullet$}
 \begin{document}
@@ -38,62 +38,504 @@
 \maketitle
 
 \begin{abstract}
-We extend the single-point Schr\"odinger potential rigidity of Paper~XIII
-from strictly negative curvature to closed higher-rank nonpositively curved
-manifolds, bridging Papers~XII and~XIII. In higher rank, a new geometric
-phenomenon intervenes: for a fixed basepoint $x$ outside a periodic maximal
-flat $T_F\subset M$, the geodesic loops $[x,a^k x]$ along powers of a single
-regular element $a\in\Stab_\Ga(F)$ exhibit an $O(1)$ transverse ribbon drift
-inside $F$ and fail to converge to a single closed geodesic. We overcome
-this by passing to sequences $b_n\in\Stab_\Ga(F)$ approaching an irrational
-regular ray $\theta\in S^{r-1}\subset\fraka^{\mathrm{reg}}$: combining a
-uniform $L^2$ Fermi-metric energy bound with Krylov--Bogolyubov and unique
-ergodicity on the flat $r$-torus $T_F$ extracts the exact
-\emph{periodic-flat Radon transform}
-$\cR f(T_F)=\Vol(T_F)^{-1}\int_{T_F}f\,d\Vol_{T_F}$.
-
-This yields three main results. First, on any closed irreducible
-higher-rank locally symmetric space $M=\Ga\backslash X$ of noncompact type
-(any rank $r\ge2$, reduced or $BC_r$), we prove via an exact $\mathbb H^3$
-Fermi-displacement identity on non-multipliable root spaces that a
-full-volume residual set of points $x\in M$ has simple unoriented loop
-lengths on all regular semisimple elements, and that
-$K_t^{V_1}(x,x)=K_t^{V_2}(x,x)$ on any open time interval forces
-$\cR(V_1-V_2)(T_F)=0$ for every periodic maximal flat $T_F\subset M$.
-Second, on any finite product $M=M_1\times\dots\times M_m$ ($m\ge2$) of
-closed smooth negatively curved manifolds, despite the universal
-$2^m$-fold sign-flip degeneracy of the loop-length spectrum, all $2^m$
-loops add constructively with identical positive Hadamard weights and
-iterated Croke--Sharafutdinov injectivity yields unconditional global
-one-point potential rigidity $V_1\equiv V_2$, as well as two-point magnetic
-and potential rigidity up to unitary gauge and every-octave
-$\Omega(R^{(d-1)/2})$ local spectral discrepancy. Third, we formulate the
-remaining injectivity problem for $\cR$ on irreducible higher-rank
-quotients.
+On a known closed locally symmetric manifold of noncompact type,
+we give a proof that one generic point's return heat curve determines
+any smooth real scalar potential. With geometry unknown, we
+recover the geometry and potential on a common finite cover, and
+up to pointed isometry for irreducible cover or irreducible lattice
+in the identity component. The main step uses the variance of
+long based loops, with both endpoints moved exactly to the observation
+point. Multiple mixing controls the resulting neutral translations.
+Varying a Cartan direction detects nonzero spectral density by
+hyperplane integration. The direction-averaged loop energy controls
+the squared $H^{-1/2}$ norm on irreducible quotients of rank at
+least two. On products we compute the surviving variance
+after reversal of any subset of lattice blocks. Separately, we recover
+periodic-flat means from heat and prove injectivity of an augmented
+flat transform with a shrinking frequency band for irreducible
+lattices. Injectivity of means alone remains open. We also treat
+products of variable negatively curved manifolds and split magnetic
+fields under the hypotheses stated below.
 \end{abstract}
 
 \section{Introduction and main results}
 
-Paper~XII established that a single-point heat curve $K_t(x,x)$ determines
-the underlying locally symmetric geometry of a closed higher-rank locally
-symmetric space $M=\Ga\backslash X$, while Paper~XIII showed that on a
-fixed closed negatively curved manifold $(M,g)$, the diagonal heat curve
-$K_t^V(x,x)$ of $\Delta_g+V$ at a generic point determines the smooth
-potential $V\in C^\infty(M,\R)$ via $a^k$-averaging and the closed-geodesic
-X-ray transform.
+The main result is Theorem~\ref{thm:variance} in
+Section~\ref{sec:fluct}. It concerns a fixed metric and point.
+XII treats recovery of geometry for the ordinary Laplacian with
+product qualifications. XIII recovers a smooth potential on a
+known negatively curved manifold under loop separation.
+For a direct route to the higher-rank result read the transport
+lemma, regular-element simplicity, and then Section~\ref{sec:fluct}.
+We write $K^V$ for the heat kernel of the nonnegative-sign Laplacian plus $V$, with $d=\dim M$.
+Theorem~\ref{thm:joint} combines this with XII for unknown geometry.
+The section on flat characters is independent of the
+one-point conclusion.
 
+Our distinction is between taking the mean over an entire periodic
+flat and retaining the variation among individual long based loops.
+Only the latter is needed for the proof of the main theorem.
+In particular, a nonzero spectral density on a Euclidean space
+of rank at least two can be detected by some central hyperplane,
+even if the density itself vanishes at the origin.
+
+\begin{corollary}[Every-octave spectral discrepancy]\label{cor:main-bands}
+Under the fixed-metric hypotheses and genericity conclusion of
+Theorem~\ref{thm:variance}, take distinct smooth real potentials.
+Let $\nu$ be the difference of their local spectral measures at $x$
+in positive square-root frequency, and $D(s)=\nu([0,s])$. For some
+$c>0$ and all sufficiently large $R$,
+\[
+  \min\left\{\int_R^{2R}|D(s)|\,ds,\ |\nu|([R,2R])\right\}
+  \ge c R^{(d-1)/2}.
+\]
+The proof is included in Section~\ref{sec:fluct}.
+\end{corollary}
+
+\section{Hadamard transport on Cartan--Hadamard covers}
+
+Every closed nonpositively curved manifold $M=\Ga\backslash X$ has a
+Cartan--Hadamard universal cover $(X,\tilde g)$: by Cartan--Hadamard,
+$\exp_x:T_x X\to X$ is a global diffeomorphism for every $x\in X$, there
+are no conjugate points, and any two points $x,y\in X$ are joined by a
+unique unit-speed geodesic $\eta_{x,y}:[0,r]\to X$ of length $r=d_X(x,y)$.
+Therefore the global Hadamard parametrix of Paper~XIII (Lemma~6) holds
+without any strict negative curvature assumption.
+
+\begin{lemma}[Hadamard subleading potential difference]\label{lem:hadamard}
+Let $(M,g)=\Ga\backslash(X,\tilde g)$ be a closed nonpositively curved
+manifold of dimension $d\ge2$. If $K_t^{A_1,V_1}(x,y)=K_t^{A_2,V_2}(x,y)$
+on $(t_1,t_2)$, then the cosine wave kernels
+$W_{A_1,V_1}(\,\cdot\,;x,y)=W_{A_2,V_2}(\,\cdot\,;x,y)$ agree in
+$\mathcal D'(\R)$. At any radius $r>0$ attained by a finite set
+$S_r=\{\gamma\in\Ga:d_X(x,\gamma y)=r\}$, the leading and subleading
+Hadamard coefficients satisfy
+\begin{align}
+ \sum_{\gamma\in S_r} U_0^{A_1,V_1}(x,\gamma y)
+ &=\sum_{\gamma\in S_r} U_0^{A_2,V_2}(x,\gamma y), \label{eq:U0sum}\\
+ \sum_{\gamma\in S_r} U_1^{A_1,V_1}(x,\gamma y)
+ &=\sum_{\gamma\in S_r} U_1^{A_2,V_2}(x,\gamma y), \label{eq:U1sum}
+\end{align}
+where $U_0^{A,V}(x,z)=\Theta(x,z)^{-1/2}\exp(-i\int_0^r \tilde A(\dot\eta)\,dt)$
+and, whenever $A_1=A_2=A$,
+\begin{equation}\label{eq:U1diff}
+ U_1^{A,V_1}(x,z)-U_1^{A,V_2}(x,z)
+ =-\frac{U_0^{A,0}(x,z)}{4r}\int_0^r(\tilde V_1-\tilde V_2)(\eta_{x,z}(t))\,dt.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Analyticity of $K_t^{A,V}(x,y)=\sum_\lambda e^{-t\lambda}E_\lambda(x,y)$
+in $\{\Re t>0\}$ and exponential peeling as $t\to\infty$ give
+$E_\lambda^{(1)}(x,y)=E_\lambda^{(2)}(x,y)$ for every $\lambda$, hence
+equality of the cosine wave kernels $W_{A,V}(s;x,y)=\sum_\lambda
+E_\lambda(x,y)\cos(s\sqrt\lambda)$ in $\mathcal D'(\R)$. By finite
+propagation speed, $W_{A,V}(s;x,y)=\sum_{d_X(x,\gamma y)<S}
+\widetilde W_{\tilde A,\tilde V}(s;x,\gamma y)$ on $|s|<S$. Since $X$ has
+no conjugate points, the global Hadamard expansion of Paper~XIII (Lemma~6)
+holds on $\{0<s<S,\,d_X(x,y)<S\}$, and extracting the singular parts of
+orders $\partial_s\chi_+^{(1-d)/2}(s^2-r^2)$ and
+$\partial_s\chi_+^{(3-d)/2}(s^2-r^2)$ at $s=r$ yields \eqref{eq:U0sum},
+\eqref{eq:U1sum} and \eqref{eq:U1diff}.
+\end{proof}
+
+\section{Rigidity from fluctuations of long based loops}\label{sec:fluct}
+
+Flat averages retain only a law of large numbers. We use the
+unaveraged coefficient of an arrival. A segment integral of a centered
+function can fluctuate on scale $\sqrt T$ even when its average tends
+to zero. In rank at least two the freedom to vary the direction ensures
+a nonzero fluctuation for some regular direction. The argument below
+does not require injectivity of the periodic-flat transform.
+
+\begin{theorem}[One-point rigidity on a known locally symmetric space]\label{thm:variance}
+Let $M=\Ga\backslash X$ be a closed connected locally symmetric
+manifold of noncompact type with its metric fixed. Allow arbitrary
+rank, products and a torsion-free lattice in the full isometry group.
+There is a full-measure residual set of points $x$, independent of the
+potentials, such that
+\[
+ K_t^{V_1}(x,x)=K_t^{V_2}(x,x)\quad(t\text{ in an open positive interval})
+ \quad\Longrightarrow\quad V_1=V_2
+\]
+for smooth real potentials. In fact it suffices that the differences
+of the summed first subleading wave coefficients vanish at every
+sufficiently long positive arrival. For distinct potentials the two
+octave lower bounds of Corollary~\ref{cor:main-bands} follow as well.
+\end{theorem}
+
+We give the proof in steps. The irreducible-cover case uses only the
+regular-element geometry and mixing below. Passing to arbitrary
+products uses the generic coset construction of XVII, Lemma 3.
+The lattice and all finite covers in this section are fixed.
+
+\subsection{Selecting arrivals}
+Write $G=\Isom(X)^0$. By the lattice decomposition as in XII, take
+a finite-index subgroup of $\Ga\cap G$ which is a product of
+irreducible lattices $D_i<G_i$, $1\le i\le b$. Here each $G_i$
+is a block of simple factors, with maximal compact $K_i$, space
+$X_i=G_i/K_i$ and maximal split subspace $\mathfrak a_i$.
+An irreducible lattice on a block with several simple factors has
+dense projections to proper subproducts. Write $o=(o_i)$ for the
+observed lift, choosing frames there. Exclude all accidental
+equalities of nonidentical analytic squared displacements by countability and analyticity.
+The subgroup of $\Ga$ preserving every simple factor projects to
+a discrete finite extension $P_i$ of $D_i$, since it contains
+$\prod D_i$ with finite index. Also exclude points whose projection
+has nontrivial $P_i$ stabilizer. These exclusions are null and meagre,
+including their countably many translates.
+
+In each $D_i$ fix a right coset $N_i d_i$ of a normal finite-index
+subgroup with the following property. For every geometrically regular
+$g_i$ in it whose minimum flat comes sufficiently close to $o_i$,
+\[
+ h_i\in P_i,\quad f_{h_i}^2-f_{g_i}^2\ \text{constant}
+ \quad\Longrightarrow\quad h_i=g_i^{\pm1},
+ \qquad f_h(z)=d(z,hz).
+\]
+Indeed, in XVII, Lemma 3 the profinitely open subcoset is chosen
+\emph{before} the deep element. The rest of that proof applies to
+every regular element of this subcoset with flat meeting the chosen
+free ball. For a single simple factor no coset restriction is needed.
+One may shrink using normal cores.
+
+Fix $H=(H_i)$ with each $H_i$ regular, and put $a_{i,t}=\exp(tH_i)$.
+In the compact frame space $Y_i=N_i\backslash G_i$ take $y_i$
+near the identity frame and $y_i a_{i,T}$ near the frame of $d_i$.
+Thus in lifts
+\[
+ u_i a_{i,T}=g_i v_i,\quad g_i\in N_i d_i,\quad
+ u_i,v_i\ \text{within }\epsilon\text{ of }1.
+\]
+For sufficiently small fixed $\epsilon$ and all sufficiently large
+$T$, the contraction proof of XII, Section 3, gives regular $g_i$
+with minimum flat meeting the free ball. Specifically the two fixed
+chambers are $O_H(\epsilon)$ from the standard opposite pair by
+contraction, and in the nearby flat the translation is
+$TH_i+O_H(\epsilon)$ by Gauss decomposition. This also follows by
+the sequential form there if uniformity is denied as $\epsilon\to0$.
+
+Any rival label at the same arrival as $g=(g_i)$ has identical
+displacement everywhere. It therefore translates the same product
+flat, so cannot permute simple factors. Separation of variables gives
+the constant differences above. Consequently the labels are exactly
+$(g_i^{\sigma_i})$, $\sigma_i=\pm1$, since all belong to $\prod D_i$.
+Their positive leading weights agree by product factorization and
+reversal. With $f=V_1-V_2$, Lemma~\ref{lem:hadamard} implies
+\begin{equation}\label{eq:sumexact}
+ 2^{-b}\sum_\sigma\int_0^T
+ f\big((c_i(t_i^\sigma))_i\big)\,dt=0,\qquad
+ t_i^+=t,\quad t_i^-=T-t,
+\end{equation}
+where $c_i$ is the constant-speed segment from $o_i$ to $g_i o_i$
+on $[0,T]$. We view $f$ on the product cover
+$\prod N_i\backslash X_i$ and on $Y=\prod Y_i$. In reversing a
+coordinate the required deck translation by $g_i^{-1}$ preserves
+$f$ because $\prod D_i\subset\Ga$. The common speed cancels.
+
+\subsection{The second moment with both endpoints restricted}
+Give $Y_i$ Haar probability $m_i$. Weight it by
+$B_i(y_i)C_i(y_i a_{i,T})$ and normalize, where $B_i,C_i$ are smooth
+nonnegative bumps of integral one supported in the two frame balls.
+Use the product probability and denote expectation by $\mathbb E_T$.
+The bumps are fixed until after the limit in $T$.
+
+Decompose any smooth real $F$ on $Y$ as $\sum_S F_S$ by expanding
+$\prod_i(P_i^0+(1-P_i^0))$, with $P_i^0$ integration in coordinate
+$i$. Thus $F_S$ depends on $S$ and is separately centered in each
+of its coordinates. For nonempty $S$ set
+\[
+ C_S(Z)=\int F_S(y)F_S(y\exp Z)\,dm(y),\qquad
+ V_S(H)=\int_\R C_S(sH_S)\,ds,
+\]
+where $m=\prod m_i$ and $Z\in\bigoplus_{i\in S}\mathfrak a_i$.
+Define $J_\sigma(F)=\int_0^T F((y_i a_{i,t_i^\sigma})_i)\,dt$.
+
+Write $\overline V_S(H)=2^{-|S|}\sum_{\sigma_S} V_S(\sigma_S H_S)$
+for the average over independent block signs.
+\begin{lemma}\label{lem:bridge}
+For $F$ of mean zero and fixed regular $H$,
+\[
+ \lim_{T\to\infty}\mathbb E_T
+ \left|2^{-b} T^{-1/2}\sum_\sigma J_\sigma(F)\right|^2
+ =\sum_{S\ne\emptyset}2^{1-|S|}\overline V_S(H).
+\]
+Each $C_S$ decays exponentially in $|Z|$. The second moments of
+individual normalized integrals stay bounded in the limit also for
+smooth time-dependent $F(t/T,y)$ of spatial mean zero at every time.
+The limiting upper bound is uniform for bounded smooth families
+and independent of the chosen bumps.
+\end{lemma}
+
+\begin{proof}
+Use the strong spectral gap for each irreducible lattice in a
+semisimple group without compact factors \cite{gap}, and exponential
+multiple mixing through order four \cite[Theorem 1.1]{beg}.
+Thus correlations in a single block at separated times factor with
+error $O(e^{-c\min |t_j-t_k|})$ times fixed smooth norms, since
+Cartan distance along the chosen line is linear. In particular the
+normalizations tend to one. The same two-point estimate in all
+Cartan directions gives the asserted decay by separate centering.
+
+Here are details of the time integration. First use products of
+smooth one-block functions, centering each active factor. Expand the
+second moment over $t,s\in[0,T]$. Delete the two end intervals of
+length $D\log T$ in each single integral. This costs
+$O(D\log T/\sqrt T)$ in normalized supremum norm.
+For a block active in both terms write $p=t_i^\sigma,q=s_i^\tau$.
+If $|p-q|>d_0\log T$, four-point mixing gives a normalized expectation
+$O(T^{-3})$ for large $d_0$ and $D>d_0$. The unconditioned pair
+correlation is then equally small. Otherwise cluster the two interior
+functions at the earlier time. Its fixed smooth norm grows by at most
+$C e^{C' d_0\log T}$ by the adjoint action. Three-point mixing with
+the two endpoints now gives the unconditioned pair correlation to
+$O(T^{-3})$ by choosing $D$ sufficiently large after $d_0$.
+A block active on only one side gives $O(T^{-3})$ by three-point
+mixing. Inactive blocks give one. Constants may depend on the fixed
+bumps. These errors vanish even after integrating over the square
+and dividing by $T$.
+
+Only equal active sets survive. If $\tau_S=\sigma_S$ the covariance is
+$C_S((s-t)\sigma_S H_S)$. If $\tau_S=-\sigma_S$ it is
+$C_S((T-s-t)\sigma_S H_S)$. Either gives $V_S(\sigma_S H_S)$
+after integration and division by $T$ in the limit by dominated
+convergence. These two choices have total relative weight
+$2^{1-|S|}$. Averaging over the initial signs gives the formula
+without assuming that negation belongs to the Weyl group.
+All mixed
+relative signs give a bound $C e^{-c(|t-s|+|T-t-s|)}$ by separate
+centering, with integral $O(1)$ before division by $T$.
+This also gives the individual bounds for smooth time weights by
+absolute integration of the surviving correlations. The bounds for
+the limiting integrals involve no bump norms.
+
+For general functions these computations pass termwise by expansion
+in products of eigenfunctions of auxiliary elliptic Laplacians on
+the compact $Y_i$ with volume $m_i$. Coefficients decrease faster
+than any power by integration by parts, uniformly also in the slow
+time for smooth families. Every norm used above grows at most
+polynomially in the eigenvalues by elliptic estimates. Hence the
+normalized interior estimates are summable uniformly in $T$ and the
+deleted ends may be restored by Cauchy--Schwarz.
+\end{proof}
+
+\subsection{Moving both endpoints exactly}
+For one block suppress $i$. Let $N^+$ and $N^-$ denote the horospherical
+groups for positive and negative roots relative to $H$. By the two
+Iwasawa decompositions write
+\[
+ u^{-1}o=n_+\exp Z_0\,o,\qquad v^{-1}o=n_-\exp Z_1\,o
+\]
+with $Z_j$ and the group coordinates $O(\epsilon)$. Set
+$Z(w)=(1-w)Z_0+wZ_1$. Compare the exact segment with the geodesic
+\[
+ u n_+ (a_T n_- a_{-T}) a_t \exp Z(t/T)\,o .
+\]
+At $0$ and $T$ the endpoint errors are $O(\epsilon e^{-cT})$
+by contraction of $n_-$ forward and $n_+$ backward under conjugation.
+Convexity of distance gives this bound throughout. Removing the
+two horospherical factors costs at most
+$C\epsilon(e^{-ct}+e^{-c(T-t)})$ at time $t$, by moving them
+past $a_t$. Thus, up to integrated error $O_f(\epsilon)$, each
+exact integral in \eqref{eq:sumexact} is the corresponding $J_\sigma$
+with extra right shifts $\exp Z_i(t_i^\sigma/T)$.
+
+It is essential that the neutral shifts depend on the sampled frame.
+To control them, first regard all $2\sum_i\dim\mathfrak a_i$ endpoint
+parameters as independent constants $z$ in a fixed box around zero.
+Let $L_T(z)$ be the shifted integral divided by $\sqrt T$ for a fixed
+sign. Every positive-order $z$ derivative has spatial mean zero in
+its integrand by Haar invariance, with smooth dependence on slow
+time and parameters. The individual bounds of Lemma~\ref{lem:bridge}
+and Sobolev embedding in the parameter box give
+\[
+ \limsup_T\mathbb E_T\sup_z|\nabla_z L_T(z)|^2\le C_{f,H}.
+\]
+Indeed apply the integrated square bounds through any integer order
+greater than half the box dimension plus one. The mixing errors above
+are uniform over the box for fixed bumps and vanish before the bumps
+shrink. The mean value theorem now permits arbitrary frame-dependent
+parameters of size $O(\epsilon)$ at cost $O(\epsilon)$ in limiting
+$L^2$. A pointwise Lipschitz estimate on $f$ alone would lose
+$\sqrt T$ here.
+
+\subsection{Why a nonzero potential must fluctuate}
+Apply the preceding comparison to \eqref{eq:sumexact}. Dividing by
+$T$ first shows that $f$ has zero mean since its centered part has
+bounded second moment after division by $\sqrt T$. Dividing instead
+by $\sqrt T$, taking the limit with fixed bumps and then sending
+$\epsilon$ to zero yields
+\[
+ \sum_{S\ne\emptyset}2^{1-|S|}\overline V_S(H)=0
+ \qquad\text{for every regular }H.
+\]
+Each summand is nonnegative by positive definiteness, or by the
+unconditioned variance limit.
+
+Suppose $f_S\ne0$ for a set $S$ of total rank $r_S\ge2$.
+Its correlation $C_S$ is smooth with exponentially decaying derivatives
+by the same argument as for $C_S$ itself. Thus its Fourier transform
+(with phase $e^{-i\langle Z,\xi\rangle}$) is a nonnegative Schwartz
+density, positive on some open ball since $C_S(0)>0$. Fourier inversion
+gives
+\[
+ V_S(H)=\frac{(2\pi)^{1-r_S}}{|H_S|}
+ \int_{\xi\perp H_S}\widehat C_S(\xi)\,d\xi .
+\]
+Choose a point of positivity off the finitely many lines spanned by
+root normals. Its orthogonal hyperplane contains a regular direction,
+which can be extended arbitrarily by regular components outside $S$.
+This contradicts vanishing. This argument works even if the density
+vanishes at frequency zero.
+
+Only single rank-one blocks remain. In such a block take unit speed.
+The frame flow projects to the mixing Anosov geodesic flow on the
+unit tangent bundle with Liouville probability. For a mean-zero
+base function the variance $V_S$ is the integral of its geodesic
+autocorrelation. Vanishing implies a smooth flow coboundary:
+the integrated correlation form on smooth mean-zero observables
+is positive semidefinite by the variance limit, hence the function
+pairs to zero with every such observable by Cauchy--Schwarz. The
+exponential mixing here applies on the unit tangent bundle by
+pullback to frames. Thus this form agrees with the damped limit
+in \cite[Theorem 1.1 and (1.1)]{gui}, and its kernel consists of
+flow derivatives. Taking arbitrarily high Sobolev order and
+normalizing the primitive to mean zero gives a smooth primitive.
+Every geodesic period vanishes, so scalar injectivity \cite{cs}
+finishes the proof. For distinct potentials some positive
+arrival has nonzero summed difference. At that arrival the two localized Fourier tests of XIII, Section 6
+have nonzero leading terms of order $\xi^{(d-3)/2}$. The potential
+difference cancels the leading geometric singularity. Integration
+over $[5R/4,7R/4]$ gives both octave bounds by rapid decay outside
+$[R,2R]$ and polynomial spectral growth.
+\hfill$\square$
+
+\paragraph{Consequence for finite models.}
+On any fixed finite-dimensional smooth real potential space the
+summed loop functionals span its dual, even after deleting any
+bounded range of lengths. Otherwise a nonzero vector annihilates
+them all, contrary to the proof. A finite independent selection
+therefore suffices. No uniform condition number is asserted.
+
+\subsection{An averaged lower bound from exact loop data}
+There is a quantitative reason that the direction choice works.
+Consider a torsion-free irreducible lattice in $G$ of total rank
+$r\ge2$ and use normalized volumes. For each regular unit $H$ let
+$\mathcal E(H)$ be the iterated limit of the mean square of the
+exact integral in \eqref{eq:sumexact} divided by $\sqrt T$ before
+squaring, using the frame probabilities above and taking $T\to\infty$
+before $\epsilon\to0$. For definiteness take an inner limsup. Here
+the integral is taken for any smooth mean-zero $f$, without assuming
+vanishing data. There is one block and the reversal gives the same
+integral. The endpoint estimate shows that using an inner liminf
+gives the same value $V(H)$ after the outer limit. Thus this is
+a quadratic quantity in actual based-loop integrals on known geometry.
+At the selected arrivals these are obtained from the first subleading
+coefficient by subtracting the known geometric term and dividing by
+the known weight, with the constant-speed conversion.
+
+\begin{corollary}\label{cor:energy}
+With $d\omega$ uniform probability on the unit sphere in $\mathfrak a$,
+and $f_\lambda$ the projection to Laplace eigenvalue $\lambda$,
+\[
+ \int\mathcal E(H)\,d\omega(H)\ \ge\
+ 2\pi\,\frac{|S^{r-2}|}{|S^{r-1}|}
+ \sum_{\lambda>0}\lambda^{-1/2}\|f_\lambda\|_2^2 .
+\]
+Here $|S^j|$ denotes Euclidean surface area. The right side is a
+constant times the squared homogeneous $H^{-1/2}$ norm.
+\end{corollary}
+\begin{proof}
+Put $d\mu=(2\pi)^{-r}\widehat C(\xi)\,d\xi$ for the spectral measure
+of $f$. Averaging the hyperplane integral in polar coordinates
+gives exactly $2\pi |S^{r-2}|/|S^{r-1}|$ times
+$\int|\xi|^{-1}\,d\mu$. The singularity is locally integrable.
+The spectral measures add over $\lambda$: on right $K$-invariant
+functions the Laplacian is a weighted sum of the negative factor
+Casimirs. This central differential operator on the frame quotient
+commutes with translations and is formally symmetric, making every
+cross correlation between distinct eigenvalues zero. Pass from
+finite sums by $L^2$ convergence and uniqueness of Fourier transforms
+of finite measures. For each component of positive mass,
+\[
+ \int|\xi|^2\,d\mu_\lambda
+ =\sum_{j=1}^r\|D_{H_j} f_\lambda\|_2^2
+ \le \|\nabla f_\lambda\|_2^2=\lambda\|f_\lambda\|_2^2
+\]
+by differentiation in an orthonormal flat basis and orthogonal
+projection at each frame. Jensen for $u^{-1/2}$ on the probability
+measure $\mu_\lambda/\|f_\lambda\|_2^2$ proves the claim.
+\end{proof}
+This bound uses a limit of normalized arrivals. It makes no estimate
+for extracting these arrivals from noisy heat data at large length.
+
+\subsection{When the metric is also unknown}
+\begin{theorem}[Joint recovery up to a common cover]\label{thm:joint}
+Fix a closed connected locally symmetric source of noncompact type.
+At a full-measure residual set of source points, simultaneously for
+all smooth real scalar potentials, equality of the diagonal
+Schr\"odinger heat curve on an open positive interval with that of
+any such pointed closed rival implies a common finite Riemannian
+cover with a common lifted observation and identical pulled-back
+potentials. If the source universal cover is irreducible, or the
+source lattice is irreducible and lies in the identity component,
+there is a pointed isometry carrying the potentials to one another.
+\end{theorem}
+\begin{proof}
+Small-time leading order fixes the dimension. By XIII, heat determines
+the cosine kernel. At each positive arrival the leading term is
+independent of the scalar potential and the amplitudes add with a
+common sign. Thus lift-distance sets agree. By the tail version of
+XII, Theorem 1 and its common-group proof, align the observation
+lifts and both lattices $\Ga,\Lambda$ in a common discrete overgroup
+$P$. All candidate aligned groups lie in the countable commensurator
+of the source, by finite generation and the discrete centralizer
+argument of XII. Thus we can exclude accidental displacement
+coincidences and projected nontrivial stabilizers for all such choices
+at once. Indeed finite-index subgroups are countable in number,
+the overgroups here are finite unions of their cosets in that
+commensurator, and the simple factor partitions are finite in number.
+
+Repeat the selection step with $\prod D_i$ inside
+$\Ga\cap\Lambda\cap G$, using the projections of the factor-preserving
+subgroup of $P$ as $P_i$. For the selected arrivals all independent
+inversions are present on both sides and exhaust every possible
+match even in $P$. The purely geometric subleading coefficients
+therefore cancel label by label. The difference $f$ of the two
+lifted potentials is invariant under $\prod D_i$. Thus
+\eqref{eq:sumexact} and the entire fluctuation argument apply on
+the common cover. In particular the rank-one argument via zero
+variance uses only these selected arrivals. Hence $f=0$.
+
+For irreducible cover XII already gives equality of the groups under
+its pointed alignment (use the displacement-function alignment of
+its proof). For an irreducible source lattice in $G$, the coset
+argument of XVII, Lemma 3 gives $\Ga\subseteq\Lambda$ using only
+cofinite displacement matching after alignment. In either inclusion
+case a proper inclusion is impossible: the scalar heat kernel with
+the common real potential on the finite cover $\Ga\backslash X$ is
+strictly positive by the parabolic maximum principle. Summing over
+the fiber of the observation to obtain the rival diagonal would
+strictly increase it. This last step avoids using an ordinary
+Laplacian large-time volume formula for a Schr\"odinger operator.
+\end{proof}
+
+The common-cover qualification is necessary for unrestricted
+products by XII's opposite gluings with zero potential. Even when
+ordinary heat matches, independent inversion need not preserve a
+coupled potential along a product path. We claim no converse from
+common-cover agreement alone.
+
+\section{What flat means recover}
 Moving Paper~XIII to higher rank ($r\ge2$) is not a routine adaptation,
 for two distinct geometric reasons:
 \begin{enumerate}
-\item \emph{Ribbon drift inside maximal flats.} When $r\ge2$ and $x$ lies at
-distance $D=d_X(x,F)>0$ from the invariant maximal flat $F=\Min(a)$ of a
-regular deck transformation $a\in\Ga$, the geodesic $\eta_k=[x,a^k x]$
-decays exponentially toward $F$ in the transverse directions, yet its
-projection $\pi_F(\eta_k)$ inside $F$ acquires a persistent $O(1)$
-transverse offset $(1-2s)w_\perp$ relative to the axis $[p,a^k p]$.
-Consequently, the loop integral $L_k^{-1}\int_0^{L_k}\tilde f(\eta_k(t))\,dt$
-does \emph{not} converge to the closed-geodesic X-ray transform along
-$\bar a$; instead it averages $f$ over a flat ribbon of width $2|w_\perp|$.
+\item \emph{Drift inside maximal flats.} Projection onto the flat
+may leave a bounded transverse displacement in the interior of a long
+segment. In products the two factor lengths can have different bounded
+endpoint corrections. A power sequence therefore need not reproduce
+the average along the closed geodesic through the projected starting
+point. The numerical example below illustrates this effect.
 \item \emph{Universal sign-flip degeneracy on products.} On a product
 $M=M_1\times\dots\times M_m$, every $a=(a_1,\dots,a_m)$ with $a_i\ne1$
 shares its loop length $d_X(x,ax)$ identically for all $x\in M$ with all
@@ -101,7 +543,7 @@ $2^m$ sign flips $(a_1^{\pm1},\dots,a_m^{\pm1})$, so the unoriented
 loop-length spectrum is never simple for $m\ge2$.
 \end{enumerate}
 
-The main insight of this paper is that both obstructions resolve
+For the purpose of recovering flat averages both obstructions resolve
 simultaneously by replacing powers $a^k$ of a single element with sequences
 $b_n\in\Stab_\Ga(F)$ inside the lattice of a periodic maximal flat
 $T_F=\Stab_\Ga(F)\backslash F$ whose directions $v(b_n)/|v(b_n)|$ approach
@@ -114,12 +556,12 @@ ergodicity, completely washing out the ribbon drift and recovering the
 \[
  \cR f(T_F)\ :=\ \frac{1}{\Vol(T_F)}\int_{T_F}f\,d\Vol_{T_F}.
 \]
-On products $M_1\times\dots\times M_m$, all $2^m$ sign flips share the same
+On products of negatively curved factors, all $2^m$ sign flips share the same
 periodic flat $T_F=\gamma_1\times\dots\times\gamma_m$ and identical
 positive leading Hadamard weights $\Theta^{-1/2}>0$, so they add
 constructively to $2^m\,\cR f(T_F)$ with zero cancellation.
 
-\subsection{Main theorems}
+\subsection{Flat means and variable-curvature products}
 
 Let $(M,g)$ be a closed smooth Riemannian manifold of dimension $d\ge2$
 and nonpositive sectional curvature $K\le0$, with universal cover
@@ -149,8 +591,7 @@ for every periodic maximal flat $T_F\subset M$.
 When $r=1$, periodic maximal flats are closed geodesics, and
 Theorem~\ref{thm:irred} together with Croke--Sharafutdinov \cite{cs}
 recovers Paper~XIII on rank-1 locally symmetric spaces. In higher rank
-$r\ge2$, Theorem~\ref{thm:irred} reduces one-point Schr\"odinger potential
-rigidity to the injectivity of $\cR$ on $C^\infty(M)$ (Open
+$r\ge2$, injectivity of $\cR$ would also imply rigidity on $C^\infty(M)$ (Open
 Problem~\ref{prob:radon}).
 
 On products of closed negatively curved manifolds (which have rank
@@ -202,53 +643,6 @@ then there exist $c>0$ and $R_0>0$ such that for every $R\ge R_0$,
 \]
 even when $\Delta_g+V_1$ and $\Delta_g+V_2$ are globally isospectral.
 \end{corollary}
-
-\section{Hadamard transport on Cartan--Hadamard covers}
-
-Every closed nonpositively curved manifold $M=\Ga\backslash X$ has a
-Cartan--Hadamard universal cover $(X,\tilde g)$: by Cartan--Hadamard,
-$\exp_x:T_x X\to X$ is a global diffeomorphism for every $x\in X$, there
-are no conjugate points, and any two points $x,y\in X$ are joined by a
-unique unit-speed geodesic $\eta_{x,y}:[0,r]\to X$ of length $r=d_X(x,y)$.
-Therefore the global Hadamard parametrix of Paper~XIII (Lemma~6) holds
-without any strict negative curvature assumption.
-
-\begin{lemma}[Hadamard subleading potential difference]\label{lem:hadamard}
-Let $(M,g)=\Ga\backslash(X,\tilde g)$ be a closed nonpositively curved
-manifold of dimension $d\ge2$. If $K_t^{A_1,V_1}(x,y)=K_t^{A_2,V_2}(x,y)$
-on $(t_1,t_2)$, then the cosine wave kernels
-$W_{A_1,V_1}(\,\cdot\,;x,y)=W_{A_2,V_2}(\,\cdot\,;x,y)$ agree in
-$\mathcal D'(\R)$. At any radius $r>0$ attained by a finite set
-$S_r=\{\gamma\in\Ga:d_X(x,\gamma y)=r\}$, the leading and subleading
-Hadamard coefficients satisfy
-\begin{align}
- \sum_{\gamma\in S_r} U_0^{A_1,V_1}(x,\gamma y)
- &=\sum_{\gamma\in S_r} U_0^{A_2,V_2}(x,\gamma y), \label{eq:U0sum}\\
- \sum_{\gamma\in S_r} U_1^{A_1,V_1}(x,\gamma y)
- &=\sum_{\gamma\in S_r} U_1^{A_2,V_2}(x,\gamma y), \label{eq:U1sum}
-\end{align}
-where $U_0^{A,V}(x,z)=\Theta(x,z)^{-1/2}\exp(-i\int_0^r \tilde A(\dot\eta)\,dt)$
-and, whenever $A_1=A_2=A$,
-\begin{equation}\label{eq:U1diff}
- U_1^{A,V_1}(x,z)-U_1^{A,V_2}(x,z)
- =-\frac{U_0^{A,0}(x,z)}{4r}\int_0^r(\tilde V_1-\tilde V_2)(\eta_{x,z}(t))\,dt.
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Analyticity of $K_t^{A,V}(x,y)=\sum_\lambda e^{-t\lambda}E_\lambda(x,y)$
-in $\{\Re t>0\}$ and exponential peeling as $t\to\infty$ give
-$E_\lambda^{(1)}(x,y)=E_\lambda^{(2)}(x,y)$ for every $\lambda$, hence
-equality of the cosine wave kernels $W_{A,V}(s;x,y)=\sum_\lambda
-E_\lambda(x,y)\cos(s\sqrt\lambda)$ in $\mathcal D'(\R)$. By finite
-propagation speed, $W_{A,V}(s;x,y)=\sum_{d_X(x,\gamma y)<S}
-\widetilde W_{\tilde A,\tilde V}(s;x,\gamma y)$ on $|s|<S$. Since $X$ has
-no conjugate points, the global Hadamard expansion of Paper~XIII (Lemma~6)
-holds on $\{0<s<S,\,d_X(x,y)<S\}$, and extracting the singular parts of
-orders $\partial_s\chi_+^{(1-d)/2}(s^2-r^2)$ and
-$\partial_s\chi_+^{(3-d)/2}(s^2-r^2)$ at $s=r$ yields \eqref{eq:U0sum},
-\eqref{eq:U1sum} and \eqref{eq:U1diff}.
-\end{proof}
 
 \section{Generic simplicity on irreducible higher-rank spaces}
 Throughout this paper regular semisimple means geometrically regular,
@@ -555,7 +949,7 @@ $y$. Replace $D$ by the larger endpoint distance to $F$ and $v_n$
 in the projection estimates by $v_n+\pi_F(y)-\pi_F(x)$, with unchanged
 limiting direction.
 
-\section{Proofs of the main theorems}
+\section{Proofs for flat means and variable-curvature products}
 
 \begin{proof}[Proof of Theorem~\ref{thm:irred}]
 Let $x\in\Omega_{\mathrm{reg}}$ be as in Proposition~\ref{prop:irred-simple},
@@ -793,17 +1187,105 @@ a product). Is the periodic-flat Radon transform
 injective?
 \end{problem}
 
-By Theorem~\ref{thm:irred}, an affirmative answer to
-Problem~\ref{prob:radon} immediately yields full $C^\infty$ one-point
-Schr\"odinger potential rigidity on every closed irreducible higher-rank
-locally symmetric space. Note that on a flat torus $\mathbb T^r$ ($r\ge2$),
-there is only one periodic maximal flat ($\mathbb T^r$ itself) and $\cR$
-has infinite-dimensional kernel, whereas on a closed irreducible
-higher-rank locally symmetric space periodic maximal flats are dense in
-the space of all maximal flats $G/MA$ (Mostow \cite{mostow},
-Prasad--Raghunathan \cite{pr}) and equidistribute.
+Theorem~\ref{thm:variance} bypasses this question using information
+lost by taking averages. Density of periodic flats alone gives no
+localization of a whole-flat mean.
+\subsection{Injectivity with a shrinking band of flat characters}
+
+The following gives a quantitative intermediate result for the
+transform itself. It uses additional data on each flat. No extraction
+of those additional data from the heat curve is assumed.
+
+\begin{theorem}\label{thm:flatband}
+On a compact quotient by a torsion-free irreducible lattice in
+$G=\Isom(X)^0$, let $\Lambda_F$ be the full translation lattice of a
+periodic maximal flat. Set $P(F)$ equal to the minimum length of a
+regular vector of $\Lambda_F$. Let $w:[0,\infty)\to(0,\infty)$ be nonincreasing with
+$Lw(L)/\log L\to\infty$. For example one may take
+$w(L)=c\log^{1+\eta}(e+L)/(1+L)$ for large $L$, with
+$c,\eta>0$ and a monotone extension near zero. Then
+a smooth scalar function is determined by its Fourier coefficients
+on the translation tori at
+\[
+ \xi\in\Lambda_F^*=\{\xi:\langle\xi,\Lambda_F\rangle\subset 2\pi\Z\},
+ \qquad |\xi|\le w(P(F)).
+\]
+The origin and orthonormal frame on each torus are fixed when
+comparing coefficients. Equivalently one can specify the low-frequency
+projection as a function on each immersed torus.
+\end{theorem}
+\begin{proof}
+Fix a unit regular $H$. For every sufficiently large $T$, every frame
+$y$ in $Y=\Ga\backslash G$ is within $C e^{-\delta T}$ of a frame
+$y'$ of a periodic flat with $P(F)\le 2T$. Here is the uniform argument.
+Take the same normalized smooth bump about $y$ at times $0,T$,
+of radius $e^{-\delta T}$. The finitely many norms in two-point
+mixing cost at most $C e^{C'\delta T}$ by compactness. Choose
+$\delta$ small so mixing gives a positive intersection, uniformly
+in $y$. In the frame $y$ this gives a conjugated lattice element
+$u\exp(TH)v^{-1}$ with $u,v$ within $O(e^{-\delta T})$ of the identity.
+As in the selection step, the boundary maps on fixed opposite
+chamber charts have Lipschitz constant below $1/2$ for large $T$,
+and move the chart origins by $O(e^{-\delta T})$. Their fixed
+pair therefore has a local frame at that distance, with translation
+$TH+O(e^{-\delta T})$. The minimum flat is periodic. Indeed the
+centralizer of the element acts cocompactly on its minimum set:
+move minimizing points into a fixed compact fundamental set, where
+only finitely many conjugates have the given bounded displacement,
+and correct by fixed representatives for these conjugates. The
+translation subgroup has finite index on the flat by Bieberbach.
+
+Suppose the indicated coefficients vanish. Choose a nonnegative
+Schwartz probability density $\psi$ on $\mathfrak a$ with Fourier
+support in the unit ball, for instance the normalized squared modulus
+of a Schwartz function of half that bandwidth. Write
+$h=\min(1,w(2T))$, $B=Th$, and $n=\lfloor B\rfloor$.
+Normalize $\psi(h Z/n)^n$ to a probability density $k_T(Z)$,
+choosing $\psi$ with strict maximum at zero, as obtained from a
+nonnegative, nonzero smooth Fourier bump in that construction.
+The Fourier support of $k_T$ lies in the ball of radius $h$.
+For every fixed $c_1>0$ its mass outside $|Z|\le c_1 T$ is
+$O(e^{-c_2 n})$ with $c_2>0$. Indeed in the rescaled variable
+the supremum outside radius $c_1$ is strictly below the maximum.
+Compare with a small ball of larger minimum and retain one
+integrable factor for the tail. Moreover $|\widehat k_T|\ge 1/2$
+on $|\xi|\le c_3/T$ for large $T$, by the mass bound with $c_1=1$
+and $|1-e^{iu}|\le |u|$.
+
+Now $A_T f(y)=\int k_T(Z) f(y\exp Z)\,dZ$ is zero at the nearby
+periodic frame $y'$ by Fourier expansion, since $h\le w(P(F))$.
+Compact twists cause no change by right $K$-invariance. For
+$|Z|\le c_1 T$ the two translated frames are within
+$C e^{-\delta T+C_2|Z|}$ by the adjoint bound. Choose $c_1$ small.
+Since $n/\log T\to\infty$, the tail bound implies that
+$\|A_T f\|_\infty$ decays faster than any power of $T$.
+
+Integration first gives mean zero. If $f\ne0$, the correlation
+density $\widehat C$ on the full Cartan dual in the variance proof
+is nonnegative, nonzero and real analytic by exponential decay.
+Its first nonzero homogeneous Taylor term at zero has some finite
+degree $k$ and is nonnegative and positive on an open cone. Therefore
+\[
+ \|A_T f\|_2^2=(2\pi)^{-r}
+ \int|\widehat k_T(\xi)|^2\widehat C(\xi)\,d\xi
+ \ \ge c_f T^{-r-k}
+\]
+for large $R$ by rescaling a small ball in that cone. Contradiction.
+\end{proof}
+
+The proof needs a growing ratio between the shadowed radius and
+the averaging scale. It supplies neither a bound of order $1/P(F)$
+nor the zero-character assertion. Volume or diameter of a flat
+is not interchangeable with $P(F)$ here.
 
 \section{Numerical verification}
+
+The script \texttt{checks/loop-variance.py} tests the sign count in
+an exactly conditioned Gaussian chain model, compares both endpoints
+of the horospherical construction with direct matrix geodesics in
+$\mathrm{SL}_3/\mathrm{SO}(3)$, and checks the angular integral for
+a model density vanishing at zero. These are finite diagnostics.
+They do not test multiple mixing on a lattice quotient.
 
 The numerical checks in \texttt{checks/higher-rank-potential.py} illustrate three steps.
 \begin{enumerate}
@@ -828,6 +1310,12 @@ average $2.5022$ against the exact torus average $2.5000$.
 \end{enumerate}
 
 \begin{thebibliography}{9}
+\bibitem{gui} C. Guillarmou, \emph{Invariant distributions and
+X-ray transform for Anosov flows}, arXiv:1408.4732.
+\bibitem{beg} M. Bj\"orklund, M. Einsiedler and A. Gorodnik,
+\emph{Quantitative multiple mixing}, arXiv:1701.00945, Theorem 1.1.
+\bibitem{gap} A. Gorodnik and A. Nevo, \emph{The Ergodic Theory of Lattice
+Subgroups}, Section 3.7.
 \bibitem{cs} C.~B.~Croke and V.~A.~Sharafutdinov,
 \emph{Spectral rigidity of a compact negatively curved manifold},
 Topology \textbf{37} (1998), 1265--1273.
