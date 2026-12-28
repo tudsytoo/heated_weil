@@ -54,8 +54,10 @@ after reversal of any subset of lattice blocks. Separately, we recover
 periodic-flat means from heat and prove injectivity of an augmented
 flat transform with a shrinking frequency band for irreducible
 lattices. Injectivity of means alone remains open. We also treat
-products of variable negatively curved manifolds and split magnetic
-fields under the hypotheses stated below.
+general real magnetic one-forms on products of negatively curved
+manifolds by insertion of closed paths. We give a finite-length
+estimate, a generic heat sampling theorem for affine families and a
+finite-volume scalar extension for potentials constant near infinity.
 \end{abstract}
 
 \section{Introduction and main results}
@@ -79,6 +81,25 @@ In particular, a nonzero spectral density on a Euclidean space
 of rank at least two can be detected by some central hyperplane,
 even if the density itself vanishes at the origin.
 
+\begin{center}
+\small
+\begin{tabular}{@{}p{.21\linewidth}p{.38\linewidth}p{.33\linewidth}@{}}
+\toprule
+Read & Result & Main inputs\\
+\midrule
+Part I, Sections~2--3 & Scalar fluctuations and joint recovery &
+Transport, multiple mixing, XII for alignment and XVII for linked blocks\\
+Part I, Section~4 & Quantitative bounds, heat sampling and cusps &
+Scaled bumps, incidence, local spectral calculus\\
+Part II, Sections~5--8 & Periodic-flat means, variable curvature and magnetic fields &
+Jacobi estimates, irrational rays, geodesic mixing, abelian phases\\
+Part II, Section~9 & Shrinking-band flat transform &
+Closing and two-point mixing. Means alone remain open\\
+Section~10 & Numerical diagnostics & Compact product surface and model tests\\
+\bottomrule
+\end{tabular}
+\end{center}
+
 \begin{corollary}[Every-octave spectral discrepancy]\label{cor:main-bands}
 Under the fixed-metric hypotheses and genericity conclusion of
 Theorem~\ref{thm:variance}, take distinct smooth real potentials.
@@ -92,6 +113,7 @@ $c>0$ and all sufficiently large $R$,
 The proof is included in Section~\ref{sec:fluct}.
 \end{corollary}
 
+\part*{I. Scalar rigidity from fluctuations}
 \section{Hadamard transport on Cartan--Hadamard covers}
 
 Every closed nonpositively curved manifold $M=\Ga\backslash X$ has a
@@ -164,10 +186,113 @@ sufficiently long positive arrival. For distinct potentials the two
 octave lower bounds of Corollary~\ref{cor:main-bands} follow as well.
 \end{theorem}
 
-We give the proof in steps. The irreducible-cover case uses only the
-regular-element geometry and mixing below. Passing to arbitrary
+We give the proof in steps. For an irreducible cover of rank at least two we use
+regular-element geometry and mixing. In rank one we also use
+Anosov inversion. Passing to arbitrary
 products uses the generic coset construction of XVII, Lemma 3.
 The lattice and all finite covers in this section are fixed.
+
+\subsection*{First read: a compact $\mathrm{SL}_3(\R)/\mathrm{SO}(3)$ quotient}
+
+Here is the argument in the simplest higher-rank case. Let
+$G=\mathrm{SL}_3(\R)$, $K=\mathrm{SO}(3)$, $\Ga<G$ a torsion-free
+uniform lattice, $o=K$ the observed lift after conjugation, and
+$Y=\Ga\backslash G$ with Haar probability. Write $f=V_1-V_2$,
+also viewed on $Y$. We prove the fixed-metric result of this section
+in this case without using arithmetic genericity or rank-one inversion.
+
+\paragraph{Which integrals are measured?}
+Exclude accidental coincidences of the countably many distinct analytic
+squared displacement functions. A regular real split element $g$ has
+minimum set its diagonal flat in a suitable frame. A label $h$ with the
+same function preserves this minimum set and translates it, since its
+displacement there is constant. In this frame both are diagonal with
+possible signs. Write $B,C$ for the log absolute diagonals. The block
+in rows $i,j$ gives a hyperbolic plane of curvature $-\kappa^2$ times
+the complementary line. Along a unit normal in this plane, the squared
+displacement is
+\[
+ q(s)=|B_\perp|^2+\kappa^{-2}
+ \operatorname{arcosh}^2\big(\cosh a+(\cosh a-u)\sinh^2(\kappa s)\big),
+ \quad a=|B_i-B_j|,\quad u=\pm1.
+\]
+This follows from hyperbolic Fermi coordinates, with $u$ the action
+on the normal. The ratio of $q''(0)$ to
+$8\exp(\kappa\lim_{s\to\infty}(\sqrt{q(s)}-2s))$ is $a/\sinh a$
+(use the continuous value at zero). A constant profile cannot match.
+Strict decrease recovers all three labeled differences in absolute
+value. Points on a line with these distances agree up to translation
+and reversal, and the zero trace in log coordinates removes translation.
+After inversion if needed $hg^{-1}$ fixes a point, so it is trivial.
+Lemma~\ref{lem:hadamard} and reversal now give zero integral of $f$
+on $[o,go]$.
+
+\paragraph{Selecting long returns.}
+Take any unit traceless diagonal $H$ with distinct entries and
+$a_t=\exp(tH)$. Weight $Y$ by $B_\epsilon(y)B_\epsilon(ya_T)$
+and normalize, where the nonnegative smooth bump has integral one
+and radius $\epsilon$ at the identity. In lifts $u a_T=g v$ with
+$u,v$ near identity. For small $\epsilon$ and large $T$, $g$ has
+distinct positive eigenvalues: order the entries of $H$ decreasingly
+and apply the following argument to $a_T v^{-1}u$ and its second
+exterior power. After division by the largest diagonal exponential
+each is close to a rank-one matrix whose simple nonzero eigenvalue
+is close to one. Thus each has a real positive simple dominant
+eigenvalue. Taking ratios and the determinant gives the assertion.
+
+\paragraph{The conditioned variance.}
+For a smooth centered $F$ let $I_T=T^{-1/2}\int_0^T F(ya_t)\,dt$.
+Then at fixed $\epsilon$,
+\[
+ \mathbb E_T I_T^2\longrightarrow
+ V(H)=\int_\R\int_Y F(y)F(ya_s)\,dm(y)\,ds.
+\]
+Indeed two-point mixing normalizes the weights. Discard end strips
+of length $D\log T$ at cost $O(\log T/\sqrt T)$ in $I_T$.
+In the remaining square, when $|s-t|>d_0\log T$, four-point mixing
+\cite{beg} gives $O_\epsilon(T^{-3})$ for the weighted correlation
+by centering and large $d_0$. Otherwise cluster the inner pair at
+the earlier time. The smooth norm costs at most $C T^{C'd_0}$,
+absorbed by three-point mixing with the two endpoints on taking
+$D$ large after $d_0$. Thus one can replace by the Haar correlation
+throughout with error $O_\epsilon(T^{-3})$. Integrating and using
+exponential decay proves the limit. The same proof gives bounded
+second moments with a limiting bound independent of the bumps for
+smooth families $F(t/T,\cdot)$ centered at each parameter. Thus a
+bounded deterministic end correction causes no difficulty.
+
+\paragraph{Neutral drift.}
+Write $u^{-1}o=n_+\exp Z_0\,o$, $v^{-1}o=n_-\exp Z_1\,o$ by
+triangular decompositions with upper and lower unipotents relative
+to the order of $H$. All coordinates are $O(\epsilon)$. For
+$Z(w)=(1-w)Z_0+w Z_1$ the geodesic
+\[
+ u n_+ (a_T n_- a_{-T})a_t\exp Z(t/T)\,o
+\]
+misses the required endpoints by $O(\epsilon e^{-cT})$. Convexity
+gives the same error throughout. Removing unipotents by conjugation
+costs $O(\epsilon(e^{-ct}+e^{-c(T-t)}))$. The remaining shift is
+affine in time. For free parameters $z=(Z_0,Z_1)$ in a fixed
+four-dimensional box, write $I_T(z)$ for the integral with that
+shift. All positive parameter derivatives have centered integrands.
+Sobolev embedding bounds $\mathbb E_T\sup_z|\nabla I_T(z)|^2$
+by a constant times the sum of integrated second moments of
+derivatives of orders one through four. The preceding uniform
+estimates bound its limsup independently of $\epsilon$. Thus even
+the actual sample-dependent shift costs $O(\epsilon)$ in limiting
+root mean square at scale $\sqrt T$.
+
+\paragraph{Conclusion.}
+Take $F=f-\int f$. The exact integral vanishes. Division by $T$
+first gives mean zero. At scale $\sqrt T$ the endpoint comparison
+then gives $\sqrt{V(H)}\le C_H\epsilon$, so $V(H)=0$. But the
+two-dimensional Cartan correlation $C(Z)=\int f(y)f(y\exp Z)\,dm$
+decays exponentially with its derivatives by mixing. Its Fourier
+transform is nonnegative and continuous, with positive integral
+if $f\ne0$. Fourier inversion gives $2\pi V(H)=
+\int_{\xi\perp H}\widehat C(\xi)\,d\xi$. A positive open patch
+meets a line with regular normal, a contradiction. This completes
+the example. We next account for coincident arrivals on products.
 
 \subsection{Selecting arrivals}
 Write $G=\Isom(X)^0$. By the lattice decomposition as in XII, take
@@ -193,7 +318,7 @@ $g_i$ in it whose minimum flat comes sufficiently close to $o_i$,
  \quad\Longrightarrow\quad h_i=g_i^{\pm1},
  \qquad f_h(z)=d(z,hz).
 \]
-Indeed, in XVII, Lemma 3 the profinitely open subcoset is chosen
+Indeed, XVII, Lemma 3 states this full subcoset conclusion. The subcoset is chosen
 \emph{before} the deep element. The rest of that proof applies to
 every regular element of this subcoset with flat meeting the chosen
 free ball. For a single simple factor no coset restriction is needed.
@@ -253,7 +378,40 @@ Define $J_\sigma(F)=\int_0^T F((y_i a_{i,t_i^\sigma})_i)\,dt$.
 
 Write $\overline V_S(H)=2^{-|S|}\sum_{\sigma_S} V_S(\sigma_S H_S)$
 for the average over independent block signs.
-\begin{lemma}\label{lem:bridge}
+\begin{lemma}[Uniform estimates on the interior square]\label{lem:cluster}
+Take normalized bumps formed by scaling fixed smooth profiles in
+frame charts, and put $L=\log(T/\epsilon)$, $T\ge2$, $0<\epsilon<1$.
+For $T\ge4DL$, on $I=[DL,T-DL]$ each one-block conditioned pair
+correlation differs from its Haar counterpart by at most
+$C T^{-3}\|F\|_{C^k}\|G\|_{C^k}$ for some fixed $k$.
+The analogous single-insertion estimate holds. Constants may be
+chosen uniformly on compact sets of regular directions.
+\end{lemma}
+\begin{proof}
+Use the strong spectral gap on each irreducible block \cite{gap}
+and \cite[Theorem 1.1]{beg} for orders two through four. Along the
+line let $\delta>0$ be a common exponential rate in the minimum
+time separation. The two bump norms together cost at most
+$C\epsilon^{-p}$ for fixed $p$, by scaling. The denominator is
+$1+O(\epsilon^{-p}e^{-\delta T})$ and is bounded below by $1/2$
+after increasing $D$. Suppress the displayed test norms. For insertion
+times $p_1,p_2\in I$ separated by more than $d_0 L$, four-point
+mixing and ordinary two-point mixing give error at most
+$C\epsilon^{-p}e^{-\delta d_0 L}$, provided $D>d_0$.
+Otherwise cluster at the earlier time. The translated product has
+norm at most $C e^{A d_0 L}$ by the adjoint derivative bound.
+Three-point mixing with the two endpoints thus gives error at most
+\[
+ C\epsilon^{-p} e^{(A d_0-\delta D)L}.
+\]
+Take $\delta d_0>p+4$ and $\delta D>p+4+A d_0$, increasing $D$
+as needed. These inequalities absorb normalization and also cover
+one insertion by three-point mixing. Fixed arbitrary smooth bumps
+give the same asymptotic argument with constants depending on them.
+\end{proof}
+
+
+\begin{lemma}[Conditioned second moments]\label{lem:bridge}
 For $F$ of mean zero and fixed regular $H$,
 \[
  \lim_{T\to\infty}\mathbb E_T
@@ -268,34 +426,23 @@ and independent of the chosen bumps.
 \end{lemma}
 
 \begin{proof}
-Use the strong spectral gap for each irreducible lattice in a
-semisimple group without compact factors \cite{gap}, and exponential
-multiple mixing through order four \cite[Theorem 1.1]{beg}.
-Thus correlations in a single block at separated times factor with
-error $O(e^{-c\min |t_j-t_k|})$ times fixed smooth norms, since
-Cartan distance along the chosen line is linear. In particular the
-normalizations tend to one. The same two-point estimate in all
-Cartan directions gives the asserted decay by separate centering.
+First use products of smooth one-block functions, centered in each
+active coordinate. Restrict both variables to $I$ of the preceding
+lemma, at cost $O(L/\sqrt T)$ in the normalized integral. In the
+square $I^2$ consider the two strips $|s-t|\le d_0L$ and
+$|T-s-t|\le d_0L$. In a given block the first applies for equal
+time orientations, the second for opposite ones. Off both strips
+every active pair decorrelates. On either strip alone the corresponding
+pair clusters, while pairs of the other orientation decorrelate.
+In the intersection both kinds cluster, each within its own
+independent block. Lemma~\ref{lem:cluster} applies throughout,
+replacing each block by its Haar pair correlation with error
+$O(T^{-3})$. A block present on only one side gives zero after
+replacement. The integrated error divided by $T$ is $O(T^{-2})$.
+By two-point mixing in arbitrary Cartan directions the surviving
+correlations decay exponentially in $|Z|$ by separate centering.
 
-Here are details of the time integration. First use products of
-smooth one-block functions, centering each active factor. Expand the
-second moment over $t,s\in[0,T]$. Delete the two end intervals of
-length $D\log T$ in each single integral. This costs
-$O(D\log T/\sqrt T)$ in normalized supremum norm.
-For a block active in both terms write $p=t_i^\sigma,q=s_i^\tau$.
-If $|p-q|>d_0\log T$, four-point mixing gives a normalized expectation
-$O(T^{-3})$ for large $d_0$ and $D>d_0$. The unconditioned pair
-correlation is then equally small. Otherwise cluster the two interior
-functions at the earlier time. Its fixed smooth norm grows by at most
-$C e^{C' d_0\log T}$ by the adjoint action. Three-point mixing with
-the two endpoints now gives the unconditioned pair correlation to
-$O(T^{-3})$ by choosing $D$ sufficiently large after $d_0$.
-A block active on only one side gives $O(T^{-3})$ by three-point
-mixing. Inactive blocks give one. Constants may depend on the fixed
-bumps. These errors vanish even after integrating over the square
-and dividing by $T$.
-
-Only equal active sets survive. If $\tau_S=\sigma_S$ the covariance is
+If $\tau_S=\sigma_S$ the covariance is
 $C_S((s-t)\sigma_S H_S)$. If $\tau_S=-\sigma_S$ it is
 $C_S((T-s-t)\sigma_S H_S)$. Either gives $V_S(\sigma_S H_S)$
 after integration and division by $T$ in the limit by dominated
@@ -340,24 +487,39 @@ past $a_t$. Thus, up to integrated error $O_f(\epsilon)$, each
 exact integral in \eqref{eq:sumexact} is the corresponding $J_\sigma$
 with extra right shifts $\exp Z_i(t_i^\sigma/T)$.
 
-It is essential that the neutral shifts depend on the sampled frame.
-To control them, first regard all $2\sum_i\dim\mathfrak a_i$ endpoint
-parameters as independent constants $z$ in a fixed box around zero.
-Let $L_T(z)$ be the shifted integral divided by $\sqrt T$ for a fixed
-sign. Every positive-order $z$ derivative has spatial mean zero in
-its integrand by Haar invariance, with smooth dependence on slow
-time and parameters. The individual bounds of Lemma~\ref{lem:bridge}
-and Sobolev embedding in the parameter box give
+\begin{lemma}[Pinning a frame-dependent shift]\label{lem:pinning}
+For the scaled bumps of Lemma~\ref{lem:cluster}, $T\ge4DL$,
+the root mean square difference between the exact normalized path
+integral and the unshifted one, for each sign, is at most
 \[
- \limsup_T\mathbb E_T\sup_z|\nabla_z L_T(z)|^2\le C_{f,H}.
+ C\|f\|_{C^k}\epsilon(1+L/\sqrt T)
 \]
-Indeed apply the integrated square bounds through any integer order
-greater than half the box dimension plus one. The mixing errors above
-are uniform over the box for fixed bumps and vanish before the bumps
-shrink. The mean value theorem now permits arbitrary frame-dependent
-parameters of size $O(\epsilon)$ at cost $O(\epsilon)$ in limiting
-$L^2$. A pointwise Lipschitz estimate on $f$ alone would lose
-$\sqrt T$ here.
+for a sufficiently large fixed $k$. The second moment is bounded
+by the square of this expression.
+\end{lemma}
+\begin{proof}
+Regard the $q=2\sum_i\dim\mathfrak a_i$ endpoint parameters as
+independent variables $z$ in a fixed box $Q$ containing zero in
+its interior. Write $L_T(z)$ for the shifted integral divided by
+$\sqrt T$. Every positive-order parameter derivative has centered
+spatial integrand by Haar invariance, with uniformly bounded slow-time
+weights. For an integer $s>q/2$, Sobolev embedding gives
+\[
+ \mathbb E_T\sup_Q|\nabla L_T|^2
+ \le C_Q\sum_{1\le|\nu|\le s+1}\int_Q
+       \mathbb E_T|\partial_z^\nu L_T(z)|^2\,dz
+ \le C\|f\|_{C^k}^2(1+L^2/T).
+\]
+For the second inequality the interior correlations are bounded by
+an integrable exponential in $|t-s'|$ plus $O(T^{-3})$ as in the
+preceding proof, using the same sign on both copies. The two deleted
+ends cost $O(L/\sqrt T)$ in normalized supremum norm. All constants
+are uniform on $Q$, increasing $k$ for the parameter derivatives
+and the summable product expansion. Apply the mean value theorem
+inside each sample with $|z|\le C\epsilon$, then include the
+$O(\epsilon/\sqrt T)$ horospherical error. In particular one may
+take $T\to\infty$ at fixed $\epsilon$ before letting $\epsilon\to0$.
+\end{proof}
 
 \subsection{Why a nonzero potential must fluctuate}
 Apply the preceding comparison to \eqref{eq:sumexact}. Dividing by
@@ -434,7 +596,7 @@ At the selected arrivals these are obtained from the first subleading
 coefficient by subtracting the known geometric term and dividing by
 the known weight, with the constant-speed conversion.
 
-\begin{corollary}\label{cor:energy}
+\begin{corollary}[Averaged energy]\label{cor:energy}
 With $d\omega$ uniform probability on the unit sphere in $\mathfrak a$,
 and $f_\lambda$ the projection to Laplace eigenvalue $\lambda$,
 \[
@@ -526,6 +688,175 @@ ordinary heat matches, independent inversion need not preserve a
 coupled potential along a product path. We claim no converse from
 common-cover agreement alone.
 
+\section{Length, sampling and finite volume}
+\subsection{Finite lengths, finite samples and stability}
+Let $B_T(f)$ denote the left side of \eqref{eq:sumexact} divided by
+$\sqrt T$, without assuming vanishing. It is a random linear
+functional supported on finitely many arrivals at each fixed $T$
+by properness. Put
+$Q_H(f)=\sum_{S\ne\emptyset}2^{1-|S|}\overline V_S(H)$.
+Constants below depend on the quotient, point, cosets and direction.
+\begin{theorem}[Finite-length estimate]\label{thm:finite-length}
+For the scaled frame bumps, sufficiently small $\epsilon$, sufficiently
+large $T$ and $4D\log(T/\epsilon)\le T$,
+\[
+ \left|\|B_T(f)\|_{L^2(\mathbb P_T)}-\sqrt{Q_H(f)}\right|
+ \le C\|f\|_{C^k}\left(\epsilon+
+ \frac{\log(T/\epsilon)}{\sqrt T}\right)
+ \qquad(\textstyle\int f=0).
+\]
+For arbitrary $f$ replace the norm by the standard deviation.
+Also $|\mathbb E_T B_T(f)-\sqrt T\int f|\le
+C\|f\|_{C^k}(\epsilon+L/\sqrt T)$.
+In particular $\epsilon=T^{-1/2}$ gives $O(\log T/\sqrt T)$.
+\end{theorem}
+\begin{proof}
+For a centered observable first use the unshifted integral restricted
+to $I$. Lemma~\ref{lem:cluster} and the sign computation in
+Lemma~\ref{lem:bridge} give squared norm
+$(|I|/T)Q_H(f)+O(\|f\|_{C^k}^2/T)$. Indeed the two parallel cases
+have finite first absolute correlation moment, the crossing case
+has bounded double integral, and the integrated mixing error is
+$O(T^{-2})$. The tensor expansion requires only finitely many
+derivatives by polynomial eigenvalue counting. Taking square roots
+costs $O(T^{-1/2})$ even for zero variance. Restore the ends and
+apply Lemma~\ref{lem:pinning}. The interior first moment is
+$O(T^{-5/2})$ times the smooth norm by the single-insertion bound.
+These estimates give the asserted mean and standard deviation since
+a constant contributes exactly $\sqrt T$ times itself.
+\end{proof}
+
+\begin{corollary}[Finite loop design]\label{cor:design}
+Let $E$ be any fixed finite-dimensional space of smooth real
+potentials enlarged to include constants. On the centered part take
+finitely many regular directions $H_j$ with
+$\sum_{j=1}^J Q_{H_j}(f)\ge a\|f\|_2^2$, $a>0$. These exist by
+the positivity proof and compactness of the unit sphere, since
+each $Q_H$ is continuous on $E$. For $\epsilon=T^{-1/2}$ choose
+$T$ large enough for the preceding estimates and
+\[
+ \sqrt J C \sup_{f\in E,\ \|f\|_2=1}\|f\|_{C^k}
+ \frac{1+\tfrac32\log T}{\sqrt T}\le \sqrt a/2 .
+\]
+Then $\sum_j\operatorname{Var}_{T,j} B_T(f)\ge
+(a/4)\|f-\int f\|_2^2$. A centered coefficient fit with errors of
+joint weighted root mean square at most $\eta$ has error at most
+$2\eta/\sqrt a$ by the pseudoinverse. One weighted mean of these readings determines
+the constant after subtracting the centered contribution. For a
+purely constant model omit the centered estimate.
+\end{corollary}
+\begin{proof}
+Apply the reverse triangle inequality to the vector of standard
+deviations. Subtracting each known sampling mean is an orthogonal
+projection in the data norm. The remaining measurement operator
+has the stated minimum singular value. Its weights are the known
+frame probabilities of finitely many labels. For a purely constant
+model just one loop suffices.
+\end{proof}
+These bounds specify dependence on length and radius, not numerical
+mixing constants. In a fixed Laplace cutoff space the smooth norm
+factor is at most $C_s(1+\Lambda)^{s/2}$ by elliptic Sobolev embedding
+for $s>k+d/2$. The design, its angular lower bound and the onset
+threshold can still depend on the cutoff. Each loop functional uses
+the known conversion from physical arclength to time $T$, and division
+by the leading amplitude. Measurement noise before division can thus
+be substantially amplified.
+
+\begin{theorem}[Actual heat samples]\label{thm:heat-samples}
+On the fixed closed geometry of Theorem~\ref{thm:variance} at a good
+point, let the potential vary over an affine space of dimension
+$n\ge1$ of smooth real functions. Almost every schedule of $2n+1$
+times in any open positive interval gives a one-to-one immersion of
+the entire parameter space by return heat values. On every compact
+parameter set its inverse is Lipschitz. This is a sufficient count.
+\end{theorem}
+\begin{proof}
+Write $D(p,t)$ for the heat observation. Bounded multiplication
+perturbations and heat smoothing give joint smoothness and positive
+time analyticity, also after parameter differentiation. For example
+use the Duhamel series locally in $p$ and factor off smoothing on a
+positive time subinterval. We verify that no nonzero tangent $h$
+annihilates the full time curve. Shift by a fixed constant locally
+so the operators are positive. The differentiated cosine kernel is
+an even tempered distribution in wave time. Indeed the derivative
+of the propagator is a Duhamel integral of the sine propagator
+divided by the square root, multiplication by $h$, and the cosine
+propagator. For point evaluation use the identity
+$\cos(s\sqrt H)=(1+H)^{-l}(1-\partial_s^2)^l\cos(s\sqrt H)$,
+with $l$ large, before differentiating. The bounded propagators
+on the Sobolev scale and the differentiated smoothing factor then
+give polynomial growth after testing.
+
+The heat derivative is its pairing with the Gaussian heat window.
+Vanishing for all positive times implies the even distribution
+vanishes: push forward by $s\mapsto s^2$ and use Laplace uniqueness
+on the positive half-line, then use that smooth even tests are smooth
+functions of $s^2$ there. Differentiation of the local transport
+expansion is valid by smooth recursions and the differentiated
+Duhamel remainder with sufficiently many terms. Its first varying
+coefficient at each arrival is exactly the weighted loop functional
+of $h$ in \eqref{eq:U1diff}. Theorem~\ref{thm:variance} forces $h=0$.
+
+For distinct parameters the difference of curves is nonzero by the
+same theorem. At a collision of $m$ samples stratify by the finite
+orders of their time zeros. Differentiating each equation one less
+than its order gives an invertible diagonal time Jacobian. Thus
+collisions in each stratum lie on countably many local graphs over
+parameter pairs of dimension $2n$. Their projections to schedules
+are null for $m>2n$. The same argument for the tangent curve on
+parameters times unit tangent vectors uses dimension $2n-1$.
+Finally the smallest singular value has positive minimum on a
+compact set. Uniform continuity of the derivative gives a lower
+Lipschitz bound on nearby pairs by Taylor expansion, and compactness
+and injectivity give one on the remaining pairs.
+\end{proof}
+Unlike the loop bound, this argument does not compute a conditioning
+constant for a given schedule. For any fixed finite loop list the
+wave and heat continuation arguments in XVI also apply to each
+summed coefficient here: use the same bandpass test, replacing the
+single reversed-pair integral by the full weighted sum in
+\eqref{eq:U1diff}. All other arrivals are separated locally by
+properness. This gives the fixed-list rates on bounded smooth
+priors, without uniformity in the largest chosen arrival.
+
+\subsection{A finite-volume extension}
+\begin{theorem}[Irreducible finite-volume quotients]\label{thm:cusp}
+For a fixed torsion-free irreducible lattice of finite covolume in
+$G=\Isom(X)^0$ of total real rank at least two, the one-point
+uniqueness conclusion holds for smooth real potentials which are
+constant outside a compact set, allowing different constants. The
+quotient is known. We make no assertion of joint metric recovery
+or uniform stability in the cusps.
+\end{theorem}
+\begin{proof}
+For bounded potentials, shift to positivity. Domination by ordinary
+heat and the fixed-point heat bound from XII, Section 10, give
+polynomial local spectral growth, including continuous spectrum.
+Laplace uniqueness after heat damping, then cosine transformation,
+gives the wave distribution. Finite propagation and local Hadamard
+transport at every fixed arrival are unchanged. Selection of one
+irreducible block uses the finite-covolume form of XVII. The further
+finite-index quotient is still irreducible.
+
+On this single frame quotient the centered lift is a constant plus
+a smooth compactly supported function. In the mixing estimates expand
+constants out first, applying \cite{beg} only to compactly supported
+insertions. Clustered products have one factor on a fixed compact
+support after placing the cluster at its earlier nonconstant insertion.
+Their norms grow at most exponentially in the gap by adjoint bounds
+on that compact set. A single nonconstant insertion needs no cluster.
+The endpoint bumps remain in fixed compact charts, and bounded
+Cartan shifts of the nonconstant part have a common compact support.
+Thus the one-block variance and parameter bounds apply directly,
+without a compact eigenbasis expansion. The endpoint comparison
+uses only a globally bounded gradient. The full Cartan correlation
+of the centered lift and its derivatives decay exponentially by
+two-point mixing after subtracting means. The hyperplane argument
+now proves the assertion. No cutoff in geodesic excursion depth
+is required for this class of potentials.
+\end{proof}
+
+\part*{II. Flat averages and magnetic recovery}
 \section{What flat means recover}
 Moving Paper~XIII to higher rank ($r\ge2$) is not a routine adaptation,
 for two distinct geometric reasons:
@@ -617,16 +948,14 @@ $V_1,V_2\in C^\infty(M,\R)$,
 Let $M=M_1\times\dots\times M_m$ ($m\ge1$) be as in
 Theorem~\ref{thm:prod-pot} (no real analyticity or metric genericity
 needed). For almost every ordered pair $(x,y)\in M^2$, if
-$A_k=\sum_{j=1}^m\pi_j^* A_{k,j}$ ($A_{k,j}\in\Omega^1(M_j,\R)$, $k=1,2$)
-are product-split magnetic $1$-forms and $V_1,V_2\in C^\infty(M,\R)$
+$A_1,A_2\in\Omega^1(M,\R)$ are arbitrary smooth real magnetic
+forms and $V_1,V_2\in C^\infty(M,\R)$
 satisfy $K_t^{A_1,V_1}(x,y)=K_t^{A_2,V_2}(x,y)$ on $(t_1,t_2)$, then there
 exists $u\in C^\infty(M,S^1)$ with $u(x)=u(y)$ such that
 \[
  A_2=A_1-iu^{-1}du\qquad\text{and}\qquad V_1\equiv V_2.
 \]
-More generally, for arbitrary $A_1,A_2\in\Omega^1(M,\R)$, the same data
-determine the factor-slice magnetic fields $(dA_k)|_{\{z'\}\times M_j}$
-for every $j\in\{1,\dots,m\}$ and every $z'\in\prod_{i\ne j}M_i$.
+In particular all mixed components of the magnetic curvature agree.
 \end{theorem}
 
 Writing $\mu_{V,x}=\sum_{\lambda>0}E_\lambda^V(x,x)\delta_{\sqrt\lambda}$,
@@ -1052,7 +1381,7 @@ induction hypothesis gives $f(z_1,\cdot)\equiv0$. Thus $V_1\equiv V_2$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:prod-mag}]
-On the products considered here almost every pair has simple directed
+On the products considered here almost every distinct pair has simple directed
 spectrum as in XIII, since the gradients in $x$ of squared distances to
 two distinct lifted targets differ by global injectivity of $\exp_x$.
 Fix such a pair $(x,y)$ and set $\alpha=A_1-A_2\in\Omega^1(M,\R)$. By
@@ -1151,17 +1480,100 @@ By the $S^1$-Liv\v{s}ic theorem on each negatively curved slice
 $\{z'\}\times M_j$ (Paper~XIII, Section~4), the restriction
 $\alpha|_{\{z'\}\times M_j}$ is closed with $2\pi\Z$ periods, so
 $(dA_1)|_{\{z'\}\times M_j}=(dA_2)|_{\{z'\}\times M_j}$ for every $j$ and
-every $z'\in M'$. When $A_k=\sum_{j=1}^m\pi_j^* A_{k,j}$ are product-split,
-$\alpha_j=A_{1,j}-A_{2,j}\in\Omega^1(M_j,\R)$ is closed with $2\pi\Z$
-periods on $M_j$, hence $\alpha_j=iu_j^{-1}du_j$ for some
-$u_j\in C^\infty(M_j,S^1)$. Setting $u=\prod_j u_j$ gives
-$\alpha=iu^{-1}du$ globally. Matching $U_0$ at $\gamma=1$ forces
-$u(x)=u(y)$. Finally gauge-transforming $(A_1,V_1)$ to $(A_2,V_1)$
-reduces to $A_1=A_2$, where the irrational-ray
-argument of Theorem~\ref{thm:prod-pot} (now with simple directed spectrum
-and no sign-flip collision) yields $V_1\equiv V_2$.
+every $z'\in M'$. We now recover the mixed components.
+
+\paragraph{Inserting a regular closed path.}
+Let $c$ be any closed product geodesic with every component speed
+positive, period $P$, and based at $p$ with velocity $v$. We claim
+$\int_c\alpha\in2\pi\Z$. Fix $\delta=T^{-4}$. Take a geodesic leg of
+duration $T$ from within $\delta$ of $x$ to within $\delta$
+of $(p,v)$ in position and final velocity, and another from within
+$\delta$ of $(p,v)$ to within $\delta$ of $y$. Choose the component
+speeds to be those of $c$. Such legs exist for every large $T$:
+in each factor use exponential mixing of the unit geodesic flow
+\cite{liv} at the component speed times $T$ on two normalized
+smooth phase-space bumps of radius a fixed multiple of $\delta$.
+Their norms cost only powers of $T$. Combine the factors independently.
+
+On fixed short end intervals correct each leg to the exact endpoint
+positions and, at $p$, the exact velocity $v$. In normal coordinates
+add cutoff affine corrections matching the position and derivative
+errors at the endpoints. The $C^2$ cost is $O(\delta)$ by compactness.
+Make two paths using the same corrected legs, one joined directly,
+one with $c$ inserted. They are piecewise smooth and $C^1$ at the
+joins, with bounded speed and total integrated covariant acceleration
+$O(\delta)$.
+
+Lift either path $b$ to the Hadamard cover and let $a$ be the affine
+geodesic with the same endpoints on the same time interval of
+duration $D$. Then
+\[
+ \sup_t d(a(t),b(t))\le D\int_0^D|\nabla_t\dot b|\,dt .
+\]
+Indeed away from coincidences the second derivative of distance
+is bounded below by $-|\nabla_t\dot b|$ by joint convexity of
+distance along geodesics. Apply the scalar Dirichlet Green bound
+on each component of positive distance. The straight homotopy
+between the paths has area $O(D^2\delta)$ by convexity of the
+norm of its transverse Jacobi fields and the bounded endpoint
+speeds. By Stokes the integral on each path differs from the
+corresponding geodesic integral by $o(1)$. Both geodesic integrals
+belong to $2\pi\Z$ by directed separation. Subtraction and closedness
+of $2\pi\Z$ prove the claim.
+
+\paragraph{Fourier recovery of mixed curvature.}
+Pull $\alpha$ back to any product of closed factor geodesics,
+parametrized by period-one coordinates $z_i$. For each integer
+vector $n$ with all entries nonzero the integral along $z+tn$,
+$0\le t\le1$, is constant in $z$ by the claim and continuity.
+The same holds for each coordinate vector by the slice argument
+above. Hence for any nonzero Fourier index $k$, the coefficient
+$\widehat\alpha(k)$ annihilates each of these vectors perpendicular
+to $k$. If $k$ has one nonzero entry the coordinate vectors suffice.
+Otherwise the rational hyperplane $k^\perp$ is not contained in
+any coordinate hyperplane, so rational vectors avoiding all of them
+span it. Clear denominators. Thus $\widehat\alpha(k)$ is parallel
+to $k$, and the pulled-back form is closed. Periodic tangent
+directions are dense on each negatively curved factor by recurrence
+and the Anosov closing lemma. Varying them independently gives zero
+mixed components of $d\alpha$ everywhere. Together with the slice
+result this gives $d\alpha=0$.
+
+The periods belong to $2\pi\Z$ because the fundamental group is
+generated by the factor groups and their free homotopy classes have
+geodesic representatives. Thus $u(z)=\exp(-i\int_x^z\alpha)$
+is well defined with $\alpha=iu^{-1}du$ and $u(x)=u(y)$ by the
+directed phase data. Gauge conjugation now makes the two magnetic
+forms equal. The nonzero leading factor at every simple directed
+arrival divides out of \eqref{eq:U1diff}. Apply the two-endpoint
+irrational-ray argument and iterated scalar injectivity exactly
+as for Theorem~\ref{thm:prod-pot} to obtain $V_1=V_2$.
+This argument uses abelian phases on a trivial line bundle.
+
 \end{proof}
 
+\paragraph{What survives for unitary connections.}
+On the same product, fix Hermitian fibers and their endpoint
+identifications on a known smooth Hermitian bundle. Equality of the
+full matrix heat transfer curves of two unitary connection Laplacians
+(with arbitrary smooth Hermitian zeroth-order terms) at a directed
+simple pair implies conjugate holonomies around every regular closed
+product geodesic. Indeed, in a unitary frame the leading transport
+equation in Lemma~\ref{lem:hadamard} replaces $iA(\dot\eta)$ by the
+connection matrix on $\dot\eta$. Its solution is the scalar volume
+factor times parallel transport, by the defining matrix ODE.
+Thus transports agree along every directed geodesic between the sites.
+For the two corrected paths above, replacing each by its straightened
+geodesic changes its transport by $O(D^2\delta)$ in operator norm:
+differentiate transport along the fixed-endpoint homotopy, commuting
+the two covariant derivatives to insert the curvature between unitary
+propagators, and integrate the curvature bound against swept area.
+For connection $j$, the transport of the inserted path times the
+inverse transport of the direct path equals
+$B_j\operatorname{Hol}_j(c)B_j^{-1}$, where $B_j$ is transport
+on the second leg. The two conjugates approach one another, so
+compactness of the unitary group gives conjugacy. The conjugating
+maps may depend on $c$. This does not yield a common gauge.
 \begin{proof}[Proof of Corollary~\ref{cor:prod-bands}]
 Identical to Paper~XIII (Corollary~5): by Theorem~\ref{thm:prod-pot},
 $V_1\not\equiv V_2$ implies there exists a regular $b\in\Ga$ whose
@@ -1196,7 +1608,7 @@ The following gives a quantitative intermediate result for the
 transform itself. It uses additional data on each flat. No extraction
 of those additional data from the heat curve is assumed.
 
-\begin{theorem}\label{thm:flatband}
+\begin{theorem}[Shrinking frequency band]\label{thm:flatband}
 On a compact quotient by a torsion-free irreducible lattice in
 $G=\Isom(X)^0$, let $\Lambda_F$ be the full translation lattice of a
 periodic maximal flat. Set $P(F)$ equal to the minimum length of a
@@ -1278,7 +1690,72 @@ the averaging scale. It supplies neither a bound of order $1/P(F)$
 nor the zero-character assertion. Volume or diameter of a flat
 is not interchangeable with $P(F)$ here.
 
-\section{Numerical verification}
+\section{Numerical diagnostics}
+\subsection*{Actual return words in a compact product}
+The C++17 program \texttt{checks/octagon-returns.cpp} uses the direct
+product of two copies of a compact genus-two surface. In the curvature
+$-1$ hyperboloid, use a regular octagon with interior angle $\pi/4$,
+apothem $r$ given by $\cosh r=\cot(\pi/8)$ and opposite sides
+identified by normal boosts of length $2r$. The usual polygon
+construction gives a smooth compact surface: all vertices form one
+cycle of angle $2\pi$, and the eight sides give four edge classes.
+The resulting torsion-free uniform lattice in
+$\mathrm{PSL}_2(\R)^2$ is reducible. We impose even and odd parity
+respectively for crossings of the first opposite pair, a character
+modulo two since the surface relator has zero exponent sums.
+
+Use spatial coordinates $(X,Y)$ and time coordinate
+$z=\sqrt{1+X^2+Y^2}$ on each hyperboloid. The test is the product
+of two copies of $Y\exp(-q/(1-q))$ for $q=(z-1)/1.25<1$, extended
+by zero elsewhere. It is smooth and centered by symmetry. The base
+has spatial coordinates $(0.137,0.081)$. Draw initial frames from
+Haar measure with a smooth cutoff in a position disk of radius $R$
+and an angular interval $[-A,A]$ in the local boost chart. Accept
+with the same terminal cutoff and prescribed parity. Both cutoffs
+use the product of $\exp(-0.15s/(1-s))$ on $0\le s<1$ for normalized
+$\cosh(\text{distance})-1$ and squared angle.
+A reduction $S^{-1}$ at a crossing appends $S$ on the right of the
+word, giving $u a_T=g v$. Replay both end tangents and the flight
+length from rescaled forward and backward products. Recompute the
+pinned geodesic in each prefix chart from its two lifted endpoints
+by hyperbolic sine interpolation. This avoids forming a nearly
+singular global matrix inverse. Floating-point replay checks internal
+consistency, not exact symbolic itineraries for specified initial data.
+
+With unit speed in each factor, if $C(t)$ is the single-surface Haar
+autocorrelation, the prediction is
+$\frac12\int_\R C(t)^2dt=\int_0^\infty C(t)^2dt$.
+Estimate it independently using two independent correlation estimates
+per batch and 12 batches. Sample the starting point inside the support
+disk and multiply by its area fraction $1.25/2$. The estimates with
+cutoffs 6 and 10 are $0.0012886$ and $0.0012897$ (latter standard
+error $0.0000042$). No rigorous tail bound is used here.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$T$ & $R$ & $A$ & Free & Pinned & Pinned s.e.\\
+\midrule
+16 & .62 & 1.2 & .0015291 & .0015036 & .0000401\\
+48 & .62 & 1.2 & .0014117 & .0013966 & .0000328\\
+112 & .62 & 1.2 & .0013387 & .0013122 & .0000292\\
+112 & .42 & .9 & .0013046 & .0013201 & .0000308\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row uses 4096 independent accepted pairs. Entries are means of
+squares of the reversal-averaged integrals divided by $\sqrt T$
+before squaring, with midpoint mesh $1/12$. Free means the original
+conditioned paths before endpoint correction. At $T=112$ the root
+mean square pinning change falls from $0.01845$ to $0.01271$ when
+the windows shrink. The corresponding mesh comparison with $1/4$
+is about $0.00024$. The short flights exhibit a visible discrepancy
+from the limiting prediction. The long flights are compatible with
+it at this precision. This experiment tests actual product returns,
+not irreducible arithmetic synchronization, a generic-point assertion
+about this particular base, or the asymptotic mixing rate.
+
+\subsection*{Model calculations}
 
 The script \texttt{checks/loop-variance.py} tests the sign count in
 an exactly conditioned Gaussian chain model, compares both endpoints
@@ -1310,6 +1787,8 @@ average $2.5022$ against the exact torus average $2.5000$.
 \end{enumerate}
 
 \begin{thebibliography}{9}
+\bibitem{liv} C. Liverani, \emph{On contact Anosov flows},
+Annals of Mathematics 159 (2004), 1275--1312.
 \bibitem{gui} C. Guillarmou, \emph{Invariant distributions and
 X-ray transform for Anosov flows}, arXiv:1408.4732.
 \bibitem{beg} M. Bj\"orklund, M. Einsiedler and A. Gorodnik,

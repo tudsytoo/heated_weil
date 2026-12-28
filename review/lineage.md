@@ -4,8 +4,11 @@ Use the identifier in the first column in issues and commit messages. Keep ident
 
 | ID | Current home | Origin and scope | Evidence |
 |---|---|---|---|
-| LOOP VARIANCE | [XV §3, Theorems 3 and 6](../papers/XV-Higher-rank-potential.tex) | Generic one-point recovery of a potential, joint recovery on a common cover, averaged energy bound | [Review guide](XV-fluctuations.md) · [Diagnostics](../results/loop-variance.txt) |
-| FLAT BAND | [XV §8, Theorem 17](../papers/XV-Higher-rank-potential.tex) | Low-frequency Fourier data on periodic flats for irreducible lattices | Proof draft. Open Problem 16 concerns means alone |
+| LOOP VARIANCE | [XV §3, Theorems 3 and 8](../papers/XV-Higher-rank-potential.tex) | Generic one-point recovery of a potential, joint recovery on a common cover, averaged energy bound | [Review guide](XV-fluctuations.md) · [Diagnostics](../results/loop-variance.txt) |
+| FINITE OBSERVATIONS | [XV §4, results 9–11](../papers/XV-Higher-rank-potential.tex) | Finite-length normalized loop estimates and generic finite heat schedules on affine models | [Lattice experiment](../results/octagon-returns.txt) tests the loop mechanism only |
+| CUSPS | [XV §4.2, Theorem 12](../papers/XV-Higher-rank-potential.tex) | Fixed irreducible finite-volume geometry of rank at least two | Requires potentials constant off compact sets |
+| MAGNETIC PRODUCTS | [XV §§5, 8, Theorem 15](../papers/XV-Higher-rank-potential.tex) | Directed two-point data recover arbitrary line connections up to gauge on negatively curved products | Higher bundle rank gives regular closed geodesic holonomy classes only |
+| FLAT BAND | [XV §9, Theorem 23](../papers/XV-Higher-rank-potential.tex) | Low-frequency Fourier data on periodic flats for irreducible lattices | Proof draft. Open Problem 22 concerns means alone |
 | PERIODIC FLATS AND POTENTIALS | [XV](../papers/XV-Higher-rank-potential.tex) | Regular rays recover periodic-flat averages on closed locally symmetric quotients. On products of negatively curved manifolds these averages determine the potential under the stated genericity conditions. | [Checks](../results/higher-rank-potential.txt) |
 | STABILITY AND TOMOGRAPHY | [XVI](../papers/XVI-Stability-tomography.tex) | Multi-band wave and fixed-window heat estimates for a fixed loop, a nonlinear instability lower bound for the whole potential, and finite pencil conditioning. | [Checks](../results/single-sensor-tomography.txt) |
 | ROOT SYNCHRONIZATION | [XVII](../papers/XVII-Root-synchronization.tex) | A sharp factor-three estimate, a fourth-derivative Dirichlet trace formula, and a finite inversion-orbit classification of generic return heat matches after alignment for sources in the identity component. | [Checks](../results/root-synchronization.txt) |

@@ -133,16 +133,20 @@ only. Write $G=\Isom(X)^0$ and let $D<G$ be an irreducible lattice
 (dense projections to proper subproducts), $P<\Isom(X)$ a discrete
 overgroup of $D$.
 \begin{lemma}\label{block}
-Every coset in $D$ of a finite-index subgroup contains regular
-translations $g$ of arbitrarily large minimum length such that
+Fix an open ball on which every point has trivial $P$-stabilizer.
+Every coset in $D$ of a finite-index subgroup contains a subcoset
+$Nd$ with $N$ normal of finite index in $D$ such that for
+\emph{every} regular translation $g\in Nd$ whose minimum flat
+meets this ball,
 \[
  h\in P,\quad f_h^2-f_g^2\ \text{constant}\quad\Longrightarrow\quad
  h=g^{\pm1}.
 \]
+There are such translations of arbitrarily large minimum length.
 \end{lemma}
 \begin{proof}
-Choose a ball with trivial point stabilizers in $P$, using discreteness
-and Baire. In any smaller finite-index coset, XII's deep-translation
+Such balls exist by properness and Baire. One can pass to normal
+cores at any stage and keep the subcoset through the chosen element. In any smaller finite-index coset, XII's deep-translation
 lemma gives arbitrarily long regular elements with flat meeting that
 ball. For a match, $h$ translates the same flat, so $[g,h]$ fixes
 a point in the ball and is trivial. On a single simple factor
@@ -188,7 +192,9 @@ of the semisimple powers is a positive-dimensional $K$-subtorus,
 hence all of $T$. The centralizer is therefore $T$, and the unipotent
 part is trivial. By Prasad--Rapinchuk, arXiv:1707.02508, Theorem 1,
 regular semisimple $K$-generic elements are profinitely open in
-$\pi D$. Refine once more and now choose the deep $g$ above.
+$\pi D$. Refine once more to a subcoset as above. Take any geometrically
+regular $g$ there whose flat meets the ball. The profinite condition
+holds on this entire subcoset independently of the choice of flat.
 Write $T$ for its projected centralizer, again $K$-irreducible.
 
 Invert $h$ if needed so its flat vector $C$ agrees with $B$ on

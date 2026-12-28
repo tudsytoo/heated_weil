@@ -8,7 +8,7 @@
 
 | Question | First reading | Scope |
 |---|---|---|
-| Can one point determine both geometry and a potential? | [XV, §3](pdf/XV-Higher-rank-potential.pdf#page=2) · [Review guide](review/XV-fluctuations.md) | Closed locally symmetric spaces of noncompact type. A common cover is needed in general. |
+| Can one point determine both geometry and a potential? | [XV, §3](pdf/XV-Higher-rank-potential.pdf#page=3) · [Review guide](review/XV-fluctuations.md) | Closed locally symmetric spaces of noncompact type. A common cover is needed in general. |
 | When do two spaces have identical return heat? | [XI](pdf/XI-One-point.pdf) · [XII](pdf/XII-Higher-rank.pdf) · [XVII](pdf/XVII-Root-synchronization.pdf) | Negative curvature, higher rank, and residual ambiguity on products. |
 | How little joint heat data separates spaces? | [VII](pdf/VII-Fifth-heat-moment.pdf) · [VIII](pdf/VIII-Finite-heat-data.pdf) | The Milnor torus pair and reconstruction from finite configurations. |
 | How close can a Maass zero lie to the edge? | [IV.G](pdf/G-Edge-density.pdf) · [IV.H](pdf/H-Maass-ladders.pdf) | Logarithmic-scale restrictions, companions and an unresolved isolated case. |
@@ -20,9 +20,13 @@
 
 [Manuscript](pdf/XV-Higher-rank-potential.pdf) · [TeX](papers/XV-Higher-rank-potential.tex) · [Checks](checks/loop-variance.py) · [Output](results/loop-variance.txt)
 
-A long loop can have a vanishing average while its integral still fluctuates on the square-root scale. Theorem 3 uses these fluctuations to recover a smooth real potential on a known closed locally symmetric manifold of noncompact type from a generic point's diagonal heat curve. The proof treats both endpoint constraints and simultaneous arrivals. Corollary 5 bounds the squared negative half-order Sobolev norm by an energy of normalized loop integrals on irreducible lattice quotients of rank at least two.
+A long loop can have a vanishing average while its integral still fluctuates on the square-root scale. Theorem 3 uses these fluctuations to recover a smooth real potential on a known closed locally symmetric manifold of noncompact type from a generic point's diagonal heat curve. The proof treats both endpoint constraints and simultaneous arrivals. Corollary 7 bounds the squared negative half-order Sobolev norm by an energy of normalized loop integrals on irreducible lattice quotients of rank at least two.
 
-Theorem 6 combines this with XII for unknown geometry. Theorem 17 uses extra low-frequency data on periodic flats. **Whether whole-flat means alone determine the function remains open.** The [review guide](review/XV-fluctuations.md) explains which steps need independent checks.
+Theorem 8 combines this with XII for unknown geometry. Section 4 separates an error estimate for normalized loop data from a theorem about actual heat observations. For an affine family of dimension $n$, almost every schedule of $2n+1$ positive times suffices on the fixed closed geometry. The inverse bound depends on the schedule and compact parameter set. Theorem 12 treats potentials constant outside a compact set on known irreducible finite-volume quotients of rank at least two.
+
+[Octagon experiment](checks/octagon-returns.cpp) · [Return-word data](results/octagon-returns.txt). Two compact hyperbolic surfaces give an explicit test of pinning and independent reversals.
+
+Theorem 15 treats arbitrary magnetic one-forms on products of closed negatively curved manifolds using directed two-point data. Theorem 23 uses extra low-frequency data on periodic flats. **Whether whole-flat means alone determine the function remains open.** The [review guide](review/XV-fluctuations.md) explains which steps need independent checks.
 
 ## Additional entry points
 

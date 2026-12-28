@@ -1,0 +1,5 @@
+Haar correlation, 12 batches of 2 x 24576: cutoff6=0.0012886 cutoff10=0.0012897 (se 0.0000042)
+T= 16 R=0.62 angle=1.20 pairs=4096 draws=678596 letters=9.43 free=0.0015291 (se 0.0000415) pinned=0.0015036 (se 0.0000401) shiftRMS=0.019859 quadratureRMS=0.000223 replay=3.5e-13
+T= 48 R=0.62 angle=1.20 pairs=4096 draws=673396 letters=29.27 free=0.0014117 (se 0.0000337) pinned=0.0013966 (se 0.0000328) shiftRMS=0.018600 quadratureRMS=0.000239 replay=4.3e-13
+T=112 R=0.62 angle=1.20 pairs=4096 draws=691897 letters=68.92 free=0.0013387 (se 0.0000306) pinned=0.0013122 (se 0.0000292) shiftRMS=0.018446 quadratureRMS=0.000242 replay=5.7e-13
+T=112 R=0.42 angle=0.90 pairs=4096 draws=2031516 letters=68.84 free=0.0013046 (se 0.0000300) pinned=0.0013201 (se 0.0000308) shiftRMS=0.012707 quadratureRMS=0.000242 replay=5.8e-13
