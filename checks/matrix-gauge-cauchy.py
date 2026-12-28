@@ -1,17 +1,8 @@
 #!/usr/bin/env python3
+"""XV synthetic checks. Part 1 prescribes the intertwiner and T^-2 noise.
+Part 2 tests a planar transport inequality numerically. Part 3 recovers
+monodromy by matrix multiplication with matched inputs. No quotient is sampled.
 """
-Numerical verification for Paper XV (Unitary matrix connections & common gauge):
-  1. Cauchy-chain canonical intertwiner U_s(p, v) = lim A_2(L_1) A_1(L_1)^{-1}
-     for non-abelian SU(2) connections: verifies independence of legs L_1, L_2,
-     exact O(T^{-2}) Cauchy convergence, and exact segment intertwining
-     U_s(q, w) P^{(1)}_sigma U_s(p, v)^{-1} = P^{(2)}_sigma.
-  2. Direct ODE verification of the homotopy parallel-transport error bound
-     ||P_{path} - P_{straight}||_2 <= ||F||_inf * Area(homotopy) = O(D^2 delta)
-     for a non-flat SU(2) connection on R^2.
-  3. Exact monodromy & global common-gauge recovery for a flat non-abelian SU(2)
-     connection from directed geodesic transports P_{x -> gamma y}.
-"""
-
 import math
 import numpy as np
 

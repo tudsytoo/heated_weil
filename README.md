@@ -4,6 +4,10 @@
 
 [Program and publication plan](PROGRAM.md) · [Result index](review/lineage.md) · [Detailed revision notes](REVISIONS.md) · [Proof audits](review/) · [Build and reproduce](#build-and-reproduce)
 
+**New to the subject?** Try the [two-sensor puzzle](START-HERE.md). It takes five minutes and assumes no calculus.
+
+**Reviewing a paper?** The [publication assessment](review/publication.md) identifies the strongest claims, related work, unresolved steps and reproducible checks. The numerals track the history of the project. You can start anywhere.
+
 ## Start with a question
 
 | Question | First reading | Scope |
@@ -17,7 +21,7 @@
 | Can reversible classical dynamics explain the observed correlations? | [Pentagon](correlation-ladders/research/pentagon.md) · [Finite temperature](correlation-ladders/research/kms-pentagon.md) | Five-outcome witness, distance to a classical model class and statistical tests. |
 | Can motion be recovered from relative displacements? | [IX](pdf/IX-Diffusion-increments.pdf) | Joint increments in specified Markov models. The imaging examples are simulations. |
 
-## New working proof in XV
+## What one point can tell us
 
 [Manuscript](pdf/XV-Higher-rank-potential.pdf) · [TeX](papers/XV-Higher-rank-potential.tex) · [Checks](checks/loop-variance.py) · [Output](results/loop-variance.txt)
 
@@ -27,7 +31,7 @@ Theorem 8 combines this with XII for unknown geometry. Section 4 separates an er
 
 [Octagon experiment](checks/octagon-returns.cpp) · [Return-word data](results/octagon-returns.txt). Two compact hyperbolic surfaces give an explicit test of pinning and independent reversals.
 
-Theorem 15 treats arbitrary magnetic one-forms on products of closed negatively curved manifolds using directed two-point data. Theorem 23 uses extra low-frequency data on periodic flats. **Whether whole-flat means alone determine the function remains open.** The [review guide](review/XV-fluctuations.md) explains which steps need independent checks.
+Theorem 15 treats arbitrary magnetic one-forms on products of closed negatively curved manifolds using directed two-point data. Proposition 22 constructs an intertwiner on the fixed-speed bundle for higher-rank connections. Descent to the manifold requires additional hypotheses. Theorem 24 uses extra low-frequency data on periodic flats. **Whether whole-flat means alone determine the function remains open.** The [review guide](review/XV-fluctuations.md) explains which steps need independent checks.
 
 ## Additional entry points
 

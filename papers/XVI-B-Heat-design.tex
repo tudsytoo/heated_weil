@@ -40,6 +40,19 @@ noise. We give matching minimax rates and site counts for Gaussian
 precision and Poisson budgets. The answer depends on whether the
 budget measures expected counts or raw exposure.
 \end{abstract}
+\paragraph{An experiment.}
+A short heat pulse returns to its source. An unknown potential
+changes the amount that returns. Given a budget of readings, should
+one move the source or repeat the experiment at different times?
+With a fixed positive minimum time, the response at one site is
+analytic in time. On a high-frequency shell many perturbations can
+therefore cancel its first several temporal coefficients. Moving
+the site samples a spatial operator that loses just two derivatives.
+Near zero the fixed-window approximation breaks down. We instead
+show that at each site the very early and the relatively late
+responses on a shell each approach a single spatial functional.
+Only the intervening range needs interpolation.
+
 \noindent\textbf{Roadmap.} Section 1 establishes the fixed-window
 comparison. Section 2 treats times down to zero. Section 3 gives
 statistical rates for predetermined designs and the number of sites
@@ -61,7 +74,11 @@ in root mean square per reading. Define
  \gamma_R(V,\nu)=\inf_{h\in E_R,\ \|h\|_2=1}
  \|DF_t(V)h(x)\|_{L^2(\nu)} .
 \]
-All assertions below are independent of the rigidity results of XV.
+The norm on the parameter space is volume $L^2$. For a discrete
+design with masses $w_i$ the Jacobian rows carry factors $\sqrt{w_i}$.
+Thus splitting a reading into identical copies with the same total
+mass cannot improve this sensitivity. No one-point rigidity result
+is used.
 
 \begin{theorem}[Location threshold]\label{thm:sites}
 For $R$ sufficiently large the following hold uniformly on the ball.
@@ -239,7 +256,8 @@ of the two lower bounds proves the assertion.
 \end{proof}
 
 \paragraph{What the window costs.}
-At one site, XV gives generic exact finite sampling on its geometries.
+Exact separation by a finite time schedule does not supply a
+uniform lower bound on its sensitivity.
 Here even an optimal fixed-window schedule has inverse differential
 norm at least $cR^2e^{c'n}$ whenever injective. No matching lower
 bound on one-site sensitivity is claimed. If times approach zero
@@ -247,16 +265,6 @@ with the cutoff the ellipse and constants change. For independent
 equal-variance noise the unnormalized matrix gains a factor
 $\sqrt m$ over our RMS convention. The minimax statement concerns
 bounded deterministic noise.
-
-\paragraph{Context.}
-The diagonal Gibbs kernel is a quantum equilibrium density. See
-M\'ehats and Pinaud, \emph{An inverse problem in quantum statistical
-physics}, \href{https://arxiv.org/abs/1002.1453}{arXiv:1002.1453},
-for the related constrained free-energy problem in dimension one.
-Here the absolute normalization is measured, so constant shifts
-remain observable. The design comparison uses both the order-two
-spatial response and time analyticity. See
-\texttt{checks/heat-sites.py} for a circle calculation.
 
 \begin{corollary}[Singular spectrum]
 For decreasing singular values on $E_R$, the same net gives
@@ -558,4 +566,48 @@ small slack). Jensen's inequality and expected squared RMS noise
 $O(m/B)$ conclude the proof. Thus early access changes the risk
 exponent for raw exposure, while the baseline count and calibrated
 Gaussian exponents persist.
+\section*{Relation to earlier work}
+The diagonal Gibbs kernel also occurs in quantum statistical
+mechanics. In one dimension M\'ehats and Pinaud
+\cite[Theorem 2.1]{mp1} identify a constrained equilibrium.
+Their inverse regularity result \cite[Theorem 3.1]{mp2} relates
+regularity of the chemical potential to that of the second derivative
+of the density. Matthes and Rott \cite[Definition 5.11 and Lemma
+5.12]{mr} study the diagonal quantum exponential on the circle,
+including a forward Lipschitz bound. Our Lemma~\ref{lem:spatial}
+compares differences of two potentials in $H^{-2}$ to differences
+of their absolute densities in $L^2$ on general closed manifolds.
+Absolute normalization makes constant shifts observable.
+
+The deterministic sampling exponent agrees with direct Sobolev
+sampling on manifolds \cite{ks}. The fixed-window noise exponent has
+a counterpart in Nickl's white-noise elliptic inverse problem
+\cite[Proposition 2 and subsequent discussion]{nickl}. There the
+unknown coefficient enters a boundary value problem. For Poisson
+regularization under source conditions see \cite{wh}. Space-time
+tradeoffs for bandlimited initial signals under convolution evolution
+are studied in \cite{ald}. Here the unknown enters the generator and
+the measurements are diagonal kernels. Our focus is the lower bound
+on distinct locations across predetermined schedules, including
+arbitrarily small times, and how the two budgets change the risk.
+
+\begin{thebibliography}{9}
+\bibitem{mp1} F. M\'ehats and O. Pinaud, \emph{An inverse problem
+in quantum statistical physics}, arXiv:1002.1453.
+\bibitem{mp2} F. M\'ehats and O. Pinaud, \emph{The quantum
+Liouville--BGK equation and the moment problem}, arXiv:1512.01504.
+\bibitem{mr} D. Matthes and E.-M. Rott, \emph{The spatially discrete
+to continuous limit in the nonlocal quantum diffusion equation},
+arXiv:2502.21062, Section 5.
+\bibitem{ks} D. Krieg and M. Sonnleitner,
+\emph{Function recovery on manifolds using scattered data},
+J. Approx. Theory 305 (2025), 106098.
+\bibitem{nickl} R. Nickl, \emph{Bernstein--von Mises theorems for
+statistical inverse problems I: Schr\"odinger equation}, arXiv:1707.01764.
+\bibitem{wh} F. Werner and T. Hohage, \emph{Convergence rates in
+expectation for Tikhonov-type regularization of inverse problems
+with Poisson data}, Inverse Problems 28 (2012), 104004.
+\bibitem{ald} A. Aldroubi et al., \emph{Sampling the flow of a
+bandlimited function}, J. Geom. Anal. 31 (2021), 9241--9275.
+\end{thebibliography}
 \end{document}

@@ -4,7 +4,7 @@
 
 ## What changed
 
-The earlier draft recovered the average of a potential on every periodic maximal flat. Those averages may discard information. Section 3 now uses unaveraged integrals of individual based loops, or sums over specific groups of coincident loops. The new claim is that these data already determine the potential. **Open Problem 22 is still open.** Theorem 23 assumes extra nonzero Fourier modes on the flats.
+The earlier draft recovered the average of a potential on every periodic maximal flat. Those averages may discard information. Section 3 now uses unaveraged integrals of individual based loops, or sums over specific groups of coincident loops. The new claim is that these data already determine the potential. **Open Problem 23 is still open.** Theorem 24 assumes extra nonzero Fourier modes on the flats.
 
 The worked example opening §3 treats a compact quotient of $\mathrm{SL}_3(\mathbb R)/\mathrm{SO}(3)$ by a torsion-free lattice. Here there is one lattice block, a two-dimensional flat, no generic-torus selection, no rank-one variance argument and no mixed reversals. Check this case before reading the product extension.
 
@@ -24,7 +24,7 @@ The worked example opening §3 treats a compact quotient of $\mathrm{SL}_3(\math
 | Theorem 11 | Almost every schedule works simultaneously for all parameters. | First differentiate the wave coefficient to separate tangents. For multiple zeros check the countable stratification by orders of vanishing before projecting onto schedules. |
 | Theorem 12 | Excursions into cusps do not require an orbit cutoff. | Check that the compactly supported part lifts to compact support in the finite cover and constant terms are handled separately. |
 | Theorem 15 | Inserting one regular period detects mixed curvature. | Check both long legs at the same speeds, the swept area after straightening, and the coordinate periods when a Fourier index has only one nonzero entry. Holonomy conjugators may vary with the orbit. |
-| Theorem 23 | A nearby flat of controlled regular period supports a sufficiently wide frequency cutoff. | Check uniform exponential closing at each frame and the tail of a convolution kernel raised to a growing power. The period parameter is the shortest regular translation, not the volume. |
+| Theorem 24 | A nearby flat of controlled regular period supports a sufficiently wide frequency cutoff. | Check uniform exponential closing at each frame and the tail of a convolution kernel raised to a growing power. The period parameter is the shortest regular translation, not the volume. |
 
 ## Relation to published inputs
 
@@ -57,5 +57,5 @@ Each row uses 4,096 accepted pairs. The shorter runs visibly overshoot. Both lon
 ## Priority after review
 
 1. Audit [XVI.B §1](../papers/XVI-B-Heat-design.tex). It bounds sensitivity from above for all fixed-window schedules and gives matching optimal spatial designs. A lower bound for the best single-site schedule on a generic XV geometry is still missing.
-2. **Insertion audit & matrix connections (updated):** The abelian insertion argument (exponential mixing with $\delta=T^{-4}$, $O(\delta)$ cutoff acceleration, CAT(0) Green bound $\sup r\le\frac{D}{4}\int|\nabla_t\dot b|\,dt$, Jacobi swept-area bound $O(D^2\delta)=O(T^{-2})$, Fourier spanning of $k^\perp$) checks out. For non-abelian unitary connections, the orbitwise compatibility question is resolved on $S_s M$ by `Proposition \ref{prop:unitary-gauge}`: alternating leg doublings $T_k=2^k T$ give a unique smooth flow-intertwining section $U_s\in C^\infty(S_s M,U(\pi^*E))$ with $U_s(x,\cdot)=\mathrm{Id}$ and $U_s(y,\cdot)=\mathrm{Id}$, yielding a global common gauge on $M$ for all flat bundles ($m\ge1$) and for CKT-free connections when $m=1$. What remains open is ruling out velocity-dependent twisted CKTs for general non-flat connections on products ($m\ge2$) — or using the subleading $U_1$ curvature term to bypass them.
+2. Check Proposition 22 independently. The stable and unstable directions plus the simultaneous flow omit $m-1$ center directions. The revised proof first establishes continuity by comparing legs at nearby endpoints, then uses accessibility and Wilkinson’s Theorem C for an isometric extension. Check the polynomial bound on the central derivative and the stable and unstable lifts. The result gives one smooth intertwiner per fixed positive speed tuple. Velocity independence remains open for general nonflat products. The matrix script imposes the decay rate in its input.
 3. Test periodic-flat means alone against cancellation between spherical representations. The fluctuation theorem uses richer data.
