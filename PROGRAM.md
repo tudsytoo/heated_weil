@@ -1,5 +1,7 @@
 # Research program and publication plan
 
+*Light a fire in the dark*
+
 28 December 2026 · [Manuscripts and starting points](README.md) · [Result-level provenance](review/lineage.md)
 
 ## Editorial decision
