@@ -8,6 +8,10 @@
 
 A sharp factor-three estimate, a fourth-derivative Dirichlet trace formula, and a finite inversion-orbit classification of generic return heat matches after alignment for sources in the identity component.
 
+**[XVI.B. Spatial sampling and noise](pdf/XVI-B-Heat-design.pdf)** · [Source](papers/XVI-B-Heat-design.tex) · [Circle](checks/heat-sites.py) · [Budgets](checks/heat-budgets.py)
+
+Former XVI §3, extended to arbitrarily early readings and optimal stochastic error and site counts. Raw exposure and baseline counts have different short-time limits.
+
 **[XVI. Stability and tomography](pdf/XVI-Stability-tomography.pdf)** · [Source](papers/XVI-Stability-tomography.tex) · [Checks](checks/single-sensor-tomography.py) · [Output](results/single-sensor-tomography.txt)
 
 Multi-band wave and fixed-window heat estimates for a fixed loop, a nonlinear instability lower bound for the whole potential, and finite pencil conditioning.

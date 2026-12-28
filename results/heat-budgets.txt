@@ -1,0 +1,15 @@
+t=R^-2,  R^2 baseline,  R^(2-d/2) raw Poisson exposure
+d=1  R=4,16,64  0.84887277  0.45085837
+d=2  R=4,16,64  0.84887277  0.23946259
+d=3  R=4,16,64  0.84887277  0.12718480
+d=4  R=4,16,64  0.84887277  0.06755115
+d=5  R=4,16,64  0.84887277  0.03587817
+R=16, t -> t/16, raw exposure sensitivity ratio
+d=1  observed=0.125050 limit=0.125000
+d=2  observed=0.250100 limit=0.250000
+d=3  observed=0.500200 limit=0.500000
+d=4  observed=1.000400 limit=1.000000
+d=5  observed=2.000800 limit=2.000000
+Independent Poisson and Gaussian simulation at one site, V=0
+B=100  sqrt(B) x sd: 1.0011  0.9992
+B=10000  sqrt(B) x sd: 0.9984  0.9973

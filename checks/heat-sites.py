@@ -1,4 +1,4 @@
-"""XVI section 3. Circle of length 2*pi, background zero, volume dx.
+"""XVI.B section 1. Circle of length 2*pi, background zero, volume dx.
 Fourier Duhamel sums, with a cutoff check and direct quadrature check.
 """
 import numpy as np
