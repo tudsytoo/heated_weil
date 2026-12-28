@@ -3,6 +3,10 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \newtheorem{theorem}{Theorem}
+\newtheorem*{arrival}{Lemma}
+\newtheorem*{proposition}{Proposition}
+\newtheorem*{remark}{Remark}
+\newtheorem*{definition}{Definition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\R}{\mathbb R}
@@ -46,22 +50,44 @@ use $\cL_M(x,y)=\{d_X(x,\gamma y):\gamma\in\Ga\}$.
 The choice of lifts does not affect either set. In both versions
 agreement in the tail means equality above some finite threshold.
 
-Fix in advance a countable collection of families of connected closed
-negatively curved $d$-manifolds. In each family the underlying analytic
-manifold is fixed and the metrics are jointly real analytic in local
-coordinates and finitely many real parameters on a second countable
-analytic manifold. Singletons are allowed. Local analytic
-trivializations suffice. There need be no common parameter bound.
+\begin{definition}[Competitor families and classes]\label{def:class}
+A \emph{competitor family} $\mathcal F=(N,P,(h_\tau)_{\tau\in P})$ consists of a closed
+connected real-analytic manifold $N$ of dimension $d$, a Hausdorff second countable
+real-analytic manifold $P$ of finite dimension $\dim\mathcal F$, and a family of
+Riemannian metrics $h_\tau$ on $N$ of negative sectional curvature such that
+$(\tau,y)\mapsto h_\tau(y)$ is real analytic on $P\times N$. A \emph{competitor class}
+$\mathcal C$ is a countable set of competitor families; the dimensions
+$\dim\mathcal F$, $\mathcal F\in\mathcal C$, need not be bounded. Its
+\emph{pointed members} are all $(N,h_\tau,y)$ with $\mathcal F\in\mathcal C$,
+$\tau\in P$ and $y\in N$ arbitrary.
+\end{definition}
+
+Two subsets $A,B\subset(0,\infty)$ \emph{agree in the tail} if
+$A\cap(T,\infty)=B\cap(T,\infty)$ for some $T<\infty$.
 
 \begin{theorem}[One point and one pair]\label{main}
-For every fixed source $M$ as above there is a full volume subset of
-$M$ such that, for every point in it, agreement of the loop sets in
-the tail with any point of any competitor implies a pointed isometry.
-For a full volume subset of $M^2$, agreement of the two-point sets in
-the tail gives an isometry carrying the pair to the other pair, possibly
-interchanging its members. The exceptional sets can be taken meagre
-as well as null.
+Let $(M,g)$ be a closed connected real-analytic Riemannian manifold of dimension
+$d\ge2$ with negative sectional curvature, and let $\mathcal C$ be a competitor
+class. There are sets $E_1\subset M$ and $E_2\subset M\times M$, each Lebesgue-null and
+meagre and depending only on $(M,g)$ and $\mathcal C$, with the following properties.
+\begin{enumerate}
+\item If $x\notin E_1$, $(N,h,y)$ is a pointed member of $\mathcal C$, and
+  $\mathcal L_M(x)$ and $\mathcal L_N(y)$ agree in the tail, then there is an
+  isometry $\Phi:(M,g)\to(N,h)$ with $\Phi(x)=y$.
+\item If $(x_1,x_2)\notin E_2$, $(N,h)$ is a member of $\mathcal C$, $y_1,y_2\in N$,
+  and $\mathcal L_M(x_1,x_2)$ and $\mathcal L_N(y_1,y_2)$ agree in the tail, then
+  there is an isometry $\Phi:(M,g)\to(N,h)$ with
+  $(\Phi(x_1),\Phi(x_2))\in\{(y_1,y_2),(y_2,y_1)\}$.
+\end{enumerate}
 \end{theorem}
+
+\begin{remark}
+The order of quantifiers matters: $E_1$ is chosen before the rival. Taking
+$\mathcal C$ to consist of one singleton family for each analytic metric would
+require an uncountable collection, and the union of the corresponding null sets need
+not be null. We do not know whether Theorem~\ref{main} holds for the class of all
+analytic negatively curved metrics on a given manifold.
+\end{remark}
 
 \begin{corollary}\label{heat}
 The same conclusions follow from equality of $K_t(x,x)$ or, respectively,
@@ -84,6 +110,15 @@ nonorientable surfaces use the orientation double cover and the fixed
 locus of the deck involution in Teichm\"uller space, locally analytic
 by linearization of a finite action. Scaling adds one parameter.
 
+\paragraph{Benchmarks.}
+Wyman and Xi study all points for generic metrics. Here the metric is fixed
+and points are generic. Fan, Kong and Xi \cite{fkx} exhibit indistinguishable
+inequivalent points even on closed hyperbolic surfaces. Thus exceptional
+points matter already for a single rival equal to the source.
+The marked problem of Otal and Croke \cite{otal,croke} supplies free
+homotopy labels in advance. We recover local identities before using any
+such labels. The schedule count below uses the analytic incidence principle
+of \cite{sontag}, with a null set of source configurations allowed.
 This addresses a variant of the location question of Wyman and Xi
 \cite{wx,wx2}. Here the manifold can also be unknown. The single
 point occupies a full-measure set on each fixed source. We do not
@@ -107,29 +142,46 @@ interval assertion. Thus the cosine wave kernels
 agree as distributions, by polynomial spectral growth. No simplicity
 or visibility of all eigenvalues is assumed.
 
-On $s>0$ the singular support is precisely the positive set of
-distances between the lifts in the definition of $\cL$. Here are the
-details needed for the converse to propagation of singularities.
-Finite propagation gives a locally finite sum over deck transformations.
-On the cover there is a unique segment for each pair of lifts and
-there are no conjugate points. The global Hadamard construction
-\cite{berard,jp} for the sine propagator divided by $\sqrt\Delta$
-has leading term, at distance $r>0$,
+\begin{arrival}[Visible arrivals]
+Let $(N,h)$ be a closed Riemannian manifold of dimension $d\ge2$ with negative
+sectional curvature, $\pi:\widetilde N\to N$ its universal cover with deck group
+$\Lambda$, and $y_1,y_2\in N$ with lifts $\tilde y_1,\tilde y_2$. Let
+$w(s)=\cos(s\sqrt{\Delta})(y_1,y_2)=\sum_\lambda E_\lambda(y_1,y_2)\cos(s\sqrt\lambda)$,
+a tempered even distribution on $\mathbb R$. For $r>0$ put
+$\Lambda_r=\{\delta\in\Lambda: d(\tilde y_1,\delta\tilde y_2)=r\}$. Then
+$\operatorname{sing\,supp}w\cap(0,\infty)=\{r>0:\Lambda_r\ne\emptyset\}$, and for every
+such $r$ there is $\varepsilon>0$ with
 \[
- c_d u_0(x,\gamma y)\,
- \chi_+^{(1-d)/2}(s^2-r^2),\qquad
- \chi_+^a(v)=v_+^a/\Gamma(a+1)
+ w(s)=2c_d\,s\Big(\sum_{\delta\in\Lambda_r}u_0(\tilde y_1,\delta\tilde y_2)\Big)
+ \chi_+^{-\frac{d+1}2}(s^2-r^2)
+ +\sum_{j=1}^{J}a_j(s)\,\chi_+^{-\frac{d+1}2+j}(s^2-r^2)+\rho_J(s)
+ \quad(|s-r|<\varepsilon),
 \]
-by distributional continuation, with $c_d\ne0$ universal and
-$u_0>0$ the inverse square root of the normal-coordinate volume
-density. Higher terms increase the exponent by positive integers
-and the remainder can be made arbitrarily regular on a bounded
-time interval. Differentiating in $s$ gives the cosine kernel.
-At a common positive arrival the leading coefficients add with
-the same sign. The identity term at coincident points has no
-positive arrival. Thus no positive length disappears, including at
-multiple arrivals. This proves the heat implication once
-Theorem~\ref{main} is established.
+where $c_d=\tfrac12\pi^{(1-d)/2}$, $u_0=\theta^{-1/2}>0$ with $\theta$ the density
+of $\exp^*_{\tilde y_1}\mathrm{vol}$ in normal coordinates, $a_j\in C^\infty$, and
+$\rho_J\in C^{J-d}$. In particular the leading coefficient is strictly positive.
+\end{arrival}
+
+\begin{proof}
+By finite propagation speed, for $|s|<S$ the kernel of $\cos(s\sqrt{\Delta_N})$ at
+$(y_1,y_2)$ equals the finite sum
+$\sum_{d(\tilde y_1,\delta\tilde y_2)<S}\widetilde W(s;\tilde y_1,\delta\tilde y_2)$,
+where $\widetilde W$ is the cosine kernel of $\widetilde N$. Since $\widetilde N$ is
+simply connected with $K<0$, $\exp_{\tilde y}$ is a diffeomorphism, and the
+Hadamard--Riesz construction of the forward fundamental solution of
+$\partial_s^2+\Delta$ is global on $\widetilde N$ \cite{berard,jp}:
+$E_+(s;\tilde y,\tilde z)=\sum_{j\le J}c_{d,j}u_j(\tilde y,\tilde z)
+\chi_+^{j+\frac{1-d}2}(s^2-r^2)+R_J$ for $s>0$, $r=d(\tilde y,\tilde z)$, with
+$c_{d,0}=c_d$, smooth transport coefficients $u_j$, $u_0=\theta^{-1/2}$, and $R_J$ as
+regular as desired by increasing $J$ on $|s|<S$. Differentiating in $s$ gives $\widetilde W$; note
+$\partial_s\chi_+^{a}(s^2-r^2)=2s\,\chi_+^{a-1}(s^2-r^2)$. Restricting the kernel to
+the point $(\tilde y_1,\delta\tilde y_2)$ is legitimate, since its wave front set
+contains no covector of the form $(0,\xi,\eta)$ with nonzero spatial part (the wave equations force both spatial frequencies to vanish when the temporal frequency is zero). The term with $\delta\notin\Lambda_r$
+is smooth near $s=r$, and the terms with $\delta\in\Lambda_r$ have the same leading
+power with positive coefficients $2c_dsu_0$, so they cannot cancel. Since
+$\chi_+^{-(d+1)/2}(s^2-r^2)$ is not smooth at $s=r$, $r$ is in the singular support. For
+$d=2$ this is \cite[Lemmas 4.1--4.2]{wx2}.
+\end{proof}
 
 \section{Making an unlabelled match persist}
 
@@ -160,22 +212,27 @@ contained in the original zero sets.
 
 In countably many lifted charts take as variables the source point
 (or pair), the target parameters and the target point (or pair).
-Use all differences of squared branch distances, one branch on
-each side. These functions are analytic by the analytic geodesic
-equation and inversion of the exponential map without conjugate
-points. In a family, local inversion along a given finite segment
-suffices. Deck labels are fixed by the marking. The functions are
-countable since both groups are countable.
+\paragraph{Notation.} Fix a competitor family $(N,P,(h_\tau))$, write
+$Y=\widetilde N$ and $\Lambda=\pi_1N$. A \emph{branch} at a configuration is a
+deck label; its \emph{length} is $\ell_\gamma(x)=d_X(x,\gamma x)$ on the source side
+and $\ell'_\delta(\tau,y)=d_{\tilde h_\tau}(y,\delta y)$ on the target side. On a
+product $Z=U\times W\times V$ of a lifted chart $U\subset X$, a chart $W\subset P$
+and a lifted chart $V\subset Y$ consider the countable family
+\[
+ f_{\gamma\delta}(x,\tau,y)=\ell_\gamma(x)^2-\ell'_\delta(\tau,y)^2,
+ \qquad \gamma\in\Gamma\setminus\{1\},\ \delta\in\Lambda\setminus\{1\},
+\]
+which is real analytic (analytic inverse function theorem for $\exp^{\tilde h_\tau}$
+and uniqueness of segments in $Y$). Let $\mathcal S(Z)$ be the countable collection of
+Lemma~\ref{count} for this family; its elements are called \emph{members}. A member
+$S$ is \emph{admissible} if there are finite sets $F\subset\Gamma$, $F'\subset\Lambda$
+and maps $\delta:\Gamma\setminus F\to\Lambda$, $\gamma:\Lambda\setminus F'\to\Gamma$
+with $f_{\gamma,\delta(\gamma)}|_S\equiv0$ and $f_{\gamma(\delta),\delta}|_S\equiv0$.
 
-At a tail match choose one matching index for each sufficiently long
-branch on each side. Only finitely many indices on either side are
-omitted by proper discontinuity. By Lemma~\ref{count} all selected
-equalities hold throughout one connected member through the given
-configuration. The indices remain fixed there, even if their numerical
-lengths move across the original cutoff. We will call a member
-admissible if it has such equalities in both directions with only
-finitely many omissions. We need no enumeration of the choices of
-matches.
+For pair data use $U\subset X^2,V\subset Y^2$, distances between
+the first lift and translates of the second, and include both identity labels.
+In either setting a tail match gives such a member by Lemma~\ref{count}
+and proper discontinuity.
 
 \begin{lemma}[The target stops moving]\label{freeze}
 On each admissible member the target metrics have a single isometry
@@ -207,16 +264,51 @@ one representative of each, with all points allowed. This reduction
 does not require a smooth choice of the isometries. For a countable
 list of fixed metrics one can bypass Lemma~\ref{freeze} entirely.
 
-Apply Lemma~\ref{count} anew with each such target fixed. Discard
-the critical values of the projection of each resulting member to
-the source point variables. This is a countable union of null sets
-by Sard. It is also meagre, by exhausting each closed critical locus
-in its member by compact sets and taking their images. At every
-remaining matching configuration a local section of the projection
-exists through that very configuration. Thus on an open source
-neighborhood there is a smooth map $F$ into the target point variables
-satisfying the cofinite distance identities with fixed labels in both
-directions. We now show why these identities force an isometry.
+\begin{proposition}[Persistence of matches]
+Let $\mathcal C$ be a competitor class. There are a countable list
+$(N_j,h_j)_{j\in J}$ of members of $\mathcal C$ and a Lebesgue-null meagre set
+$E_1\subset M$ such that the following holds. Let $x_0\notin E_1$ and let $(N,h,y_0)$ be
+a pointed member with $\mathcal L_M(x_0)$ and $\mathcal L_N(y_0)$ agreeing in the tail.
+Then there are $j\in J$, an isometry $\psi:(N,h)\to(N_j,h_j)$, a neighbourhood $U_0$
+of a lift $\tilde x_0$, a real-analytic map $F:U_0\to\widetilde N_j$ with
+$F(\tilde x_0)$ a lift of $\psi(y_0)$, finite sets $F_1\subset\Gamma$,
+$F_2\subset\Lambda_j$, and maps $\gamma\mapsto\delta(\gamma)$, $\delta\mapsto\gamma(\delta)$
+defined off $F_1$, $F_2$, such that for all $x\in U_0$
+\[
+ \ell_\gamma(x)=\ell^{(j)}_{\delta(\gamma)}(F(x))\quad(\gamma\notin F_1),\qquad
+ \ell^{(j)}_\delta(F(x))=\ell_{\gamma(\delta)}(x)\quad(\delta\notin F_2).
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step A (tail matches lie on admissible members).} If $z_0=(\tilde x_0,\tau_0,
+\tilde y_0)$ is a tail match with threshold $T$, let $S\in\mathcal S(Z)$ be the member
+through $z_0$ given by Lemma~\ref{count}. Every $f_{\gamma\delta}$ with
+$f_{\gamma\delta}(z_0)=0$ vanishes on $S$. Every branch of length $>T$ on either side
+has a partner of equal length at $z_0$, and only finitely many branches have length
+$\le T$. So $S$ is admissible.
+
+\emph{Step B (freezing).} On an admissible member the isometry class of
+$h_\tau$ is constant (Lemma~\ref{freeze}). Let $(N_j,h_j)$ be one representative
+for each admissible member of each $\mathcal S(Z)$, over all families and all
+countably many chart products $Z$.
+
+\emph{Step C (fixed targets).} For each $j$ and each chart product
+$Z_j=U\times V$ apply Lemma~\ref{count} to $f^{(j)}_{\gamma\delta}(x,y)=\ell_\gamma(x)^2
+-\ell^{(j)}_\delta(y)^2$, obtaining $\mathcal S_j(Z_j)$. Let $E_1$ be the image in $M$ of
+the union, over all $j$, $Z_j$ and $S\in\mathcal S_j(Z_j)$, of the critical values of
+the projection $\pi_U|_S$. By Sard it is null. It is meagre because each critical set is
+relatively closed in $S$, hence $\sigma$-compact, with compact null images.
+
+\emph{Step D (section).} Given the data in the statement, Steps A and B give $j$ and
+$\psi$. Step A applied to $(\tilde x_0,\widetilde{\psi(y_0)})\in Z_j$ gives an admissible
+$S\in\mathcal S_j(Z_j)$ through it. Since $x_0\notin E_1$, the point is regular for
+$\pi_U|_S$, so a real-analytic local section $x\mapsto(x,F(x))$ of $\pi_U|_S$ through
+it exists. The identities hold on $S$, hence along the section.
+\end{proof}
+For a pair, both projection and section use the two point variables
+jointly. The same four steps give $E_2$ since no dimension bound
+enters Sard's theorem here.
 
 \section{The metric from first variations}
 
@@ -299,59 +391,77 @@ sets of pairs (unoriented axis, positive translation length) agree
 apart from finitely many entries. An axis and length alone need not
 determine the action in its normal directions.
 
+For a nontrivial isometry $\gamma$ of $X$ with positive translation length
+$\ell(\gamma)$ let $\mathrm{Ax}(\gamma)$ denote its axis. For a group $\Gamma$ and
+$L\ge0$ put $\mathcal A_L(\Gamma)=\{(\mathrm{Ax}(\gamma),\ell(\gamma)):\gamma\in\Gamma,
+\ \ell(\gamma)>L\}$, a set of \emph{labelled axes}.
+
 \begin{lemma}[Recovering the group]\label{group}
-Two free cocompact discrete groups of isometries of $X$ with the
-same axis and translation length pairs above some length $L$ coincide.
+Let $X$ be a simply connected complete Riemannian manifold with
+$-b^2\le K\le -a^2<0$, and let $\Gamma,\Lambda<\mathrm{Isom}(X)$ be discrete,
+torsion-free and cocompact. If $\mathcal A_L(\Gamma)=\mathcal A_L(\Lambda)$ for some
+$L$, then $\Gamma=\Lambda$.
 \end{lemma}
+
 \begin{proof}
-Let $P$ be the group preserving the common collection of labelled
-axes above $L$. It contains both groups, by conjugation. For bounded
-translation length only finitely many such axes meet a given compact
-set: if $p$ lies on such an axis in the compact set, the displacement
-of a fixed origin $o$ is at most $2d(o,p)$ plus that length.
-Proper discontinuity of the first group gives finiteness.
+Write $\mathcal A=\mathcal A_L(\Gamma)$ and let
+$P=\{\phi\in\mathrm{Isom}(X):\phi(\mathcal A)=\mathcal A\}$, where $\phi$ acts by
+$(\alpha,\ell)\mapsto(\phi\alpha,\ell)$. Since
+$\phi\,\mathrm{Ax}(\gamma)=\mathrm{Ax}(\phi\gamma\phi^{-1})$ and $\ell$ is a conjugacy
+invariant, $\Gamma\cup\Lambda\subset P$.
 
-It follows that $P$ is closed in $\Isom(X)$. Indeed converging
-isometries send any given labelled line to lines meeting a common
-compact set and of unchanged length, so their limit preserves the
-collection, as does its inverse. Its identity component fixes every
-line setwise by the same local finiteness. Axes are dense among
-lines by Lemma~\ref{directions}'s proof, using powers to exceed $L$.
-Thus this component fixes every line setwise, hence each point by
-intersecting two lines. The isometry group is Lie, so $P$ is discrete
-and acts properly. There is a nonempty open ball $U$ on which all
-point stabilizers in $P$ are trivial. Indeed only finitely many
-nonidentity elements can fix a point in a given compact ball and
-their fixed sets have empty interior.
+\emph{Step 1 (local finiteness).} For compact $K\subset X$ and $\ell_0<\infty$ only
+finitely many $(\alpha,\ell)\in\mathcal A$ with $\ell\le\ell_0$ meet $K$. Indeed if
+$p\in\mathrm{Ax}(\gamma)\cap K$ then $d(o,\gamma o)\le2d(o,p)+\ell(\gamma)$, and
+$\Gamma$ acts properly.
 
-Any $a\in\Ga$ of translation length above $L$ whose axis meets $U$
-belongs to $\La$. Choose a match in $\La$ and invert it if necessary
-to agree in direction on the line. The quotient fixes a point of
-$U$ and lies in $P$, so it is the identity.
+\emph{Step 2 ($P$ is discrete).} If $\phi_n\in P$ and $\phi_n\to\phi$, then for each
+$(\alpha,\ell)\in\mathcal A$ the labelled axes $\phi_n(\alpha,\ell)$ meet a fixed compact
+set, so by Step 1 they are eventually constant, equal to some element of $\mathcal A$;
+hence $\phi(\mathcal A)\subset\mathcal A$, and likewise for $\phi^{-1}$. Thus $P$ is
+closed, hence a Lie group. By Step 1 the stabilizer in $P$ of each labelled axis is
+open, so the identity component $P_0$ fixes every labelled axis setwise. The
+endpoint pairs \cite{eber} $(\gamma^+,\gamma^-)$, $\gamma\in\Gamma$, are dense in
+$\partial X\times\partial X\setminus\mathrm{diag}$, and $\mathrm{Ax}(\gamma^k)=
+\mathrm{Ax}(\gamma)$ with $\ell(\gamma^k)\to\infty$; since geodesics depend
+continuously on their endpoints, $P_0$ preserves every geodesic setwise, hence fixes
+every point (an intersection of two geodesics). So $P_0=1$ and $P$ is discrete.
 
-Now fix arbitrary $g\in\Ga$. Choose $a\in\Ga$ with axis meeting
-$U$, length above $L$ and $g a^+\ne a^-$, where $a^\pm$ are its
-attracting and repelling endpoints. This is possible by endpoint
-density since the excluded graph has empty interior and meeting $U$
-is open. Then $a\in\La$. For large $k$ the elements
-$w_k=a^k g a^k$ have axes tending to the axis of $a$ and translation
-lengths tending to infinity. Indeed for disjoint small neighborhoods
-$V^\pm$ of the endpoints, chosen so $g\overline{V^+}$ misses
-$\overline{V^-}$, north--south convergence gives
-\[
- w_k(\partial X\setminus V^-)\subset V^+,\qquad
- w_k^{-1}(\partial X\setminus V^+)\subset V^- .
-\]
-Here one uses smaller neighborhoods if necessary. These elements
-are nonidentity and axial, with endpoints tending to $a^\pm$ by
-iteration and shrinking the neighborhoods. They are distinct since
-$w_k=w_j$ for $k>j$ would conjugate $a^{k-j}$ to its inverse by
-$g$, contrary to the endpoint condition. Their axes eventually meet
-a fixed compact ball inside $U$, so the finiteness argument forces
-their lengths to diverge. Consequently $w_k\in\La$ for large $k$,
-and $g=a^{-k}w_ka^{-k}\in\La$. Interchange the groups for the
-reverse inclusion.
+\emph{Step 3 (a ball with trivial stabilizers).} Fix a closed ball $B$. Only finitely
+many $\phi\in P$ fix a point of $B$, and each $\phi\ne1$ has a fixed set with empty
+interior. Hence there is an open ball $U\subset B$ such that no $\phi\in P\setminus\{1\}$
+fixes a point of $U$.
+
+\emph{Step 4 (elements through $U$).} Let $a\in\Gamma$ with $\ell(a)>L$ and
+$\mathrm{Ax}(a)\cap U\ne\emptyset$. There is $\lambda\in\Lambda$ with
+$(\mathrm{Ax}(\lambda),\ell(\lambda))=(\mathrm{Ax}(a),\ell(a))$; replacing $\lambda$ by
+$\lambda^{-1}$ we may assume $\lambda$ translates $\mathrm{Ax}(a)$ in the same direction.
+Then $a^{-1}\lambda\in P$ fixes $\mathrm{Ax}(a)$ pointwise, in particular a point of
+$U$, so $\lambda=a$. Thus $a\in\Lambda$.
+
+\emph{Step 5 (all of $\Gamma$).} Let $g\in\Gamma$. By density of endpoint pairs choose
+$a\in\Gamma$ with $\ell(a)>L$, $\mathrm{Ax}(a)\cap U\ne\emptyset$ and $ga^+\ne a^-$ (the
+excluded set is the graph of $g$, which has empty interior). Choose disjoint
+neighbourhoods $V^\pm\ni a^\pm$ in $\partial X$ with $g\overline{V^+}\cap\overline{V^-}
+=\emptyset$. For $k$ large, north--south dynamics of $a$ gives
+$w_k(\partial X\setminus V^-)\subset V^+$ and $w_k^{-1}(\partial X\setminus V^+)\subset
+V^-$ for $w_k=a^kga^k$, so $w_k$ is loxodromic with $w_k^\pm\in V^\pm$; shrinking $V^\pm$
+shows $w_k^\pm\to a^\pm$, hence $\mathrm{Ax}(w_k)$ meets $U$ for $k$ large. The $w_k$ are
+pairwise distinct: $w_k=w_j$ with $k>j$ would give $g^{-1}a^{k-j}g=a^{-(k-j)}$, hence
+$ga^+=a^-$. By Step 1 $\ell(w_k)\to\infty$. By Step 4 $w_k\in\Lambda$ and $a\in
+\Lambda$ for large $k$, so $g=a^{-k}w_ka^{-k}\in\Lambda$. By symmetry $\Lambda\subset
+\Gamma$.
 \end{proof}
+
+\begin{remark}
+The lemma uses no analyticity. Indeed, an element
+$\gamma$ with given axis and translation length is determined only up to the
+compact group of isometries fixing the axis pointwise. The labels are
+also essential: a finite-index subgroup of $\Gamma$ has the same \emph{unlabelled}
+axes as $\Gamma$, and whether unlabelled axes determine even the commensurability
+class is open in general (see McShane \cite{mc}).
+\end{remark}
+
 The lemma applies with $L$ larger than every omitted translation
 length. The extended isometry therefore descends with the prescribed
 point. This finishes Theorem~\ref{main}.
@@ -362,6 +472,13 @@ Let $r=d$ for diagonal data and $r=2d$ for pair data. Count only
 scalar heat values at known positive times. The point or pair stays
 fixed throughout. Write $q$ for an upper bound on target metric
 parameter dimensions, excluding observation points.
+Compare the almost-everywhere quantifiers in probabilistic delay
+embedding \cite{tak} and finite witness methods \cite{dym,amir}.
+Here one varies only the sampling times of the given heat curve.
+For surfaces compare Wolpert's global spectral result \cite{wolp}.
+Our exceptional configurations can depend on the schedule. The
+exceptional schedules can depend on the fixed source and competitor
+class. Countable lists permit a common schedule by intersection.
 \begin{theorem}\label{finite}
 For a fixed source and almost every schedule of $m=q+r+1$ times
 in any open positive interval, almost every source configuration is
@@ -369,6 +486,7 @@ determined against all target configurations as in Corollary~\ref{heat}.
 If sources also range over countably many such charts of dimension
 at most $p$, a single generic schedule of $p+q+r+1$ times works
 for every source, with its own null set of configurations.
+For $q+r+1$ times the corresponding joint assertion holds for almost every source parameter and almost every configuration.
 \end{theorem}
 \begin{proof}
 Write $D(z,t)$ for the difference of the two scalar heat values,
@@ -398,6 +516,10 @@ fixed source. Their projections to the source configuration
 coordinates are null even allowing all parameters in the charts.
 Thus almost every configuration can match only an identical curve.
 Apply Corollary~\ref{heat} separately on each source.
+For the intermediate count retain the $p$ parameters in the projection:
+the fibre dimension is at most $p+r-1$. Fubini in the source charts
+then gives the stated almost-everywhere order of quantifiers for collisions
+of distinct curves. Apply the identical-curve result separately for each source.
 \end{proof}
 
 \begin{center}
@@ -407,18 +529,20 @@ Competitors and sources & One point & One pair\\
 \midrule
 Normalized closed real hyperbolic $d\ge3$ & $d+1$ & $2d+1$\\
 Curvature $-1$, oriented genus $g$, fixed source & $6g-3$ & $6g-1$\\
-Same genus, universal schedule & $12g-9$ & $12g-7$\\
+Same genus, almost every source, common schedule & $6g-3$ & $6g-1$\\
+Same genus, every source, common schedule & $12g-9$ & $12g-7$\\
 \bottomrule
 \end{tabular}
 \end{center}
-The first row uses countability and is universal. The others use
+These are sufficient counts. Only the first row is asserted sharp in the worst case. The first row uses countability and is universal. The others use
 $6g-6$ Teichm\"uller parameters and allow orientation-reversing
 isometries. The finite-time genus bounds assume the genus is fixed.
 With the entire diagonal heat curve and curvature $-1$, area follows
 from the equilibrium limit, hence genus for orientable surfaces.
 
 \begin{theorem}[Sharp normalized hyperbolic counts]
-For the first row neither count can be lowered for almost-everywhere
+In each dimension in the first row there exists a source on which
+neither count can be lowered for almost-everywhere
 recovery of the manifold together with its observation configuration,
 even if the schedule can depend on the source.
 \end{theorem}
@@ -431,6 +555,10 @@ set. Otherwise take an open set of full rank. In the one-point case
 regular values in its image have an even number of preimages, by
 mod-two degree from a compact boundaryless manifold to $\R^d$.
 There is an open set of ambiguity by local inversion.
+The same point argument works for any free finite isometry action
+by applying it on the closed quotient. When there are reflections
+the quotient can have boundary and this parity argument does not
+establish the lower bound.
 
 For pairs pass to distinct unordered pairs, a smooth $2d$-manifold.
 The map extends continuously to the compact symmetric square.
@@ -590,5 +718,15 @@ Symmetric Spaces}, Annals of Mathematics Studies 78, 1973.
 \href{https://arxiv.org/abs/2307.06224}{Surfaces in which every point sounds the same}.
 \bibitem{wx} E. L. Wyman and Y. Xi,
 \href{https://arxiv.org/abs/2304.04659}{Can you hear your location on a manifold?}
+\bibitem{fkx} Fan, Kong and Xi, Hidden symmetries and echolocation, arXiv:2611.20007.
+\bibitem{mc} G. McShane, Geodesic intersections and isoxial Fuchsian groups, arXiv:1709.08958.
+\bibitem{otal} J.-P. Otal, Le spectre marqu\'e des longueurs des surfaces \`a courbure n\'egative, 1990.
+\bibitem{croke} C. Croke, Rigidity for surfaces of nonpositive curvature, 1990.
+\bibitem{sontag} E. Sontag, For differential equations with $r$ parameters, $2r+1$ experiments are enough for identification, 2002.
+\bibitem{tak} Bara\'nski, Gutman and \'Spiewak, A probabilistic Takens theorem, arXiv:1811.05959.
+\bibitem{dym} Dym and Gortler, Low-dimensional invariant embeddings for universal geometric learning, arXiv:2205.02956.
+\bibitem{amir} Amir et al., Neural injective functions for multisets, measures and graphs via a finite witness theorem, arXiv:2306.06529.
+\bibitem{wolp} S. Wolpert, The length spectra as moduli for compact Riemann surfaces, Annals of Mathematics (1979).
+\bibitem{eber} P. Eberlein, Geometry of Nonpositively Curved Manifolds (1996).
 \end{thebibliography}
 \end{document}

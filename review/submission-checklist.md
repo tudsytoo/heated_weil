@@ -1,6 +1,6 @@
 # Submission Checklist: Papers VII, VIII, and IX
 
-*Prepared 27 December 2026. Covers the three self-contained, externally submission-ready papers in the repository.*
+*Prepared 27 December 2026. Covers the three working drafts. VII and VIII need reconciliation with the separate corrections list. IX has undergone internal review only.*
 
 ---
 

@@ -4,7 +4,7 @@ Checks:
 1. Exact Hadamard transport equations for U_0 and U_1 of H_{A,V} on H^2 in
    geodesic polar coordinates (r, theta), plus exact cancellation of the
    geometric/magnetic term in U_1^{A,V1} - U_1^{A,V2}.
-2. Hyperbolic shadowing and a^k-averaging (Lemma 6) on the upper half-plane H^2:
+2. Hyperbolic shadowing and a^k-averaging (Lemma 8) on the upper half-plane H^2:
    - O(1) error for potential integrals int_{eta_k} V ds - k int_{bar a} V ds,
    - exponential O(e^{-c k}) convergence of magnetic integrals
      int_{eta_k} A - k int_{bar a} A -> beta_A(x, a),

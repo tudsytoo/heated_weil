@@ -20,6 +20,13 @@ step of XII the residual ambiguity for connected-group lattices has an exact
 finite description by counts on inversion orbits.
 \end{abstract}
 
+The root frame gives a structured real phase retrieval problem
+\cite{bce,bcmn}. We seek a rank-independent bound in the maximum
+measurement norm. For lattice products the additional input is the
+generic-torus method \cite{prg,pro,lr}. The final counting condition
+resembles Sunada's \cite{sun}, with coordinate inversions replacing
+conjugacy classes. We use the alignment and deep translations of
+\cite[Sections 2--5]{xii} only.
 \section{A uniform real phase retrieval estimate}
 Let $\Phi$ be an irreducible crystallographic root system, possibly
 nonreduced, and put $\|B\|_\Phi=\max_{\alpha\in\Phi}|\alpha(B)|$ on the dual of its span.
@@ -53,7 +60,17 @@ For the differences of four coordinates modulo constants take
 $U=(0,3,2,1), V=(0,1,-1,2)$. Both oscillations are three and $e=1$.
 \end{proof}
 
-For a known chamber of $B$, write $b_i=\alpha_i(B)\ge0,c_i=\alpha_i(C)$
+\paragraph{Distances on the line.}
+For type $A$ the root norm is the oscillation of the coordinates.
+Given labelled real data $x_i,y_i$ with corresponding distances within
+$e$, apply Theorem 1 to the centered coordinate vectors. One of
+$y_i\pm x_i$ has oscillation at most $3e$. Subtract the midpoint
+of its range to obtain uniform error $3e/2$. For arbitrary index sets
+one sign works on every finite subset, since otherwise the union of
+two finite witnesses excludes both signs. Use the supremum and infimum
+for that sign. For the four-coordinate example, set $x=(U+V)/2$ and $y=(U-V)/2$. The two possible residual oscillations both equal three. This gives the same
+factor after optimizing over translations.
+\paragraph{Known chamber.} For a known chamber of $B$, write $b_i=\alpha_i(B)\ge0,c_i=\alpha_i(C)$
 in simple coordinates. The simple roots and highest root
 $\theta=\sum m_i\alpha_i$ suffice for exact recovery. Orient $C$
 by $\theta(C)\ge0$. Errors at most $e$ on this list imply
@@ -88,6 +105,10 @@ Thus equality of squared displacement up to a constant with a regular
 translation determines every absolute root and the translation vector
 up to one sign per simple factor.
 \end{theorem}
+\noindent The series is the trace of the Dirichlet resolvent
+$(-\partial_x^2+a^2)^{-1}$ on $[0,1]$, by the sine basis.
+Only nonmultipliable roots enter this calculation. A missing short
+root is obtained by halving the doubled measurement.
 \begin{proof}
 The root space together with the coroot line generates real hyperbolic
 space of curvature $-\kappa^2$, with $\ker\alpha$ a commuting Euclidean
@@ -148,11 +169,15 @@ There are such translations of arbitrarily large minimum length.
 Such balls exist by properness and Baire. One can pass to normal
 cores at any stage and keep the subcoset through the chosen element. In any smaller finite-index coset, XII's deep-translation
 lemma gives arbitrarily long regular elements with flat meeting that
-ball. For a match, $h$ translates the same flat, so $[g,h]$ fixes
-a point in the ball and is trivial. On a single simple factor
+ball. Equality up to a constant gives the identical minimum flat
+$F$. On $F$ the displacement of $h$ is constant, so its Euclidean
+linear part is the identity. Thus it preserves each factor, since a
+permutation would move a pure factor tangent vector in $TF$. The
+commutator fixes $F$ pointwise, hence is trivial. On a single simple factor
 Theorems 1 and 2 give the same translation after inversion and the
 stabilizer argument finishes. We specify the smaller coset for a product.
 
+\paragraph{The projected group.}
 Project $D$ to one simple adjoint real factor by $\pi$. This is
 injective since the kernel in the complement is discrete and normalized
 by a dense subgroup, hence central. Use the connected adjoint algebraic
@@ -161,7 +186,11 @@ $K\subset\R$ containing its defining data and matrix entries of
 generators of $\pi D$ (lattices here are finitely generated).
 The projection is Zariski dense. Over $\mathbb C$ there is one
 simple component or two exchanged by complex conjugation.
+The two absolute simple factors in the latter case form a single
+Galois orbit already under complex conjugation. In both cases $H$
+is $K$-simple.
 
+\paragraph{Avoiding torsion before choosing the torus.}
 Here are details of obtaining a regular semisimple element whose
 centralizer torus has Galois action containing the full absolute Weyl
 group $W$. First avoid finite-order semisimple parts on a subcoset.
@@ -175,6 +204,12 @@ inverting one nonzero witnessing entry of $(g^m-I)^{\dim H}$
 in the adjoint representation. The residue field is finite, so
 the violation persists on a finite-index subcoset.
 
+\paragraph{Sampling inside a prescribed coset.}
+Use a finite symmetric generating set including the identity, so
+the walk is admissible. The connected adjoint group is semisimple
+with no central torus and its split Galois group of root data
+contributes no outer action over $E$. Thus the group controlling
+the splitting bound is precisely $W$ \cite{lr}.
 Apply Lubotzky--Rosenzweig, arXiv:1205.5290, Theorem 1.1, to $\pi D$
 over a finite splitting field $E/K$ of $H$. In this connected split
 case a symmetric generating walk with a holding step gives
@@ -196,6 +231,14 @@ $\pi D$. Refine once more to a subcoset as above. Take any geometrically
 regular $g$ there whose flat meets the ball. The profinite condition
 holds on this entire subcoset independently of the choice of flat.
 Write $T$ for its projected centralizer, again $K$-irreducible.
+\paragraph{Descent for every final sample.}
+For clarity, for any geometrically regular element selected in the
+final coset, the projected element has infinite order by injectivity.
+In its generic torus the connected Zariski closure of its powers
+has positive dimension and is defined over $K$. Irreducibility of
+the rational character module forces this closure to be the entire
+torus. Its full centralizer is therefore the torus itself. This
+argument uses the openness result \cite{pro} only after nonemptiness.
 
 Invert $h$ if needed so its flat vector $C$ agrees with $B$ on
 one restricted root $\alpha$ of this factor. For $k=h^{-1}g$ choose
@@ -229,6 +272,11 @@ with each factor then take cores). Put
 $Q=\prod D_i/N_i$, $A=\Gamma/N$, $B=\Lambda/N$.
 Use the orbits $O$ of independent coordinate inversions as permutations
 of the set $Q$.
+Here genericity excludes the alignment exceptions and all zero sets
+of differences of nonidentical squared displacement functions from the
+source commensurator. Countability is justified below. The finite group
+$I=\{\pm1\}^b$ acts on tuples as a set, with $b$ the number of blocks.
+Inversion need not be a group automorphism.
 \begin{theorem}
 At a generic aligned lift, return heat agrees precisely when
 $|A\cap O|=|B\cap O|$ for every orbit. Tail distance sets agree
@@ -259,7 +307,23 @@ and positive up to a common phase on the whole orbit by reversal
 symmetry of the volume density on each factor. Heat determines
 their sum by XII, so it detects the actual counts. Divide by the
 common fiber size.
+More explicitly the long tuple has trivial $I$-stabilizer, since
+each component has infinite order. Every point of $O$ thus lifts to
+$2^b/|O|$ actual tuples on this orbit. The two measured multiplicities
+are this factor times $|A\cap O|$ and $|B\cap O|$ respectively.
 \end{proof}
+\paragraph{Examples.}
+In XII's opposite cyclic gluings the two lines generated by $(1,\pm1)$
+in $(\mathbb Z/3)^2$ meet the four orbits in counts $1,0,0,2$.
+For a distinction take $Q=(\mathbb Z/8)^4$ with all four coordinates
+of the same parity within each subgroup. Impose $x_1+x_4=x_2+x_3$
+for $A$ and $3x_1=x_2+x_3+x_4$ for $B$. These are realized by pulling
+back along four surface group quotients. On odd tuples every signed
+sum of the four entries can attain zero modulo eight by choosing
+signs (divide each sign increment by two modulo four, giving four
+units). This applies equally with coefficient three. On even tuples
+$3x_1=-x_1$, so the supports also coincide there. On the orbit of
+$(1,1,1,1)$ the counts are six and two respectively.
 \begin{theorem}[Exclusion of extra components by heat]
 For a source $\Gamma<G$ and arbitrary rival, a generic return heat
 match forces the aligned rival into $G$. Thus the finite heat
@@ -290,4 +354,13 @@ $\Lambda$. Hence $\Lambda_0=\Lambda$.
 This distinguishes multiplicity data from support data without
 asserting that every finite orbit pattern is realizable by lattices.
 It leaves the classification for sources outside the connected group open.
+\begin{thebibliography}{99}
+\bibitem{bce} Balan, Casazza and Edidin, On signal reconstruction without phase (2006).
+\bibitem{bcmn} Bandeira, Cahill, Mixon and Nelson, Saving phase (2014).
+\bibitem{prg} Prasad and Rapinchuk, Existence of irreducible $\R$-regular elements in Zariski-dense subgroups (2003).
+\bibitem{pro} Prasad and Rapinchuk, Generic elements of a Zariski-dense subgroup form an open subset, arXiv:1707.02508.
+\bibitem{lr} Lubotzky and Rosenzweig, The Galois group of random elements of linear groups, arXiv:1205.5290.
+\bibitem{sun} Sunada, Riemannian coverings and isospectral manifolds (1985).
+\bibitem{xii} Companion XII, Return heat in higher rank, Sections 2--5.
+\end{thebibliography}
 \end{document}

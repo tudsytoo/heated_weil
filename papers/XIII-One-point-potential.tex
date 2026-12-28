@@ -3,7 +3,9 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[expansion=false]{microtype}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem*{criterion}{Criterion H}
 \newtheorem{theorem}{Theorem}
+\newcounter{hol}\renewcommand{\thehol}{H}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -48,6 +50,13 @@ $\Delta+V_2$ are globally isospectral.
 \end{abstract}
 
 \section{Introduction and main results}
+The observation model connects pointwise echolocation
+\cite{wx,wwx} to the global magnetic spectral problem
+\cite{dsff}. We use the complex phase at a directed pair, which
+retains information lost by conjugation on the diagonal. The new input
+to the holonomy argument of \cite{pat} is isolation of successive
+powers at that pair. The final octave argument uses the loop method of
+\cite{jp}. Compare also the nonlinear wave experiment of \cite{tzou}.
 
 In Papers~XI and~XII we studied recovery of the underlying geometry
 from single-point or single-pair heat curves. Here we fix the smooth
@@ -95,7 +104,9 @@ such that both $d_X(x,a^{k}y)$ and $d_X(x,a^{k+1}y)$ are attained
 uniquely (by $\gamma=a^k$ and $\gamma=a^{k+1}$, respectively).
 Use fixed lifts witnessing the directed condition. Both conditions hold
 automatically whenever the full (unoriented or directed) distance
-spectrum is simple.
+spectrum is simple. Complete simplicity means that a directed distance
+has only one deck label, or that the only labels for an unoriented
+positive loop length are the mutually inverse pair.
 
 Consider the self-adjoint magnetic Schr\"odinger operator on
 $L^2(M,d\Vol_g)$,
@@ -138,17 +149,18 @@ then there exists $u\in C^\infty(M,S^1)$ with $u(x)=u(y)$ such that
 In particular, the magnetic fields coincide: $dA_1=dA_2$.
 \end{theorem}
 
-\begin{remark}[One-point magnetic test and sign symmetry]
-Because $K_t^{A,V}(x,x)$ is real-valued and invariant under
-$A\mapsto -A$ (complex conjugation), a single point $x$ can never
-distinguish $A$ from $-A$. When $A_1=0$, however, any point $x$ with
-simple unoriented loop-length spectrum still recovers $(A_2,V_2)$ up
-to unitary gauge: the leading Hadamard coefficient at $d_X(x,a^k x)$
-is $2\Theta^{-1/2}\cos(\int_{\bar\eta_{a^k}}A_2)$, so equality with
-$A_1=0$ forces $\int_{\bar\eta_{a^k}}A_2\in 2\pi\Z$ for all $k\ge1$;
-subtracting consecutive powers in Lemma~\ref{lem:avg}(2) gives
-$\int_{\bar a}A_2\in 2\pi\Z$ on every closed geodesic $\bar a$,
-which yields $A_2=-iu^{-1}du$ and $V_2=V_1$.
+\begin{remark}[One point, magnetic]
+Since $\overline{H_{A,V}}=H_{-A,V}$ and $K^{A,V}_t(x,x)$ is real,
+$K^{-A,V}_t(x,x)=K^{A,V}_t(x,x)$: diagonal data never distinguish $A$ from $-A$.
+Assume equality of diagonal curves. Suppose that $A_1=0$ and that for every primitive $a$ there are infinitely many
+$k$ such that both $d_X(x,a^kx)$ and $d_X(x,a^{k+1}x)$ are attained only by
+$a^{\pm k}$, resp.\ $a^{\pm(k+1)}$ (this holds if the unoriented loop spectrum at $x$ is
+completely simple, meaning equality of positive lengths forces the two labels to agree up to inversion). At such an arrival the leading wave coefficient for $H_{A_2,V_2}$ is
+$2\Theta^{-1/2}\cos\int_{\eta_k}\tilde A_2$, and that of $H^{0,V_1}$ is
+$2\Theta^{-1/2}$. Hence $\int_{\eta_k}\tilde A_2\in2\pi\Z$ for $k$ and $k+1$.
+Lemma~\ref{lem:avg}(2) gives $\int_{\bar a}A_2\in 2\pi\Z$, Criterion~\ref{lem:hol} gives
+$A_2=-iu^{-1}du$, and, since diagonal data are gauge invariant,
+Theorem~\ref{thm:pot} gives $V_2=V_1$.
 \end{remark}
 
 \begin{proposition}[Genericity of the observation point and pair]\label{prop:gen}
@@ -187,6 +199,14 @@ In particular, no finite collection of eigenmodes can absorb the
 discrepancy, and the bound holds even if $\Delta_g+V_1$ and
 $\Delta_g+V_2$ are globally isospectral.
 \end{corollary}
+
+Only positive eigenvalues are used as real frequencies. The finitely
+many remaining modes contribute smooth functions of wave time,
+and become rapidly decreasing after localization and transformation.
+The argument isolates a nonzero time and hence an oscillatory part.
+It gives no claim of optimality for the full discrepancy, which may
+also contain a local contribution from time zero. Compare averaged
+spectral growth in \cite{lps} and the loop lower bounds in \cite{jp}.
 
 The exponent $(d-1)/2$ is one power below the geometric discrepancy
 $R^{(d+1)/2}$ of Paper~XI because a potential enters the Hadamard
@@ -324,90 +344,65 @@ $\sigma:\R\to X$ with $a\sigma(t)=\sigma(t+\ell)$, where $\ell=\ell(a)>0$
 is the translation length of $a$ and $\bar a$ denotes the projected
 closed geodesic on $M$.
 
-\begin{lemma}[Asymptotic averaging of potentials and $1$-forms]\label{lem:avg}
-Let $x,y\in X$ (possibly $x=y$), and let $\eta_k:[0,r_k]\to X$ be the
-unique unit-speed geodesic from $x$ to $a^k y$, with
-$r_k=d_X(x,a^k y)$.
+\begin{lemma}[Averaging along powers]\label{lem:avg}
+Let $a\in\Ga$ be primitive with unit-speed axis $\sigma:\R\to X$,
+$a\sigma(t)=\sigma(t+\ell)$, and let $\pi:X\to\sigma(\R)$ be the nearest-point
+projection. For $x,y\in X$ write $\pi(x)=\sigma(t_x)$, $\pi(y)=\sigma(t_y)$, and let
+$\eta_k:[0,r_k]\to X$ be the geodesic from $x$ to $a^ky$. Only invariance of the data
+under $\langle a\rangle$ is used.
 \begin{enumerate}
-\item For every $W\in C^\infty(M,\R)$,
-\[
- \int_0^{r_k}\tilde W(\eta_k(s))\,ds
- =k\int_{\bar a}W\,ds+O_{x,y,a,W}(1)
- \qquad(k\to\infty).
-\]
-\item For every $A\in\Omega^1(M,\R)$, there exist constants
-$\beta_A(x,y,a)\in\R$ and $c>0$ (independent of $k$) such that
-\[
- \int_{\eta_k}\tilde A
- =k\int_{\bar a}A+\beta_A(x,y,a)+O_{x,y,a,A}(e^{-ck})
- \qquad(k\to\infty).
-\]
+\item If $\tilde W$ is $a$-invariant, bounded and Lipschitz (e.g.\ the lift of a $C^1$ function on $M$), then
+ $\int_0^{r_k}\tilde W(\eta_k(s))\,ds=k\int_0^\ell \tilde W(\sigma(t))\,dt+O(1)$.
+\item If $\tilde A$ is an $a$-invariant smooth $1$-form with $d\tilde A$ bounded, then
+ \[
+ \beta_{\tilde A}(x,y,a):=\lim_{k\to\infty}\Bigl(\int_{\eta_k}\tilde A-k\int_0^\ell\tilde A(\dot\sigma)\,dt\Bigr)
+ \quad\text{exists.}
+ \]
 \end{enumerate}
 \end{lemma}
+
 \begin{proof}
-Let $-\kappa_2^2\le K_g\le -\kappa_1^2<0$ be curvature bounds on $M$.
-Let $\pi_{L_a}:X\to L_a$ be nearest-point projection, and write
-$t_k(s)=\sigma^{-1}(\pi_{L_a}(\eta_k(s)))$. By shifting $\sigma$ we
-may assume $t_k(0)=0$, so $t_k(r_k)=k\ell+t_y$ where
-$t_y=\sigma^{-1}(\pi_{L_a}(y))$. Set
-$D=\max(d_X(x,L_a),d_X(y,L_a))$. Then $|r_k-(k\ell+t_y)|\le 2D$.
-
-Let $f_k(s)=d_X(\eta_k(s),L_a)$. Comparing the geodesic triangles
-$(x,\pi_{L_a}(x),a^ky)$ and
-\allowbreak  $(\pi_{L_a}(x),\pi_{L_a}(a^ky),a^ky)$ with
-constant-curvature $-\kappa_1^2$ hyperbolic triangles via CAT comparison gives
-\begin{equation}\label{eq:expdecay}
- f_k(s)\le C(\kappa_1,D)\bigl(e^{-\kappa_1 s}+e^{-\kappa_1(r_k-s)}\bigr)
- \qquad\forall s\in[0,r_k].
+Let $K\le-\kappa^2<0$, $D=\max\{d(x,\sigma(\R)),d(y,\sigma(\R))\}$ and
+$f_k(s)=d(\eta_k(s),\sigma(\R))$. Since $X$ is CAT$(-\kappa^2)$ and both endpoints of
+$\eta_k$ are within $D$ of $\sigma(\R)$, there is $C=C(\kappa,D)$ with
+\begin{equation}\label{eq:fk}
+ f_k(s)\le C\bigl(e^{-\kappa s}+e^{-\kappa(r_k-s)}\bigr)\qquad(0\le s\le r_k),
 \end{equation}
-In particular $\int_0^{r_k}f_k(s)\,ds\le C'(\kappa_1,D)$.
+Indeed, $u(s)=\sinh(\kappa f_k(s))$ satisfies $u''\ge\kappa^2u$ in the barrier sense (Hessian
+comparison for the distance to a geodesic when $K\le-\kappa^2$; in $H^d_{-\kappa^2}$ the components
+of $u$ satisfy $u''=\kappa^2u$). Since $u(0),u(r_k)\le\sinh(\kappa D)$, the maximum principle gives
+$u(s)\le\sinh(\kappa D)\cosh(\kappa(s-r_k/2))/\cosh(\kappa r_k/2)$, which implies \eqref{eq:fk}.
+For (1) replace $\eta_k$ by its projection with error bounded by
+$\mathrm{Lip}(\tilde W)\int f_k=O(1)$. Write $\pi\eta_k=\sigma(t_k)$.
+Inserting $t_k'$ costs at most $\|\tilde W\|_\infty\int(1-t_k')$
+since $|t_k'|\le1$. The weighted integral is the difference of a primitive
+at the projected endpoints, hence $k$ periods plus a fixed term. The
+cost is bounded by $2D\|\tilde W\|_\infty$ using the
+$1$-Lipschitz property of $\pi$, and $0\le r_k-(k\ell+t_y-t_x)\le 2D$.
 
-For part (1), since $|\tilde W(\eta_k(s))-\tilde W(\sigma(t_k(s)))|
-\le\|\nabla W\|_\infty f_k(s)$, we have
+For (2) let $H_k(s,\tau)$ be the point with parameter $\tau\in[0,1]$ on the geodesic from
+$\eta_k(s)$ to $\pi(\eta_k(s))$. Then $H_k$ is Lipschitz, $|\partial_\tau H_k|=f_k(s)$, and
+$|\partial_sH_k|\le 1$, because $\tau\mapsto\partial_sH_k(s,\tau)$ is a Jacobi field of
+convex norm with endpoint norms $|\dot\eta_k|=1$ and $|d\pi(\dot\eta_k)|\le1$.
+Stokes' theorem for $H_k^*\tilde A$ on $[0,r_k]\times[0,1]$, together with
+$\pi\circ\eta_k=\sigma\circ t_k$, $t_k(0)=t_x$, $t_k(r_k)=t_y+k\ell$ and $a$-invariance, gives
 \[
- \Bigl|\int_0^{r_k}\tilde W(\eta_k(s))\,ds
- -\int_0^{r_k}\tilde W(\sigma(t_k(s)))\,ds\Bigr|
- \le C'(\kappa_1,D)\|\nabla W\|_\infty.
+ \int_{\eta_k}\tilde A=k\!\int_0^\ell\!\tilde A(\dot\sigma)\,dt
+ +\int_{t_x}^{t_y}\!\tilde A(\dot\sigma)\,dt+\int_{[x,\pi x]}\!\tilde A
+ -\int_{[y,\pi y]}\!\tilde A+J_k,
+ \qquad J_k=\iint_{[0,r_k]\times[0,1]}H_k^*d\tilde A,
 \]
-Because $(X,\tilde g)$ has nonpositive curvature, $\pi_{L_a}$ is
-$1$-Lipschitz, so $|t_k'(s)|\le 1$, and hence $1-t_k'(s)\ge0$
-everywhere. By change of variables,
-\[
- \int_0^{r_k}\tilde W(\sigma(t_k(s)))\,t_k'(s)\,ds
- =\int_0^{k\ell+t_y}\tilde W(\sigma(t))\,dt
- =k\int_{\bar a}W\,ds+O_{y,W}(1),
-\]
-while
-\[
- \Bigl|\int_0^{r_k}\tilde W(\sigma(t_k(s)))(1-t_k'(s))\,ds\Bigr|
- \le\|W\|_\infty\int_0^{r_k}(1-t_k'(s))\,ds
- =\|W\|_\infty\bigl(r_k-(k\ell+t_y)\bigr)\le 2D\|W\|_\infty.
-\]
-Combining these bounds proves part (1).
-
-For part (2), let $p_x=\pi_{L_a}(x)$ and $p_y=\pi_{L_a}(y)$, and form
-the geodesic quadrilateral $Q_k$ bounded by $\eta_k$ and the broken
-path $[x,p_x]\cup[p_x,a^k p_y]\cup[a^k p_y,a^k y]$, parametrized by
-the geodesic homotopy $H_k(s,\tau)$ connecting $\eta_k(s)$ to
-$\pi_{L_a}(\eta_k(s))$ for $\tau\in[0,1]$. By Stokes' theorem and
-$\Ga$-invariance of $\tilde A$,
-\[
- \int_{\eta_k}\tilde A
- =k\int_{\bar a}A
- +\int_{[x,p_x]}\tilde A+\int_{[p_x,p_y]}\tilde A
- +\int_{[p_y,y]}\tilde A+\iint_{Q_k}d\tilde A.
-\]
-As $k\to\infty$, the geodesic $\eta_k$ converges exponentially fast on
-$[0,r_k/2]$ to the asymptotic ray $\eta_+:[0,\infty)\to X$ from $x$ to
-the attracting endpoint $a^+\in\partial X$, and the pulled-back segment
-$s\mapsto a^{-k}\eta_k(r_k-s)$ converges exponentially fast on
-$[0,r_k/2]$ to the ray $\eta_-$ from $y$ to the repelling endpoint
-$a^-$. By \eqref{eq:expdecay}, the area of the middle strip
-$s\in[r_k/3,2r_k/3]$ of $Q_k$ is $O(e^{-\kappa_1 r_k/3})$, while the
-two ends converge exponentially in $C^1$ to the two asymptotic
-half-strips $Q_+(x,a)$ and $Q_-(y,a)$. Thus $\iint_{Q_k}d\tilde A$
-converges at rate $O(e^{-ck})$ to a finite limit depending only on
-$x,y,a,A$, proving part (2).
+with $|H_k^*d\tilde A|\le\|d\tilde A\|_\infty f_k(s)\,ds\,d\tau$. Split $J_k=J_k^-+J_k^+$ at
+$s=r_k/2$. Since $a^ky\to a^+$ in $X\cup\partial X$, $\eta_k\to\eta_+$ in
+$C^1([0,T])$ for every $T$, where $\eta_+$ is the ray from $x$ to $a^+$. Hence the
+contribution of $[0,T]\times[0,1]$ to $J_k^-$ converges to the corresponding integral for
+the projection homotopy $H_+$ of $\eta_+$ (dominated convergence). By \eqref{eq:fk}, the
+contribution of $[T,r_k/2]\times[0,1]$ is at most
+$C\|d\tilde A\|_\infty(\kappa^{-1}e^{-\kappa T}+r_ke^{-\kappa r_k/2})$, uniformly in $k$, and
+likewise for $H_+$. Therefore $J_k^-\to\iint_{[0,\infty)\times[0,1]}H_+^*d\tilde A$.
+The isometry $a^{-k}$ preserves $\tilde A$, $\sigma(\R)$ and $\pi$, and maps $J_k^+$ to the
+analogous integral for the geodesic from $y$ to $a^{-k}x$ (traversed backwards), which
+converges in the same way to the ray from $y$ to $a^-$. Hence $J_k$ converges.
 \end{proof}
 
 \section{Proofs of Theorems~\ref{thm:pot} and \ref{thm:mag}}
@@ -450,6 +445,32 @@ transform on functions in negative curvature \cite{gk,cs},
 $V_1-V_2\equiv0$ on $M$.
 \end{proof}
 
+\refstepcounter{hol}\begin{criterion}[Trivial closed-geodesic holonomy]\label{lem:hol}
+Let $(M,g)$ be closed with strictly negative curvature, and let
+$B\in\Omega^1(M,\R)$ satisfy $\int_{\bar a}B\in2\pi\Z$ for every closed geodesic $\bar a$.
+Then $B=-i\,w^{-1}dw$ for some $w\in C^\infty(M,S^1)$; in particular $dB=0$.
+\end{criterion}
+\begin{proof}
+(i) The cocycle $c(v,t)=\exp\bigl(i\int_0^tB(\varphi_s v)\,ds\bigr)$ over the geodesic flow
+$\varphi_t$ on $SM$ takes values in the compact abelian group $S^1$ and is trivial on
+every periodic orbit. By Liv\v{s}ic's theorem for cocycles with values in a compact
+group \cite{livsic72}, there is a H\"older $u:SM\to S^1$ with $u\circ\varphi_t=c(\cdot,t)\,u$,
+i.e.\ $Xu=iB(v)u$.
+(ii) Locally $u=e^{i\psi}$ with $\psi$ real and $X\psi=B(v)$. The smooth Liv\v{s}ic
+regularity theorem \cite{llmm,journe} is local along stable and unstable leaves, so
+$u\in C^\infty$.
+(iii) The class $[u]\in H^1(SM;\Z)$ has zero winding on the fibres: for $d\ge3$ the fibre
+is simply connected; for $d=2$ use the Gysin sequence of the orientation double cover,
+whose Euler number $\chi\ne0$, and the fact that the fibres of the two unit tangent bundles
+are identified. A homomorphism $\pi_1(SM)\to\Z$ that kills the fibre class factors
+through $\pi_1(M)$, so $[u]=\pi^*[u_0]$ for some $u_0\in C^\infty(M,S^1)$.
+(iv) Write $u=(u_0\circ\pi)e^{i\psi}$ with $\psi\in C^\infty(SM,\R)$. Then
+$X\psi=B'(v)$ with $B'=B+iu_0^{-1}du_0$. By solenoidal injectivity of the ray
+transform on $1$-forms on Anosov manifolds, in the form ``$X\psi=\pi_1^*B'$ with $\psi$
+smooth implies $B'=df$ and $\psi=f\circ\pi+\mathrm{const}$''
+\cite{cs,gk}, $B'=df$. Hence
+$B=-iw^{-1}dw$ with $w=u_0e^{if}$.
+\end{proof}
 \begin{proof}[Proof of Theorem~\ref{thm:mag}]
 By Section~2, $W_{A_1,V_1}(s;x,y)=W_{A_2,V_2}(s;x,y)$ in
 $\mathcal D'(\R)$. Fix any primitive $a\in\Ga\setminus\{1\}$ and a
@@ -467,44 +488,15 @@ from \eqref{eq:U0} gives
 Set $B=A_1-A_2\in\Omega^1(M,\R)$ and $\alpha=\int_{\bar a}B$. By
 Lemma~\ref{lem:avg}(2),
 \[
- k\alpha+\beta_B(x,y,a)+O(e^{-ck})\in 2\pi\Z
+ k\alpha+\beta_B(x,y,a)+o(1)\in 2\pi\Z
  \qquad(k\in\{k_j,k_j+1\}).
 \]
 Subtracting the congruence for $k_j$ from that for $k_j+1$ gives
-$\alpha+O(e^{-ck_j})\in 2\pi\Z$. Letting $j\to\infty$ yields
+$\alpha+o(1)\in 2\pi\Z$. Letting $j\to\infty$ yields
 $\alpha\in 2\pi\Z$.
 
-Thus $e^{-i\int_{\bar a}B}=1$ for every closed geodesic $\bar a$ of
-$(M,g)$. Viewed as a smooth $S^1$-valued cocycle over the transitive
-Anosov geodesic flow on the unit tangent bundle $SM$, this cocycle is
-trivial on all periodic orbits. By the smooth Liv\v{s}ic theorem
-\cite{llmm}, there exists $u\in C^\infty(SM,S^1)$ solving
-\[
- Xu=iB(v)\,u \qquad\text{on }SM,
-\]
-where $X$ is the geodesic vector field. We claim that $u$ is homotopic
-to a pullback from $M$:
-\begin{itemize}
-\item If $d\ge3$, the fiber $S^{d-1}$ of $\pi:SM\to M$ is simply
-connected, so $\pi^*:H^1(M;\Z)\to H^1(SM;\Z)$ is an isomorphism.
-\item If $d=2$, pass to the orientation double cover $\widetilde M$ if
-necessary (noting $\chi(\widetilde M)\le -2\ne0$). In the Gysin
-sequence of the circle bundle $S^1\to S\widetilde M\to\widetilde M$,
-the restriction $H^1(S\widetilde M;\Z)\to H^1(S^1;\Z)\cong\Z$ has
-image $\ker(\,\cdot\,\cup e(S\widetilde M))=\{0\}$ because
-$e(S\widetilde M)=\chi(\widetilde M)\ne0$. Thus $u$ has winding
-number $0$ on every fiber, so its cohomology class again lies in
-$\pi^*H^1(M;\Z)$.
-\end{itemize}
-Choose $u_0\in C^\infty(M,S^1)$ in this class and set
-$B'=B+iu_0^{-1}du_0$. Then $u'=u/(u_0\circ\pi):SM\to S^1$ is
-null-homotopic, so $u'=e^{i\psi}$ for a global smooth real function
-$\psi\in C^\infty(SM,\R)$ satisfying $X\psi=B'(v)$. Consequently
-$\int_{\bar a}B'=0$ for every closed geodesic $\bar a$. By the
-Croke--Sharafutdinov theorem for $1$-forms \cite{cs} (and
-Guillemin--Kazhdan \cite{gk} in $d=2$), $B'=df$ for some
-$f\in C^\infty(M,\R)$. Setting $u_1=u_0^{-1}e^{-if}\in C^\infty(M,S^1)$
-gives $A_2=A_1-iu_1^{-1}du_1$.
+By Criterion~\ref{lem:hol}, $B=-iw^{-1}dw$.
+Take $u_1=w^{-1}$ so that $A_2=A_1-iu_1^{-1}du_1$.
 
 Conjugating $H_{A_1,V_1}$ by $u_1$ gives $H_{A_2,V_1}$ with heat
 kernel \[K_t^{A_2,V_1}(x,y)=u_1(y)^{-1}u_1(x)K_t^{A_1,V_1}(x,y)
@@ -637,6 +629,23 @@ from $[R,2R]$ is bounded by $\|\widehat\phi\|_1|\nu|([R,2R])$ and
 $\|\widehat\phi\|_1\int_R^{2R}|D(s)|\,ds$, respectively.
 \end{proof}
 
+\begin{remark}[Some genericity is needed; the gauge class is sharp]\label{rem:sharp}
+(a) Let $\iota\ne\mathrm{id}$ be an isometry of $(M,g)$ with $\iota(x)=x$. Since
+$\iota^*$ intertwines $\Delta+V\circ\iota$ with $\Delta+V$,
+$K_t^{V\circ\iota}(x,x)=K_t^{V}(\iota x,\iota x)=K_t^V(x,x)$ for every $V$, so the
+conclusion of Theorem~\ref{thm:pot} fails at $x$ whenever $V\circ\iota\ne V$.
+Consistently, the loop spectrum at $x$ is not asymptotically simple. Indeed
+$d_X(\tilde x,\gamma\tilde x)=d_X(\tilde x,\iota_*\gamma\,\tilde x)$, where $\iota_*\gamma=\tilde\iota\gamma\tilde\iota^{-1}$ and
+$\tilde\iota$ fixes $\tilde x$. Some primitive $a$ has $\iota_*a\notin\{a^{\pm1}\}$, since otherwise $\tilde\iota$
+preserves every axis and is the identity. Roots in $\Gamma$ are unique, so $(\iota_*a)^k\ne a^{\pm k}$
+for all $k$. Thus the hypothesis of Theorem~\ref{thm:pot} excludes $x$, and the example shows
+that some such hypothesis is needed. Likewise, if $\iota$
+fixes $x$ and $y$, then $(A,V)$ and $(\iota^*A,V\circ\iota)$ have the same transfer curve
+$K_t(x,y)$.
+(b) Conversely, for every $u\in C^\infty(M,S^1)$ with $u(x)=u(y)$,
+$K_t^{A-iu^{-1}du,V}(x,y)=u(y)^{-1}u(x)K^{A,V}_t(x,y)=K^{A,V}_t(x,y)$. Hence the
+conclusion of Theorem~\ref{thm:mag} cannot be strengthened.
+\end{remark}
 \section{Scope, limitations and open problems}
 
 \begin{enumerate}
@@ -647,21 +656,22 @@ finite-dimensional real-analytic families (e.g.\ all closed locally
 symmetric manifolds) and $V\in C^\infty(M,\R)$ is arbitrary: the
 principal singular support $\cL_M(x)$ first fixes $(M,g,x)$ by
 Paper~XI, and then Theorem~\ref{thm:pot} fixes $V$.
-\item \textbf{Finite time samples.} Unlike Paper~XI's finite-dimensional
-metric families, $C^\infty(M,\R)$ is infinite-dimensional, so no finite
-schedule of times can determine a general smooth $V$. For any prescribed
-countable union of smooth $q$-dimensional competitor families of
-potentials on the known manifold at the same known site(s), the Sard
-incidence argument of Papers~XI and~XII gives generic recovery from
-$q+1$ times for a fixed true potential (and $p+q+1$ times universally
-across $p$-dimensional source families).
-\item \textbf{One-point magnetic sign ambiguity.} Extending
-Theorem~\ref{thm:mag} to a single point $x$ (recovering $(A,V)$ up to
-unitary gauge and global sign $A\mapsto -A$) requires ruling out
-accidental vanishing of $\cos(\int_{\bar\eta_{a^k}}A)$ for all large
-$k$; this holds whenever $\beta_A(x,a)\not\equiv\pi/2\pmod\pi$, and
-an explicit specification-lemma argument on products $a^k b^m$ forces
-a single global sign across all closed geodesics.
+\item \textbf{Finite schedules.} Fix the point of Theorem~\ref{thm:pot}.
+No $m$ readings distinguish all potentials. Restrict the continuous data
+map to a sphere in an $(m+1)$-dimensional subspace and apply Borsuk--Ulam.
+For smooth families of dimensions $p,q$ and unequal potentials, the
+difference is analytic in positive time and nonidentically zero by
+Theorem~\ref{thm:pot}. Smooth parameter dependence follows by iterating
+Duhamel with bounded smooth insertions and one positive-time smoothing factor.
+At zeros of orders $k_i$, the derivatives of orders $k_i-1$ have invertible
+diagonal time Jacobian. Each multiplicity stratum thus lies in countably
+many smooth graphs over the parameters. For $m>p+q$ their projections
+to schedules are null by Sard, also after countable unions. Set $p=0$
+for a fixed source.
+\item \textbf{One point.} Recovering a general magnetic field up to
+gauge and one global sign remains open here. Matching cosines at separate
+loops does not provide a consistent choice of signs.
+
 \item \textbf{Stability, cusps and higher rank.} Making
 Corollary~\ref{cor:bands} effective in terms of $\|V_1-V_2\|_{L^2}$
 and extending Theorems~\ref{thm:pot}--\ref{thm:mag} to finite-volume
@@ -700,5 +710,14 @@ R.~de~la~Llave, J.~M. Marco, and R.~Moriy\'on, Canonical perturbation
 theory of Anosov systems and regularity results for the Liv\v{s}ic
 cohomology equation, \emph{Ann. of Math.} \textbf{123} (1986),
 537--611.
+\bibitem{dsff} D. Dos Santos Ferreira and B. Florentin, Magnetic spectral inverse problems on compact Anosov manifolds, arXiv:2601.12058.
+\bibitem{wx} Wyman and Xi, Can you hear your location on a manifold? arXiv:2304.04659.
+\bibitem{wwx} Wang, Wyman and Xi, Surfaces in which every point sounds the same, arXiv:2307.06224.
+\bibitem{jp} D. Jakobson and I. Polterovich, Estimates from below for the spectral function and for the remainder in local Weyl's law, 2007.
+\bibitem{tzou} L. Tzou, Determining Riemannian manifolds from nonlinear wave observations at a single point, arXiv:2102.01841.
+\bibitem{pat} G. Paternain, Transparent connections over negatively curved surfaces, J. Mod. Dyn., 2009.
+\bibitem{livsic72} A. Liv\v{s}ic, Cohomology of dynamical systems, 1972.
+\bibitem{journe} J.-L. Journ\'e, A regularity lemma for functions of several variables, 1988.
+\bibitem{lps} Lapointe, Polterovich and Safarov, Average growth of the spectral function on a Riemannian manifold, arXiv:0803.4171.
 \end{thebibliography}
 \end{document}

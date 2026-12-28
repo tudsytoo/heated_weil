@@ -20,7 +20,18 @@
 \noindent{\small Andrew R. Sinton \quad / \quad Preprint}\par\medskip\hrule\medskip
 
 \noindent\textbf{Abstract.}
-Two known distinct positive times suffice on arbitrary smooth closed connected manifolds of dimension $d\ge2$ using $d^2+2d+3$ vertices. We use the full joint set of heat matrices. At a single time a sharper statement holds. For closed connected real-analytic Riemannian manifolds of dimension $d$, we give a sufficient number of vertices for reconstruction from the set of all heat matrices. The bound is $d(d+1)/2+d+3$. We use a collapsing simplex to produce coordinates in a heat embedding. A dimension argument makes a single target frame work on a whole neighborhood. Analytic continuation and the heat semigroup then recover the Riemannian metric. The data have finite arity but can require infinitely many moments. For smooth metrics two vertices suffice at $d$ times under a local rank condition.
+A vertex is a sampled point, and the observation is the entire set of
+heat kernel matrices attainable on ordered tuples, with the same tuple
+used at all indicated times. For closed connected manifolds the following
+sufficient counts recover the isometry class.
+\begin{center}\begin{tabular}{lll}
+Assumptions & Vertices & Known positive times\\ \hline
+Analytic, $d\ge1$ & $d(d+1)/2+d+3$ & one\\
+Smooth, $d\ge2$ & $d^2+2d+3$ & two distinct\\
+Smooth, full diagonal rank & three & $d$ rank-test times\\
+Smooth, full diagonal rank (Corollary~\ref{cor:pair}) & two & same $d$ times
+\end{tabular}\end{center}
+Finite tuple size does not bound the number of scalar moments needed.
 
 \noindent{\small\textbf{MSC 2020:} 58J53, 58J35, 35R30, 53C24.\quad \textbf{Keywords:} inverse spectral geometry, heat embedding, heat kernel Gram matrices, unique continuation, finite-arity reconstruction.}
 
@@ -50,6 +61,21 @@ The support of the law is the entire compact image by continuity and full suppor
 
 Such monomials are products of heat kernels indexed by multigraphs with loops and repeated edges. The companion note [7] (Paper VII in the repository) treats two vertices and five parallel edges on Milnor's isospectral flat tori. In this paper the number of vertices is bounded, while the allowed edge multiplicities are arbitrary. A single random matrix is not the input to the theorem.
 
+\paragraph{Why no fixed finite list suffices in dimensions $d\ge2$.}
+For any prescribed $k$ scalar heat moments, choose a hyperbolic
+surface of genus $g$ with $6g-6>k$ and trivial full isometry group.
+A small open moduli chart gives pairwise nonisometric analytic
+surfaces. For $d>2$ multiply by a fixed flat torus of dimension $d-2$.
+Isometries preserve the two Ricci eigendistributions and hence induce
+surface isometries. Each moment is continuous in this chart by smooth
+positive-time heat dependence and compact integration. If the list
+were separating, adjoining zero coordinates would give an injection
+of an open $(6g-6)$-ball into a proper plane of the same ambient
+dimension, contrary to invariance of domain. This applies even when
+the finite list uses different times and different tuple sizes.
+The full-support matrix-law viewpoint is related to metric measure
+reconstruction [8,9], where one generally uses all finite distance
+matrix laws. Our data use the support of heat matrices at bounded arity.
 \section{The embedding and its coordinates}
 
 Use a real orthonormal eigenbasis $(\phi_j)$ including the constant mode, with eigenvalues $\lambda_j$. The heat embedding [1] in the present normalization is
@@ -252,4 +278,6 @@ The dimension count resembles finite-witness arguments for invariant embeddings 
 [5] X. Wang, E. L. Wyman and Y. Xi, \href{https://doi.org/10.1112/blms.70255}{Hearing the shape of a drum by knocking around}, Bull. Lond. Math. Soc. 58 (2026), e70255.\par
 [6] N. Aronszajn, A unique continuation theorem for solutions of elliptic partial differential equations or inequalities of second order, J. Math. Pures Appl. 36 (1957), 235--249.\par
 [7] A. R. Sinton, The fifth heat moment distinguishes Milnor's tori at every positive time, companion preprint (Paper VII in this repository), 2026.
+\par [8] M. Gromov, Metric Structures for Riemannian and Non-Riemannian Spaces, Birkh\"auser (1999).
+\par [9] A. Vershik, Distance matrices, random metrics and Urysohn space, arXiv:math/0203008.
 \end{document}

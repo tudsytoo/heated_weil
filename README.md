@@ -2,7 +2,7 @@
 
 **What can you recover from a restricted observation?** A heat curve at one point, an average over a family of automorphic forms, and a table of joint outcomes each suppress different information. These research drafts study what survives, which ambiguities are unavoidable, and which additional measurements resolve them.
 
-[Program and publication plan](PROGRAM.md) · [Result index](review/lineage.md) · [Detailed revision notes](REVISIONS.md) · [Proof audits](review/) · [Build and reproduce](#build-and-reproduce)
+[Mathematical revision notes](review/mathematical-revisions.md) · [Program and publication plan](PROGRAM.md) · [Result index](review/lineage.md) · [Detailed revision notes](REVISIONS.md) · [Proof audits](review/) · [Build and reproduce](#build-and-reproduce)
 
 **New to the subject?** Try the [two-sensor puzzle](START-HERE.md). It takes five minutes and assumes no calculus.
 
@@ -12,7 +12,7 @@
 
 | Question | First reading | Scope |
 |---|---|---|
-| How many sensors does stable recovery need? | [XVI.B](pdf/XVI-B-Heat-design.pdf) · [Budget checks](results/heat-budgets.txt) | Order $n$ sites remain necessary for optimal sensitivity to $n$ modes even with arbitrarily early calibrated observations. Sections 2–3 compare Gaussian precision, count and exposure budgets. |
+| How many sensors does stable recovery need? | [XVI.B](pdf/XVI-B-Heat-design.pdf) · [Budget checks](results/heat-budgets.txt) | For $n$ modes and $p$ sites the relative sensitivity is at most $C\exp(-c\sqrt{n/p})$ even with arbitrarily early calibrated observations. Sections 2–3 compare Gaussian precision, count and exposure budgets. |
 | Can one point determine both geometry and a potential? | [XV, §3](pdf/XV-Higher-rank-potential.pdf#page=3) · [Review guide](review/XV-fluctuations.md) | Closed locally symmetric spaces of noncompact type. A common cover is needed in general. |
 | When do two spaces have identical return heat? | [XI](pdf/XI-One-point.pdf) · [XII](pdf/XII-Higher-rank.pdf) · [XVII](pdf/XVII-Root-synchronization.pdf) | Negative curvature, higher rank, and residual ambiguity on products. |
 | How little joint heat data separates spaces? | [VII](pdf/VII-Fifth-heat-moment.pdf) · [VIII](pdf/VIII-Finite-heat-data.pdf) | The Milnor torus pair and reconstruction from finite configurations. |

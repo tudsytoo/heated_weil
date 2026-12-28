@@ -3,6 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[expansion=false]{microtype}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem*{estimate}{Estimate}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -34,9 +35,9 @@ the diagonal heat kernel? On a known closed $d$-manifold we prove
 a nonlinear two-derivative stability law. For $n$ Laplace modes
 on a fixed positive time window, $p$ locations incur a sensitivity
 factor at most $C\exp(-cn/p)$ relative to the optimal order.
-Allowing arbitrarily early readings changes the bound, yet order
-$n$ locations remain necessary and sufficient under calibrated
-noise. We give matching minimax rates and site counts for Gaussian
+Even with arbitrarily early readings the corresponding factor
+is at most $C\exp(-c\sqrt{n/p})$ under calibrated noise. Order $n$
+locations remain necessary and sufficient. We give matching minimax rates and site counts for Gaussian
 precision and Poisson budgets. The answer depends on whether the
 budget measures expected counts or raw exposure.
 \end{abstract}
@@ -57,6 +58,15 @@ Only the intervening range needs interpolation.
 comparison. Section 2 treats times down to zero. Section 3 gives
 statistical rates for predetermined designs and the number of sites
 needed to achieve them.
+\paragraph{Design criterion.}
+The minimum singular value is the square root of the least eigenvalue
+of the information matrix in the homoscedastic model (E-optimality).
+A rank obstruction for a continuum of temporal rows is related to
+structured singular value decay \cite{bt} and control energy bounds
+\cite{pzb}. The statistical argument separately counts many weak
+directions. Compare the parabolic rate in \cite{kek} and the physical
+flux constraints in \cite{jrw}. The normalization of a reading is
+part of the experiment.
 \section{How many locations does a stable experiment need?}\label{sec:design}
 We now allow the observation point to move. Let $M$ be any known
 connected closed smooth Riemannian manifold of dimension $d$, with
@@ -327,21 +337,36 @@ errors on raw data. In the Poisson case the exact Fisher row
 contains an additional factor $G_t^{-1/2}$ bounded above and below.
 Put $\beta=d\theta/2$.
 
+\begin{estimate}[Rank--trace]
+Let $S$ be a Hilbert space of dimension $N$, $(\Theta,\nu)$ a probability space and
+$T:S\to L^2(\nu)$, $(Th)(\theta)=r_\theta(h)$, with $r_\theta\in S^*$ square integrable in $\theta$.
+Suppose there is a subspace $W\subset S^*$ of dimension $k<N$ with $\operatorname{dist}(r_\theta,W)\le\eta$
+for $\nu$-a.e.\ $\theta$. Then $\sigma_{\min}(T)\le\eta/\sqrt{N-k}$ and, more generally,
+$\sigma_j(T)\le\eta/\sqrt{j-k}$ for $k<j\le N$.
+\end{estimate}
+\begin{proof}
+Let $S'=W^\perp=\{h:w(h)=0\ \forall w\in W\}$, so $\dim S'\ge N-k$, and choose $w_\theta\in W$ with
+$\|r_\theta-w_\theta\|\le\eta$. On $S'$, $Th(\theta)=(r_\theta-w_\theta)(h)$, so
+$\|T|_{S'}\|_{HS}^2=\int\|(r_\theta-w_\theta)|_{S'}\|^2d\nu\le\eta^2$. If $Y_j$ spans the top $j$ right
+singular vectors, $\dim(Y_j\cap S')\ge j-k$ and $\|Th\|\ge\sigma_j\|h\|$ there, so
+$(j-k)\sigma_j^2\le\eta^2$.
+\end{proof}
 \begin{theorem}[Early-time threshold]\label{early}
 For $0\le\beta\le1$, the optimal minimum singular value over probability
 designs is comparable to $R^{-2+2\beta}$. A single time $t=\tau R^{-2}$
 on a sufficiently fine net of order $n$ achieves this, with fixed
 small $\tau>0$. For any design with $p$ sites it is at most
 \[
- C R^{-2+2\beta}(p/n)^{1/3}\qquad (p\le n).
+ C R^{-2+2\beta}\exp(-c\sqrt{n/p})\qquad(1\le p\le n).
 \]
 Thus a constant fraction of optimal sensitivity still requires order
-$n$ sites, even for continuous records down to zero. The exponent
-$1/3$ is only a bound. If $\beta>1$, the supremum is infinite
+$n$ sites, even for continuous records down to zero. Sharpness of the
+stretched exponential is open. If $\beta>1$, the supremum is infinite
 already for a fixed cutoff on a sufficiently fine grid.
 \end{theorem}
 
 \begin{proof}
+\emph{Uniform real kernel estimates.}
 Write $B_R=R^{d/2}$ and use the high shell $S$ from
 Theorem~\ref{thm:sites}. For unit $h\in S$,
 $\|\Delta^{-j}h\|_\infty\le C B_R R^{-2j}$ for $j=0,1,2$ by
@@ -395,24 +420,60 @@ For $z\le1$, $L_t h=t h(x)+O(B_R t\sqrt z)$.
 Indeed the kernel product divided by $D_t$ has mass $G_t=1+O(t)$
 at each insertion time and first distance moment $O(\sqrt t)$.
 Use $\|\nabla h\|_\infty\le C R B_R$.
-Also $|\partial_t^2 L_t h|\le C B_R/t$ by the same Leibniz rule
-(the second time derivative on the long factor costs $Ct^{-2}$
-by the equation twice).
 
-At one site approximate the row $R^2 L_{z/R^2}/B_R$ to norm
-error $C\epsilon z^\beta$, $0<\epsilon<1$. Below $\epsilon^2$
-and above $\epsilon^{-5}$ the two preceding estimates require
-just two rows, allowing time-dependent scalar coefficients.
-On each intervening dyadic interval $[Z,2Z]$, clipped to the time
-domain, linear interpolation needs at most
-$C(1+\epsilon^{-1/2} Z^{(1-\beta)/2})$ rows by the second derivative
-bound $C/Z$ in $z$. Summing costs $O(\epsilon^{-3})$ uniformly
-(use $Z^{(1-\beta)/2}\le1$ below one and $\le\sqrt Z$ above).
-After multiplication by $D_t^\theta$ the residual row norm is
-at most $C B_R R^{-2+2\beta}\epsilon$. Kill the approximating
-rows at all sites, choosing $\epsilon=C_0(p/n)^{1/3}$ with
-$C_0$ large to retain half the shell, then apply the trace argument.
-When $\epsilon\ge1$ use the universal estimate.
+\emph{Holomorphic rows on a time scale.}
+Use the uncalibrated derivative $A_t(h)=-DF_t(V)h(x)$.
+Fix a scale $T>0$ with $T\le b$. On $|w-3T/2|\le 3T/4$
+it extends holomorphically with
+\[
+ \|A_w|_S\|\le C B_R T^{1-d/2}.
+\]
+Here is a direct construction avoiding small complex denominators.
+In the Duhamel convolution integrate
+$\int_M K_u(x,y)h(y)K_{w-u}(y,x)\,dy$ along the polygon
+$0,T/4,w-T/4,w$. For real $w$ this is the ordinary integral.
+For complex $v$ with real part comparable to $T$, spectral expansion
+and Cauchy--Schwarz give
+\[
+ |K_v(x,y)|\le (K_{\Re v}(x,x)K_{\Re v}(y,y))^{1/2}
+ \le CT^{-d/2},\qquad
+ \|K_v(x,\cdot)\|_2^2=K_{2\Re v}(x,x)\le CT^{-d/2}.
+\]
+All real heat bounds extend to $6b$ by changing constants.
+On the first and last segments one kernel has real positive time
+and bounded mass, the other has the displayed pointwise bound.
+On the middle segment both real parts are at least $T/4$,
+so use the two $L^2$ bounds. Each length is $O(T)$ and
+$\|h\|_\infty\le CB_R\|h\|_2$. Parametrize the middle segment
+affinely, and on the last segment integrate in $w-u$.
+The same bounds in a slightly larger disk justify holomorphy by
+dominated integration, including at the two improper endpoints.
+
+\emph{Counting temporal functionals.}
+Write $z=tR^2$ and take $0<\epsilon<1/2$. For $z\le\epsilon^2$
+use the single functional $h(x)$ and for $z\ge\epsilon^{-5}$
+use $\Delta^{-1}h(x)$, each with its real scalar coefficient above.
+After weighting by $D_t^\theta$ the error in either range is at most
+$CB_R R^{-2+2\beta}\epsilon$, since the dimensionless errors are
+$z^{1-\beta}\sqrt z$ and $z^{-\beta-1/5}$ respectively.
+Cover the remaining times by $O(1+\log(1/\epsilon))$ intervals
+$[T,2T]$ with successive scales doubled. On each, use the first
+$m$ Taylor rows of $A_w$ about $3T/2$. The ratio of radii is $2/3$.
+Multiply the real polynomial by the exact scalar $D_t^{\theta-1}$.
+Cauchy's estimate bounds the weighted row error by
+\[
+ C B_R T^{1-\beta}(2/3)^m
+ \le C B_R R^{-2+2\beta}\epsilon^{-5}(2/3)^m .
+\]
+Thus $m=\lceil C_1\log(1/\epsilon)\rceil$ suffices for the same
+accuracy. The Taylor rows are real on real inputs. Their combined
+span including both tails has dimension at most
+$C_2 p(1+\log(1/\epsilon))^2$. Choose
+$\epsilon=\exp(-c_0\sqrt{n/p})$ with $c_0$ sufficiently small
+and $n/p$ above a sufficiently large fixed threshold. This leaves
+at least half of $S$ in the annihilator. Rank--trace divides the
+error by a quantity comparable to $B_R$. For bounded $n/p$ enlarge
+the constant in the universal estimate. This proves the upper bound.
 
 For the lower bound take a maximal $\kappa/R$-separated net $X$,
 with RMS norm denoted by $\|\cdot\|_X$. The sampling estimate in
@@ -481,6 +542,13 @@ $|h|$ in place of $|\nabla h|$, with mass in place of first moment.
 Scaled embedding through order $s$ costs
 $C\sum_{i=0}^s R^{-i}\|h\|_{H^i}\le C R^{-s}$
 after taking RMS. This bound is uniform for $0<t\le\tau R^{-2}$.
+Indeed with $h=W-W'$ on the fitted space, integration of the
+uniform approximation to $t^{-1}L_t$ along the segment gives
+$\|G_t(W)-G_t(W')+th\|_X\le Ct(\sqrt t R+t)\|h\|_2$.
+Sampling and a sufficiently small $\tau$ give the lower bound
+$ct\|h\|_2$ on the data distance. The fitted data differ from the
+projected truth's data by at most twice the sum of the noise norm
+and the discarded-part bound.
 The triangle inequality, least squares and the segment lower bound
 give root risk at most
 $C(R^{-s}+ R^{d/2} t^{\beta-1}/\sqrt B)$.
@@ -522,6 +590,12 @@ The location theorem concerns local worst-direction sensitivity.
 The stochastic theorem optimizes risk over designs and does not
 assert a matching site lower bound for every risk criterion.
 
+\paragraph{An exact loss of information.}
+If an isometry fixes every site, $V$ and its pullback produce the
+same data at all times. At an invariant background every perturbation
+odd under that isometry lies in the differential kernel. Reflection
+about a single site on the circle gives such a loss for every cutoff
+containing the first sine mode. The upper bounds require no symmetry.
 \begin{corollary}[Locations required for optimal risk]
 When $\beta\le1$, attaining the rate of Theorem~\ref{risk} within
 any fixed factor requires $\Omega(B^{d/(2s+d+2q)})$ distinct sites.
@@ -609,5 +683,9 @@ expectation for Tikhonov-type regularization of inverse problems
 with Poisson data}, Inverse Problems 28 (2012), 104004.
 \bibitem{ald} A. Aldroubi et al., \emph{Sampling the flow of a
 bandlimited function}, J. Geom. Anal. 31 (2021), 9241--9275.
+\bibitem{bt} Beckermann and Townsend, On the singular values of matrices with displacement structure, arXiv:1609.09494.
+\bibitem{pzb} Pasqualetti, Zampieri and Bullo, Controllability metrics, limitations and algorithms for complex networks, arXiv:1308.1201.
+\bibitem{kek} H. Kekkonen, Inverse Problems 38 (2022), 035002, arXiv:2103.13213.
+\bibitem{jrw} Jiang, Raskutti and Willett, Minimax optimal rates for Poisson inverse problems with physical constraints, arXiv:1403.6532.
 \end{thebibliography}
 \end{document}

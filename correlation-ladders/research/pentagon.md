@@ -3,6 +3,18 @@
 Working proof and experiment design · 27 December 2026  
 [Direct channel and statistical checks](../checks/pentagon.py) · [Output](../results/pentagon.txt) · [Six-outcome predecessor](trine.md)
 
+## Scope of the witness
+
+The null is a stationary continuous-time Markov process with detailed balance, a fixed readout and conditionally independent emissions. Time reversal gives the same conditional distribution on both sides of the midpoint. A reversible discrete-time chain need not admit that midpoint. Indeed any symmetric pair table $J$ is realized at one step on its positive marginal support by $P_{ij}=J_{ij}/\pi_i$. Thus the experiment tests the continuous-time detailed-balance assumption. It uses one delay, whereas Leggett–Garg inequalities and no-signalling-in-time tests compare several measurement contexts. No inference about all classical mechanisms follows.
+
+For the cycle adjacency matrix $A$, the Horn matrix $H=\mathbf1\mathbf1^T-2A$ gives $\langle H,J\rangle=1-2p$. Copositivity is precisely the triangle-free cycle case of Motzkin–Straus (1965). The static obstruction is classical. With $L_{ij}=(1+n_i\cdot n_j)/2$, the conditional matrix below is
+$$
+G=(1-v)\mathbf1\mathbf1^T/5+2vL/5 .
+$$
+Up to cyclic relabelling this is the pentagonal Gram example associated with [Fawzi et al.](https://arxiv.org/abs/1407.4095). The steps requiring a dynamical construction are retaining the obstruction with commuting readout projections, adding mixing and calibrating the test at finite lag.
+
+**Equality face.** At a maximum the neighbor sums on positive coordinates equal $1/2$ by the Lagrange multiplier equation. Full support is impossible since all five sums would add to $5/2$ instead of two. Four occupied vertices form a path, and each endpoint forces its neighbor to have mass $1/2$, leaving no mass for the endpoints. An isolated occupied vertex is impossible. The remaining maximizers are therefore an edge split equally or three consecutive vertices with center mass $1/2$ and the other half split arbitrarily. This also proves the upper bound $1/8$ on distance-two mass at equality.
+
 ## Exactly what is minimal
 
 Consider the equilibrium joint table at **one positive lag** for one fixed projective readout. Allow arbitrary hidden dimension. Compare tracially reversible quantum Markov evolution with the closure of stationary reversible classical Markov observations. We require positive distance from that closure. Five outcomes are necessary and sufficient. This is not a lower bound on Hilbert-space dimension, binary probes used at multiple times, or exact nonattainment at a boundary.

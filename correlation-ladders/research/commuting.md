@@ -158,7 +158,9 @@ $$
 $$
 For either ordering u,v of consecutive similarities, weighted Cauchy–Schwarz on the sum of the two displacement vectors gives $y_i\ge u^{1+1/r}v^{1+r}$ for any positive r. Bin [0,1] into 256 equal intervals including 1 in the last. For a directed pair of bins use the first upper endpoint minus 2.618 times a lower bound for y. Use both lower endpoints, smaller first, maximizing the bound over powers of two from 1 to 64. The script rounds roots downward by integer square roots with scale $2^{24}$. Since $2.618<(3+\sqrt5)/2$, these edge weights overestimate the expression in parentheses. Two max-plus squarings give the maximum four-step weight between each pair of bins. Adding the closing edge and maximizing gives $515/256$. Since $\sqrt5<2.2361$, the claimed positive bound follows. This is a restricted dephasing result only.
 
-The [trine construction](trine.md) now gives a continuous-time separation using a register reset and a commuting readout. It leaves the narrower five-outcome question open.
+The [trine construction](trine.md) now gives a continuous-time separation using a register reset and a commuting readout. The [pentagon construction](pentagon.md) settles the five-outcome question and proves minimality for a single lag.
+
+The estimate below is background on locality. For Frobenius light cones and their dependence on the interaction model see [Chen and Lucas](https://arxiv.org/abs/2105.09960). We include the short argument to fix the normalization. It plays no role in proving a gap between attainable sets.
 
 ### 6. Universal $L^2(\tau)$ local-rate locality bound on interaction graphs (Q1)
 

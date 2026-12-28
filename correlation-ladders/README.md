@@ -2,9 +2,9 @@
 
 [Program guide](../PROGRAM.md) · [Finite-temperature KMS pentagon](research/kms-pentagon.md) · [Single-point potential recovery](../review/XV-fluctuations.md)
 
-**[XI. Hearing a negatively curved manifold from one generic point](../pdf/XI-One-point.pdf)** · [Proof source](../papers/XI-One-point.tex)
+**One delay.** [Five outcomes](research/pentagon.md) test continuous-time classical detailed balance. The [thermal version](research/kms-pentagon.md) distinguishes KMS and GNS symmetry.
 
-Working proof. For closed real hyperbolic manifolds of curvature −1 in dimension d ≥ 3 the sharp counts are d+1 return-heat samples or 2d+1 samples between two points, at generic times, for almost every observation configuration. The paper also treats analytic families, missing short loops and high-frequency spectral discrepancies.
+**Several delays.** [Commuting observations](research/commuting.md) and [binary tables](research/arity.md) ask when one common semigroup fits all the data. [Three signs](research/three-sign.md) gives an exact slice.
 
 [One pair determines a flat torus](research/flat-tori.md) · [Five-outcome minimum and pilot](research/pentagon.md) · [Three signs](research/three-sign.md) · [Prime trace laws](research/prime-arity.md)
 

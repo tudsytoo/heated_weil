@@ -3,6 +3,8 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[expansion=false]{microtype}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem*{incidence}{Incidence lemma}
+\newtheorem*{observation}{Observation}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -44,7 +46,7 @@ We also prove matching lower bounds for the finite-time sample counts
 ($d+1$ for anchored two-channel or reflection-free return recovery and
 $2d+1$ for transfer recovery), establish one-point rigidity for
 \emph{every} irreducible lattice in $\Isom(X)^0$ on an arbitrary
-product against arbitrary rivals in the full isometry group, extend
+product for full heat against arbitrary rivals, extend
 all full-curve rigidity statements simultaneously to all finite-volume
 (cusped and orbifold) locally symmetric quotients of dimension $d$,
 and deduce every-octave $\Omega(R^{(d+1)/2})$ local spectral
@@ -53,6 +55,15 @@ unification with Paper~XI via Rank Rigidity.
 \end{abstract}
 
 \section{Questions and results}
+The return data extend the location problem of \cite{wx,wwx}.
+Sunada's construction \cite{sun} and \cite{lsv} concern equality
+after integration. A based observation retains individual displacement
+functions, although their group labels must be recovered. For comparison,
+the weak commensurability results in \cite[Section 10]{pr-ihes} use
+global length information. For marked lengths compare
+Dal'Bo and Kim \cite{dk}. Here scalar identities between functions
+of the base point precede identification of the elements. The thickening argument below is related to
+the wavefront method of \cite{em}.
 
 Write $M=\Gamma\backslash X$, with $X$ a simply connected Riemannian
 symmetric space of noncompact type. Until the finite-volume extension, groups act freely,
@@ -96,9 +107,10 @@ four-manifolds. Section~\ref{finite} addresses finite sampling and
 establishes matching lower bounds.
 Section~\ref{split} establishes one-point rigidity for \emph{every}
 irreducible lattice in $\Isom(X)^0$ on an arbitrary product against
-arbitrary rivals in the full isometry group, completing the
-dichotomy between irreducible and reducible lattices on products. The
-argument uses no marked directions, joint invariant operators or
+arbitrary rivals for heat. For tail sets on products we use a
+connected-group rival in Theorem~\ref{linked}. Reducible lattices
+admit counterexamples, without implying failure for every such lattice.
+The argument uses no marked directions, joint invariant operators or
 control potentials.
 
 \section{From scalar data to persistent equalities}\label{persistent}
@@ -231,6 +243,14 @@ at most countably many rival isometry classes, and the union over all
 patches and markings is countable.
 \end{proof}
 
+\paragraph{Order of reduction.}
+The first family of charts carries both representations and points.
+Admissibility requires cofinite lists of identities in both directions
+on a whole patch. Only patches containing valid rivals are used.
+Freezing supplies representatives of their isometry classes. Local
+sections of a representation variety through singular representations
+are never required. The projection argument is applied a second time
+only in the ordinary point charts of fixed rivals.
 Applying the countable analytic reduction anew with each rival from
 Lemma~\ref{lem:countable-rivals} fixed yields the local smooth section
 $F$ outside a null, meagre set of source configurations; no smooth
@@ -390,7 +410,7 @@ By Lemma~\ref{ball} the map is a local Riemannian isometry, on the
 cover X for D or on $X^2$ for T. This bypasses the false assertion
 that all pairs of directions are dense in higher rank.
 
-Each such map extends to a global isometry of the simply connected
+Each map extends isometrically to the simply connected
 covers by $\exp_{F(p)}DF_p\exp_p^{-1}$, using Cartan--Hadamard and
 analytic continuation of the metric identity. Matched squared
 distance identities now hold everywhere.
@@ -503,6 +523,17 @@ the restricted-root eigenvalue formula uses the actual geodesic
 parameter, so no further length factor appears.
 \end{proof}
 
+\begin{observation}[Synchronization in a moving chamber]
+In an irreducible root system, suppose $B_j$ goes to infinity
+on every positive simple root and
+$\max_{\alpha>0}||\alpha(C_j)|-\alpha(B_j)|\to0$. Then
+$\min_\pm |C_j\pm B_j|\to0$. Indeed for adjacent simple roots the
+sum is a root. Opposite signs would give an error at least twice
+the smaller of their values on $B_j$ minus twice the maximum error.
+Connectivity gives one sign and the simple roots are a basis.
+This is the deep-chamber case of the uniform estimate in
+\cite[Theorem 1]{xvii}.
+\end{observation}
 Because $p_j$ minimizes both $f_{g_j}$ and $f_{h_j}$ and $h_j$
 preserves the same maximal flat $F_j$, the orthogonal restricted-root
 decomposition $T_{p_j}F_j^\perp=\bigoplus_{\alpha>0}\pp_\alpha$ is
@@ -516,7 +547,7 @@ argument. Subtracting its two asymptotic expressions then gives
  |\alpha(C_j)|=\alpha(B_j)+o(1)
  \quad\text{for every positive root.}
 \]
-If adjacent indivisible simple roots $\alpha,\beta$ have opposite
+For clarity, apply the observation in the fixed model frame. If adjacent indivisible simple roots $\alpha,\beta$ have opposite
 signs on $C_j$, their sum $\alpha+\beta$ is again a root and
 contradicts this estimate by $2\min(\alpha(B_j),\beta(B_j))+o(1)$.
 By irreducibility, the Dynkin diagram of indivisible simple roots is
@@ -551,6 +582,120 @@ noncompact symmetric spaces (of any Lie type, split or non-split,
 reduced or nonreduced), one-point return heat determines the pointed
 quotient against arbitrary rivals in the full isometry group.
 
+\paragraph{Exact synchronization in a coset.}
+We supply the needed part of \cite[Theorem 2 and Lemma 3]{xvii}
+here, using only Sections 2--5 for alignment and existence of translations.
+Let $D=\Ga$ be as in the next theorem, and $P$ its common discrete
+overgroup. Fix a ball of points with trivial $P$-stabilizer, available
+by properness. For a regular translation $g$ with minimum flat $F$
+meeting the ball, any $h\in P$ of identical displacement translates
+the same flat, since a Euclidean isometry of constant displacement
+is a translation. Their commutator fixes that flat pointwise and is
+therefore trivial.
+
+Write $B,C$ for the two translation vectors. We need an exact
+equality on one restricted root, since an asymptotic estimate cannot
+force torsion. Take a nonmultipliable positive root $\alpha$ of
+the first factor, $\kappa=\|\alpha\|$, a unit tangent root vector $U$
+and $a=|\alpha(B)|$. At $p\in F$ set $q(s)=f_g(\exp_p sU)^2$
+and let $u$ be the inner product of $U$ with its image under the
+pointwise flat stabilizer left after removing the transvection.
+The root space and coroot line form a real hyperbolic triple system:
+the bracket of tangent root vectors has only the compact centralizer
+component since $2\alpha$ is absent, and the bracket with the
+compact root space has flat part on the coroot line by invariance.
+Rotating the coroot into each root vector gives curvature $-\kappa^2$.
+The orthogonal flat directions commute. Thus the hyperboloid formula gives
+\[
+ \kappa^2q(s)=\kappa^2|B_{\ker\alpha}|^2+
+ \operatorname{arcosh}^2(\cosh a+(\cosh a-u)\sinh^2(\kappa s)).
+\]
+Expanding through degree four gives $q''(0)=4a(\cosh a-u)/\sinh a>0$
+and, by the partial fraction expansion of $\coth$,
+\[
+ \frac{4\kappa^2q''(0)-q''''(0)}{3\kappa^2q''(0)^2}
+ =\sum_{j\ge1}(\pi^2 j^2+a^2)^{-1}.
+\]
+Strict decrease in $a^2$ gives $\alpha(B)=\alpha(C)$ after possible inversion.
+
+\paragraph{Why the selected translations exist.}
+Project $D$ to one simple adjoint real factor by $\pi$. This is
+injective since the kernel in the complement is discrete and normalized
+by a dense subgroup, hence central. Use the connected adjoint algebraic
+group $H$ of this factor, defined over a finitely generated field
+$K\subset\R$ containing its defining data and matrix entries of
+generators of $\pi D$ (lattices here are finitely generated).
+The projection is Zariski dense. Over $\mathbb C$ there is one
+simple component or two exchanged by complex conjugation.
+The two absolute simple factors in the latter case form a single
+Galois orbit already under complex conjugation. In both cases $H$
+is $K$-simple.
+
+\paragraph{Avoiding torsion before choosing the torus.}
+Here are details of obtaining a regular semisimple element whose
+centralizer torus has Galois action containing the full absolute Weyl
+group $W$. First avoid finite-order semisimple parts on a subcoset.
+Roots of unity of bounded degree over $K$ have bounded order, by
+taking a transcendence basis and comparing degrees over the rational
+function field. Thus some fixed $m$ makes the $m$th power of every
+such matrix unipotent. This is a proper algebraic condition. A dense
+coset contains a point violating it. Reduce the finitely generated
+matrix ring (including inverses) modulo a maximal ideal after
+inverting one nonzero witnessing entry of $(g^m-I)^{\dim H}$
+in the adjoint representation. The residue field is finite, so
+the violation persists on a finite-index subcoset.
+
+\paragraph{Sampling inside a prescribed coset.}
+For the generic torus background see \cite{prg}.
+Use a finite symmetric generating set including the identity, so
+the walk is admissible. The connected adjoint group is semisimple
+with no central torus and its split Galois group of root data
+contributes no outer action over $E$. Thus the group controlling
+the splitting bound is precisely $W$ \cite{lr}.
+Apply Lubotzky--Rosenzweig, arXiv:1205.5290, Theorem 1.1, to $\pi D$
+over a finite splitting field $E/K$ of $H$. In this connected split
+case a symmetric generating walk with a holding step gives
+characteristic-polynomial splitting degree $|W|$ over $E$ with
+probability tending to one. The prescribed subcoset has positive
+limiting probability by the finite quotient walk. Put the semisimple
+part of such a sample in a maximal $K$-torus $T$. Its eigenvalues
+split over the splitting field of $T$ over $E$, whose Galois image
+lies in $W$ since $H_E$ is split. Thus the image over $K$ contains
+$W$. The rational character module is irreducible under this image.
+Indeed the reflection representations are irreducible and inequivalent
+as modules of the product Weyl group, and conjugation exchanges them
+in the two-component case. The identity component of the closure
+of the semisimple powers is a positive-dimensional $K$-subtorus,
+hence all of $T$. The centralizer is therefore $T$, and the unipotent
+part is trivial. By Prasad--Rapinchuk, arXiv:1707.02508, Theorem 1,
+regular semisimple $K$-generic elements are profinitely open in
+$\pi D$. Refine once more to a subcoset as above. Take any geometrically
+regular $g$ there whose flat meets the ball. The profinite condition
+holds on this entire subcoset independently of the choice of flat.
+Write $T$ for its projected centralizer, again $K$-irreducible.
+\paragraph{Descent for every final sample.}
+For clarity, for any geometrically regular element selected in the
+final coset, the projected element has infinite order by injectivity.
+In its generic torus the connected Zariski closure of its powers
+has positive dimension and is defined over $K$. Irreducibility of
+the rational character module forces this closure to be the entire
+torus. Its full centralizer is therefore the torus itself. This
+argument uses the openness result \cite{pro} only after nonemptiness.
+
+As above, invert $h$ if needed so its flat vector $C$ agrees with $B$ on
+one restricted root $\alpha$ of this factor. For $k=h^{-1}g$ choose
+$n>0$ with $k^n\in D$ by finite index. Then $t=\pi(k^n)\in T(K)$
+by commutation. The split transvection torus of the projected flat
+centralizes $\pi g$ and lies in $T$. Choose an absolute root $\chi$
+restricting to $\alpha$. The compact part contributes modulus one,
+so $|\chi(t)|=\exp(n\alpha(B-C))=1$. The character
+$\chi+\bar\chi$ restricts to $2\alpha$ and kills $t$. Its powers
+cannot be Zariski dense in $T$, hence $t$ is torsion by the same
+subtorus argument. Injectivity makes $k$ torsion. A finite-order
+translation fixes the flat pointwise, so $k=1$.
+Now use Lemma~\ref{regular} on the final finite-index subcoset.
+The generic torus condition persists for every resulting long
+translation, so it can be imposed simultaneously with the ball condition.
 \begin{theorem}[Complete one-point rigidity for irreducible lattices on products]\label{linked}
 Assume the cover $X=X_1\times\cdots\times X_m$ ($m\ge2$) is a product
 of irreducible symmetric spaces of noncompact type. Suppose
@@ -564,10 +709,10 @@ settings. For tail lift distances alone we assume also $\La<\Isom(Y)^0$.
 \begin{proof}
 Align the lifts and use the discrete common overgroup $P$ from
 Section~\ref{common}. Choose a common normal core of finite index.
-In each of its cosets in $\Ga$, Paper~XVII, Lemma~3 gives an arbitrarily
-long regular element $g$ such that the only matches in $P$ are
-$g^{\pm1}$. That proof uses only the deep-translation lemma here,
-independent of this section. Thus $\Ga\subseteq\La$. For heat, both
+In each of its cosets in $\Ga$, the preceding construction supplies
+arbitrarily long regular $g$ whose only displacement matches in $P$
+are $g^{\pm1}$. Both belong to the rival once either one does.
+Since the core lies in both groups, $\Ga\subseteq\La$. For heat, both
 volumes agree by the large-time limit (also in finite volume by
 applying the spectral theorem to a positive-time heat vector). For
 tail sets with connected-group rival, interchange the groups after
@@ -645,8 +790,55 @@ there constrains precisely the freedom used here.
 This is an equality on lifts, not a proposed isometry or even a
 canonical point map between the quotients.
 
+\begin{observation}[The pair $M_\pm$ is isospectral]
+Specialize the swapped-endpoint identity to diagonal data: $D^{M_+}_{(x,y)}=D^{M_-}_{(x,y)}$ for all
+$(x,y)\in S_1\times S_2$; integrating gives
+$\operatorname{tr}e^{-t\Delta_{M_+}}=\operatorname{tr}e^{-t\Delta_{M_-}}$.
+Equivalently, decompose $L^2(S_i)=\bigoplus_\chi L^2(S_i)_\chi$ under
+$\langle s_i\rangle\cong\mathbb Z/3$; then
+$L^2(M_\pm)=\bigoplus_\chi L^2(S_1)_\chi\otimes L^2(S_2)_{\chi^{\mp1}}$, and
+complex conjugation maps $L^2(S_2)_\chi$ to $L^2(S_2)_{\bar\chi}$
+commuting with $\Delta$. Hence even the joint spectra of the two partial
+Laplacians agree. $M_+$ and $M_-$ would be isometric if $S_2$ had an
+isometry inverting $s_2$; the generic twist rules this out.
+\end{observation}
+
+\begin{observation}[Noncompact type is necessary]
+On a flat torus $\R^d/L$ one has
+$D_x(t)=(4\pi t)^{-d/2}\sum_{v\in L}e^{-|v|^2/4t}$ for every $x$.
+Milnor's lattices $E_8\oplus E_8$ and $D_{16}^+$ have the same theta
+series, so the two $16$-dimensional tori have identical return curves at every
+point but are not isometric.
+\end{observation}
 \section{Finite times and local sensitivity}\label{finite}
 
+\begin{incidence}[Finite schedules]
+Let $X$ be a second-countable smooth manifold of dimension $D$, let
+$J\subset\R$ be an open interval, and let $f:X\times J\to\R$ be smooth and
+real-analytic in $\Delta\in J$ for each fixed $x$. Put
+$X_0=\{x: f(x,\cdot)\not\equiv0\}$. For Lebesgue-almost every
+$\sigma=(\Delta_1,\dots,\Delta_m)\in J^m$, the set
+\[
+  B_\sigma=\{x\in X_0:\ f(x,\Delta_i)=0\ \text{for } i=1,\dots,m\}
+\]
+is contained in a countable union of embedded submanifolds of dimension
+$\le D-m$ (it is empty if $m>D$). Consequently, if $\Phi:X\to Y$ is smooth and
+$m>D-r$, then for almost every $\sigma$ the set $\Phi(B_\sigma)$ has
+$r$-dimensional Hausdorff measure zero. In particular it meets every
+$r$-dimensional submanifold of $Y$ in a null set.
+\end{incidence}
+
+\begin{proof}
+For $x\in X_0$, every zero of $f(x,\cdot)$ has finite order. The zero set
+$\{f=0\}\cap(X_0\times J)$ is covered by the sets
+$\{\partial_\Delta^{k-1}f=0\ne\partial_\Delta^kf\}$, $k\ge1$. By the implicit
+function theorem each of these is locally a graph $\Delta=h(x)$ over an open
+subset of $X$, and countably many such local branches $h_j$ suffice. Thus
+$B_\sigma\subset\bigcup\{x:h_{j_1}(x)=\Delta_1,\dots,h_{j_m}(x)=\Delta_m\}$.
+By Sard's theorem, almost every $\sigma$ is a regular value of each of the
+countably many maps $(h_{j_1},\dots,h_{j_m})$. The image of a manifold of
+dimension $<r$ under a smooth map has $\mathcal H^r$-measure zero.
+\end{proof}
 \begin{theorem}\label{samples}
 For a countable list of fixed closed quotients in dimension d, almost
 every common schedule of $d+1$ positive times works simultaneously
@@ -822,7 +1014,7 @@ threshold depend on the observations.
 Fix any effective finite-volume locally symmetric orbifold
 $M=\Ga\backslash X$ of noncompact type of dimension $d\ge2$ (allowing
 cusps, torsion, and independent factor scales). The positive
-implications of Theorem~\ref{main} and Theorem~\ref{linked} hold
+implications of Theorem~\ref{main} and Theorem~\ref{linked} (retaining each source and rival group hypothesis) hold
 simultaneously against \emph{all} effective finite-volume locally
 symmetric quotients $N=\La\backslash Y$ of noncompact type of
 dimension $d$, using orbifold isometries, the natural quotient volume
@@ -856,7 +1048,7 @@ configurations (matching parabolics, where $\ell=0$, to parabolics
 and hyperbolics to hyperbolics).
 
 On every irreducible block not isomorphic to $\mathrm{PSL}_2(\R)$,
-Mostow--Prasad strong rigidity \cite{mostow,prasad} fixes the
+Mostow--Prasad strong rigidity \cite{mostow,prasad,margulis} fixes the
 normalized action of $\La_r$ up to conjugacy, and Lemma~\ref{regular}
 (which requires only finite covolume) fixes every factor scale $c_i>0$.
 On a punctured hyperbolic surface block ($G^{(r)}\cong\mathrm{PSL}_2(\R)$),
@@ -886,6 +1078,11 @@ zero distance omit the finitely many zero branches, which have no
 positive arrival. Critical values of projections in lifted charts
 remain null downstairs and singular source strata are null.
 
+For the following heat estimate see also \cite{aj}.
+In lifted relatively compact charts the quotient map is locally
+Lipschitz, and finite isotropy only identifies finitely many copies.
+The critical images remain null by countable exhaustion. No
+regularity of a rival lift is assumed in the common-cover argument.
 For continuous spectrum use the local spectral measure of the
 self-adjoint Laplacian. The spectral measure of
 $e^{-\epsilon\Delta/2}\delta_x$ paired with
@@ -1077,5 +1274,14 @@ Groups}, Springer, 1972.
 \bibitem{xi} Heated Weil research program,
 \href{https://github.com/tudsytoo/heated_weil/blob/main/papers/XI-One-point.tex}{XI. Hearing a negatively curved manifold from one generic point},
 working paper.
+\bibitem{prg} Prasad and Rapinchuk, Existence of irreducible $\R$-regular elements in Zariski-dense subgroups (2003).
+\bibitem{pro} Prasad and Rapinchuk, Generic elements of a Zariski-dense subgroup form an open subset, arXiv:1707.02508.
+\bibitem{lr} Lubotzky and Rosenzweig, The Galois group of random elements of linear groups, arXiv:1205.5290.
+\bibitem{sun} Sunada, Riemannian coverings and isospectral manifolds (1985).
+\bibitem{wwx} Wang, Wyman and Xi, Surfaces in which every point sounds the same, arXiv:2307.06224.
+\bibitem{xvii} Companion XVII, Root synchronization and the information in return heat.
+\bibitem{em} Eskin and McMullen, Mixing, counting, and equidistribution in Lie groups (1993).
+\bibitem{aj} Anker and Ji, Heat kernel and Green function estimates on noncompact symmetric spaces (1999).
+\bibitem{dk} F. Dal'Bo and I. Kim, Comment. Math. Helv. 77 (2002), 399--407.
 \end{thebibliography}
 \end{document}

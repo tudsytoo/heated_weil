@@ -3,6 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[expansion=false]{microtype}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem*{consequence}{Consequence}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -34,9 +35,16 @@ prescribed finite number of nuisance coefficients. Analytic continuation
 gives a fixed-window heat bound for the same observable. A separate
 nonlinear obstruction rules out H\"older recovery of the whole potential
 on Sobolev balls. We also give a finite Hankel pencil perturbation bound.
-The simulations illustrate distinct parts of these arguments.
+On compact finite-dimensional models we also obtain Lipschitz stability.
 \end{abstract}
 
+The heat-to-wave continuation below targets a single loop functional.
+For stability from closed geodesics see \cite{gl}. For instability by
+compression see \cite{krs} and for nonlinear widths \cite{dhm}.
+The compact finite-dimensional argument follows the principle of
+\cite{bourgeois}. The boundary calculation concerns a definite pencil
+\cite{ss}, whose denominator can be badly conditioned \cite{beck}.
+Sharpness of the fixed-loop modulus remains open.
 \section{Loop estimates}
 Use a known closed smooth negatively curved $d$-manifold and a fixed
 point with asymptotically simple unoriented spectrum as in XIII.
@@ -67,6 +75,23 @@ Constants depend on the arrival, separation, prior and windows.
 No uniform bound as $m$ or loop length tends to infinity is asserted.
 \end{theorem}
 \begin{proof}
+\emph{Uniform localization.}
+Choose the time cutoff radius below one third of both $r$ and the
+gap to every other positive arrival. Constants can depend on the
+inverse radius. To obtain a $C^{m+1}$ remainder take an integer
+$l>d/2+m+3$ and truncate the local sine parametrix so the error
+in the wave equation has $m+2$ time derivatives with spatial
+$H^{l+2}$ bounds. This is possible since each further Riesz term
+raises the cone exponent by one. On the finite propagation region
+only finitely many lifted paths enter. Transport along each is a
+smooth integral recursion with uniformly bounded derivatives up to
+each fixed order on the bounded smooth prior. The zero-initial-data
+Duhamel solution of the error equation gains one spatial derivative
+by the sine propagator. Differentiating in time (taking additional
+transport terms to make the required initial traces vanish) and
+Sobolev embedding give the claimed uniform remainder also after
+one time derivative for cosine. The spectral shift is common and known.
+
 By XIII the first uncancelled singularity in the wave difference
 is a known nonzero multiple of
 $I(V-U)\partial_s\chi_+^{(3-d)/2}(s^2-r^2)$.
@@ -89,7 +114,7 @@ derivatives and a uniform finite Sobolev energy estimate for the
 remainder. Interpolate at $1/j$, $1\le j\le m$, evaluating at zero
 to cancel powers $1$ through $m-1$. The remaining noise is $O_m(R\delta)$.
 
-For heat write $D=D_V-D_U$ and $\sigma=R^{-2}$. On
+\emph{Slit-domain transfer.} For heat write $D=D_V-D_U$ and $\sigma=R^{-2}$. On
 $\Re z>\sigma/2$, $|D(z)|\le M=C\sigma^{-d/2}$ by spectral positivity
 for each kernel and real heat domination. In this half-plane slit
 along $[t_1,t_2]$ use the harmonic barrier
@@ -127,9 +152,35 @@ powers and closed-geodesic injectivity as in XIII. Select a basis of
 the dual from this spanning list and apply the pseudoinverse.
 \end{proof}
 
+\begin{consequence}[Finite-dimensional potentials]
+Let $\mathcal V\subset C^\infty(M,\R)$ be finite-dimensional and $K\subset\mathcal V$ compact.
+Then there is $C_K$ such that for all $V,U\in K$,
+\[ \|V-U\|_{L^2}\le C_K\,\sup_{t\in[t_1,t_2]}|D_V(t)-D_U(t)| . \]
+\end{consequence}
+\begin{proof}
+The map $\mathcal F:K\to C([t_1,t_2])$, $V\mapsto D_V$, is $C^1$ and injective by XIII,
+Theorem 1. Its differential is injective on $\mathcal V$: if $D\mathcal F(V)h=0$ then,
+by holomorphy in $t$ it vanishes for all $t>0$, and by the transmutation identity
+$\sqrt{\pi t}\,D(t)=\int_0^\infty e^{-s^2/4t}W(s)\,ds$ and injectivity of the Laplace transform the
+derivative at $\epsilon=0$ of $W_{V+\epsilon h}$ vanishes as a distribution on $s>0$;
+differentiating the Hadamard coefficient at each simple arrival (XIII, Lemma 6 and
+equation (4), with smooth dependence from the transport recursions and the differentiated remainder equation) gives $\int_{\eta_{k_j}}\tilde h=0$ for all $j$, and averaging along powers and closed-geodesic
+injectivity give $h=0$. If the estimate failed, there would be $V_n\ne U_n$ in $K$ with
+$\|\mathcal F(V_n)-\mathcal F(U_n)\|/\|V_n-U_n\|\to0$; passing to subsequences $V_n\to V$, $U_n\to U$,
+injectivity forces $V=U$, and then $(V_n-U_n)/\|V_n-U_n\|\to h\ne0$ with $D\mathcal F(V)h=0$,
+a contradiction. (Since $\mathcal F$ is defined and $C^1$ on all of $\mathcal V$, the mean-value
+formula along the segment $[U_n,V_n]\subset\mathcal V$ applies; no convexity of $K$ is needed.)
+\end{proof}
+
+For the transmutation argument use a common spectral shift on a
+neighborhood of $K$. The differentiated wave kernel is tempered
+by Duhamel's formula, after moving enough factors of $1-\partial_s^2$
+onto the test function to make point evaluation continuous.
+The compactness proof gives no explicit conditioning constant.
+Corollary~\ref{thm:finite-mode} retains the loop matrix dependence.
 \section{A nonlinear obstruction}
 \begin{theorem}
-On a fixed positive-radius $H^s$ ball about zero, $s>d/2$, for
+This part holds on any closed smooth manifold, without a loop hypothesis. On a fixed positive-radius $H^s$ ball about zero, $s>d/2$, for
 every sufficiently large $n$ there are two smooth real potentials
 with $L^2$ distance at least $c n^{-s/d}$ and diagonal heat data
 within $C e^{-c'n}$ on the fixed time interval. In particular the
@@ -153,6 +204,11 @@ above $\log(C/\varepsilon)/c'$.
 This argument avoids treating a high-frequency perturbation as
 spectrally diagonal. The upper and lower statements concern different
 outputs and priors. They do not establish a sharp infinite-dimensional rate.
+\paragraph{Several sites.}
+With $p$ prescribed locations, match $k$ coefficients at each site
+on a sphere in the first $pk+1$ modes. The same proof gives
+separation $c(pk)^{-s/d}$ and error $Ce^{-c'k}$ simultaneously
+at every site. Constants are uniform by compactness of the manifold.
 
 \paragraph{Spatial sampling.}
 The former Section 3 has moved to the independent companion
@@ -174,7 +230,7 @@ the top $M$ eigenvectors of observed $H_0$. For $2l\epsilon<\sigma$
 the ordered generalized eigenvalues approximate the ordered nodes
 within
 \[
- \frac{l\epsilon(1+\max u_i)}{\sigma-2l\epsilon}.
+ \frac{l\epsilon(1+\max u_i)}{\sigma-l\epsilon}.
 \]
 \end{theorem}
 \begin{proof}
@@ -201,55 +257,24 @@ For $u_i=e^{-h\ell_i}$, node errors below half the minimum node
 give length errors at most $2/(h\min u_i)$ times the node bound.
 This concerns calibrated exponents. An unknown scale shifts all lengths.
 
-\section{Numerical illustrations}
-See \texttt{checks/single-sensor-tomography.py}. These are truncated
-or synthetic models. They do not simulate the full geometric PDE.
-\begin{enumerate}
-\item \emph{Experiment 1: Holographic $\mathrm{AdS}_3/\mathrm{CFT}_2$
-boundary-to-bulk tomography} (Theorem~\ref{thm:ads3-stab}).
-\begin{itemize}
-\item \textbf{[1A] Single-point spinning BTZ / hyperbolic cylinder}
-(3 unknowns: $\log|\lambda_1|,\arg\lambda_1,c$ from $z_0=1$ at 10
-scaling dimensions $\Delta\in[1.2,5.5]$): Levenberg--Marquardt
-reconstructs the truth from a perturbed initial guess to
-$2.20\times10^{-13}$ (noiseless), with $\cond(J)=1.37\times10^4$ and
-$\|J^+\|_2=672.9$. Under additive log-correlator noise
-$\varepsilon\in\{10^{-7},10^{-6},10^{-5}\}$, the measured errors are
-($1.09\times10^{-5}$, $2.61\times10^{-4}$, $3.88\times10^{-5}$), with
-nonlinear breakdown at $\varepsilon\sim10^{-4}$ in this trial involving the
-subleading $k=2$ exponential.
-\item \textbf{[1B] Genus two}
-($\log|\lambda_1|,\arg\lambda_1,$ $\log|\lambda_2|,\arg\lambda_2,
-\operatorname{Re}p_2,\operatorname{Im}p_2,c$): at a single boundary point
-$z_0$, the fitted Jacobian gives $\cond(J)=5.04\times10^7$, whereas a
-$3$-point boundary array drops $\cond(J)$ by a factor of $5288$ to
-$9531.0$, achieving noiseless error $2.69\times10^{-13}$ and noisy
-fit errors $1.09\times10^{-3}$ ($\varepsilon=10^{-5}$) and
-$2.51\times10^{-2}$ ($\varepsilon=10^{-4}$).
-\item \textbf{[1C] Matrix-Pencil (Prony) recovery}: from 16 uniform
-samples on $\Delta\in[1.0,3.25]$ ($h=0.15$) with relative noise
-$10^{-8}$, the Hankel pencil recovers the first three renormalized loop
-lengths $[2.995437,\,4.026104,\,4.687180]$ to maximum error
-$3.22\times10^{-3}$.
-\end{itemize}
+\paragraph{Use of the bound.}
+Writing $B$ for the observed compressed denominator, the error
+in the quotient at a unit vector is
+$x^\top(E_1'-\rho_0 E_0')x/(x^\top Bx)$, where primes denote
+compression and $\rho_0$ is the true quotient. Use
+$|\rho_0|\le\max u_i$ and $B\succeq(\sigma-l\epsilon)I$.
+The stronger condition $2l\epsilon<\sigma$ ensures that the
+noiseless compression is invertible. Equality in the error bound
+occurs for one node and $l=1$ with errors $-\epsilon,+\epsilon$.
+Model fits in the companion script do not certify the rank or noise
+hypotheses for geometric data.
 
-\item \emph{Experiment 2. Synthetic wave and heat models.}
-\begin{itemize}
-\item Band-limited wave echo inversion at $R_{\mathrm{opt}}=\delta^{-1/2}$
-across $\delta\in[10^{-6},10^{-2}]$ ($200$ Monte Carlo trials each) gives
-RMS errors from $1.01\times10^{-1}$ down to $1.06\times10^{-3}$, with
-fitted log--log slope $0.4973$ against the theoretical exponent $0.5000$.
-\item Fixed-window heat inversion on $[0.2,1.5]$ via oracle Tikhonov SVD
-gives $L^2$ errors $0.4304, 0.2443, 0.1824, 0.1615, 0.1631$ across
-$\varepsilon=10^{-2},10^{-4},10^{-6},10^{-8},10^{-10}$: eight orders of
-magnitude of noise reduction yield less than a factor of three improvement in this example.
-\end{itemize}
-
-\item Fitting a $6$-mode smooth potential from $K=24$ synthetic parametrized
-curve averages (not geodesics or arclength integrals)
-gives $\sigma_{\max}(A)=5.068$, $\sigma_{\min}(A)=0.5022$,
-$\cond(A)=10.1$, and least-squares errors $1.01\times10^{-4}$,
-$9.45\times10^{-4}$, $2.47\times10^{-2}$ at curve-average noise levels
-$10^{-4},10^{-3},10^{-2}$, all strictly within $\|\eta\|_2/\sigma_{\min}(A)$.
-\end{enumerate}
+\begin{thebibliography}{99}
+\bibitem{gl} Gou\"ezel and Lefeuvre, Classical and microlocal analysis of the X-ray transform on Anosov manifolds, arXiv:1904.12290.
+\bibitem{krs} Koch, R\"uland and Salo, On instability mechanisms for inverse problems, arXiv:2012.01855.
+\bibitem{dhm} DeVore, Howard and Micchelli, Optimal nonlinear approximation (1989).
+\bibitem{bourgeois} L. Bourgeois, A remark on Lipschitz stability for inverse problems (2013).
+\bibitem{ss} Stewart and Sun, Matrix Perturbation Theory (1990).
+\bibitem{beck} B. Beckermann, The condition number of real Vandermonde, Krylov and positive definite Hankel matrices (2000).
+\end{thebibliography}
 \end{document}

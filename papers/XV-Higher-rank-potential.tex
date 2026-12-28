@@ -3,6 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[expansion=false]{microtype}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem*{slice}{Lemma}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -45,7 +46,7 @@ recover the geometry and potential on a common finite cover, and
 up to pointed isometry for irreducible cover or irreducible lattice
 in the identity component. The main step uses the variance of
 long based loops, with both endpoints moved exactly to the observation
-point. Multiple mixing controls the resulting neutral translations.
+point. Multiple mixing controls the conditioned variance. A uniform derivative estimate controls the neutral shifts.
 Varying a Cartan direction detects nonzero spectral density by
 hyperplane integration. The direction-averaged loop energy controls
 the squared $H^{-1/2}$ norm on irreducible quotients of rank at
@@ -61,6 +62,16 @@ finite-volume scalar extension for potentials constant near infinity.
 \end{abstract}
 
 \section{Introduction and main results}
+The comparison is with the unconditioned fluctuation theory
+of \cite{bg} and Fourier positivity on split tori \cite{blyz}.
+The proof uses positivity somewhere on the dual Cartan space,
+with freedom to vary the direction. It does not assume positivity
+for each individual ray. For the related local limit problem for homogeneous flows see
+Dong and Qiao \cite{dq}. The difference from a stationary variance
+calculation is that both endpoints must be prescribed and several
+reversed paths contribute at a single arrival. For the cover
+parametrix and octave test see \cite{ber,jp}. The finite experiment
+count is related to \cite[Theorem 2]{sontag}.
 
 The main result is Theorem~\ref{thm:variance} in
 Section~\ref{sec:fluct}. It concerns a fixed metric and point.
@@ -378,13 +389,31 @@ Define $J_\sigma(F)=\int_0^T F((y_i a_{i,t_i^\sigma})_i)\,dt$.
 
 Write $\overline V_S(H)=2^{-|S|}\sum_{\sigma_S} V_S(\sigma_S H_S)$
 for the average over independent block signs.
+\paragraph{Parameters and mixing input.}
+Fix a compact subset of regular directions. For $2\le j\le4$ the
+one-block mixing estimate used here is
+\[
+ \left|\int\prod_{i=1}^j f_i(y a_{u_i})\,dm(y)-\prod_{i=1}^j m(f_i)\right|
+ \le C\exp(-\delta\min_{i\ne l}|u_i-u_l|)\prod_i\mathcal S_k(f_i).
+\]
+This is \cite[Theorem 1.1]{beg} with group distances comparable
+to time separation along these lines. Take the largest required
+Sobolev order and smallest positive decay rate among the finitely
+many blocks and orders. On compact charts enlarge the derivative
+order to dominate the Sobolev norms by smooth norms. Let $p$ absorb
+the two scaled bump norms and $A$ the exponential loss for a translated
+product in these norms. Choose $d_0>(p+4)/\delta$ and then
+$D>\max(d_0,(p+4+A d_0)/\delta)$, increasing it for normalization.
+Only expectations in independent blocks are multiplied.
 \begin{lemma}[Uniform estimates on the interior square]\label{lem:cluster}
 Take normalized bumps formed by scaling fixed smooth profiles in
 frame charts, and put $L=\log(T/\epsilon)$, $T\ge2$, $0<\epsilon<1$.
 For $T\ge4DL$, on $I=[DL,T-DL]$ each one-block conditioned pair
 correlation differs from its Haar counterpart by at most
 $C T^{-3}\|F\|_{C^k}\|G\|_{C^k}$ for some fixed $k$.
-The analogous single-insertion estimate holds. Constants may be
+For $u\in I$ the conditional expectation of $F(ya_u)$ differs from
+$m(F)$ by at most $CT^{-3}\|F\|_{C^k}$, by using the triple
+$(0,u,T)$. Constants may be
 chosen uniformly on compact sets of regular directions.
 \end{lemma}
 \begin{proof}
@@ -410,7 +439,6 @@ one insertion by three-point mixing. Fixed arbitrary smooth bumps
 give the same asymptotic argument with constants depending on them.
 \end{proof}
 
-
 \begin{lemma}[Conditioned second moments]\label{lem:bridge}
 For $F$ of mean zero and fixed regular $H$,
 \[
@@ -426,6 +454,12 @@ and independent of the chosen bumps.
 \end{lemma}
 
 \begin{proof}
+Explicitly, the four times are $0,u,v,T$ with
+$u=t$ or $T-t$ and $v=s$ or $T-s$ according to the two
+block signs. The linear map $(s,t)\mapsto(s-t,T-s-t)$ has
+absolute determinant two. Hence the two strips intersect in area
+$O(L^2)$, and a mixed product bounded by
+$Ce^{-c|s-t|}e^{-c|T-s-t|}$ integrates to $O(1)$ even there.
 First use products of smooth one-block functions, centered in each
 active coordinate. Restrict both variables to $I$ of the preceding
 lemma, at cost $O(L/\sqrt T)$ in the normalized integral. In the
@@ -464,6 +498,11 @@ time for smooth families. Every norm used above grows at most
 polynomially in the eigenvalues by elliptic estimates. Hence the
 normalized interior estimates are summable uniformly in $T$ and the
 deleted ends may be restored by Cauchy--Schwarz.
+More explicitly, bound each required norm of a normalized
+eigenfunction by $C(1+\lambda_i)^a$ using a common $a$.
+Apply $\prod_i(1+\Delta_i)^N$ before taking coefficients, with
+$N>a+1+\max_i\dim(Y_i)/2$. Weyl summability then bounds the
+weighted absolute sum and its square for the pair expansion.
 \end{proof}
 
 \subsection{Moving both endpoints exactly}
@@ -498,6 +537,13 @@ for a sufficiently large fixed $k$. The second moment is bounded
 by the square of this expression.
 \end{lemma}
 \begin{proof}
+For the argument below, writing $w=t/T$, an endpoint derivative of order $\nu$
+has integrand a product of factors $w$ and $1-w$ times
+$(D^\nu F)(y\exp Z(w))$, with the weights reversed in reversed
+blocks. These derivatives commute along the flat and their integrals
+vanish by translation invariance. The actual endpoint pair depends
+on $y$ but lies in $Q$ for every sample by the uniform chart bound.
+One must take the supremum before inserting that random pair.
 Regard the $q=2\sum_i\dim\mathfrak a_i$ endpoint parameters as
 independent variables $z$ in a fixed box $Q$ containing zero in
 its interior. Write $L_T(z)$ for the shifted integral divided by
@@ -521,7 +567,46 @@ $O(\epsilon/\sqrt T)$ horospherical error. In particular one may
 take $T\to\infty$ at fixed $\epsilon$ before letting $\epsilon\to0$.
 \end{proof}
 
+\begin{slice}[Projection--slice for Cartan correlations]
+Let $C:\R^r\to\R$ be continuous and positive definite, and suppose that
+for every multi-index $\alpha$ there is $A_\alpha$ with
+$|\partial^\alpha C(Z)|\le A_\alpha e^{-\delta|Z|}$ for a fixed $\delta>0$.
+Then $\widehat C(\xi)=\int_{\R^r}C(Z)e^{-i\langle Z,\xi\rangle}\,dZ$ is a
+nonnegative Schwartz function with $\int\widehat C=(2\pi)^rC(0)$, and for
+every $H\in\R^r\setminus\{0\}$
+\begin{equation}\label{eq:slice}
+ \int_\R C(sH)\,ds=\frac{(2\pi)^{1-r}}{|H|}\int_{H^\perp}\widehat C(\eta)\,d\eta .
+\end{equation}
+If moreover $r\ge2$, $C(0)>0$, and $W_1,\dots,W_N\subset\R^r$ are hyperplanes,
+then there is $H\notin\bigcup_jW_j$ with $\int_\R C(sH)\,ds>0$.
+\end{slice}
+\begin{proof}
+By Bochner's theorem $C$ is the Fourier transform of a finite positive
+measure; since $C\in L^1$ this measure is $(2\pi)^{-r}\widehat C\,d\xi$
+with $\widehat C\ge0$ continuous. Exponential decay of all derivatives
+gives $\xi^\alpha\partial^\beta\widehat C\in L^\infty$ for all
+$\alpha,\beta$, so $\widehat C$ is Schwartz and
+$C(Z)=(2\pi)^{-r}\int\widehat C(\xi)e^{i\langle Z,\xi\rangle}d\xi$.
+For $|H|=1$ write $\xi=\tau H+\eta$ with $\eta\in H^\perp$. Then
+$c(s)=C(sH)=(2\pi)^{-1}\int_\R e^{is\tau}P(\tau)\,d\tau$ with
+$P(\tau)=(2\pi)^{1-r}\int_{H^\perp}\widehat C(\tau H+\eta)\,d\eta$ Schwartz, so
+$\int_\R c=\widehat c(0)=P(0)$; rescaling gives \eqref{eq:slice}.
+For the last claim, $\widehat C>0$ on an open ball $B$ because
+$\int\widehat C>0$. Choose $\xi\in B\setminus\{0\}$ not parallel to any
+normal of the $W_j$. Then $\xi^\perp\ne W_j$ for all $j$, so the hyperplane
+$\xi^\perp$ is not contained in $\bigcup_jW_j$; pick $H\in\xi^\perp$
+outside it. Since $\xi\in H^\perp\cap B$, the integrand in
+\eqref{eq:slice} is positive on a nonempty relatively open subset of
+$H^\perp$.
+\end{proof}
 \subsection{Why a nonzero potential must fluctuate}
+In detail, for fixed bumps the normalized centered sum has
+bounded $L^2$ norm by the bridge and pinning estimates. After
+division by another $\sqrt T$ it tends to zero in $L^2$, whereas
+the constant part of the average is exactly the mean. Hence that
+mean vanishes. The pinning error in the square-root normalization
+has limit superior at most $C\epsilon$ with $C$ independent of the
+bump radius. Only now can that radius tend to zero.
 Apply the preceding comparison to \eqref{eq:sumexact}. Dividing by
 $T$ first shows that $f$ has zero mean since its centered part has
 bounded second moment after division by $\sqrt T$. Dividing instead
@@ -776,6 +861,15 @@ times in any open positive interval gives a one-to-one immersion of
 the entire parameter space by return heat values. On every compact
 parameter set its inverse is Lipschitz. This is a sufficient count.
 \end{theorem}
+\emph{Regularity of the parameter family.}
+In a Duhamel simplex of order $j$ on a compact positive time interval,
+some heat factor has duration at least $t/(j+1)$. It maps $H^{-l}$
+to $H^l$ uniformly at fixed order, while the remaining factors and
+smooth multipliers act boundedly at the required orders. Taking
+$l>d/2$ handles point masses. On compact subdisks of the right
+half-plane the same argument uses the real parts of durations.
+This proves the parameter regularity needed for the collision
+and unit tangent graphs below.
 \begin{proof}
 Write $D(p,t)$ for the heat observation. Bounded multiplication
 perturbations and heat smoothing give joint smoothness and positive
@@ -841,7 +935,20 @@ polynomial local spectral growth, including continuous spectrum.
 Laplace uniqueness after heat damping, then cosine transformation,
 gives the wave distribution. Finite propagation and local Hadamard
 transport at every fixed arrival are unchanged. Selection of one
-irreducible block uses the finite-covolume form of XVII. The further
+irreducible block uses the finite-covolume form of XVII. More explicitly,
+let $\mu_x$ be the positive spectral measure evaluated at the point
+after removal of the heat damping. For $\lambda\ge1$,
+\[
+ \mu_x([0,\lambda])\le e K^V_{1/\lambda}(x,x)
+ \le e\exp(\|V\|_\infty/\lambda)K^0_{1/\lambda}(x,x)
+ \ll_x\lambda^{d/2}.
+\]
+Hence the cosine transform in square-root frequency exists on
+Schwartz tests, with no assumption of pure point spectrum.
+At a bounded wave time only finitely many lifts contribute on a
+compact neighborhood by properness. The transport calculation
+therefore takes place on a compact propagation region, with no
+estimate uniform in the observation height required. The further
 finite-index quotient is still irreducible.
 
 On this single frame quotient the centered lift is a constant plus
@@ -854,7 +961,18 @@ on that compact set. A single nonconstant insertion needs no cluster.
 The endpoint bumps remain in fixed compact charts, and bounded
 Cartan shifts of the nonconstant part have a common compact support.
 Thus the one-block variance and parameter bounds apply directly,
-without a compact eigenbasis expansion. The endpoint comparison
+without a compact eigenbasis expansion. Indeed, writing the centered
+function as $g-m(g)$, $g$ compactly supported, its Haar pair is
+$m(g\,g\circ a_u)-m(g)^2$, exponentially small by two-point
+mixing. Under the two endpoint weights the difference from this
+Haar pair is a sum of a pair error and two single-insertion errors.
+The constant cancels by probability normalization. Each error is
+$O(T^{-3})$ on the interior by the cluster estimate with fixed compact
+supports. For translated families use their common enlarged compact
+support, and for derivatives note that the constant differentiates
+to zero. The two discarded ends contribute at most
+$2DL\|g-m(g)\|_\infty/\sqrt T$ before squaring. This tends to zero
+for fixed bump radius. The endpoint comparison
 uses only a globally bounded gradient. The full Cartan correlation
 of the centered lift and its derivatives decay exponentially by
 two-point mixing after subtracting means. The hyperplane argument
@@ -1695,7 +1813,12 @@ as in \cite[Section 9]{wilkinson}: transport a graph point along
 a lifted stable leaf and compare with the graph over its endpoint.
 Their forward distance in the common fiber tends to zero by
 continuity and is constant by isometry. Use backward time for
-unstable leaves. Theorem C now gives smoothness. Two continuous
+unstable leaves. For any integer $j$ take a noninteger $r>j$ and an integer
+$k>r+1$. Use the iterate chosen for this $r$. Its invariant
+section is the same section and the lifted strong holonomies
+preserve the graph as just proved. Theorem C gives $C^r$, hence
+$C^j$. Since $j$ is arbitrary this gives smoothness for this fixed
+speed tuple. Two continuous
 invariant sections agreeing over $x$ agree along all these paths,
 which proves uniqueness.
 
@@ -1928,9 +2051,13 @@ $\int_0^{L_n}r_n^2\,dt\le1.3814$ uniformly,
 $\int_0^{L_n}|\dot\sigma_n-\hat v_n|^2\,dt\le0.1444\le4D=3.8471$, and
 converge to the torus average $2.5000$ within $8.89\times10^{-4}$.
 \item \emph{Constructive $4$-fold sign-flip addition} (Theorem~\ref{thm:prod-pot}):
-at $(p,q)=(233,144)$ ($L=390.08$), all four sign flips
-$(a_1^{\pm p},a_2^{\pm q})$ have identical $\Theta$ and yield a weighted
-average $2.5022$ against the exact torus average $2.5000$.
+at $(p,q)=(233,144)$ ($L=390.08$), simultaneous reversal preserves the
+integral. Equal and opposite signs give $2.503719$ and $2.500737$
+respectively. Equal weights follow analytically from factorwise
+density symmetry. Their mean is $2.502228$. In the preceding
+Fibonacci experiment the largest change between 20001 and 40001
+quadrature nodes was below $3.5\times10^{-8}$. This is a resolution
+comparison, not a certified error bound.
 \end{enumerate}
 
 The script \texttt{checks/matrix-gauge-cauchy.py} (\texttt{results/matrix-gauge-cauchy.txt})
@@ -1946,8 +2073,8 @@ Annals of Mathematics 159 (2004), 1275--1312.
 X-ray transform for Anosov flows}, arXiv:1408.4732.
 \bibitem{beg} M. Bj\"orklund, M. Einsiedler and A. Gorodnik,
 \emph{Quantitative multiple mixing}, arXiv:1701.00945, Theorem 1.1.
-\bibitem{gap} A. Gorodnik and A. Nevo, \emph{The Ergodic Theory of Lattice
-Subgroups}, Section 3.7.
+\bibitem{gap} D. Kelmer and P. Sarnak, Strong spectral gaps for compact quotients of products of $\mathrm{PSL}(2,\R)$, JEMS (2009), introduction, arXiv:0808.2368.
+
 \bibitem{cs} C.~B.~Croke and V.~A.~Sharafutdinov,
 \emph{Spectral rigidity of a compact negatively curved manifold},
 Topology \textbf{37} (1998), 1265--1273.
@@ -1960,7 +2087,7 @@ arXiv:math/0111135.
 \bibitem{kk} A. Katok and A. Kononenko, \emph{Cocycles' stability
 for partially hyperbolic systems}, Math. Res. Lett. 3 (1996), 191--210.
 \bibitem{cl} M. Ceki\'c and T. Lefeuvre, \emph{The holonomy inverse
-problem}, arXiv:2105.06376.
+problem}, JEMS (2025), arXiv:2105.06376.
 \bibitem{bpw} K. Burns, C. Pugh and A. Wilkinson,
 \emph{Stable ergodicity and Anosov flows}, Topology 39 (2000), 149--159.
 \bibitem{wilkinson} A. Wilkinson, \emph{The cohomological equation
@@ -1973,6 +2100,11 @@ Ann.\ of Math.\ Studies \textbf{78}, Princeton Univ.\ Press, 1973.
 \bibitem{pr} G.~Prasad and M.~S.~Raghunathan,
 \emph{Cartan subgroups and lattices in semi-simple groups},
 Ann.\ of Math.\ \textbf{96} (1972), 296--317.
+\bibitem{dq} Dong and Qiao, Mixing local limit theorems and Edgeworth expansions for algebraic automorphisms and homogeneous flows, arXiv:2612.28054.
+\bibitem{bg} M. Bj\"orklund and A. Gorodnik, Central limit theorems for group actions which are exponentially mixing of all orders (2020).
+\bibitem{blyz} Bj\"orklund, Liu, Yu and Zhang, Fourier positivity for spherical functions I, arXiv:2606.07286.
+\bibitem{ber} P. B\'erard, On the wave equation on a compact Riemannian manifold without conjugate points (1977).
+\bibitem{jp} D. Jakobson and I. Polterovich, Estimates from below for the spectral function and for the remainder in local Weyl's law (2007).
 \end{thebibliography}
 
 \end{document}

@@ -1,0 +1,7 @@
+XVII orbit sizes 49 6 2
+XVI pencil bound fraction 1.0
+XVI pencil bound fraction 0.063398
+XVI.B complex contour maximum relative error 1.55e-14
+XV mixed traces sin [ 0.5 -0.5 -0.5  0.5] average 0.0
+XV mixed traces cos [0.5 0.5 0.5 0.5] average 0.5
+X simple-spectrum edge probability 0.50926223

@@ -4,6 +4,12 @@ Working proof, 27 December 2026. [Exact checks](../checks/arity.py) · [Results]
 
 **Main result.** For every k ≥ 3 there is a single time-indexed table whose every proper principal subtable comes from reversible classical dynamics at all times. The full table fails already at times 1 and 2, although each of those two full matrices can be realized separately. Even tracial reversible quantum dynamics cannot fit the pair with jointly uniform commuting signs. Anticommuting signs can. For three signs the conflict survives simultaneous operator errors of .012 per matrix.
 
+## Which data must be fitted together?
+
+A single model must give the same table for every specified lag. For a column of commuting signs with a uniform joint law, the projection for vertex $x$ is the product of $(I+x_i Z_i)/2$. Pairing those projections at time $t$ yields a nonnegative symmetric probability table with equal marginals. Compressing by the sign columns recovers $C_t$. Positivity follows because the trace of a product of positive operators is nonnegative. A separate choice of probability table at each time discards the common semigroup restriction. This is why one-lag fits do not settle the question.
+
+The hierarchy here excludes both classical and commuting tracial quantum fits. Its positive construction permits anticommutation. The [three-sign symmetric slice](three-sign.md) instead proves equality of closures in a restricted one-lag problem. Only the [pentagon](pentagon.md) and [trine](trine.md) constructions in this comparison supply quantum witnesses with a single commuting readout.
+
 ## 1. The hidden conserved part
 
 Use the [model of X.A](commuting.md). Write $C_t=V^*T^tV$, where V sends the coordinate vectors to the jointly uniform commuting signs, and T is the time-one map. Scalar products use equilibrium weights or normalized trace. The generator is finite and self-adjoint, so $0<T\le I$ as a Hilbert-space operator. No irreducibility is assumed initially.

@@ -6,6 +6,8 @@
 The experiment has one fixed six-outcome projective readout. No experimenter selects between incompatible observables. Only the equilibrium table of pairs of readouts at a specified delay is used. We give a finite-time tracially reversible quantum Markov semigroup for which no reversible classical hidden Markov model can give that table. We also determine the exact single-lag threshold along this path, and show how two lags can separate models when neither alone suffices.
 
 The comparison assumes a common time-homogeneous reversible classical process and the same equilibrium observations at each time. Arbitrary nonreversible, externally clocked, or invasive classical models are outside the claim. The physical conclusion is a restriction on a model class. This is not device-independent certification of quantum hardware.
+The six-outcome construction below is useful for comparing several lags. The [five-outcome witness](pentagon.md) gives the sharp single-lag count. The comparison with [reversible embedding](https://arxiv.org/abs/1605.03502) requires care because the hidden process may have more states than the recorded alphabet.
+
 
 ## 1. One commutative measurement in a quantum system
 

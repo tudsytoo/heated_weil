@@ -22,7 +22,7 @@ Regular rays recover periodic-flat averages on closed locally symmetric quotient
 
 **[XIV. Hearing a Euclidean AdS3 bulk from one generic boundary point](pdf/XIV-Boundary-correlators.pdf)** · [Proof source](papers/XIV-Boundary-correlators.tex) · [Schottky checks](checks/ads3-boundary.py) · [Output](results/ads3-boundary.txt)
 
-Working proof for torsion-free non-elementary convex cocompact groups with nonempty ordinary set. The projective argument treats one and two boundary points up to conformal scale. Finite schedules use fixed invariant representatives and require smooth dependence in varying families. The normalized Born response gives closed-geodesic periods. General recovery of a potential on the convex core remains open.
+Working proof for torsion-free non-elementary convex cocompact groups with nonempty ordinary set. The projective argument treats one and two boundary points up to conformal scale. Finite schedules use fixed invariant representatives and require smooth dependence in varying families. Updated 28 December. Dense two-point Born data recover compactly supported potentials. The full one-point problem remains open. Periods alone have a kernel even inside a nonempty core interior when the critical exponent is below one.
 
 **[XIII. Hearing a potential and magnetic field from one generic point](pdf/XIII-One-point-potential.pdf)** · [Proof source](papers/XIII-One-point-potential.tex) · [Transport & shadowing checks](checks/one-point-schrodinger.py) · [Output](results/one-point-schrodinger.txt)
 
@@ -118,4 +118,3 @@ Run `python3 checks/short-swap.py` for the local identity examples. Run `python3
 | VI | [Hybrid reductions](pdf/VI-Hybrid-reductions.pdf) | [TeX](papers/VI-Hybrid-reductions.tex) | Hybrid density, central disks and local conditions in harmonic and ordinary counts |
 
 The earlier [heated Weil forms manuscript](archive/history/originals/Heated-Weil-Forms.pdf) is preserved as a PDF. Its sharp subleading rate needs review in light of the [earlier roadmap](archive/history/Heated-Weil-Forms-Research-Roadmap.md). Separate source files numbered I and II were not identified.
-

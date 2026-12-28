@@ -27,7 +27,7 @@ For a first talk, begin with two opposite cyclic gluings from [XII](papers/XII-H
 | [XVII](papers/XVII-Root-synchronization.tex) | Recovery of root magnitudes, synchronization of signs, finite inversion counts | The local root estimate stands alone. The global argument uses XII and generic tori |
 | [XIII](papers/XIII-One-point-potential.tex) | How subleading coefficients reveal integrals and how directed observations see magnetic phases | Known metric and specified loop separation |
 | [XV](papers/XV-Higher-rank-potential.tex) | One-point potential recovery, finite sampling, simultaneous recovery on a common cover | See [proof dependencies and failure tests](review/XV-fluctuations.md) |
-| [XIV](papers/XIV-Boundary-correlators.tex) | A boundary analogue using projective recovery | Born data give closed-geodesic periods. Potential injectivity on the convex core is unresolved |
+| [XIV](papers/XIV-Boundary-correlators.tex) | A boundary analogue using projective recovery | One-point Born data give chords and periods. Periods have a kernel for thin limit sets. Dense two-point Born data recover compactly supported potentials on a known quotient. |
 | [XVI.B](papers/XVI-B-Heat-design.tex) | Optimal site counts and statistical errors | Compare exposure and count budgets |
 | [XVI](papers/XVI-Stability-tomography.tex) | Fixed-loop extraction and nonlinear instability | Distinguish exact identifiability, stable coefficient extraction and reconstruction |
 

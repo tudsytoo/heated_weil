@@ -57,6 +57,17 @@ On $A_\epsilon$ let the known cap radius bound be $r_\epsilon=\sup\{|x-b|:e\cdot
 
 Use now only the law of $U_1,U_2$. Reverse the sign of the first increment to center both displacements at $X_1$. Suppose $X_0$ and $X_2$ are conditionally independent given $X_1$. We recover the middle law and \emph{both} conditional laws, without assuming reversibility, stationarity or equal lags.
 
+\paragraph{Support convention.}
+In the continuum statement use the closed support of Lebesgue
+measure restricted to the indicated set. For a compact down-closed
+set with nonempty interior this is $\overline{\mathrm{int}\,K}$.
+Indeed the boundary off coordinate planes meets each line parallel
+to $(1,\dots,1)$ in at most one point, since moving strictly down
+from a larger point gives an interior box. Fubini gives boundary
+measure zero. The closure of the interior is again down-closed, by
+approximating a smaller point from below interior upper corners.
+Null appendages are invisible and may be discarded. The given linear
+change of coordinates is assumed invertible.
 \begin{theorem}\label{th:three}
 The law of $(X_0-X_1,X_2-X_1)$ determines the entire triple law up to common translation in either of the following settings.
 \begin{enumerate}
@@ -83,7 +94,7 @@ The denominator is positive. Sum the entries and take marginals to recover this 
  a_u(x)=\sqrt{m(x)}\,p(x,x+u)\mathbf1_{x+u\in K},
  \qquad b_u(x)=\sqrt{m(x)}\,q(x,x+u)\mathbf1_{x+u\in K}
 \]
-using the middle density and the two conditional endpoint densities. The observed density is $\langle a_u,b_v\rangle_{L^2(K)}$. It is continuous in $u,v$ by dominated convergence, so its values are known everywhere.
+using the middle density and the two conditional endpoint densities. For fixed displacements the exceptional $x$ where either translated endpoint is on the boundary form a null set. The observed density is $\langle a_u,b_v\rangle_{L^2(K)}$. It is continuous in $u,v$ by dominated convergence, so its values are known everywhere.
 
 For every $z\in K$, set $S_z=\{x\in K:x\ge z\}$ with coordinatewise inequality. Because $K\subset\R_{\ge0}^d$ is down-closed, $x\in K$ and $x\ge z$ imply $0\le x-z\le x$ and hence $x-z\in K$; conversely $x-z\in K\subset\R_{\ge0}^d$ implies $x\ge z$. Thus
 \[
@@ -100,7 +111,7 @@ where each coordinate of $S$ is differentiated once. Every evaluation point $(y_
 
 Divide by the diagonal coefficient $k(x,x)=\sqrt{m(x)}\,p(x,0)$, which is bounded below on compact $K$. The remaining off-diagonal operator is dominated on $|f|$ by $C\sum_{S\ne\emptyset}\prod_{i\in S}I_i$, where $(I_i g)(x)=\int_0^{x_i}g(y_i,x_{-i})\,dy_i$. Because $K$ is down-closed, extending $g$ by zero to a bounding box $[0,M]\supset K$ and restricting back after applying $I_i$ never reads outside $K$; hence the operators $I_i$ commute on $L^2(K)$ and satisfy $\|I_i^n\|\le M_i^n/n!$ by Young's inequality. In each product from the $n$th power at least one coordinate occurs $\lceil n/d\rceil$ times or more, so the norm is at most $C_1^n/\lceil n/d\rceil!$. The Neumann series converges in operator norm and preserves every subspace $L^2(S_z)$. The same holds for $B$.
 
-Every ray $t\mapsto x_0+t(1,\ldots,1)$ meets $K$ in a closed interval, so the upper boundary of $K$ is a Lipschitz graph and $\partial K$ has Lebesgue measure zero. For any box $[a,b)\subset\operatorname{int}(K)$, all $2^d$ corners $c\le b$ lie in $K$ by down-closedness, so inclusion-exclusion writes $\mathbf1_{[a,b)}$ as a finite alternating sum of $\mathbf1_{S_c}$. Hence $\{\mathbf1_{S_z}:z\in K\}$ spans a dense subspace of $L^2(K)$. For another representation use primes. The observed inner products $\langle a_{-z},b_{-w}\rangle$ give $A^*B=A'^*B'$. Thus $T=A'A^{-1}$ satisfies $T^*=B(B')^{-1}$. Both $T$ and $T^*$ preserve every $L^2(S_z)$, so $T$ commutes with every indicator projection $\mathbf1_{S_z}$ and therefore with every box indicator $\mathbf1_{[a,b)}$. Hence $T$ is multiplication by a bounded function $h$ with bounded inverse. Pairing arbitrary displacements against the dense opposite family gives $a'_u=h a_u$, $b'_v=b_v/h$ for all displacements. Integrate over displacements to obtain $\sqrt{m'}=h\sqrt m=\sqrt m/h$ almost everywhere. Positivity gives $h=1$, identifying the densities everywhere by continuity.
+By the support convention the boundary is null. For any box $[a,b)\subset\operatorname{int}(K)$, all $2^d$ corners $c\le b$ lie in $K$ by down-closedness, so inclusion-exclusion writes $\mathbf1_{[a,b)}$ as a finite alternating sum of $\mathbf1_{S_c}$. Hence $\{\mathbf1_{S_z}:z\in K\}$ spans a dense subspace of $L^2(K)$. For another representation use primes. The observed inner products $\langle a_{-z},b_{-w}\rangle$ give $A^*B=A'^*B'$. Thus $T=A'A^{-1}$ satisfies $T^*=B(B')^{-1}$. Both $T$ and $T^*$ preserve every $L^2(S_z)$, so $T$ commutes with every indicator projection $\mathbf1_{S_z}$ and therefore with every box indicator $\mathbf1_{[a,b)}$. Hence $T$ is multiplication by a bounded function $h$ with bounded inverse. Pairing arbitrary displacements against the dense opposite family gives $a'_u=h a_u$, $b'_v=b_v/h$ for all displacements. Integrate over displacements to obtain $\sqrt{m'}=h\sqrt m=\sqrt m/h$ almost everywhere. Positivity gives $h=1$, identifying the densities everywhere on the support by continuity.
 \end{proof}
 
 \paragraph{Sharpness even for smooth densities.}

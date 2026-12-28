@@ -4,6 +4,7 @@
 \definecolor{ink}{RGB}{22,67,88}
 \usepackage[colorlinks=true,allcolors=ink]{hyperref}
 \newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\R}{\mathbb R}
 \newcommand{\E}{\mathcal E}
@@ -19,7 +20,7 @@
 \noindent{\small Andrew R. Sinton \quad / \quad Preprint}\par\medskip\hrule\medskip
 
 \noindent\textbf{Abstract.}
-Start heat at one point of either of Milnor's isospectral flat tori and sample the temperature at a uniform point. The first four moments agree. The fifth moment on the $D_{16}^+$ torus is strictly larger at every positive time. We give an identity in two eta products of weight 32 and level 5. The proof uses the lattice of five vectors summing to zero and a short exact coefficient computation. No marked geodesic or correspondence of eigenbases is needed.
+Start heat at one point of either of Milnor's isospectral flat tori and sample the temperature at a uniform point. The first four moments agree. The fifth moment on the $D_{16}^+$ torus is strictly larger at every positive time. We give an identity in two eta products of weight 32 and level 5. The proof uses the lattice of five vectors summing to zero and a short exact coefficient computation. No marked geodesic or correspondence of eigenbases is needed. Cycle rank four is minimal for integrated connected heat graphs on this pair. In the normalization given by the theta difference, the Schottky form is strictly positive along the imaginary $A_4$ ray.
 
 \noindent{\small\textbf{MSC 2020:} 58J53, 11F46, 11F27, 58J35.\quad \textbf{Keywords:} isospectral flat tori, Milnor lattices, heat kernel moments, Siegel theta series, Schottky form, eta products.}
 
@@ -43,7 +44,7 @@ For $t>0$ and $1\le m\le4$, $M_m^\D(t)=M_m^\E(t)$. With $\tau=4\pi i t$ and $\et
 \end{align*}
 \end{theorem}
 
-The minimum here concerns the indicated integer moments only. For comparison, Mohades [2, Theorem 5.1] considers integrals along primitive closed geodesics and asserts separation outside a countable set of times. The observable here averages over the entire torus. We do not claim priority for the modular identity.
+Mohades [2] studies the set of integrals along primitive closed geodesics through the origin. Here each reading averages over the full torus, and the assertion compares the same fifth moment at every common positive time. No priority claim is made for the modular identity.
 
 \section{From conservation of frequency to level five}
 Unimodularity identifies the dual lattice with $\Lambda$. Fourier expansion and integration at $t>0$ give, with $q=e^{2\pi i\tau}=e^{-8\pi^2t}$,
@@ -103,11 +104,30 @@ A next question is which connected graphs detect a pair of tori when heat kernel
 \]
 to the purely imaginary period matrix $Z_G=4\pi i\,Q_G(t)$, where $Q_G(t)$ is the positive definite energy Gram matrix on a cycle basis of $G$. For two vertices joined by $m$ equal-time parallel edges, $g=m-1$ and $Z_G=\tau(I_{m-1}+\mathbf J_{m-1})$ with $\tau=4\pi i t$.
 
-This places Theorem 1 in the classical theory of Siegel modular forms. Witt [6] and Kneser showed that $\Theta_{g,\D}=\Theta_{g,\E}$ identically on $\mathbb H_g$ for $g\le3$, while Igusa [7,8] proved that $\Theta_{4,\D}-\Theta_{4,\E}$ is a nonzero multiple of the weight-8 genus-4 Schottky form $J_8$ (which spans the one-dimensional space of weight-8 degree-4 Siegel cusp forms [9] and vanishes precisely on the closure of the genus-4 Jacobian locus). Two consequences follow immediately:
-\begin{enumerate}
-\item No connected graph of cycle rank $g\le3$ can distinguish Milnor's tori for any choice of positive edge times $t_e>0$; cycle rank $g=4$ (such as five parallel edges between two vertices) is minimal.
-\item While Igusa's theorem implies $M_m^\D=M_m^\E$ for $m\le4$ and suggests generic separation at $m=5$, it does not by itself force nonvanishing or a fixed sign along a particular one-dimensional ray. Theorem 1 shows via the positive level-5 eta-product identity that $J_8$ has strictly constant sign on the entire $A_4$-ray $\tau(I_4+\mathbf J_4)$ ($\tau\in i\R_{>0}$); in particular, no point on this ray lies in the genus-4 Jacobian locus.
-\end{enumerate}
+This places Theorem 1 in the classical theory of Siegel modular forms. Witt and Kneser [6,10] showed that $\Theta_{g,\D}=\Theta_{g,\E}$ identically on $\mathbb H_g$ for $g\le3$, while Igusa [7,8] proved that $\Theta_{4,\D}-\Theta_{4,\E}$ is a nonzero multiple of the weight-8 genus-4 Schottky form $J_8$ (which spans the one-dimensional space of weight-8 degree-4 Siegel cusp forms [9] and vanishes precisely on the closure of the genus-4 Jacobian locus). Two consequences follow immediately:
+\begin{theorem}[Cycle threshold]
+For the two unimodular tori above every connected heat multigraph of
+cycle rank at most three has identical integral at arbitrary positive
+edge times. Rank four suffices for separation.
+\end{theorem}
+\begin{proof}
+Orient the edges. Integration of the absolutely convergent Fourier
+series imposes zero divergence at each vertex. Choose a spanning tree.
+The $g$ chord frequencies are free and uniquely determine the tree
+frequencies by successively eliminating leaves. This integral cycle
+basis gives the matrix $Q_G$ above, positive definite by positivity of
+the edge weights. Apply Witt and Kneser [6,10] in degrees at most
+three (a tree contributes one). Theorem 1 supplies the five-edge witness.
+\end{proof}
+\begin{corollary}[A ray avoiding the Jacobian locus]
+Normalize $J_8$ as $\Theta_{4,\D}-\Theta_{4,\E}$. Then
+$J_8(iy(I_4+\mathbf J_4))>0$ for every $y>0$.
+No such matrix belongs to the closure of the Jacobian locus in $\mathbb H_4$.
+\end{corollary}
+\begin{proof}
+Set $t=y/(4\pi)$ in the five-edge formula. Positivity follows from
+Theorem 1. Igusa's identification [7,8] gives the assertion on the locus.
+\end{proof}
 
 \section*{References}
 [1] J. Milnor, Eigenvalues of the Laplace operator on certain manifolds, Proc. Natl. Acad. Sci. USA 51 (1964), 542.\par
@@ -119,4 +139,5 @@ This places Theorem 1 in the classical theory of Siegel modular forms. Witt [6] 
 [7] J.-I. Igusa, Schottky's invariant and quadratic forms, in \emph{E. B. Christoffel} (Aachen/Monschau, 1979), Birkh\"auser, Basel, 1981, pp. 352--362.\par
 [8] J.-I. Igusa, On the irreducibility of Schottky's divisor, J. Fac. Sci. Univ. Tokyo Sect. IA Math. 28 (1982), 531--545.\par
 [9] C. Poor and D. S. Yuen, Dimensions of spaces of Siegel modular forms of low weight in degree four, Bull. Austral. Math. Soc. 54 (1996), 309--315.
+\par [10] M. Kneser, Lineare Relationen zwischen Darstellungsanzahlen quadratischer Formen, Math. Ann. (1967).
 \end{document}

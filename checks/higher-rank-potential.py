@@ -195,6 +195,8 @@ def check_part2_and_3_ergodic_averaging():
         # Ergodic average (including smooth r-dependence e^{-r^2})
         vals = f_torus(u1, u2) * np.exp(-0.3 * (r1 ** 2 + r2 ** 2))
         avg = float(np.trapezoid(vals, t_grid) / L_tot)
+        coarse = float(np.trapezoid(vals[::2], t_grid[::2]) / L_tot)
+        print(f"  quadrature 20001 vs 40001: |difference|={abs(coarse-avg):.3e}")
         err = abs(avg - 2.5)
         print(f"  (p,q)=({p:2d},{q:2d}), L={L_tot:6.2f}: avg={avg:.6f}, "
               f"|err|={err:.2e}, int r^2={r2_int:.4f}, int|dv|^2={vel_int:.4f} (<= 4D={4*D:.4f})")
@@ -206,15 +208,11 @@ def check_part2_and_3_ergodic_averaging():
     print("\n=== Part 3: Constructive 2^2 = 4-fold sign-flip addition on H^2 x H^2 ===")
     p, q = 233, 144
     avgs = []
-    thetas = []
     for s1 in (+1, -1):
         for s2 in (+1, -1):
             L1 = h2_dist_fermi(s1 * p * ell1, D1)
             L2 = h2_dist_fermi(s2 * q * ell2, D2)
             L_tot = math.hypot(L1, L2)
-            # Volume density on H^2 x H^2: sinh(L1)/L1 * sinh(L2)/L2
-            theta_val = (math.sinh(L1) / L1) * (math.sinh(L2) / L2)
-            thetas.append(theta_val)
             t_grid = np.linspace(0.0, L_tot, 40001)
             u1, r1 = h2_geodesic_fermi(t_grid * (L1 / L_tot), L1, s1 * p * ell1, D1)
             u2, r2 = h2_geodesic_fermi(t_grid * (L2 / L_tot), L2, s2 * q * ell2, D2)
@@ -222,8 +220,9 @@ def check_part2_and_3_ergodic_averaging():
             avgs.append(avg)
             print(f"  sign=({s1:+d},{s2:+d}): L={L_tot:.6f}, avg={avg:.6f}")
 
-    # All 4 sign flips have identical Theta and converge to 2.5 with positive weights!
-    assert max(thetas) - min(thetas) == 0.0
+    # Weight symmetry is analytic. Check reversal and a nonzero mixed effect.
+    assert np.allclose(avgs[:2],avgs[::-1][:2],rtol=0,atol=1e-10)
+    assert abs(avgs[0]-avgs[1])>1e-4
     combined = sum(avgs) / 4.0
     print(f"  4-fold sign-flip weighted average = {combined:.6f} (exact torus avg = 2.500000)")
     assert abs(combined - 2.5) < 5e-3

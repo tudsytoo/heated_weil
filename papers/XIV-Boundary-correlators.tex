@@ -3,6 +3,8 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[expansion=false]{microtype}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem*{consequence}{Consequence}
+\newtheorem*{tool}{Lemma}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -34,25 +36,35 @@ $3$-manifold (such as a genus-$g$ Euclidean $\mathrm{AdS}_3$
 handlebody or a multiboundary wormhole) with conformal boundary
 $\partial_\infty M=\Ga\backslash\Omega(\Ga)$. For a free bulk scalar
 field of scaling dimension $\Delta>\delta(\Ga)$, the renormalized
-coincidence CFT correlator
+normalized free coincidence image sum
 $\mathcal W_M(z;\Delta)=\sum_{\gamma\in\Ga\setminus\{1\}}
 |\gamma'(z)|^\Delta/|z-\gamma(z)|^{2\Delta}$ is a Dirichlet series
 whose exponents are the renormalized bulk geodesic chord lengths
 $\ell_{\mathrm{ren}}(z,\gamma(z))=2\log|\gamma_a|+2\log|z-a^+|
 +2\log|z-a^-|$. Using this factorization, marked lengths and
-projective recovery of the boundary variables, we argue that for almost every
+projective recovery of the boundary variables, we show that for almost every
 boundary point $z\in\partial_\infty M$, the curve
 $\Delta\mapsto\mathcal W_M(z;\Delta)$ on any open interval of scaling
 dimensions determines the bulk manifold $M$ and boundary point $z$ up
 to bulk isometry against \emph{all} convex cocompact hyperbolic
 $3$-manifolds simultaneously---even when the local boundary conformal
 factor at $z$ is unknown. We give finite sample bounds and recover
-closed-geodesic periods from the normalized linearized Born curve.
+chord integrals and closed-geodesic periods from one normalized Born curve. Dense two-point Born curves determine the potential.
 Throughout we require torsion-free non-elementary groups in
 $\PSL_2(\C)$ with nonempty ordinary set.
 \end{abstract}
 
 \section{Introduction and main results}
+Our data are a normalized image sum with the diagonal identity term
+removed, in a chosen boundary scale. No identification with an interacting
+CFT observable is assumed. Compare isoscattering Schottky examples
+\cite{bgp}, the boundary rigidity question of \cite{pr}, and the scattering
+framework of \cite{gz}. We recover an unlabelled projective configuration
+before using marked rigidity. The chord parameters have the
+common-perpendicular interpretation for horoballs \cite{pp}.
+Compare the unmarked orthospectrum problem for bordered surfaces
+\cite{lq}, where the geometric objects and genericity variable differ. The inverse problem with all pairs in
+\cite{GGSU} enters separately for the linearized response.
 
 We study a boundary counterpart of the interior inverse problems
 in XI--XII. In Euclidean $\mathrm{AdS}_3/\mathrm{CFT}_2$, an
@@ -73,7 +85,7 @@ $\Omega(\Ga)=\widehat\C\setminus\Lambda(\Ga)$.
 In upper half-space coordinates $X=(u,z)\in\R_+\times\C=\HH^3$, the
 renormalized bulk-to-boundary limit of the free bulk Green's function
 of mass $m^2=\Delta(\Delta-2)$ ($\Delta>\delta(\Ga)$) yields the
-boundary-to-boundary CFT two-point function \cite{krasnov,mw,gm}
+normalized free boundary image kernel \cite{krasnov,mw,gm}
 \begin{equation}\label{eq:2pt}
  \mathcal G_M(z,w;\Delta)
  =\sum_{\gamma\in\Ga}\frac{|\gamma'(w)|^\Delta}{|z-\gamma(w)|^{2\Delta}}
@@ -143,7 +155,7 @@ open set of boundary points, so $3$ is sharp; $4$ scaling dimensions
 fail for pairs on every convex cocompact manifold, so $5$ is sharp.
 \item On the Schottky space $\mathcal S_g$ of genus-$g$ Euclidean
 $\mathrm{AdS}_3$ handlebodies ($g\ge2$, real dimension $6g-6$),
-assume jointly smooth data in marked charts, including the chosen scales. Then
+take boundary scales varying smoothly in marked charts. Then
 for each fixed source $M\in\mathcal S_g$ almost every schedule of $6g-3$
 scaling dimensions works for almost every $z\in\partial_\infty M$
 against all $N\in\mathcal S_g$; universally across all
@@ -151,14 +163,17 @@ $M,N\in\mathcal S_g$, $12g-9$ generic scaling dimensions suffice.
 \end{enumerate}
 \end{theorem}
 
-\begin{proposition}[Linearized recovery of periods]\label{prop:born}
-On a known manifold as above let $z$ be generic as specified below.
-For any compactly supported
-smooth bulk potential $V\in C_c^\infty(M,\R)$, the first-order Born
-perturbation $\delta\mathcal W_M(z;\Delta;V)$ of the boundary
-coincidence correlator on any open interval $(\Delta_1,\Delta_2)$
-uniquely determines the closed-geodesic X-ray transform
-$\int_{\bar a}V\,ds$ on every closed bulk geodesic $\bar a$ of $M$.
+\begin{proposition}[Linearized chords and periods]\label{prop:born}
+On the known quotient let $V\in C_c^\infty(M,\R)$. Choose an ordinary
+lift $z$ outside the zero sets of all nonidentically zero differences
+$|L_a(z,z)|^2-|L_b(z,z)|^2$ for nonidentity labels in the polynomial
+normalization below. These countably many proper real analytic sets
+form a null meagre union. The normalized first Born response on any
+open interval in $\Delta>2$ determines, for every primitive $a$,
+\[
+ I_{a^k}(z)=\int_{[z,a^kz]}\tilde V\,ds\quad(k\text{ sufficiently large}),
+ \qquad \int_{\bar a}V=\lim_{k\to\infty}k^{-1}I_{a^k}(z).
+\]
 \end{proposition}
 
 \section{Exact harmonic factorization and marked lengths}
@@ -227,6 +242,50 @@ $a^{-1}\infty$ is in the ordinary set.
 
 \section{Proof of Theorem~\ref{thm:ads}}
 
+\begin{tool}[Free axes]
+Let $\Ga$ be convex cocompact, torsion-free and non-elementary, and let
+$P<\PSL_2(\C)$ be discrete with $\Ga\subset P$, such that $P$ permutes the set
+$\mathcal A(\Ga)$ of axes of loxodromic elements of $\Ga$. Then:
+\begin{enumerate}
+\item $\La(P)=\La(\Ga)$ and $[P:\Ga]<\infty$;
+\item the axes of nontrivial elliptic elements of $P$ form finitely many
+  $\Ga$-orbits;
+\item all but finitely many $\Ga$-orbits in $\mathcal A(\Ga)$ consist of axes
+  $A$ that are fixed pointwise by no nontrivial element of $P$, and each such
+  $A$ meets the free locus $\{X:\mathrm{Stab}_P(X)=1\}$ in an open dense subset
+  of $A$;
+\item for $g\in\Ga\setminus\{1\}$ and such an axis $A$ of $a\in\Ga$, at least
+  one of $a,a^{-1}$, say $a$, satisfies $g a^{+}\ne a^{-}$.
+\end{enumerate}
+\end{tool}
+
+\begin{proof}
+(1) Endpoints of axes are dense in $\La(\Ga)$, so $P$ preserves $\La(\Ga)$.
+Minimality of limit sets and $\Ga\subset P$ give $\La(P)=\La(\Ga)$. Let
+$C=\mathrm{CH}(\La(\Ga))$ and choose a compact $K\subset C$ with $\Ga K=C$ and
+a point $X_0\in K$. Every coset $\Ga p$ contains an element sending $X_0$ into
+$K$, and proper discontinuity allows only finitely many such elements.
+
+(2) A nontrivial elliptic $e\in P$ generates a finite group preserving the
+convex set $C$, so it fixes a point of $C$ (the circumcentre of an orbit). Hence
+its axis meets $C=\Ga K$, and proper discontinuity leaves only finitely many
+elliptic elements whose axis meets $K$.
+
+(3) $\Ga$ has infinitely many conjugacy classes of maximal cyclic subgroups, so
+$\mathcal A(\Ga)$ has infinitely many $\Ga$-orbits, and (2) applies. An axis
+that is not an elliptic axis meets each elliptic axis in at most one point, and
+the elliptic axes are locally finite.
+
+(4) Otherwise $g$ exchanges $a^{+}$ and $a^{-}$, so $g$ is an involution,
+contradicting torsion-freeness.
+\end{proof}
+\paragraph{Exceptional configurations.}
+Use countably many lifted source charts. Remove the diagonal for pairs,
+the real locus in each circle normalization below and the critical images
+in the fixed-rival reduction below. Circle coordinates can be fixed once
+for the source, since the invariant circle contains the limit set and
+three points determine it. No exceptional set indexed by continuously
+varying rival parameters is taken.
 \paragraph{Freezing the rival.}
 The comparison just proved gives normal convergence on compact
 subsets of $\Re\Delta>\delta$ by the orbit series, since
@@ -313,6 +372,9 @@ by $\rho$, so their dimensions $n^2$ or $n(n+1)/2$ agree.
 The target real locus in the real case is also excluded by rank,
 since its imaginary derivatives vanish in real coordinates.
 
+This is the rank-one preserver step of Marcus--Moyls type
+\cite{mm}. We include the real-structure argument since the real
+symmetric and complex Hermitian cases give different ambiguities.
 The isomorphism takes the projective rank-one coefficient varieties
 onto each other by density in both directions. It is induced up to
 scalar by a change of basis and possibly conjugation. Here are details.
@@ -369,29 +431,80 @@ endpoints, hence is trivial. Both groups lie in $P$. Every axis
 meeting the open free locus of $P$ has identical primitive generators
 up to inversion, since their quotient after orientation fixes that
 axis pointwise. For $g\in\Ga$ choose an axis of $a\in\Ga$ meeting
-this locus with $ga^+\ne a^-$. Such pairs exist by endpoint density,
-since only countably many geodesics can be fixed pointwise by
-nonidentity elements of $P$, and each other geodesic has free points
-by countability. Then $a^kga^k$ has endpoints tending to those of
+this locus with $ga^+\ne a^-$. The free axes lemma supplies such
+an axis and orientation. Then $a^kga^k$ has endpoints tending to those of
 $a$ by north--south dynamics, hence also lies in $\La$ for large $k$.
 Cancel the outer powers and reverse the argument for equality.
 \hfill$\square$
 
 \section{Finite scaling-dimension schedules (Theorem~\ref{thm:finite})}
 
+\begin{tool}[Finite schedules]
+Let $X$ be a second-countable smooth manifold of dimension $D$, let
+$J\subset\R$ be an open interval, and let $f:X\times J\to\R$ be smooth and
+real-analytic in $\Delta\in J$ for each fixed $x$. Put
+$X_0=\{x: f(x,\cdot)\not\equiv0\}$. For Lebesgue-almost every
+$\sigma=(\Delta_1,\dots,\Delta_m)\in J^m$, the set
+\[
+  B_\sigma=\{x\in X_0:\ f(x,\Delta_i)=0\ \text{for } i=1,\dots,m\}
+\]
+is contained in a countable union of embedded submanifolds of dimension
+$\le D-m$ (it is empty if $m>D$). Consequently, if $\Phi:X\to Y$ is smooth and
+$m>D-r$, then for almost every $\sigma$ the set $\Phi(B_\sigma)$ has
+$r$-dimensional Hausdorff measure zero. In particular it meets every
+$r$-dimensional submanifold of $Y$ in a null set.
+\end{tool}
+
+\begin{proof}
+For $x\in X_0$, every zero of $f(x,\cdot)$ has finite order. The zero set
+$\{f=0\}\cap(X_0\times J)$ is covered by the sets
+$\{\partial_\Delta^{k-1}f=0\ne\partial_\Delta^kf\}$, $k\ge1$. By the implicit
+function theorem each of these is locally a graph $\Delta=h(x)$ over an open
+subset of $X$, and countably many such local branches $h_j$ suffice. Thus
+$B_\sigma\subset\bigcup\{x:h_{j_1}(x)=\Delta_1,\dots,h_{j_m}(x)=\Delta_m\}$.
+By Sard's theorem, almost every $\sigma$ is a regular value of each of the
+countably many maps $(h_{j_1},\dots,h_{j_m})$. The image of a manifold of
+dimension $<r$ under a smooth map has $\mathcal H^r$-measure zero.
+\end{proof}
 \begin{proof}[Proof of Theorem~\ref{thm:finite}]
 Use a smooth invariant representative (for instance the uniformizing
 metric on each boundary component). On a fixed group, smoothness in
 ordinary coordinates follows from the normalized matrix comparison,
 which bounds all derivatives locally after division by matrix norm.
-For varying groups we explicitly assume joint smoothness of the curves
-with their scaling-dimension derivatives. In a family of real dimension
+For Schottky space it suffices to assume smooth dependence of the
+chosen scale. Here are the details for the image sum. Use local
+complex coordinates on marked Schottky space, lift generator matrices
+holomorphically and take a small ordinary-point disk in a local
+fundamental region. The disk may be kept ordinary with disjoint
+translates for all nearby markings by quasiconformal stability of
+convex cocompact groups \cite{bers}. Equivalently, transport a
+slightly larger disk by conjugacies tending uniformly to the identity
+and shrink the original disk inside all transported disks.
+Each nonidentity reduced word $a$ of length $n$ gives a holomorphic
+nonvanishing determinant $L_a(z,z)$ on this product polydisk.
+The same argument uses disjoint projected disks for distinct pairs.
+Its logarithm has real part at most $C(n+1)$ by the matrix product
+bound. At the center the real part is at least $cn-C'$ by the
+orbit comparison and the quasi-isometry of the orbit map on the
+convex hull (proper cocompact action). Choose the imaginary part
+there in $[-\pi,\pi]$. Borel--Carath\'eodory on complex lines and
+Cauchy estimates bound every fixed positive derivative of the log
+on a smaller polydisk by $C_j(n+1)$. In particular, by shrinking
+again we lose at most $\eta(n+1)$ in its real part for arbitrarily
+small $\eta>0$. On a compact scaling interval choose an exponent
+strictly between the central critical exponent and the interval.
+For $\eta$ sufficiently small the central Poincar\'e series at that
+exponent majorizes the differentiated series, absorbing every fixed
+polynomial in $n$ by the remaining exponential margin. Hence all
+mixed derivatives converge locally uniformly, including those in
+$\Delta$. Smooth scale factors preserve the conclusion. In a family of real dimension
 $q$ (with $q=0$ for a countable list of fixed manifolds, and
 $q=6g-6$ for genus-$g$ Schottky space $\mathcal S_g$) and boundary
 configuration dimension $r$ ($r=2$ for one point, $r=4$ for one
-pair), the Sard incidence argument of Paper~XI, Theorem~6 (using the
-finite vanishing orders in $\Delta$ of the difference
-$\mathcal W_M(z;\Delta)-\mathcal W_N(w;\Delta)$) shows that for a
+pair), apply the preceding lemma with $D=q+2r$ or
+$D=p+q+2r$, projection to source configuration coordinates, and
+$f$ the difference of normalized curves (compare XI, Theorem 7).
+It follows that for a
 fixed source, $q+r+1$ generic scaling dimensions force full-curve
 equality outside a null set of source configurations, and $p+q+r+1$
 work universally across a $p$-dimensional source family. This gives
@@ -413,7 +526,12 @@ a negative vector by a transverse path avoiding that image of singular
 orbits. Properness gives the same compact parity cobordism as in XII.
 \end{proof}
 
-\section{Born periods}
+The one-point sharpness argument above requires the stated exclusion of
+reflections. In the Fuchsian case reflection in the invariant circle
+commutes with the group and fixes boundary arcs in the ordinary set.
+The full-curve result does not require this exclusion.
+
+\section{Born chords and periods}
 \begin{proof}[Proof of Proposition~\ref{prop:born}]
 Use the normalized linear response, dividing out the known free
 Green constants, with $P(z,(u,x))=u/(u^2+|x-z|^2)$.
@@ -466,6 +584,61 @@ now gives $k\int_{\bar a}V+O(1)$. Divide the recovered integral by $k$.
 No injectivity on the convex core is inferred from periods.
 \end{proof}
 
+\begin{consequence}[Kernel of the period map when $\delta<1$]
+Let $\mathcal K\subset\HH^3$ be the union of all geodesics with both endpoints
+in $\La(\Ga)$. Then $\mathcal K$ is closed, $\Ga$-invariant, contains the axis
+of every loxodromic element, and $\dim_H\mathcal K\le 2\delta(\Ga)+1$.
+If $\delta(\Ga)<1$, then for every nonempty open $U\subset M$ there is
+$0\ne V\in C_c^\infty(U)$ with $\int_{\bar a}V\,ds=0$ for every closed
+geodesic $\bar a$. If $\La(\Ga)$ is not contained in a circle, $U$ may be taken
+inside the interior of the convex core.
+\end{consequence}
+
+\begin{proof}
+$\mathcal K$ is the image of $(\La\times\La\setminus\mathrm{diag})\times\R$ under
+the locally Lipschitz map sending $(\xi,\eta,s)$ to the point at signed arclength
+$s$ from the foot of the perpendicular from a base point. Since $\La$ is the limit
+set of a convex cocompact group, its Hausdorff and upper box dimensions both
+equal $\delta$ by Ahlfors regularity of the Patterson--Sullivan measure \cite{sul}, so $\dim_H\mathcal K\le2\delta+1$. Geodesics meeting a
+compact set have endpoint pairs in a compact subset of
+$\La\times\La\setminus\mathrm{diag}$, so $\mathcal K$ is closed. If $\delta<1$,
+$\mathcal K$ is Lebesgue null, hence so is its closed image in $M$. Choose a
+ball $B\subset U$ disjoint from that image and $0\ne V\in C_c^\infty(B)$. Every
+closed geodesic lifts to an axis contained in $\mathcal K$, so all periods vanish.
+If $\La$ is not contained in a circle, the convex hull has nonempty interior,
+which may serve as $U$.
+\end{proof}
+
+\begin{consequence}[Two-point linearized recovery]
+On the known quotient, the normalized Born curves for a dense set of
+distinct ordinary boundary pairs on an open interval in $\Delta>2$
+determine every compactly supported smooth $V$.
+\end{consequence}
+\begin{proof}
+Continuity extends each measured value to all distinct pairs.
+Indeed the two Poisson series on the compact support converge locally
+uniformly in ordinary boundary charts by orbit comparison. In the unfolded
+formula replace the second $z$ by $w$, keeping the identity image too.
+For fixed ordinary $w$, distinct labels give distinct images of $w$.
+Their squared distance polynomials in $z$, divided by the corresponding
+positive derivative factors, cannot agree identically since their
+zeroes differ. Thus for a dense residual set of pairs every threshold
+is simple. The same Fermi coordinates recover each integral along
+$[z,aw]$ from its individual jump (with the known overall sign removed).
+For fixed $a$ these integrals vary continuously wherever the endpoints
+differ. On a small compact neighborhood of such a pair both tails
+escape the lifted support uniformly because the endpoints are ordinary.
+Limits therefore also recover chords at collisions and coincident
+projected endpoints with distinct lifts. Every geodesic escaping at
+both ends has ordinary endpoints. The quotient is asymptotically
+hyperbolic, has no conjugate points, and its compact trapped set is
+hyperbolic by constant negative curvature. A compactly supported function
+satisfies the boundary decay hypothesis of \cite[Theorem~1(i)]{GGSU}.
+Injectivity of the scalar X-ray transform proves the assertion.
+\end{proof}
+Periods alone vanish on functions supported outside the convex core
+for any exponent. Neither this observation nor the thin-limit-set
+kernel decides injectivity of the full one-point Born curve.
 \section{Numerical check and outlook}
 
 The companion script \texttt{checks/ads3-boundary.py} verifies on an
@@ -487,10 +660,6 @@ C.~Guillarmou and R.~Mazzeo, Resolvent of the Laplacian on
 geometrically finite hyperbolic manifolds, \emph{Invent. Math.}
 \textbf{187} (2012), 99--144.
 
-\bibitem{guillarmou}
-C.~Guillarmou, Lens rigidity for manifolds with hyperbolic trapped
-sets, \emph{J. Amer. Math. Soc.} \textbf{30} (2017), 561--599.
-
 \bibitem{kim}
 I.~Kim, Marked length rigidity of rank one symmetric spaces and their
 product, \emph{Topology} \textbf{40} (2001), 1295--1323.
@@ -502,5 +671,14 @@ Phys.} \textbf{4} (2000), 929--979.
 \bibitem{mw}
 A.~Maloney and E.~Witten, Quantum gravity partition functions in
 three dimensions, \emph{JHEP} \textbf{02} (2010), 029.
+\bibitem{GGSU} C. Graham, C. Guillarmou, P. Stefanov and G. Uhlmann, X-ray transform and boundary rigidity for asymptotically hyperbolic manifolds, arXiv:1709.05053.
+\bibitem{bgp} Brooks, Gornet and Perry, Isoscattering Schottky manifolds, arXiv:math/0005230.
+\bibitem{pr} Porrati and Rabadan, Boundary rigidity and holography, JHEP (2004).
+\bibitem{gz} Graham and Zworski, Scattering matrix in conformal geometry (2003).
+\bibitem{mm} Marcus and Moyls, Transformations on tensor product spaces (1959).
+\bibitem{sul} D. Sullivan, The density at infinity of a discrete group of hyperbolic motions (1979).
+\bibitem{bers} R. Canary, D. Epstein and P. Green, Notes on notes of Thurston, in Analytical and Geometrical Aspects of Hyperbolic Space (1987).
+\bibitem{pp} Parkkonen and Paulin, Counting common perpendicular arcs in negative curvature, arXiv:1305.1332.
+\bibitem{lq} N. Le Quellec, Orthospectrum and simple orthospectrum rigidity: finiteness and genericity, arXiv:2412.15034.
 \end{thebibliography}
 \end{document}

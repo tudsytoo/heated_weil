@@ -29,6 +29,7 @@ The local argument has independent content. Inverting a fourth-jet ratio gives a
 
 ### Important limits
 
+- Later revision — XIV now separates the period kernel, the open one-point problem and injectivity from dense boundary pairs. The following entry records the earlier draft.
 - XIV recovers **closed-geodesic periods** of the normalized Born response by jumps of the inverse Laplace density. A leading asymptotic at the shortest chord does not justify peeling every later exponential. The cited trapped-set results do not supply the asserted general recovery on the convex core.
 - XV leaves periodic-flat injectivity open for irreducible higher rank. The scalar product theorem uses products of negatively curved manifolds. Slice magnetic fields alone do not identify mixed curvature components.
 - XVI controls fixed isolated loop observables with smooth priors. Its Sobolev lower bound concerns the whole potential. No matched optimal infinite-dimensional rate follows.

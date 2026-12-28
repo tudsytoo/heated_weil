@@ -5,14 +5,28 @@ Working proof and finite-temperature pilot · Program X.A · 27 December 2026
 
 ## Motivation and result
 
-[pentagon.md](pentagon.md) established that **five outcomes** are necessary and sufficient for single-lag separation between continuous-time **tracially** reversible ($\beta = 0$) quantum Markov semigroups and the closure of stationary reversible classical hidden Markov models. Physical open quantum systems relax instead to a **finite-temperature Gibbs state** $\sigma = e^{-\beta H}/Z$ ($\beta > 0$) under a **KMS-reversible** Lindbladian, self-adjoint with respect to $\langle A, B \rangle_{\mathrm{KMS}} = \operatorname{Tr}(\sigma^{1/2} A^* \sigma^{1/2} B)$.
+[pentagon.md](pentagon.md) established that **five outcomes** are necessary and sufficient for single-lag separation between continuous-time **tracially** reversible ($\beta = 0$) quantum Markov semigroups and the closure of stationary continuous-time reversible classical hidden Markov models. Physical open quantum systems relax instead to a **finite-temperature Gibbs state** $\sigma = e^{-\beta H}/Z$ ($\beta > 0$) under a **KMS-reversible** Lindbladian, self-adjoint with respect to $\langle A, B \rangle_{\mathrm{KMS}} = \operatorname{Tr}(\sigma^{1/2} A^* \sigma^{1/2} B)$.
 
 We give an explicit, strictly mixing, finite-temperature KMS-reversible Lindbladian on $\mathbb C^5 \otimes \mathbb C^2$ with a non-invasive ($[\sigma, F_i] = 0$) five-outcome projective readout:
 * **Necessity of five outcomes persists at all temperatures:** whenever $[\sigma, F_i] = 0$ and $T_t$ is KMS-reversible, the experimental Lüders joint table $J(t)_{ij} = \operatorname{Tr}(F_i \sigma F_i T_t(F_j)) = \langle T_{t/2}(F_i), T_{t/2}(F_j) \rangle_{\mathrm{KMS}}$ is entrywise nonnegative and PSD; for $\le 4$ outcomes, $\mathcal{DNN}_n = \mathcal{CP}_n$ and high-rate classical Poisson resampling attains the closure with arbitrary equilibrium marginals.
 * **Sufficiency and natural mixing for $\beta > 0$:** without adding any extra global reset, the KMS register-reset semigroup $T_t = e^{t(E_\beta - I)}$ is **strictly mixing** (unique stationary state $\sigma$) for every $\beta > 0$, and exceeds the universal classical reversible edge bound $p \le 1/2$ at inverse temperatures
   $$0 \le \beta\omega < (\beta\omega)_c \approx 0.60826855$$
   at an explicit closed-form optimal lag (a limiting supremum at zero) $t_*(\beta)$.
-* **Exact TV distance and minimax optimality:** whenever $p>1/2$ and the distance-two mass satisfies $f/(2(1-p)) \le 1/8$, the total-variation distance to the entire classical reversible HMM closure equals **exactly** $p_*(\beta) - 1/2$ and counting adjacent pairs is Neyman–Pearson minimax-optimal. At $\beta\omega = 0.2$ with adversarial TV radius $\varepsilon = 0.002$ per side, size $0.01$ and power $0.95$ require **$115{,}538$ independent pairs**.
+* **Exact TV distance and minimax optimality:** whenever $p>1/2$ and the distance-two mass satisfies $f/(2(1-p)) \le 1/8$, the total-variation distance to the entire continuous-time classical reversible HMM closure equals **exactly** $p-1/2$ at the measured lag and counting adjacent pairs is Neyman–Pearson minimax-optimal. At $\beta\omega = 0.2$ with adversarial TV radius $\varepsilon = 0.002$ per side, size $0.01$ and power $0.95$ require **$115{,}538$ independent pairs**.
+
+## Detailed balance and the role of degeneracy
+
+Here reversibility means self-adjointness for the KMS inner product. The comparison class throughout is **continuous-time** stationary classical dynamics satisfying detailed balance, with one fixed emission rule. In the distance statement $p_*$ denotes the optimized lag value. At a specified lag the edge bound uses $p(t)$.
+
+**GNS obstruction.** Suppose the faithful state $D$ has simple spectrum, the effects commute with $D$, and the generator is a GNS-symmetric dissipator $L$ plus $i[K,\cdot]$ with $[K,D]=0$. Then the stationary Lüders statistics at *all* lags are classical. Indeed the Hilbert–Schmidt adjoint obeys $L^*(DY)=DL(Y)$ and $L^*(YD)=L(Y)D$ by GNS symmetry and adjoint preservation. Eliminating $L^*$ gives $L(DYD^{-1})=DL(Y)D^{-1}$. Thus the commutant of $D$ is invariant. It is diagonal by simplicity, and the Hamiltonian commutator vanishes there. The restricted semigroup is stochastic and self-adjoint for the diagonal equilibrium weights. Each Lüders update there multiplies by the corresponding emission probability, proving the claim by induction. This is the modular covariance argument of Alicki and [Carlen–Maas](https://arxiv.org/abs/1609.01254), specialized to a commutative fixed algebra.
+
+**Simple spectrum under KMS symmetry.** Start at any strictly separating positive temperature and a finite witnessing lag. Allow positive register weights $\pi_j$ near $1/5$ summing to one and replace the common polarization by $\gamma_j=\gamma/(5\pi_j)$. Then $\sum\pi_j\gamma_j u_j=0$, so the reset
+$$
+ E(B)=I_5\otimes2\sum_j\pi_j\rho_j^{1/2}B_{jj}\rho_j^{1/2}
+$$
+is unital. It is completely positive by the same block Kraus formula, and the KMS pairing of $A$ with $E(B)$ is twice the Hilbert–Schmidt pairing of the two weighted block sums. Thus symmetry persists. The eigenvalues of the state are $(\pi_j\pm\gamma/5)/2$ and are distinct off finitely many proper hyperplanes. Strict edge separation persists by continuity of the matrix exponential. Strict mixing also persists by the isolated simple stationary eigenvalue and the spectral gap at the starting model. This constructs a nondegenerate Gibbs state by taking its negative logarithm as Hamiltonian in inverse-temperature units. The readout remains commuting, though its marginals need no longer be uniform.
+
+The [block-algebra check](../../checks/revision-identities.py) uses weights 0.198 through 0.202, polarization based on inverse temperature times frequency 0.2, and lag 6. It gives edge probability 0.50926223 and ten distinct equilibrium eigenvalues. This is a numerical illustration of the perturbation argument.
 
 ## Hamiltonian, Gibbs state, and KMS-reversible Lindbladian
 
@@ -94,7 +108,7 @@ The script [kms-pentagon.py](../checks/kms-pentagon.py) checks three positive te
 
 ## Physical scope and open questions
 
-1. **Classical comparison at finite temperature:** The classical upper bound $p \le 1/2$ holds for *every* stationary detailed-balance classical HMM regardless of equilibrium marginal $\pi$ or hidden-state dimension (by midpoint conditioning and $\max_{q\in\Delta_5} 2\sum_i q_i q_{i+1} = 1/2$).
+1. **Classical comparison at finite temperature:** The classical upper bound $p \le 1/2$ holds for *every* stationary continuous-time detailed-balance classical HMM regardless of equilibrium marginal $\pi$ or hidden-state dimension (by midpoint conditioning and $\max_{q\in\Delta_5} 2\sum_i q_i q_{i+1} = 1/2$).
 
 The optimized edge probability decreases strictly. Write $g=1-\eta$, so $A=(v+4g(1-g)(1-v))\cos(2\pi/5)$. At fixed lag the temperature-dependent term is proportional to
 $$
