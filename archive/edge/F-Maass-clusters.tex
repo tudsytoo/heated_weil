@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\definecolor{ink}{RGB}{22,67,88}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\pagestyle{myheadings}
+\newcommand{\heading}[3]{\markright{\small Heated Weil forms \quad / \quad #1 \qquad #2}
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 21 DECEMBER 2026}\par
+\vspace{8pt}\noindent{\color{ink}\LARGE\bfseries #3\par}\vspace{4pt}
+\noindent{\small Andrew R. Sinton \quad / \quad Revised research draft for independent review}\par\medskip\hrule\medskip}
+\setlength{\emergencystretch}{2em}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\heading{IV.F}{Zero clusters}{Near-edge Maass zeros force companions\\ on multiple scales}
+\noindent\textbf{Abstract.} For an individual fixed level-one Maass form we prove an alternative between a wider zero-free region and local clustering. An isolated zero in a fixed edge disk satisfies a bound of order $1/\log\log |t|$. Without isolation we improve the asymptotic constant from IV.E to $0.13454$ in the classical logarithmic scale. The two arguments are independent. Neither excludes the dense alternative for arbitrary ordinates.
+
+\section{A local count forced by one zero}
+Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter. The standard $L$-function is normalized to center $1/2$. Put $L=\log|t|$, with $|t|$ sufficiently large depending on $f$. For a nontrivial zero $\rho=\beta+i\gamma$ write
+\[
+ z_\rho=(1-\beta+i(t-\gamma))L .
+\]
+For a chosen zero $\rho_0=\beta_0+it$, let $N_t(U)$ count all zeros with $|z_\rho|\le U$ except copies of $\rho_0$, counting multiplicity at the other locations.
+
+\begin{theorem}[Companions at every admissible scale]
+Suppose $\rho_0=\beta_0+it$ with $(1-\beta_0)L\le M$, $M\ge1$. Set $n=\lceil\log_2(10^5 M)\rceil$. For every $R$ with
+\[
+ R\ge 4000 n M,\qquad U=2 R\le L/4
+\]
+one has
+\[
+                    N_t(U)\ge \frac{R}{2000 n M}.                 \tag{1}
+\]
+The parameters may vary with height.
+\end{theorem}
+
+\begin{corollary}[A wider region for isolated zeros]
+Let $0<r\le1/4$ and let $n_L=\lceil\log_2(10^5 L)\rceil$. If $rL\ge8000 n_L$ and no other location lies in the closed disk of radius $r$ centered at $1+it$, then
+\[
+                 1-\beta_0>\frac{r}{8000 n_L}.               \tag{2}
+\]
+More generally if at most $K$ other zeros occur there, counted with multiplicity, the same conclusion holds with denominator $8000(K+1)n_L$ provided $rL$ exceeds that denominator.
+\end{corollary}
+\begin{proof}
+Use $M=rL/(8000(K+1)n_L)$ and $R=rL/2$. Equation (1) would give at least $2(K+1)$ other zeros.
+\end{proof}
+
+For fixed $r,K$, (2) improves the \emph{order} of the classical region under the stated local hypothesis. Its constants are intentionally conservative. For $r=L^{-\alpha}$ with fixed $0<\alpha<1$, it yields a width of order $L^{-\alpha}/\log L$. At bounded $M$, (1) instead gives a linear lower count in the scaled radius, with a constant depending on $M$. No zero-density statement averaged over heights automatically excludes this local concentration.
+
+\section{An absolute prime-power saving}
+At $p^k$ put $x=\alpha_p^k+\beta_p^k$, where the two parameters are reciprocal. Write $X_j(x)$ for the symmetric power trace, $X_0=1$, $X_1=x$, $X_{j+1}=xX_j-X_{j-1}$. The standard symmetric square and symmetric cube lifts are cuspidal here [1,2]. Indeed level one rules out the dihedral and tetrahedral alternatives by the nonexistence of a nontrivial everywhere finite-unramified self-twist of $f$ or its symmetric square over $\mathbb Q$. For $j=0,1,2,3$ the sum of $X_j(x)^2(\log p)p^{-k(1+u)}$ over prime powers is $1/u+O_f(1)$ for $0<u\le1/4$, by the simple Rankin--Selberg pole (zeta for $j=0$). Hence the corresponding moments of $1,x^2,x^4,x^6$ have leading coefficients $1,1,2,5$ by expanding the squares.
+For every real $x$,
+\[
+ |x|\le(1+x^2)/2-(x^2-1)^2(10-x^2)/125 .
+\]
+Indeed for $v=|x|\le\sqrt{10}$, $(v+1)^2(10-v^2)\le2(v^2+1)(10-v^2)\le121/2$, and larger $v$ are immediate. The subtracted polynomial before division has mean coefficient $10(2-2+1)-(5-4+1)=8$. Thus for every real $t$,
+\[
+ \left|\frac{L'}{L}(1+u+it,f)\right|\le .936/u+O_f(1).          \tag{3}
+\]
+This elementary loss below one is essential. No temperedness assumption or cancellation in $p^{-it}$ is needed.
+
+\section{Taylor subtraction with a positive prime remainder}
+For real $s>0$ define
+\[
+ Z(s)=\sum_\rho\Re\frac1{s+z_\rho},\qquad
+ P(s)=-\frac{1}{L}\Re\frac{L'}{L}(1+s/L+it,f).
+\]
+The ordinary real-part explicit formula reads $Z(s)=A(s)-P(s)$, where $A$ is the scaled conductor and gamma term. In particular $A(s)=1+O_f(1/L)$ and $Z(s)\le 1+.936/s+O_f(1/L)$ for $0<s\le L/4$. On a complex disk of radius $2R$ about $R\le L/8$, $A$ has a holomorphic extension with the same bound. Indeed take the half sum of the archimedean logarithmic derivative and its conjugate reflection across the real $s$-axis, divided by $L$. The gamma arguments there have imaginary parts of size $\asymp |t|$, so Stirling is uniform.
+
+Set $s_0=30M$ and use the functional
+\[
+ \mathcal D F=F(s_0)-\sum_{j=0}^{n-1}
+               \frac{(s_0-R)^j}{j!}F^{(j)}(R).
+\]
+Cauchy's inequality on the preceding disk gives $\mathcal D A=O_f(2^{-n}/L)$, since the constant cancels. The crucial point is that on a prime-power exponential with $v=\log(p^k)/L$ one has
+\[
+ 0\le\mathcal D(e^{-sv})=e^{-s_0v}
+ \left(1-e^{-(R-s_0)v}\sum_{j=0}^{n-1}
+          \frac{((R-s_0)v)^j}{j!}\right)\le e^{-s_0v}.
+\]
+Thus (3), in the absolute coefficient form proved there, gives $|\mathcal D P|\le .936/s_0+O_f(1/L)$. There is no factor exponential in the Taylor order. Termwise differentiation at $R$ is justified by absolute convergence on a neighborhood.
+
+On the zero side the finite geometric series gives exactly
+\[
+ D(z)=\mathcal D((s+z)^{-1})
+ =\frac1{s_0+z}\left(\frac{R-s_0}{R+z}\right)^n.              \tag{4}
+\]
+Real parts at order zero are absolutely summable and all derivatives of positive order converge absolutely and locally uniformly for $s>0$. It follows that
+\[
+             \sum_\rho\Re D(z_\rho)\le\frac{.936}{30M}+O_f(1/L).
+                                                                    \tag{5}
+\]
+The error is $o(1/M)$ uniformly since $L\ge32000 n M$ and $n\to\infty$ if $M\to\infty$.
+
+At the chosen location each copy contributes at least $1/(31M)-n/R>0$, by bounding each Taylor term by $1/R$. Every other zero inside the disk contributes at least $-n/R$. For $|z|>2R$ the last $n-1$ factors of (4) have modulus at most $1/2$, and the first factor together with the initial reciprocal costs at most $R/|z|^2\le 3\Re(1/(R+z))$. Thus the whole tail costs at most $3\cdot2^{1-n}Z(R)\le .00012/M$ for large $L$. Combining the bounds gives
+\[
+ \frac{nN_t(U)}{R}\ge
+ \frac{1/31-.936/30-.00012-o(1)}{M}-\frac nR
+ >\frac{.0005}{M}.
+\]
+This proves Theorem 1. Formula (4) makes the distant terms small while the prime remainder stays between zero and the original positive majorant.
+
+\section{What a persistent edge zero would require}
+A second necessary condition concerns the horizontal thickness of these clusters. Suppose $M$ is fixed. Put $c_M=1/(4000 M n)$ and take dyadic radii $U$ from $L^{1/4}$ to $L^{1/2}$. For any fixed $\epsilon>0$ sufficiently small, all but $O_M(1/\epsilon)$ of these radii must have at least $c_M U/2$ other zeros in
+\[
+ |z_\rho|\le U,\qquad \Re z_\rho\le\epsilon U .                  \tag{6}
+\]
+In fact (1) gives $c_M U$ other zeros. Every zero failing the horizontal cutoff in this disk contributes at least $\epsilon/(4U)$ to $Z(1)$, but to sum this estimate over scales use the sharper observation
+\[
+ \sum_{U\ {\rm dyadic},\,U\ge|z|} \frac{\Re z}{U^2}
+ \le \frac{4\Re z}{3|z|^2}\le 6\Re\frac1{1+z}\qquad(|z|\ge1).
+\]
+For violating zeros $|z|\ge1$ whenever $\epsilon L^{1/4}\ge1$. Sum over zeros and use the bound for $Z(1)$ in Section 3. The conclusion holds also for varying $\epsilon$ with that constraint. In particular $\epsilon=(\log L)^{-1/2}$ leaves a density-one proportion of the dyadic scales. Zeros are counted with multiplicity throughout.
+
+Consequently to prove $(1-\beta)\log|\gamma|\to\infty$ it would suffice, at every sufficiently large candidate ordinate, to find a positive fraction of these scales with $o(U)$ zeros in (6) for this varying $\epsilon$, uniformly in the candidate. This is a local sparsity problem. It is not solved by the preceding estimates.
+
+\section{A stronger unconditional constant}
+\begin{theorem}
+For all sufficiently large $|\gamma|$ every nontrivial zero of $L(s,f)$ satisfies
+\[
+                  \beta<1-\frac{0.13454}{\log|\gamma|}.
+\]
+\end{theorem}
+This part refines IV.E. We give the details of the replacement for its pair inequality and the numerical parameters. There is no uniform explicit threshold in the form.
+
+\subsection{Removing half of the archimedean term}
+Write $L_j$ for the lifts of degrees $j+1$ with $1\le j\le3$. Let $P_j(\sigma,v)=-\Re(L'_j/L_j)(\sigma+iv)$. Use $K_b(v)=b/(b^2+v^2)$ and the Fourier convention $e^{-iv\xi}$. Let $q$ have Fourier transform $(1+e^{|\xi|})^{-1}$. This is an integrable nonnegative kernel of mass $1/2$, bounded by $O((1+v^2)^{-1})$. Indeed the transform on the positive ray is decreasing and convex, hence a positive mixture of triangular functions by integrating its second derivative twice. Fourier inversion gives positivity, and piecewise integration by parts gives decay.
+
+Pair a zero at horizontal distance $x=1-\beta$ from the right boundary with its reflection at distance $1-x$. Count a central pair with weight $1/2$. For $0<x<1$, $u>0$, put
+\[
+ H_{x,u}=(I-q*) (K_{x+u}+K_{1-x+u}).
+\]
+These functions are nonnegative. At $u=0$ their transform is
+$\pi(e^{-x|\xi|}+e^{-(1-x)|\xi|})/(1+e^{-|\xi|})$.
+Its inverse is
+\[
+ H_{x,0}(v)=\pi\Re\csc(\pi(x+iv))
+ =\frac{\pi\sin(\pi x)\cosh(\pi v)}
+ {\sin^2(\pi x)+\sinh^2(\pi v)} .
+\]
+Indeed expand the denominator in a geometric series and use the alternating partial fractions for $\pi\csc(\pi z)$, or take Abel limits before inversion. Multiplying by $e^{-u|\xi|}$ convolves with $K_u/\pi$. The formulas use nonvanishing on the one-line. Also $H_{x,u}=K_{x+u}+O(1)$ uniformly if $x\le1/2$, since the reflected term is bounded and $q$ is bounded.
+
+Apply $I-q*$ in the height variable to the real part of the completed logarithmic derivative. The convolution of $P_j$ is $O_f(1)$ by absolute convergence with the extra multiplier $(1+p^r)^{-1}$ at each prime power. The gamma term after subtraction is $(j+1)\log(|v|+3)/4+O_f(1)$, since $q$ has a finite logarithmic moment. The zero terms can be convolved individually by positivity and the original formula. Thus, uniformly for $0<u\le1/4$,
+\[
+ P_j(1+u,v)=\frac{j+1}{4}\log(|v|+3)
+ -\sum_{\rm pairs} H_{x,u}(v-\gamma)+O_f(1).                 \tag{7}
+\]
+
+\subsection{The zeta terms and a useful absolute bound}
+For fixed positive integer $k$, $v=kt+O(1)$, and $0<u\le C/L$, we have $P_0(1+u,v)=o(L)$ for zeta. Indeed [3] gives a zero-free width $w\gg L^{-2/3}(\log L)^{-1/3}$ within height one of $v$. Compare its ordinary real-part formula at $1+u$ and $1+L^{-4/5}$, where the Euler bound is $O(L^{4/5})$. For nearby zeros the two positive kernels differ by relative $O(L^{-4/5}/w)$, and for the remaining zeros the absolute difference sums to $O(L^{-4/5}L)$ by the unit interval count. The reference kernel sum is $O(L)$, proving the claim.
+
+For any fixed $s>0$, Cauchy--Schwarz on prime powers with weights $(\log p)p^{-r(1+s/L)}$ gives, for $1\le j\le3$,
+\[
+ |P_j(1+s/L,v)|\le (1/\sqrt2+o(1))L/s.                       \tag{8}
+\]
+Indeed the $X_j^2$ moment is $L/s+O_f(1)$ and the cosine square moment is $L/(2s)+o(L)$ by the zeta estimate at $2v$.
+
+\subsection{The first exclusion}
+Here are the smoothing details to specify the normalization. Set $g(v)=(1-v^2)(1-dv^2+ev^4)$ on $[-1,1]$, zero outside. Put $G(u)=\int g(v)g(v+u)dv$, $F=G/G(0)$, and $d\nu(y)=|\widehat g(y)|^2dy/(2\pi G(0))$. This probability has transform $F\ge0$ supported on $[-2,2]$ and density $O((1+|y|)^{-4})$. Average the terms $P_j(1+L^{-2},kt+y/(RL))$ against $\nu$. As in IV.E use the expansion in $X_j(x)\cos(k\theta)$ of
+\[
+ \left(a+b\cos(2\theta)+x\cos\theta+c_0 X_2(x)\right)^2 .
+\]
+The weighted sum of these averages is nonnegative by Fourier inversion at prime powers. The unshifted $X_4$ term is interpreted via $X_2^2-X_2-1$ with cancellation of the unshifted poles. Unshifted terms other than zeta give $o(L)$ by regularity at one. For all averages one can restrict to $|y|\le\epsilon_f RL$ for small fixed $\epsilon_f$, with $o(L)$ error by the absolute $O_f(L^2)$ series bound and the tail of $\nu$. For $k>0$ the zeta terms cost $o(L)$ by the preceding subsection.
+
+The coefficients of the pole and target are respectively
+\[
+ A=a^2+b^2/2+c_0^2+1/2,\quad B=2a+b+2c_0 .
+\]
+The shifted non-zeta entries $(j,k)$ and coefficients are
+\[
+ (1,1):B,\qquad(1,3):b,\qquad(2,2):1/2+2bc_0,\qquad(3,1):2c_0 .
+\]
+Thus the total gamma cost from (7), divided by $L$, is
+$D=(B+b+4c_0+\tfrac32(1/2+2bc_0))/2$.
+If the target zero at $t$ has $xL\le z$, retain its pair in (7). By the Laplace representation of $K_{x+L^{-2}}$ and the transform of $\nu$, the resulting necessary inequality is
+\[
+ R\int_0^2 F(u)(B e^{-Rzu}-A)\,du\le D+o(1).                \tag{9}
+\]
+Here the pole uses the same integral with displacement zero. The $L^{-2}$ contributes $o(1)$ after normalization.
+
+Take $(R,a,b,c_0,d,e)=(6.26,.592,.391,.331,.397,.051)$. At $z=.13295$ the left side exceeds $D$ by more than $.00015$. For the other lifts use $(X_j+\sqrt2\cos\theta)^2$, whose unshifted $X_j^2$ contributes a simple Rankin--Selberg pole. Dividing by the target coefficient $2\sqrt2$ replaces $(A,B,D)$ by $(1/\sqrt2,1,(j+1)/4)$. Use $R=4.55(j+1)/2$, $d=.307,e=.032$, $z=.0786\cdot2/(j+1)$. After dividing by $(j+1)/2$ the excess is greater than $.001$. These first exclusions hold for each fixed lift at all sufficiently large heights.
+
+\subsection{Recovering a compulsory contribution from the other pairs}
+For a shifted entry let $s>0$ be fixed and let $m=1$ for the target entry, zero otherwise. Omit its designated pair if $m=1$. At $u=s/L$, the remaining sum in (7), divided by $L$, is at least
+\[
+ T_j(s,m)= (j+1)/4-(.708+m)/s
+\]
+up to $o(1)$ by (8) and $K_{x+s/L}\le L/s$. We claim that at $u=L^{-2}$ the remaining sum divided by $L$ is at least
+\[
+                 \frac{\delta_j}{\delta_j+s}T_j(s,m)-o(1),       \tag{10}
+\]
+where $(\delta_1,\delta_2,\delta_3)=(.1329,.052,.039)$.
+
+To check this uniformly at $v=kt+O(1)$ fix small $\eta>0$. For pairs with $x\le1/2$ and $x+|v-\gamma|\le\eta$, the first exclusions give $x\ge\delta_j/L$ eventually. Both residuals differ from the near kernel by $O(1)$, and
+\[
+ K_{x+L^{-2}}(v-\gamma)\ge
+ \frac{x+L^{-2}}{x+s/L}K_{x+s/L}(v-\gamma).
+\]
+There are $O_f(\eta L+1)$ such pairs for fixed $\eta$ and large $L$ by the ordinary positive zero sum at $1+\eta+iv$, each contributing $\gg1/\eta$ there. The implied constant is independent of small $\eta$ by the Euler bound $O_f(1/\eta)$ at this point, taking $L\ge1/\eta$.
+
+On the complementary pairs the difference of residuals is $O_{\eta,s}(L^{-1}/(1+|v-\gamma|^2))$. For the unsubtracted terms differentiate $K$ directly. For the subtracted terms use the transform $\pi e^{-b|\xi|}/(1+e^{|\xi|})$ of $q*K_b$. Its $b$ derivative and the first two one-sided frequency derivatives are integrable uniformly for $0\le b\le2$ on each half-line, with bounded one-sided endpoint values. Two integrations by parts give the asserted decay. Summing costs $O_{f,\eta,s}(1)$ by the local count. Positivity of the complementary residuals allows multiplication by the smaller factor in (10). Divide by $L$, take the lower limit, then let $\eta$ decrease to zero. This proves (10).
+
+Use $s=6,3,2,1.5$ in the order of the four entries displayed above. Subtract their compulsory contributions (10), multiplied by their coefficients, from the right side of (9). At $z=.13454$ the new left-minus-right margin exceeds $.0010$. This proves Theorem 3. All numerical inequalities follow by replacing $e^{-x}$ by its degree-31 Taylor lower bound for $x\ge0$ and integrating the polynomials exactly on $[0,2]$. The file \texttt{verify-strip.py} contains the rational checks.
+
+\paragraph{Scope.}
+In IV.E the variance proof now allows any $c<.13454$, hence a saving $\exp(-c'\sqrt{\log X})$ for every $c'<.26908$ at the original scale. This remains subpower. For fixed test weights as in (9) the target contribution is bounded by $B/z$ since $0\le F\le1$. As $D\ge B/2$, (9) alone can never exclude $z>2$. To improve the order we need the unused zero mass, or other input. The local count (1) and thin rectangles (6) quantify what would have to be controlled.
+
+\section*{References}
+\small
+[1] S. Gelbart and H. Jacquet, A relation between automorphic representations of GL(2) and GL(3), Ann. Sci. ENS 11 (1978), 471--542.\\[4pt]
+{[2]} H. Kim and F. Shahidi, \href{https://arxiv.org/abs/math/0409607}{Functorial products for $\mathrm{GL}_2\times\mathrm{GL}_3$ and the symmetric cube for $\mathrm{GL}_2$}. We also use standard Rankin--Selberg pole theory and one-line nonvanishing as in IV.E.\\[4pt]
+{[3]} M. J. Mossinghoff, T. S. Trudgian and A. Yang, \href{https://arxiv.org/abs/2212.06867}{Explicit zero-free regions for the Riemann zeta-function}.\\[4pt]
+IV.E is the companion paper \emph{A positive Hecke polynomial, local zero counts and short reciprocal sums}. For the Stechkin comparison see S. Creech et al., \href{https://arxiv.org/abs/2509.20873}{Explicit zero-free regions for automorphic $L$-functions}.
+\end{document}

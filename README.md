@@ -1,27 +1,29 @@
-# Heated Weil forms and inverse spectral problems
+# Heated Weil | What can a limited measurement tell us?
 
-**What can you recover from a restricted observation?** A heat curve at one point, an average over a family of automorphic forms, and a table of joint outcomes each suppress different information. These research drafts study what survives, which ambiguities are unavoidable, and which additional measurements resolve them.
+You have fifty readings. Would you spend them watching one spot for longer or moving the thermometer around?
 
-[Mathematical revision notes](review/mathematical-revisions.md) · [Program and publication plan](PROGRAM.md) · [Result index](review/lineage.md) · [Detailed revision notes](REVISIONS.md) · [Proof audits](review/) · [Build and reproduce](#build-and-reproduce)
+**[Try the five-minute ring puzzle](START-HERE.md)** · No calculus required.
 
-**New to the subject?** Try the [two-sensor puzzle](START-HERE.md). It takes five minutes and assumes no calculus.
+![Two sites sampled repeatedly and fifty sites sampled once give very different weakest responses in a circle model.](figures/sampling.svg)
 
-**Reviewing a paper?** The [publication assessment](review/publication.md) identifies the strongest claims, related work, unresolved steps and reproducible checks. The numerals track the history of the project. You can start anywhere.
+In this example each plan faces the change it would find hardest to detect. The two changes can differ. [See the calculation](checks/heat-sites.py) or jump to the [mathematical result](pdf/XVI-B-Heat-design.pdf).
+
+Heated Weil began with heat-weighted questions about zeros of L-functions. Today these working manuscripts study what survives when a measurement hides some of the information. Each subject has its own methods. The Roman numerals record the history of the drafts.
 
 ## Start with a question
 
-| Question | First reading | Scope |
+| Question | First read | Where to go next |
 |---|---|---|
-| How many sensors does stable recovery need? | [XVI.B](pdf/XVI-B-Heat-design.pdf) · [Budget checks](results/heat-budgets.txt) | For $n$ modes and $p$ sites the relative sensitivity is at most $C\exp(-c\sqrt{n/p})$ even with arbitrarily early calibrated observations. Sections 2–3 compare Gaussian precision, count and exposure budgets. |
-| Can one point determine both geometry and a potential? | [XV, §3](pdf/XV-Higher-rank-potential.pdf#page=3) · [Review guide](review/XV-fluctuations.md) | Closed locally symmetric spaces of noncompact type. A common cover is needed in general. |
-| When do two spaces have identical return heat? | [XI](pdf/XI-One-point.pdf) · [XII](pdf/XII-Higher-rank.pdf) · [XVII](pdf/XVII-Root-synchronization.pdf) | Negative curvature, higher rank, and residual ambiguity on products. |
-| How little joint heat data separates spaces? | [VII](pdf/VII-Fifth-heat-moment.pdf) · [VIII](pdf/VIII-Finite-heat-data.pdf) | The Milnor torus pair and reconstruction from finite configurations. |
-| How close can a Maass zero lie to the edge? | [IV.G](pdf/G-Edge-density.pdf) · [IV.H](pdf/H-Maass-ladders.pdf) | Logarithmic-scale restrictions, companions and an unresolved isolated case. |
-| What can be proved for an automorphic family? | [IV.D](pdf/D-Centered-density.pdf) · [VI](pdf/VI-Hybrid-reductions.pdf) | Centered density, hybrid estimates and nonvanishing. Read the [phase review](review/d-arch-reading.md). |
-| Can reversible classical dynamics explain the observed correlations? | [Pentagon](correlation-ladders/research/pentagon.md) · [Finite temperature](correlation-ladders/research/kms-pentagon.md) | Five-outcome witness, distance to a classical model class and statistical tests. |
-| Can motion be recovered from relative displacements? | [IX](pdf/IX-Diffusion-increments.pdf) | Joint increments in specified Markov models. The imaging examples are simulations. |
+| How much can one thermometer reveal? | [How many sites are needed?](pdf/XVI-B-Heat-design.pdf) | [Known geometry](pdf/XIII-One-point-potential.pdf) · [Unknown geometry](pdf/XI-One-point.pdf) · [Higher rank](pdf/XII-Higher-rank.pdf) · [Boundary data](pdf/XIV-Boundary-correlators.pdf) |
+| Can two spaces sound identical and still be distinguished? | [The fifth heat moment](pdf/VII-Fifth-heat-moment.pdf) | [Reconstruction from sets of heat matrices](pdf/VIII-Finite-heat-data.pdf) |
+| What changes when observations have to fit together? | [Motion without an origin](pdf/IX-Diffusion-increments.pdf) | [Five outcomes at one lag](correlation-ladders/research/five-outcomes.md) · [Several probes and times](correlation-ladders/research/shared-observations.md) |
+| How close can a zero come to the edge? | [A guide to the two thresholds](EDGE.md) | [Depth and isolation](pdf/H-Maass-ladders.pdf) · [Consequences for a hypothetical zero](pdf/H2-Prime-tests.pdf) · [Family averages](pdf/D-Centered-density.pdf) |
+
+**Checking a proof?** [Dependencies and limits](PROGRAM.md) · [Result index and checks](review/lineage.md) · [Where the papers moved](CONTENTS.md) · [Arithmetic catalog](REVISIONS.md#current-manuscripts)
 
 ## What one point can tell us
+
+![A trajectory and its reversal occupy two strips in the time square.](figures/diagonals.svg)
 
 [Manuscript](pdf/XV-Higher-rank-potential.pdf) · [TeX](papers/XV-Higher-rank-potential.tex) · [Checks](checks/loop-variance.py) · [Output](results/loop-variance.txt)
 
@@ -31,7 +33,7 @@ Theorem 8 combines this with XII for unknown geometry. Section 4 separates an er
 
 [Octagon experiment](checks/octagon-returns.cpp) · [Return-word data](results/octagon-returns.txt). Two compact hyperbolic surfaces give an explicit test of pinning and independent reversals.
 
-Theorem 15 treats arbitrary magnetic one-forms on products of closed negatively curved manifolds using directed two-point data. Proposition 22 constructs an intertwiner on the fixed-speed bundle for higher-rank connections. Descent to the manifold requires additional hypotheses. Theorem 24 uses extra low-frequency data on periodic flats. **Whether whole-flat means alone determine the function remains open.** The [review guide](review/XV-fluctuations.md) explains which steps need independent checks.
+In the [flat averages and magnetic recovery companion](pdf/XV-B-Flat-averages.pdf), Theorem 15 treats arbitrary magnetic one-forms on products of closed negatively curved manifolds using directed two-point data. Proposition 22 constructs an intertwiner on the fixed-speed bundle for higher-rank connections. Descent to the manifold requires additional hypotheses. Theorem 24 uses extra low-frequency data on periodic flats. **Whether whole-flat means alone determine the function remains open.** The [review guide](review/XV-fluctuations.md) explains which steps need independent checks.
 
 ## Additional entry points
 
@@ -53,6 +55,12 @@ python3 correlation-ladders/checks/kms-pentagon.py
 ```
 
 Each TeX file builds independently. [Checks](checks/) write individual logs to [results](results/). Exact rational checks certify inequalities for specified inputs. Numerical scripts illustrate models. Neither replaces verification of the analytic arguments.
+
+## Editorial history
+
+[Revision notes](review/mathematical-revisions.md) · [Proof audits](review/) · [Earlier publication assessment](review/publication.md) · [Release preparation](RELEASE.md)
+
+The figures are included as vectors. Run **python draw.py** inside **figures/** with matplotlib and NumPy to regenerate them. Run **make verify** after building. **make packages** prepares individual source archives locally.
 
 ## Revising the series
 

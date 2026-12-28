@@ -1,5 +1,12 @@
 # Correlation Ladders
 
+## Two manuscripts
+
+1. [Five outcomes at one lag](research/five-outcomes.md) develops the pentagon bound, minimality and finite-temperature extension.
+2. [Shared observations](research/shared-observations.md) develops the two-time compatibility problem, three signs, arity and the trine experiment.
+
+## Individual calculations and background
+
 [Program guide](../PROGRAM.md) · [Finite-temperature KMS pentagon](research/kms-pentagon.md) · [Single-point potential recovery](../review/XV-fluctuations.md)
 
 **One delay.** [Five outcomes](research/pentagon.md) test continuous-time classical detailed balance. The [thermal version](research/kms-pentagon.md) distinguishes KMS and GNS symmetry.

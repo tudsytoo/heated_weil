@@ -1,0 +1,1134 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem*{slice}{Lemma}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Isom}{\operatorname{Isom}}
+\newcommand{\fraka}{\mathfrak a}
+\newcommand{\frakg}{\mathfrak g}
+\newcommand{\frakk}{\mathfrak k}
+\newcommand{\frakp}{\mathfrak p}
+
+\title{Periodic flat averages and magnetic recovery on products}
+\author{Andrew R. Sinton\\{\small Research draft for independent review}}
+\date{28 December 2026}
+
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\emergencystretch=3em
+\maketitle
+
+\begin{abstract}
+Which information survives averaging along a periodic flat?
+On irreducible higher-rank quotients we extract flat means from
+one-point heat and consider a shrinking band of flat characters.
+Injectivity for means alone remains open. On products of negatively
+curved manifolds we use independent reversals for scalar data and
+insert closed paths to handle oriented magnetic data.
+\end{abstract}
+\paragraph{How to use this paper.}
+Sections 5--10 continue the numbering of the scalar paper (XV).
+For the flat transform read Sections 5--7 and 9 with the first
+proof of Section 8. For product recovery read the product statements
+in Section 5 and their proofs in Section 8.
+\setcounter{tocdepth}{1}\tableofcontents\medskip
+\section*{Transport input from XV, Section 2}
+We use the following lemma from \emph{Recovering a potential from one point by fluctuations of long geodesic loops}. Its proof there uses the wave expansion in XIII. We retain the original identifiers for the three formulas.
+\setcounter{theorem}{1}
+\begin{lemma}[Hadamard subleading potential difference]\label{lem:hadamard}
+Let $(M,g)=\Ga\backslash(X,\tilde g)$ be a closed nonpositively curved
+manifold of dimension $d\ge2$. If $K_t^{A_1,V_1}(x,y)=K_t^{A_2,V_2}(x,y)$
+on $(t_1,t_2)$, then the cosine wave kernels
+$W_{A_1,V_1}(\,\cdot\,;x,y)=W_{A_2,V_2}(\,\cdot\,;x,y)$ agree in
+$\mathcal D'(\R)$. At any radius $r>0$ attained by a finite set
+$S_r=\{\gamma\in\Ga:d_X(x,\gamma y)=r\}$, the leading and subleading
+Hadamard coefficients satisfy
+\begin{align}
+ \sum_{\gamma\in S_r} U_0^{A_1,V_1}(x,\gamma y)
+ &=\sum_{\gamma\in S_r} U_0^{A_2,V_2}(x,\gamma y), \label{eq:U0sum}\\
+ \sum_{\gamma\in S_r} U_1^{A_1,V_1}(x,\gamma y)
+ &=\sum_{\gamma\in S_r} U_1^{A_2,V_2}(x,\gamma y), \label{eq:U1sum}
+\end{align}
+where $U_0^{A,V}(x,z)=\Theta(x,z)^{-1/2}\exp(-i\int_0^r \tilde A(\dot\eta)\,dt)$
+and, whenever $A_1=A_2=A$,
+\begin{equation}\label{eq:U1diff}
+ U_1^{A,V_1}(x,z)-U_1^{A,V_2}(x,z)
+ =-\frac{U_0^{A,0}(x,z)}{4r}\int_0^r(\tilde V_1-\tilde V_2)(\eta_{x,z}(t))\,dt.
+\end{equation}
+\end{lemma}
+\setcounter{section}{4}\setcounter{theorem}{12}\setcounter{equation}{5}
+
+\section{What flat means recover}
+Moving Paper~XIII to higher rank ($r\ge2$) is not a routine adaptation,
+for two distinct geometric reasons:
+\begin{enumerate}
+\item \emph{Drift inside maximal flats.} Projection onto the flat
+may leave a bounded transverse displacement in the interior of a long
+segment. In products the two factor lengths can have different bounded
+endpoint corrections. A power sequence therefore need not reproduce
+the average along the closed geodesic through the projected starting
+point. The numerical example below illustrates this effect.
+\item \emph{Universal sign-flip degeneracy on products.} On a product
+$M=M_1\times\dots\times M_m$, every $a=(a_1,\dots,a_m)$ with $a_i\ne1$
+shares its loop length $d_X(x,ax)$ identically for all $x\in M$ with all
+$2^m$ sign flips $(a_1^{\pm1},\dots,a_m^{\pm1})$, so the unoriented
+loop-length spectrum is never simple for $m\ge2$.
+\end{enumerate}
+
+For the purpose of recovering flat averages both obstructions resolve
+simultaneously by replacing powers $a^k$ of a single element with sequences
+$b_n\in\Stab_\Ga(F)$ inside the lattice of a periodic maximal flat
+$T_F=\Stab_\Ga(F)\backslash F$ whose directions $v(b_n)/|v(b_n)|$ approach
+an \emph{irrational regular ray} $\theta\in S^{r-1}\subset\fraka^{\mathrm{reg}}$.
+By a three-line energy bound derived from $L_n-|v(b_n)|\le2D$ and the
+Fermi metric around $F$, the empirical measure of $\pi_F(\eta_n)$ on $T_F$
+converges weakly to normalized Riemannian volume on $T_F$ by unique
+ergodicity, completely washing out the ribbon drift and recovering the
+\emph{periodic-flat Radon transform}
+\[
+ \cR f(T_F)\ :=\ \frac{1}{\Vol(T_F)}\int_{T_F}f\,d\Vol_{T_F}.
+\]
+On products of negatively curved factors, all $2^m$ sign flips share the same
+periodic flat $T_F=\gamma_1\times\dots\times\gamma_m$ and identical
+positive leading Hadamard weights $\Theta^{-1/2}>0$, so they add
+constructively to $2^m\,\cR f(T_F)$ with zero cancellation.
+
+\subsection{Flat means and variable-curvature products}
+
+Let $(M,g)$ be a closed smooth Riemannian manifold of dimension $d\ge2$
+and nonpositive sectional curvature $K\le0$, with universal cover
+$(X,\tilde g)$ and deck group $\Ga\cong\pi_1(M)$. For
+$V\in C^\infty(M,\R)$ and $A\in\Omega^1(M,\R)$, write
+$H_{A,V}=(d+iA)^*(d+iA)+V$, $K_t^{A,V}(x,y)$ for its heat kernel (source first as in XIII), and
+$K_t^V=K_t^{0,V}$.
+
+\begin{theorem}[Irreducible higher-rank reduction to the periodic-flat Radon transform]\label{thm:irred}
+Let $M=\Ga\backslash X$ be a closed locally symmetric space of noncompact
+type, where $X=G/K$ is irreducible of rank $r\ge1$ (reduced or $BC_r$
+root system) and $\Ga<G$ is a torsion-free cocompact lattice. There is a
+full-volume residual set $\Omega_{\mathrm{reg}}\subset M$ such that for
+every $x\in\Omega_{\mathrm{reg}}$ and all $V_1,V_2\in C^\infty(M,\R)$, if
+\[
+ K_t^{V_1}(x,x)=K_t^{V_2}(x,x)
+\]
+for all $t$ in some nonempty open interval $(t_1,t_2)\subset(0,\infty)$,
+then
+\[
+ \cR(V_1-V_2)(T_F)
+ =\frac{1}{\Vol(T_F)}\int_{T_F}(V_1-V_2)\,d\Vol_{T_F}=0
+\]
+for every periodic maximal flat $T_F\subset M$.
+\end{theorem}
+
+When $r=1$, periodic maximal flats are closed geodesics, and
+Theorem~\ref{thm:irred} together with Croke--Sharafutdinov \cite{cs}
+recovers Paper~XIII on rank-1 locally symmetric spaces. In higher rank
+$r\ge2$, injectivity of $\cR$ would also imply rigidity on $C^\infty(M)$ (Open
+Problem~\ref{prob:radon}).
+
+On products of closed negatively curved manifolds (which have rank
+$r=m\ge2$ and need not be locally symmetric), $\cR$ is unconditionally
+injective and we obtain full global rigidity.
+
+\begin{theorem}[One-point Schr\"odinger rigidity on products]\label{thm:prod-pot}
+Let $M=M_1\times\dots\times M_m$ ($m\ge1$) be a product of closed smooth
+negatively curved manifolds $(M_i,g_i)$ of dimensions $d_i\ge2$, with
+product metric $g=g_1\oplus\dots\oplus g_m$. There is a set
+$\Omega_{\mathrm{prod}}\subset M$ --- full-volume and residual whenever
+each $g_i$ is real analytic, and residual in $M$ for a residual set of
+tuples $(g_1,\dots,g_m)\in\prod_{i=1}^m\mathcal G_{<0}^\infty(M_i)$ ---
+such that for every $x\in\Omega_{\mathrm{prod}}$ and all
+$V_1,V_2\in C^\infty(M,\R)$,
+\[
+ K_t^{V_1}(x,x)=K_t^{V_2}(x,x)\quad\text{on }(t_1,t_2)
+ \qquad\Longrightarrow\qquad V_1\equiv V_2\text{ on }M.
+\]
+\end{theorem}
+
+\begin{theorem}[Two-point magnetic and potential rigidity on products]\label{thm:prod-mag}
+Let $M=M_1\times\dots\times M_m$ ($m\ge1$) be as in
+Theorem~\ref{thm:prod-pot} (no real analyticity or metric genericity
+needed). For almost every ordered pair $(x,y)\in M^2$, if
+$A_1,A_2\in\Omega^1(M,\R)$ are arbitrary smooth real magnetic
+forms and $V_1,V_2\in C^\infty(M,\R)$
+satisfy $K_t^{A_1,V_1}(x,y)=K_t^{A_2,V_2}(x,y)$ on $(t_1,t_2)$, then there
+exists $u\in C^\infty(M,S^1)$ with $u(x)=u(y)$ such that
+\[
+ A_2=A_1-iu^{-1}du\qquad\text{and}\qquad V_1\equiv V_2.
+\]
+In particular all mixed components of the magnetic curvature agree.
+\end{theorem}
+
+Writing $\mu_{V,x}=\sum_{\lambda>0}E_\lambda^V(x,x)\delta_{\sqrt\lambda}$,
+$\nu=\mu_{V_1,x}-\mu_{V_2,x}$ and $D(s)=\nu([0,s])$, the same Tauberian
+argument as Paper~XIII yields:
+
+\begin{corollary}[Every-octave spectral discrepancy on products]\label{cor:prod-bands}
+Under the hypotheses of Theorem~\ref{thm:prod-pot}, if $V_1\not\equiv V_2$,
+then there exist $c>0$ and $R_0>0$ such that for every $R\ge R_0$,
+\[
+ \int_R^{2R}|D(s)|\,ds\ge c R^{(d-1)/2},
+ \qquad |\nu|([R,2R])\ge c R^{(d-1)/2},
+ \qquad d=\sum_{i=1}^m d_i,
+\]
+even when $\Delta_g+V_1$ and $\Delta_g+V_2$ are globally isospectral.
+\end{corollary}
+
+\section{Generic simplicity on irreducible higher-rank spaces}
+Throughout this paper regular semisimple means geometrically regular,
+with translation vector off all restricted-root walls.
+
+We first establish that on an irreducible higher-rank locally symmetric
+space, generic points have simple unoriented loop lengths on all regular
+semisimple deck transformations.
+
+\begin{proposition}[Regular-element single-point simplicity]\label{prop:irred-simple}
+Let $M=\Ga\backslash X$ be a closed locally symmetric space of noncompact
+type with $X=G/K$ irreducible of rank $r\ge1$ (reduced or $BC_r$) and
+$\Ga<G$ torsion-free. For every regular semisimple $a\in\Ga$ and every
+$\gamma\in\Ga\setminus\{a,a^{-1}\}$, the real-analytic function
+$x\mapsto d_X(x,ax)^2-d_X(x,\gamma x)^2$ is not identically zero on $X$.
+Consequently, the set $\Omega_{\mathrm{reg}}\subset M$ of points $x$ such
+that for every regular semisimple $a\in\Ga$,
+\[
+ d_X(x,\gamma x)=d_X(x,ax)\quad\Longrightarrow\quad \gamma\in\{a,a^{-1}\}
+\]
+is full-volume and residual in $M$.
+\end{proposition}
+
+\begin{proof}
+Suppose $d_X(x,ax)=d_X(x,\gamma x)$ for all $x\in X$, where $a\in\Ga$ is
+regular semisimple and $\gamma\in\Ga$. Since $\Ga$ is cocompact, $\gamma$
+is semisimple. Equality of displacement functions implies equality of
+minimum sets: $\Min(\gamma)=\Min(a)=F$, the unique maximal flat
+translated by $a$. Choosing a basepoint $p\in F$ and Cartan decomposition
+$\frakg=\frakk\oplus\frakp$ at $p$ with $\fraka=T_p F\subset\frakp$, both
+$a$ and $\gamma$ preserve $F$ and therefore write as
+\[
+ a=\exp(v_a)m_a,\qquad \gamma=\exp(v_\gamma)m_\gamma,
+\]
+with $v_a,v_\gamma\in\fraka$ ($v_a\in\fraka^{\mathrm{reg}}$) and
+$m_a,m_\gamma\in M_K=Z_K(\fraka)$.
+
+Let $\Phi\subset\fraka^*$ be the restricted root system of $(\frakg,\fraka)$
+and let $\Phi_{\mathrm{nm}}=\{\beta\in\Phi:2\beta\notin\Phi\}$ be the
+subset of non-multipliable roots. Since $X$ is irreducible, $\Phi_{\mathrm{nm}}$
+is an irreducible reduced root system spanning $\fraka^*$, with connected
+Dynkin diagram. Fix any $\beta\in\Phi_{\mathrm{nm}}$ and a unit vector
+$w\in\frakp_\beta$. The Lie triple system
+$\R H_\beta\oplus\frakp_\beta\subset\frakp$ (where $H_\beta\in\fraka$ is
+dual to $\beta$) integrates to a totally geodesic rank-$1$ symmetric space
+$X_\beta\subset X$ of constant sectional curvature $-|\beta|^2$, and the
+orthogonal complement $\ker\beta\subset\fraka$ commutes with
+$\frakg_\beta\oplus\frakg_{-\beta}$. Thus $X$ contains the totally geodesic
+Riemannian product $\exp(\ker\beta)\cdot p\times X_\beta$.
+
+Decomposing $v_a=v_a^\parallel+v_a^\perp$ with
+$v_a^\parallel=(\beta(v_a)/|\beta|^2)H_\beta$ and $v_a^\perp\in\ker\beta$,
+Pythagoras gives, for every $s\in\R$,
+\[
+ d_X\bigl(\exp_p(sw),\,a\exp_p(sw)\bigr)^2
+ =|v_a^\perp|^2+d_{X_\beta}\bigl(\exp_p(sw),\,\exp(v_a^\parallel)m_a\exp_p(sw)\bigr)^2.
+\]
+Inside $X_\beta$ (constant curvature $-|\beta|^2$), the geodesic
+$[p,\exp(v_a^\parallel)p]$ and the two orthogonal rays $\exp_p(sw)$ and
+$\exp_{\exp(v_a^\parallel)p}(s\,m_a w)$ lie in a totally geodesic
+$\mathbb H^3$ (or $\mathbb H^2$) of curvature $-|\beta|^2$, where the
+hyperbolic law of cosines gives the exact identity
+\begin{equation}\label{eq:h3-fermi}
+ \cosh\bigl(|\beta|\,d_{X_\beta}(s)\bigr)
+ =\cosh\bigl(\beta(v_a)\bigr)\cosh^2(|\beta|s)
+ -\langle m_a w,w\rangle\sinh^2(|\beta|s).
+\end{equation}
+From \eqref{eq:h3-fermi} we extract two invariants of $s\mapsto d_X(s)$:
+\begin{align*}
+ \frac12\left.\frac{d^2}{ds^2}\right|_{s=0}d_X(s)^2
+ &=2|\beta(v_a)|\,\frac{\cosh(|\beta(v_a)|)-\langle m_a w,w\rangle}
+   {\sinh(|\beta(v_a)|)},\\
+ \lim_{s\to+\infty}\bigl(d_X(s)-2s\bigr)
+ &=\frac{1}{|\beta|}\log\frac{\cosh(|\beta(v_a)|)-\langle m_a w,w\rangle}{2}.
+\end{align*}
+(Note that $d_X(s)=d_{X_\beta}(s)+O(s^{-1})$ as $s\to+\infty$, so
+$|v_a^\perp|$ drops out of the limit.) Taking the ratio of the first
+quantity to $4\exp(|\beta|\lim_{s\to\infty}(d_X(s)-2s))$ cancels the
+compact-twist factor $\cosh(|\beta(v_a)|)-\langle m_a w,w\rangle>0$ and
+recovers $|\beta(v_a)|/\sinh(|\beta(v_a)|)$. Since $u\mapsto u/\sinh u$ is
+strictly decreasing on $(0,\infty)$, we obtain
+\[
+ |\beta(v_\gamma)|=|\beta(v_a)|\qquad\text{for all }\beta\in\Phi_{\mathrm{nm}}.
+\]
+For any pair of adjacent simple roots $\beta_1,\beta_2$ in the Dynkin
+diagram of $\Phi_{\mathrm{nm}}$, $\beta_1+\beta_2\in\Phi_{\mathrm{nm}}$, so
+$|\beta_1(v_\gamma)+\beta_2(v_\gamma)|=|\beta_1(v_a)+\beta_2(v_a)|$ forces
+$\beta_1(v_\gamma)\beta_2(v_\gamma)=\beta_1(v_a)\beta_2(v_a)$. By
+connectedness of the Dynkin diagram, there is a single sign
+$\varepsilon\in\{\pm1\}$ with $\beta(v_\gamma)=\varepsilon\beta(v_a)$ for
+all $\beta\in\Phi_{\mathrm{nm}}$, hence $v_\gamma=\varepsilon v_a$.
+Replacing $\gamma$ by $\gamma^{-1}$ if $\varepsilon=-1$, we have
+$v_\gamma=v_a$, so $a\gamma^{-1}\in\Ga\cap Z_K(\fraka)$. Because
+$Z_K(\fraka)$ is compact and $\Ga$ is discrete and torsion-free,
+$a\gamma^{-1}=1$, i.e.\ $\gamma=a^{\pm1}$.
+
+Since $d_X(x,ax)^2-d_X(x,\gamma x)^2$ is real analytic on $X$ and not
+identically zero, its zero locus is a closed analytic subvariety of
+measure zero and empty interior. Taking the countable intersection over
+all regular semisimple $a\in\Ga$ and $\gamma\in\Ga\setminus\{a,a^{-1}\}$
+gives the full-volume residual set $\Omega_{\mathrm{reg}}$.
+\end{proof}
+
+On a product $M=M_1\times\dots\times M_m$ ($m\ge2$) of closed negatively
+curved manifolds, the $2^m$ sign flips $(a_1^{\pm1},\dots,a_m^{\pm1})$
+and generically these exhaust the collisions along sufficiently high powers.
+
+\begin{proposition}[Eventual product sign-flip simplicity]\label{prop:prod-simple}
+For the products of Theorem~\ref{thm:prod-pot}, let $\Omega_{\mathrm{prod}}$
+consist of points where for every tuple of primitive elements $b_i$,
+and all sufficiently large positive powers in each coordinate,
+$a=(b_i^{p_i})$ satisfies
+\[
+ d_X(x,\gamma x)=d_X(x,ax)\quad\Longrightarrow\quad
+ \gamma=(a_1^{\varepsilon_1},\dots,a_m^{\varepsilon_m})
+ \text{ for some }\varepsilon\in\{\pm1\}^m.
+\]
+Then $\Omega_{\mathrm{prod}}$ is full-volume and residual whenever each
+$g_i$ is real analytic, and residual in $M$ for a residual set of metrics
+$(g_1,\dots,g_m)\in\prod_{i=1}^m\mathcal G_{<0}^\infty(M_i)$.
+\end{proposition}
+
+\begin{proof}
+Write $F_{a,\gamma}(x)=\sum_{i=1}^m\bigl(d_{X_i}(x_i,\gamma_i x_i)^2
+-d_{X_i}(x_i,a_i x_i)^2\bigr)$. If $\gamma$ is not a sign flip of $a$,
+then $\gamma_j\notin\{a_j,a_j^{-1}\}$ for some $j$. Varying $x_j$ while
+holding $x_i$ ($i\ne j$) fixed, $F_{a,\gamma}(x)$ is constant in $x_j$ iff
+$d_{X_j}(x_j,\gamma_j x_j)^2-d_{X_j}(x_j,a_j x_j)^2$ is constant on $X_j$.
+A constant difference forces identical minimum sets, hence a common
+axis and two powers of the same primitive element (the axis stabilizer
+acts freely and discretely on the line). The identity is excluded by
+nonconstant displacement. We justify separation for large absolute
+exponents, which suffices here.
+
+Along this axis take a unit normal $w$ at $o$. For the $p$th positive
+power, put $L=p\ell$. The normal second derivative of half the squared
+displacement is $L$ times the index form on the Jacobi field joining
+$w$ to $b_*^pw$ along the axis. It equals
+$L(C+O(e^{-cL}))$ with $C>0$ independent of $p$. Indeed split into
+fields with one endpoint zero. The field with initial value $w$ and
+terminal zero has norm bounded by
+$\sinh(c(L-t))/\sinh(cL)$ by comparison for curvature $\le-c^2$.
+Its terminal derivative is exponentially small by the Jacobi equation
+on the last unit interval. Its initial derivative converges at the
+same rate since the difference from any longer solution has initial
+value zero and terminal norm $O(e^{-cL})$ at $L$, hence that bound
+throughout by convexity and on its initial derivative by the equation.
+Reverse and translate for the other field. Integration by parts thus
+gives the asserted estimate, with positive limit by comparison with
+the scalar energy $\int(|J'|^2+c^2|J|^2)$. These values are strictly
+increasing eventually and exceed all earlier ones. Inverse powers
+have identical displacement. This proves the analytic assertion by
+countable exclusion of proper analytic zero sets for the large powers.
+
+For smooth tuples even the all-powers conclusion holds residually.
+For each unwanted pair and each basis ball require inequality somewhere
+in the ball. This is open and dense. Approximate by analytic metrics
+as in XIII. In a differing factor the unsquared distances are not
+identically equal by the axis and translation-length argument of XIII,
+so the squared difference is nonzero somewhere in the ball. A small
+constant rescaling of that metric breaks any cancellation at this point.
+Intersect these countably many open dense conditions.
+\end{proof}
+
+\section{Irrational-ray ergodic averaging on periodic maximal flats}
+
+This section contains the core analytic mechanism of the paper: how to
+eliminate ribbon drift and extract the periodic-flat Radon transform
+$\cR f(T_F)$ from a single basepoint $x\in X$.
+
+Let $M=\Ga\backslash X$ be either a closed locally symmetric space of
+noncompact type (rank $r\ge2$) or a product $M_1\times\dots\times M_m$
+($m\ge2$) of closed negatively curved manifolds (rank $r=m$). Let
+$T_F=\Stab_\Ga(F)\backslash F\subset M$ be a periodic maximal flat, where
+$F\subset X$ is a totally geodesic flat of dimension $r$ and
+$\Ga_F=\Stab_\Ga(F)$ acts cocompactly on $F$. By Bieberbach's theorem,
+$\Ga_F$ contains a finite-index normal subgroup $\Ga_F^0\cong\Z^r$ acting
+on $F$ by pure translations $p\mapsto p+v(b)$ ($v(b)\in\R^r\cong\fraka$).
+Write $T_F^0=\Ga_F^0\backslash F$ for the finite torus cover of $T_F$.
+
+A unit vector $\theta\in S^{r-1}\subset\fraka$ is \emph{regular} if
+$\alpha(\theta)\ne0$ for every root $\alpha\in\Phi$ (in the locally
+symmetric case) or $\theta_i\ne0$ for all $1\le i\le m$ (in the product
+case). It is \emph{irrational for $T_F^0$} if the linear flow
+$\phi_s^\theta(q)=q+s\theta$ on $T_F^0$ is uniquely ergodic (equivalently,
+no nonzero dual lattice vector in $(\Ga_F^0)^*$ is orthogonal to $\theta$).
+Such vectors $\theta$ are dense (in fact full-measure) in $S^{r-1}$.
+
+\begin{lemma}[Fermi metric lower bound around $F$]\label{lem:fermi}
+Fix a compact neighborhood $K_\theta\subset S^{r-1}$ of a regular unit
+vector $\theta$ staying uniformly away from all singular walls, and fix
+$D>0$. Let $\pi_F:X\to F$ be the nearest-point orthogonal projection onto
+$F$ and $r(q)=d_X(q,F)$. There exists a constant $c=c(X,K_\theta,D)>0$ such
+that for every smooth unit-speed curve $\eta(t)$ in $\{q\in X:r(q)\le D\}$
+whose projection $\sigma(t)=\pi_F(\eta(t))$ has
+$\dot\sigma(t)/|\dot\sigma(t)|\in K_\theta$ (with $|\dot\sigma(t)|>0$),
+\begin{equation}\label{eq:fermi-lb}
+ 1=|\dot\eta(t)|^2\ \ge\ |\dot\sigma(t)|^2\bigl(1+c\,r(\eta(t))^2\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At $q=\exp_p(r u)$ with $p\in F$, $u\in T_p^\perp F$ unit, and $0\le r\le D$,
+vary the foot point and the unit normal simultaneously. Apart from
+the orthogonal radial part the velocity is $J(r)$ for a Jacobi field
+with $J(0)=w=\dot\sigma(t)$ and $J'(0)=\nu$ normal to $F$ and to $u$,
+since $F$ is totally geodesic. Put $E=|J|^2$. Then $E'(0)=0$ and
+$E''=2|J'|^2-2\langle R(J,\dot\gamma)\dot\gamma,J\rangle\ge0$
+along $\gamma(s)=\exp_p(su)$. At zero this is at least
+$2(|\nu|^2+c_0|w|^2)$ by regularity, using the root curvature
+eigenvalues $-\alpha(w)^2$ or the negative factor curvatures with
+each component of $w/|w|$ bounded away from zero. Normalize
+$|w|^2+|\nu|^2=1$. Compactness modulo the flat lattice gives a uniform
+positive lower bound on $E''$ on a short initial interval. Integrate
+twice and use convexity up to $D$, decreasing the constant as necessary.
+Undoing normalization proves \eqref{eq:fermi-lb} also for angular lifts.
+\end{proof}
+
+\begin{lemma}[Irrational-ray ergodic averaging]\label{lem:ergodic}
+Let $T_F\subset M$ be a periodic maximal flat, $\theta\in S^{r-1}$ a
+regular unit vector irrational for $T_F^0$, and $b_n\in\Ga_F^0$ a sequence
+of regular elements with $|v(b_n)|\to\infty$ and
+$\hat v_n:=v(b_n)/|v(b_n)|\to\theta$. Fix any $x\in X$, let
+$\eta_n:[0,L_n]\to X$ be the unit-speed geodesic from $x$ to $b_n x$, and
+let $f\in C^\infty(M,\R)$ with lift $\tilde f$. Then
+\[
+ \lim_{n\to\infty}\frac{1}{L_n}\int_0^{L_n}\tilde f(\eta_n(t))\,dt
+ =\frac{1}{\Vol(T_F)}\int_{T_F}f\,d\Vol_{T_F}.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $p=\pi_F(x)\in F$ and $D=d_X(x,F)$. Since $b_n\in\Ga_F^0$ preserves
+$F$ and acts on $F$ by translation by $v_n=v(b_n)$, we have
+$\pi_F(b_n x)=p+v_n$ and $d_X(b_n x,F)=D$. By CAT(0) convexity of
+$q\mapsto d_X(q,F)$, $r_n(t):=d_X(\eta_n(t),F)\le D$ for all
+$t\in[0,L_n]$. Moreover, comparing $\eta_n$ with the piecewise geodesic
+$[x,p]\cup[p,p+v_n]\cup[p+v_n,b_n x]$ gives $|v_n|\le L_n\le |v_n|+2D$.
+
+Let $\sigma_n(t)=\pi_F(\eta_n(t))\in F$. Since $\pi_F$ is $1$-Lipschitz,
+$|\dot\sigma_n(t)|\le1$, and
+$\int_0^{L_n}\langle\dot\sigma_n(t),\hat v_n\rangle\,dt
+=\langle\sigma_n(L_n)-\sigma_n(0),\hat v_n\rangle=|v_n|$.
+Therefore
+\begin{equation}\label{eq:vel-L2}
+ \frac12\int_0^{L_n}|\dot\sigma_n(t)-\hat v_n|^2\,dt
+ \ \le\ \int_0^{L_n}\bigl(1-\langle\dot\sigma_n(t),\hat v_n\rangle\bigr)\,dt
+ \ =\ L_n-|v_n|\ \le\ 2D.
+\end{equation}
+Choose $\varepsilon_0>0$ small enough that the $\varepsilon_0$-ball around
+$\theta$ in $\R^r$ avoids $0$ and projects into a compact regular
+neighborhood $K_\theta\subset S^{r-1}$. For all sufficiently large $n$ we
+have $|\hat v_n-\theta|<\varepsilon_0/2$. Split $[0,L_n]=G_n\sqcup B_n$
+where $B_n=\{t:|\dot\sigma_n(t)-\hat v_n|\ge\varepsilon_0/2\}$. By
+\eqref{eq:vel-L2} and Markov's inequality, $|B_n|\le 16D/\varepsilon_0^2$.
+On $G_n$, $\dot\sigma_n(t)/|\dot\sigma_n(t)|\in K_\theta$ and
+$|\dot\sigma_n(t)|\ge1-\varepsilon_0/2$, so Lemma~\ref{lem:fermi} gives
+\[
+ 1-|\dot\sigma_n(t)|
+ \ge\frac{1-|\dot\sigma_n(t)|^2}{2}
+ \ge\frac{c}{2}|\dot\sigma_n(t)|^2 r_n(t)^2
+ \ge c'\,r_n(t)^2
+\]
+for $c'=\frac{c}{2}(1-\varepsilon_0/2)^2>0$. Integrating over $G_n$ and
+using $\int_{G_n}(1-|\dot\sigma_n(t)|)\,dt\le L_n-|v_n|\le2D$ gives
+\begin{equation}\label{eq:r-L2}
+ \int_0^{L_n}r_n(t)^2\,dt
+ \le \int_{G_n}r_n(t)^2\,dt + D^2|B_n|
+ \le \frac{2D}{c'}+\frac{16D^3}{\varepsilon_0^2}=:C_0,
+\end{equation}
+uniformly in $n$.
+
+Because $\tilde f$ is $C^1$ with bounded gradient $\|\nabla\tilde f\|_\infty<\infty$,
+Cauchy--Schwarz and \eqref{eq:r-L2} yield
+\[
+ \left|\frac{1}{L_n}\int_0^{L_n}\bigl(\tilde f(\eta_n(t))-\tilde f(\sigma_n(t))\bigr)\,dt\right|
+ \le \frac{\|\nabla\tilde f\|_\infty}{L_n}\int_0^{L_n}r_n(t)\,dt
+ \le \|\nabla\tilde f\|_\infty\sqrt{\frac{C_0}{L_n}}\longrightarrow0.
+\]
+Finally, let $\mu_n$ be the probability measure on the flat torus $T_F^0$
+defined by $\int_{T_F^0}\varphi\,d\mu_n=L_n^{-1}\int_0^{L_n}\varphi(\bar\sigma_n(t))\,dt$,
+where $\bar\sigma_n(t)$ is the image of $\sigma_n(t)$ in $T_F^0$. For any
+fixed $s\ge0$ and $\varphi\in C^\infty(T_F^0)$,
+\begin{align*}
+ \left|\int_{T_F^0}(\varphi\circ\phi_s^\theta-\varphi)\,d\mu_n\right|
+ &\le \frac{1}{L_n}\int_0^{L_n-|s|}
+   \bigl|\varphi(\bar\sigma_n(t)+s\theta)-\varphi(\bar\sigma_n(t+s))\bigr|\,dt
+   +\frac{2|s|\|\varphi\|_\infty}{L_n}\\
+ &\le \frac{\|\nabla\varphi\|_\infty}{L_n}
+   \int_0^{L_n-|s|}\int_t^{t+|s|}|\dot\sigma_n(u)-\theta|\,du\,dt
+   +\frac{2|s|\|\varphi\|_\infty}{L_n}\\
+ &\le |s|\|\nabla\varphi\|_\infty\left(|\hat v_n-\theta|+\sqrt{\frac{4D}{L_n}}\right)
+   +\frac{2|s|\|\varphi\|_\infty}{L_n}\longrightarrow0,
+\end{align*}
+by \eqref{eq:vel-L2} and Cauchy--Schwarz. Thus every weak-$*$ cluster point
+of $\{\mu_n\}$ is a $\phi_s^\theta$-invariant probability measure on
+$T_F^0$. By unique ergodicity of the irrational linear flow $\phi_s^\theta$,
+$\mu_n$ converges weakly to normalized volume on $T_F^0$. Applying this to
+the pullback of $f|_{T_F}$ to $T_F^0$ finishes the proof.
+\end{proof}
+
+The same conclusion holds for segments from $x$ to $b_n y$ for fixed
+$y$. Replace $D$ by the larger endpoint distance to $F$ and $v_n$
+in the projection estimates by $v_n+\pi_F(y)-\pi_F(x)$, with unchanged
+limiting direction.
+
+\section{Proofs for flat means and variable-curvature products}
+
+\begin{proof}[Proof of Theorem~\ref{thm:irred}]
+Let $x\in\Omega_{\mathrm{reg}}$ be as in Proposition~\ref{prop:irred-simple},
+and suppose $K_t^{V_1}(x,x)=K_t^{V_2}(x,x)$ on $(t_1,t_2)$. Set
+$f=V_1-V_2\in C^\infty(M,\R)$. Let $T_F\subset M$ be any periodic maximal
+flat, choose a regular irrational unit vector $\theta\in S^{r-1}$ for
+$T_F^0$, and choose a sequence $b_n\in\Ga_F^0$ of regular semisimple
+elements with $|v(b_n)|\to\infty$ and $v(b_n)/|v(b_n)|\to\theta$.
+
+By Proposition~\ref{prop:irred-simple}, at radius $r_n=d_X(x,b_n x)$ the
+only deck elements attaining $r_n$ are $S_{r_n}=\{b_n,b_n^{-1}\}$. Since
+$A=0$, $U_0^{0,0}(x,b_n x)=\Theta(x,b_n x)^{-1/2}=\Theta(x,b_n^{-1}x)^{-1/2}>0$,
+and the geodesics $[x,b_n x]$ and $[x,b_n^{-1}x]$ are translates of one
+another with reversed orientation, so they have the same integral of
+$\tilde f$. Hence Lemma~\ref{lem:hadamard} (\eqref{eq:U1sum}--\eqref{eq:U1diff})
+gives
+\[
+ 0=-\frac{2\,\Theta(x,b_n x)^{-1/2}}{4r_n}\int_0^{r_n}\tilde f(\eta_n(t))\,dt
+ \quad\Longrightarrow\quad
+ \frac{1}{r_n}\int_0^{r_n}\tilde f(\eta_n(t))\,dt=0
+\]
+for every $n$. Letting $n\to\infty$ and applying Lemma~\ref{lem:ergodic}
+yields $\cR f(T_F)=0$.
+\end{proof}
+
+\begin{corollary}[All locally symmetric products]
+The periodic-flat conclusion of Theorem~\ref{thm:irred} holds on every
+closed locally symmetric manifold of noncompact type.
+\end{corollary}
+\begin{proof}
+Exclude accidental equalities of nonidentical analytic squared
+displacements on the cover for the countably many pairs of elements.
+For each periodic flat choose $\theta$ regular so that every independent
+simple-factor sign change is irrational for the translation torus.
+This excludes only countably many hyperplanes. Approximate the ray
+by lattice vectors by rounding. Appendices A and B of XII imply that
+every matching element translates the same flat with one of these
+sign changes of $v_n$. Thus it belongs to the translation subgroup.
+Normalize the positive $U_0$ weights at the arrival to sum to one.
+The weighted mean of segment averages of $f$ vanishes by
+\eqref{eq:U1diff}. Every such average converges uniformly over the
+matches to the same flat integral normalized by volume, since from
+any subsequence one can extract a fixed sign pattern and apply
+Lemma~\ref{lem:ergodic}. This proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:prod-pot}]
+Let $x\in\Omega_{\mathrm{prod}}$ be as in Proposition~\ref{prop:prod-simple},
+and set $f=V_1-V_2$. Fix any tuple of closed geodesics
+$\gamma_1\subset M_1,\dots,\gamma_m\subset M_m$, represented by primitive
+elements $a_i\in\Ga_i\setminus\{1\}$ of translation lengths $\ell_i>0$.
+Then $T_F=\gamma_1\times\dots\times\gamma_m$ is a periodic maximal flat
+with lattice $\Ga_F^0=\langle a_1\rangle\times\dots\times\langle a_m\rangle$.
+Choose a unit vector $\theta\in S^{m-1}$ with all $\theta_i>0$ and
+$(\theta_1/\ell_1,\dots,\theta_m/\ell_m)$ rationally independent over
+$\mathbb Q$, and pick positive integer tuples $(p_1^{(n)},\dots,p_m^{(n)})$
+such that $b_n=(a_1^{p_1^{(n)}},\dots,a_m^{p_m^{(n)}})$ satisfies
+$|v(b_n)|\to\infty$ and $v(b_n)/|v(b_n)|\to\theta$.
+
+By Proposition~\ref{prop:prod-simple}, for sufficiently large $n$ the set of deck elements attaining
+$r_n=d_X(x,b_n x)$ is precisely the $2^m$-element sign-flip orbit
+$S_{r_n}=\{b_n^\varepsilon=(a_1^{\varepsilon_1 p_1^{(n)}},\dots,
+a_m^{\varepsilon_m p_m^{(n)}}):\varepsilon\in\{\pm1\}^m\}$.
+Because $X=X_1\times\dots\times X_m$ is a Riemannian product, the normal
+volume density factors as
+\[
+ \Theta(x,b_n^\varepsilon x)
+ =\prod_{i=1}^m\Theta_i\bigl(x_i,a_i^{\varepsilon_i p_i^{(n)}}x_i\bigr)
+ =\prod_{i=1}^m\Theta_i\bigl(x_i,a_i^{p_i^{(n)}}x_i\bigr)
+ =\Theta(x,b_n x)>0,
+\]
+independent of $\varepsilon\in\{\pm1\}^m$ (since $\Theta_i(x_i,g x_i)
+=\Theta_i(g^{-1}x_i,x_i)=\Theta_i(x_i,g^{-1}x_i)$ by symmetry of the
+volume density). Therefore Lemma~\ref{lem:hadamard} gives
+\[
+ 0=\sum_{\varepsilon\in\{\pm1\}^m}
+ \frac{1}{r_n}\int_0^{r_n}\tilde f(\eta_n^\varepsilon(t))\,dt.
+\]
+For every $\varepsilon\in\{\pm1\}^m$, the ray
+$\theta^\varepsilon=(\varepsilon_1\theta_1,\dots,\varepsilon_m\theta_m)$ is
+still regular and irrational for $T_F$, so Lemma~\ref{lem:ergodic} applies
+to every term individually and yields
+\[
+ 0=\sum_{\varepsilon\in\{\pm1\}^m}\cR f(T_F)=2^m\,\cR f(T_F),
+\]
+hence $\int_{\gamma_1\times\dots\times\gamma_m}f\,ds_1\cdots ds_m=0$ for
+all closed geodesics $\gamma_i\subset M_i$.
+
+We deduce $f\equiv0$ by induction on $m$: for $m=1$ this is
+Croke--Sharafutdinov \cite{cs}. For $m\ge2$, fix any closed geodesics
+$\gamma_2\subset M_2,\dots,\gamma_m\subset M_m$ and define
+$h_{\gamma_2,\dots,\gamma_m}(z_1)=\int_{\gamma_2\times\dots\times\gamma_m}
+f(z_1,z_2,\dots,z_m)\,ds_2\cdots ds_m\in C^\infty(M_1,\R)$. Since
+$\int_{\gamma_1}h_{\gamma_2,\dots,\gamma_m}\,ds_1=0$ for every closed
+geodesic $\gamma_1\subset M_1$, Croke--Sharafutdinov on $M_1$ gives
+$h_{\gamma_2,\dots,\gamma_m}\equiv0$ on $M_1$. Fixing any $z_1\in M_1$,
+the slice $f(z_1,\cdot)\in C^\infty(M_2\times\dots\times M_m,\R)$ now has
+zero integral over all $\gamma_2\times\dots\times\gamma_m$, so the
+induction hypothesis gives $f(z_1,\cdot)\equiv0$. Thus $V_1\equiv V_2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:prod-mag}]
+On the products considered here almost every distinct pair has simple directed
+spectrum as in XIII, since the gradients in $x$ of squared distances to
+two distinct lifted targets differ by global injectivity of $\exp_x$.
+Fix such a pair $(x,y)$ and set $\alpha=A_1-A_2\in\Omega^1(M,\R)$. By
+Lemma~\ref{lem:hadamard}, for every $\gamma\in\Ga$,
+\[
+ \int_{\eta_{x,\gamma y}}\tilde\alpha\ \in\ 2\pi\Z.
+\]
+Fix a factor $j\in\{1,\dots,m\}$ and a primitive element
+$a_j\in\Ga_j\setminus\{1\}$ representing a closed geodesic
+$\gamma_j\subset M_j$ of length $\ell_j>0$, and define
+$c_j\in C^\infty(M',\R)$ on $M'=\prod_{i\ne j}M_i$ by
+\[
+ c_j(z')\ :=\ \int_{\gamma_j}\alpha(z',\cdot).
+\]
+For any $b'\in\Ga'=\prod_{i\ne j}\Ga_i$, consider the deck elements
+$\gamma_k=(b',a_j^k)\in\Ga$ (placing $a_j^k$ in factor $j$ and $b'$ in the
+remaining factors). Along $\eta_{x,\gamma_k y}$, the $j$-th component
+winds $k$ times along $[x_j,a_j^k y_j]$ (which approaches $\gamma_j$
+exponentially fast away from the endpoints) while the $M'$-component
+traverses the fixed geodesic $\zeta_{x',b' y'}:[0,1]\to X'$ at speed
+$O(1/k)$ in physical time. Here are details justifying subtraction.
+Use the straight projection homotopy of XIII in factor $j$, leaving
+the slow factor unchanged. Its Stokes error converges to a constant.
+Indeed its area density is bounded by a constant times the distance
+to the axis by convexity of Jacobi norms and bounded endpoint speeds.
+This has integrable exponential tails from either end by XIII.
+On fixed end intervals the strips converge smoothly after translating
+the far end back, with slow variable tending to the respective endpoint.
+The two end connectors also give constants.
+
+Write $s$ for normalized time, $z(s)=\zeta_{x',b'y'}(s)$ and $t(s)$
+for the projected axis coordinate, starting at zero. Then
+$t(1)=k\ell_j+O(1)$ with fixed offset and
+$\int_0^1|t'(s)-k\ell_j|\,ds=O(1)$ by the speed bound
+$t'\le k\ell_j+O(1)$. Any smooth periodic function $P(s,t)$ of zero
+$t$-mean therefore integrates along $(s,t(s))$ to $O(1/k)$ in $ds$,
+by taking a periodic primitive, differentiating and dividing by
+$k\ell_j$. This handles the slow component after subtracting its mean.
+The axis component is $(c_j(z(s))/\ell_j+\partial_t H(s,t))\,dt$
+for a smooth mean-zero periodic primitive $H$. Its primitive term
+integrates to a fixed endpoint difference plus $O(1/k)$ by the same
+argument on $\partial_s H$. For the mean term the correction
+$t'-k\ell_j$ against a smooth weight has a limit. Indeed the physical
+length $r_k$ in factor $j$ satisfies
+$r_k-t(1)=\int_0^{r_k}(1-\dot t)\,du$, where the dot denotes physical
+speed. The integrand has exponentially small tails from the ends.
+To see this, in bounded Fermi charts the normal coordinates are
+exponentially small by XIII, hence so are their derivatives with half
+the exponent by bounded second derivatives. Unit speed then gives
+$|\dot t|=1+O(e^{-c\min(u,r_k-u)})$ in the middle, with positive
+sign there by continuity and the bounded total deficit. End convergence
+and dominated convergence now give the claimed weighted limit.
+Thus the full integral is $k\int_0^1 c_j(z(s))\,ds$ plus a constant
+and $o(1)$. Subtracting yields
+\begin{equation}\label{eq:cj-quant}
+ \int_0^1 \tilde c_j\bigl(\zeta_{x',b' y'}(s)\bigr)\,ds
+ =\lim_{k\to\infty}\left(
+   \int_{\eta_{x,\gamma_{k+1}y}}\tilde\alpha
+   -\int_{\eta_{x,\gamma_k y}}\tilde\alpha\right)
+ \ \in\ 2\pi\Z
+\end{equation}
+for every $b'\in\Ga'$.
+
+For $m=1$ use XIII directly. Assume $m\ge2$ below.
+We claim that $c_j$ is identically constant on $M'$ with value in $2\pi\Z$.
+Indeed, applying \eqref{eq:cj-quant} to any sequence $b_n'\in\Ga'$ along
+an irrational ray of any periodic maximal flat $T_{F'}\subset M'$ (or, for
+$m=2$, along powers of a single primitive element $a_i^n$ in $M'$) and
+invoking Lemma~\ref{lem:ergodic} yields
+\[
+ \cR'(c_j)(T_{F'})\ \in\ 2\pi\Z
+\]
+for every periodic maximal flat $T_{F'}=\prod_{i\ne j}\gamma_i\subset M'$.
+Holding $\gamma_i$ ($i\notin\{j,l\}$) fixed and varying $\gamma_l\subset M_l$,
+the function
+$h_l(z_l)=\prod_{i\notin\{j,l\}}\ell(\gamma_i)^{-1}
+\int_{\prod_{i\notin\{j,l\}}\gamma_i}c_j\,ds$
+on the negatively curved manifold $M_l$ satisfies
+$\ell(\gamma_l)^{-1}\int_{\gamma_l}h_l\,ds_l\in2\pi\Z$ for every closed
+geodesic $\gamma_l\subset M_l$. If two closed geodesics
+$\gamma_l,\gamma_l'\subset M_l$ had distinct averages
+$\bar h\ne\bar h'\in2\pi\Z$, then by the specification property of the geodesic flow (shadowing
+$p$ traversals of $\gamma_l$ followed by $q$ traversals of $\gamma_l'$ with bounded transitions, scaling both counts to infinity and choosing their ratio to avoid the discrete set),
+there would exist closed geodesics in $M_l$ whose averages approach
+$\frac{p\ell(\gamma_l)\bar h+q\ell(\gamma_l')\bar h'}
+{p\ell(\gamma_l)+q\ell(\gamma_l')}\notin2\pi\Z$, a contradiction.
+Hence $\cR'(c_j)(T_{F'})=2\pi k_j$ is a single integer multiple of $2\pi$
+independent of $T_{F'}$. By the injectivity of $\cR'$ established in the
+proof of Theorem~\ref{thm:prod-pot}, $c_j-2\pi k_j\equiv0$, i.e.
+\[
+ \int_{\gamma_j}\alpha(z',\cdot)=2\pi k_j\in2\pi\Z
+ \qquad\text{for all }z'\in M'\text{ and all closed geodesics }\gamma_j\subset M_j.
+\]
+
+By the $S^1$-Liv\v{s}ic theorem on each negatively curved slice
+$\{z'\}\times M_j$ (Paper~XIII, Section~4), the restriction
+$\alpha|_{\{z'\}\times M_j}$ is closed with $2\pi\Z$ periods, so
+$(dA_1)|_{\{z'\}\times M_j}=(dA_2)|_{\{z'\}\times M_j}$ for every $j$ and
+every $z'\in M'$. We now recover the mixed components.
+
+\paragraph{Inserting a regular closed path.}
+Let $c$ be any closed product geodesic with every component speed
+positive, period $P$, and based at $p$ with velocity $v$. We claim
+$\int_c\alpha\in2\pi\Z$. Fix $\delta=T^{-4}$. Take a geodesic leg of
+duration $T$ from within $\delta$ of $x$ to within $\delta$
+of $(p,v)$ in position and final velocity, and another from within
+$\delta$ of $(p,v)$ to within $\delta$ of $y$. Choose the component
+speeds to be those of $c$. Such legs exist for every large $T$:
+in each factor use exponential mixing of the unit geodesic flow
+\cite{liv} at the component speed times $T$ on two normalized
+smooth phase-space bumps of radius a fixed multiple of $\delta$.
+Their norms cost only powers of $T$. Combine the factors independently.
+
+On fixed short end intervals correct each leg to the exact endpoint
+positions and, at $p$, the exact velocity $v$. In normal coordinates
+add cutoff affine corrections matching the position and derivative
+errors at the endpoints. The $C^2$ cost is $O(\delta)$ by compactness.
+Make two paths using the same corrected legs, one joined directly,
+one with $c$ inserted. They are piecewise smooth and $C^1$ at the
+joins, with bounded speed and total integrated covariant acceleration
+$O(\delta)$.
+
+Lift either path $b$ to the Hadamard cover and let $a$ be the affine
+geodesic with the same endpoints on the same time interval of
+duration $D$. Then
+\[
+ \sup_t d(a(t),b(t))\le D\int_0^D|\nabla_t\dot b|\,dt .
+\]
+Indeed away from coincidences the second derivative of distance
+is bounded below by $-|\nabla_t\dot b|$ by joint convexity of
+distance along geodesics. Apply the scalar Dirichlet Green bound
+on each component of positive distance. The straight homotopy
+between the paths has area $O(D^2\delta)$ by convexity of the
+norm of its transverse Jacobi fields and the bounded endpoint
+speeds. By Stokes the integral on each path differs from the
+corresponding geodesic integral by $o(1)$. Both geodesic integrals
+belong to $2\pi\Z$ by directed separation. Subtraction and closedness
+of $2\pi\Z$ prove the claim.
+
+\paragraph{Fourier recovery of mixed curvature.}
+Pull $\alpha$ back to any product of closed factor geodesics,
+parametrized by period-one coordinates $z_i$. For each integer
+vector $n$ with all entries nonzero the integral along $z+tn$,
+$0\le t\le1$, is constant in $z$ by the claim and continuity.
+The same holds for each coordinate vector by the slice argument
+above. Hence for any nonzero Fourier index $k$, the coefficient
+$\widehat\alpha(k)$ annihilates each of these vectors perpendicular
+to $k$. If $k$ has one nonzero entry the coordinate vectors suffice.
+Otherwise the rational hyperplane $k^\perp$ is not contained in
+any coordinate hyperplane, so rational vectors avoiding all of them
+span it. Clear denominators. Thus $\widehat\alpha(k)$ is parallel
+to $k$, and the pulled-back form is closed. Periodic tangent
+directions are dense on each negatively curved factor by recurrence
+and the Anosov closing lemma. Varying them independently gives zero
+mixed components of $d\alpha$ everywhere. Together with the slice
+result this gives $d\alpha=0$.
+
+The periods belong to $2\pi\Z$ because the fundamental group is
+generated by the factor groups and their free homotopy classes have
+geodesic representatives. Thus $u(z)=\exp(-i\int_x^z\alpha)$
+is well defined with $\alpha=iu^{-1}du$ and $u(x)=u(y)$ by the
+directed phase data. Gauge conjugation now makes the two magnetic
+forms equal. The nonzero leading factor at every simple directed
+arrival divides out of \eqref{eq:U1diff}. Apply the two-endpoint
+irrational-ray argument and iterated scalar injectivity exactly
+as for Theorem~\ref{thm:prod-pot} to obtain $V_1=V_2$.
+This argument uses abelian phases on a trivial line bundle.
+
+\end{proof}
+
+\paragraph{Canonical flow-intertwining gauge for unitary connections.}
+The insertion argument extends to non-abelian unitary connections and
+resolves the orbitwise compatibility question on the regular unit-product
+bundle. Let $E\to M$ be a smooth Hermitian vector bundle over
+$M=M_1\times\dots\times M_m$ with fixed fibers at $x$ and $y$, and let
+$\nabla^{(1)},\nabla^{(2)}$ be two unitary connections on $E$ whose
+connection Laplacians (with arbitrary smooth Hermitian zeroth-order terms)
+have equal matrix heat transfer curves $K_t^{(1)}(x,y)=K_t^{(2)}(x,y)$ on
+$(t_1,t_2)$ at a directed simple pair $(x,y)$ on the product of
+Theorem~\ref{thm:prod-pot}. Use unit direction coordinates $\hat v_i$
+on each speed sphere, representing actual velocities $s_i\hat v_i$.
+Take heat transfer from $x$ to $y$, using the adjoint kernel if needed.
+
+\begin{proposition}[Canonical flow-intertwining gauge and flat/CKT-free descent]\label{prop:unitary-gauge}
+Under the hypotheses above, for every regular speed tuple
+$s=(s_1,\dots,s_m)\in\R_{>0}^m$ there exists a unique smooth unitary
+section $U_s\in C^\infty(S_s M,U(\pi^* E))$ on
+$S_s M=S_{s_1}M_1\times\dots\times S_{s_m}M_m$ such that:
+\begin{enumerate}
+\item $U_s(x,\hat v)=\mathrm{Id}_{E_x}$ for all $\hat v$ and
+$U_s(y,\hat w)=\mathrm{Id}_{E_y}$ for all $\hat w$;
+\item along every geodesic segment $\sigma(t)=\varphi_t^s(p,\hat v)$
+($t\in[0,\tau]$) of speed $s$,
+\[
+ U_s(\varphi_\tau^s(p,\hat v))\,P^{(1)}_\sigma\,U_s(p,\hat v)^{-1}
+ =P^{(2)}_\sigma,
+ \qquad\text{equivalently}\qquad
+ \nabla^{(1,2)}_{X_s}U_s=0;
+\]
+\item in particular, all closed regular product geodesics of speed $s$
+have simultaneously conjugate holonomies via the single smooth map $U_s$.
+\end{enumerate}
+Moreover, $\nabla^{(1)}$ and $\nabla^{(2)}$ are globally gauge equivalent
+via a smooth $U\in C^\infty(M,U(E))$ with $U(x)=\mathrm{Id}_{E_x}$ and
+$U(y)=\mathrm{Id}_{E_y}$ in each of the following cases:
+\begin{enumerate}
+\item[(a)] $\nabla^{(1)},\nabla^{(2)}$ are flat unitary connections on
+any product $M=M_1\times\dots\times M_m$ ($m\ge1$);
+\item[(b)] $m=1$ and the induced connection $\nabla^{(1,2)}$ on
+$\operatorname{End}(E)$ has no nontrivial twisted conformal Killing
+tensors of positive degree. This includes sufficiently small curvature
+of the induced connection by \cite[Theorem 1.6]{gpsu}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In a unitary frame, the leading Hadamard transport equation in
+Lemma~\ref{lem:hadamard} replaces $iA(\dot\eta)$ by the connection
+$1$-form on $\dot\eta$, so its solution is the scalar volume factor times
+parallel transport. Directed simplicity therefore gives
+$P^{(1)}_{\eta_{x,\gamma y}}=P^{(2)}_{\eta_{x,\gamma y}}$ for every
+$\gamma\in\Ga$. As in the abelian straightening argument, replacing any
+piecewise-smooth $C^1$ path of duration $D$ and total integrated
+covariant acceleration $O(\delta)$ by its straightened geodesic changes
+parallel transport by at most $\|F\|_\infty\cdot O(D^2\delta)$ in
+operator norm: differentiate parallel transport along the fixed-endpoint
+homotopy, commute the two covariant derivatives to insert curvature
+between unitary propagators, and integrate against the swept area
+$O(D^2\delta)$.
+
+Fix $s\in\R_{>0}^m$ and $(p,\hat v)\in S_s M$. Let $L_1$ be any corrected
+geodesic leg from $x$ to $(p,s\hat v)$ of duration $T_1\ge T_0$ (error
+$\delta_1=T_1^{-4}$) with transports $A_j(L_1):E_x\to E_p$, and let $L_2$
+be any corrected leg from $(p,s\hat v)$ to $y$ of duration $T_2\ge T_0$
+(error $\delta_2=T_2^{-4}$) with transports $B_j(L_2):E_p\to E_y$.
+Concatenating $L_1$ and $L_2$ gives
+$B_1(L_2)A_1(L_1)=B_2(L_2)A_2(L_1)+O((T_1+T_2)^2(T_1^{-4}+T_2^{-4}))$,
+and hence
+\begin{equation}\label{eq:cauchy-leg}
+ A_2(L_1)A_1(L_1)^{-1}
+ =B_2(L_2)^{-1}B_1(L_2)+O\bigl((T_1+T_2)^2(T_1^{-4}+T_2^{-4})\bigr).
+\end{equation}
+Because $L_1$ and $L_2$ are chosen independently, alternating doublings
+$T_k=2^k T$ ($L_1^{(k)}$ paired with $L_2^{(k)}$, then $L_1^{(k+1)}$
+paired with $L_2^{(k)}$, then $L_2^{(k+1)}$) produce a Cauchy sequence in
+$U(E_p)$ with step sizes $O((2^k T)^{-2})$. Thus the limit
+$U_s(p,\hat v):=\lim_{T\to\infty}A_2(L_1(T))A_1(L_1(T))^{-1}
+=\lim_{T\to\infty}B_2(L_2(T))^{-1}B_1(L_2(T))\in U(E_p)$ exists uniquely,
+independent of the choice of legs. Indeed an arbitrary intermediate
+duration in $[2^kT,2^{k+1}T]$ can be paired with the same outgoing
+leg at $2^kT$. The tail is uniformly $O(T^{-2})$ for fixed $s$,
+since translations of the phase-space bumps have uniform norm bounds
+on the compact factors. For points at distance $r$ in the speed
+bundle use $T=r^{-1/4}$ and vary the last unit of one incoming leg
+with the same cutoff construction. This changes position and velocity
+by $O(r)$ in local coordinates, keeping integrated acceleration
+$O(T^{-4})$. Its transport varies by $O(r)$ in a smooth local frame
+by the ODE on this unit interval. The comparison with an outgoing leg
+still applies to this modified path. Adding both tails proves local
+$1/2$-H\"older continuity.
+
+Inserting any geodesic segment $\sigma(t)=\varphi_t^s(p,\hat v)$
+($t\in[0,\tau]$) between a leg $L_1(T)$ to $(p,s\hat v)$ and a leg
+$L_2(T)$ from $(\varphi_\tau^s(p,\hat v))$ adds zero covariant
+acceleration and yields
+$B_1(L_2)P^{(1)}_\sigma A_1(L_1)=B_2(L_2)P^{(2)}_\sigma A_2(L_1)+O(T^{-2})$;
+rearranging and letting $T\to\infty$ proves~(2). For $p=x$ take just the outgoing leg. Straightening gives
+$B_1=B_2+O(T^{-2})$, hence $U_s(x,\hat v)=I$. Incoming legs alone
+give the other endpoint identity.
+
+\paragraph{Regularity in all central directions.}
+The simultaneous flow supplies only one of the $m$ center directions,
+so regularity along its trajectories and the two strong foliations
+alone does not justify a transverse-foliation argument.
+Use instead Wilkinson's Theorem C and the isometric-extension
+remark following it \cite[Section 9]{wilkinson}. Let
+$f=\varphi^s_1$ and lift it to the bundle of unitary maps by
+$F(z,U)=(fz,P^{(2)}_z U(P^{(1)}_z)^{-1})$ using one unit of flow.
+This smooth lift is isometric on fibers in the Hilbert--Schmidt
+metric. Each factor is a time rescaling of a contact Anosov flow.
+The strong distributions sum to its contact hyperplane and cannot
+be jointly integrable. The accessibility criterion of
+Burns--Pugh--Wilkinson \cite{bpw} therefore applies.
+See also \cite[Proposition 5.2]{kk}. Concatenating
+stable and unstable paths in one factor at a time proves accessibility
+of the product.
+
+Here are the bunching details. The base center is spanned by the
+independent factor flow fields, orthonormal in an adapted metric.
+Over this center the derivative of the lift is block triangular
+with isometric diagonal blocks on the quotient and vertical spaces.
+Thus both signs of its $k$th iterate have norm $O(1+|k|)$ there.
+The stable and unstable graphs lift by exponential domination:
+for stable input choose the vertical initial value cancelling the
+future vertical increments pulled back by fiber isometries.
+Their norms sum as a geometric series because the base input contracts.
+The remaining tail decays exponentially and negative time gives the
+unstable graph. This gives a partially hyperbolic extension.
+For each fixed finite regularity order a sufficiently large iterate
+satisfies the bunching inequalities, since exponential contraction
+dominates every fixed power of the polynomial center bounds.
+Iteration preserves the strong leaves and accessibility. The graph
+of the continuous invariant section is bisaturated by fiber isometry
+as in \cite[Section 9]{wilkinson}: transport a graph point along
+a lifted stable leaf and compare with the graph over its endpoint.
+Their forward distance in the common fiber tends to zero by
+continuity and is constant by isometry. Use backward time for
+unstable leaves. For any integer $j$ take a noninteger $r>j$ and an integer
+$k>r+1$. Use the iterate chosen for this $r$. Its invariant
+section is the same section and the lifted strong holonomies
+preserve the graph as just proved. Theorem C gives $C^r$, hence
+$C^j$. Since $j$ is arbitrary this gives smoothness for this fixed
+speed tuple. Two continuous
+invariant sections agreeing over $x$ agree along all these paths,
+which proves uniqueness.
+
+Finally, in case~(a) (flat connections), parallel transport depends only
+on homotopy classes, so for every $\gamma\in\pi_1(M,x)\cong\Ga$ the
+monodromy $(P^{(j)}_{\eta_{x,y}})^{-1}P^{(j)}_{\eta_{x,\gamma y}}$ agrees
+for $j=1,2$, whence $U(p)=P^{(2)}_\zeta(P^{(1)}_\zeta)^{-1}$ (along any
+path $\zeta$ from $x$ to $p$) is well defined, smooth, and satisfies
+$U(x)=\mathrm{Id}_{E_x}$, $U(y)=\mathrm{Id}_{E_y}$ and
+$\nabla^{(2)}=U\nabla^{(1)}U^{-1}$. In case~(b) ($m=1$, no nontrivial
+twisted conformal Killing tensors), Theorem~1.3 of \cite{gpsu} forces
+any smooth solution of $\nabla^{(1,2)}_X U=0$ to have Fourier degree~$0$
+in $v$, so $U(p,v)=U(p)$ descends to a global smooth gauge on $M$.
+\end{proof}
+
+For comparison, \cite{cl} studies holonomy traces on primitive
+closed orbits of Anosov flows. Our input consists of matrices for
+directed transfers between two fixed fibers. In particular the
+product flow can have more than one central direction.
+For non-flat products the descent to a velocity-independent gauge
+remains open here. A finite-degree theorem for the single factor
+cannot simply be applied to the sum of the factor generators.
+Neither a finite expansion in each velocity nor an equivalence
+with a product conformal Killing tensor obstruction is asserted.
+
+\begin{proof}[Proof of Corollary~\ref{cor:prod-bands}]
+Identical to Paper~XIII (Corollary~5): by Theorem~\ref{thm:prod-pot},
+$V_1\not\equiv V_2$ implies there exists a regular $b\in\Ga$ whose
+$2^m$-fold sign-flip sum $\sum_{\varepsilon\in\{\pm1\}^m}
+(U_1^{V_1}-U_1^{V_2})(x,b^\varepsilon x)\ne0$ at radius $r=d_X(x,bx)$.
+Localize at this isolated arrival and apply the two cutoffs
+$\phi$ and $\phi/(is)$ of XIII, Section~6. The nonzero summed
+coefficient gives a lower bound of order $\xi^{(d-3)/2}$ for
+each localized Fourier transform. Integration over the middle
+half-octave and rapid decay off the octave give both stated bounds.
+\end{proof}
+
+\section{Open problem: injectivity of the periodic-flat Radon transform}
+
+\begin{problem}[Periodic-flat Radon transform in irreducible higher rank]\label{prob:radon}
+Let $M=\Ga\backslash X$ be a closed locally symmetric space of noncompact
+type and rank $r\ge2$ with $X$ irreducible (or an irreducible quotient of
+a product). Is the periodic-flat Radon transform
+\[
+ \cR:C^\infty(M,\R)\longrightarrow \R^{\mathcal F_{\mathrm{per}}(M)},
+ \qquad \cR f(T_F)=\frac{1}{\Vol(T_F)}\int_{T_F}f\,d\Vol_{T_F},
+\]
+injective?
+\end{problem}
+
+Theorem~3 of XV bypasses this question using information
+lost by taking averages. Density of periodic flats alone gives no
+localization of a whole-flat mean.
+\subsection{Injectivity with a shrinking band of flat characters}
+
+The following gives a quantitative intermediate result for the
+transform itself. It uses additional data on each flat. No extraction
+of those additional data from the heat curve is assumed.
+
+\begin{theorem}[Shrinking frequency band]\label{thm:flatband}
+On a compact quotient by a torsion-free irreducible lattice in
+$G=\Isom(X)^0$, let $\Lambda_F$ be the full translation lattice of a
+periodic maximal flat. Set $P(F)$ equal to the minimum length of a
+regular vector of $\Lambda_F$. Let $w:[0,\infty)\to(0,\infty)$ be nonincreasing with
+$Lw(L)/\log L\to\infty$. For example one may take
+$w(L)=c\log^{1+\eta}(e+L)/(1+L)$ for large $L$, with
+$c,\eta>0$ and a monotone extension near zero. Then
+a smooth scalar function is determined by its Fourier coefficients
+on the translation tori at
+\[
+ \xi\in\Lambda_F^*=\{\xi:\langle\xi,\Lambda_F\rangle\subset 2\pi\Z\},
+ \qquad |\xi|\le w(P(F)).
+\]
+The origin and orthonormal frame on each torus are fixed when
+comparing coefficients. Equivalently one can specify the low-frequency
+projection as a function on each immersed torus.
+\end{theorem}
+\begin{proof}
+Fix a unit regular $H$. For every sufficiently large $T$, every frame
+$y$ in $Y=\Ga\backslash G$ is within $C e^{-\delta T}$ of a frame
+$y'$ of a periodic flat with $P(F)\le 2T$. Here is the uniform argument.
+Take the same normalized smooth bump about $y$ at times $0,T$,
+of radius $e^{-\delta T}$. The finitely many norms in two-point
+mixing cost at most $C e^{C'\delta T}$ by compactness. Choose
+$\delta$ small so mixing gives a positive intersection, uniformly
+in $y$. In the frame $y$ this gives a conjugated lattice element
+$u\exp(TH)v^{-1}$ with $u,v$ within $O(e^{-\delta T})$ of the identity.
+As in the selection step, the boundary maps on fixed opposite
+chamber charts have Lipschitz constant below $1/2$ for large $T$,
+and move the chart origins by $O(e^{-\delta T})$. Their fixed
+pair therefore has a local frame at that distance, with translation
+$TH+O(e^{-\delta T})$. The minimum flat is periodic. Indeed the
+centralizer of the element acts cocompactly on its minimum set:
+move minimizing points into a fixed compact fundamental set, where
+only finitely many conjugates have the given bounded displacement,
+and correct by fixed representatives for these conjugates. The
+translation subgroup has finite index on the flat by Bieberbach.
+
+Suppose the indicated coefficients vanish. Choose a nonnegative
+Schwartz probability density $\psi$ on $\mathfrak a$ with Fourier
+support in the unit ball, for instance the normalized squared modulus
+of a Schwartz function of half that bandwidth. Write
+$h=\min(1,w(2T))$, $B=Th$, and $n=\lfloor B\rfloor$.
+Normalize $\psi(h Z/n)^n$ to a probability density $k_T(Z)$,
+choosing $\psi$ with strict maximum at zero, as obtained from a
+nonnegative, nonzero smooth Fourier bump in that construction.
+The Fourier support of $k_T$ lies in the ball of radius $h$.
+For every fixed $c_1>0$ its mass outside $|Z|\le c_1 T$ is
+$O(e^{-c_2 n})$ with $c_2>0$. Indeed in the rescaled variable
+the supremum outside radius $c_1$ is strictly below the maximum.
+Compare with a small ball of larger minimum and retain one
+integrable factor for the tail. Moreover $|\widehat k_T|\ge 1/2$
+on $|\xi|\le c_3/T$ for large $T$, by the mass bound with $c_1=1$
+and $|1-e^{iu}|\le |u|$.
+
+Now $A_T f(y)=\int k_T(Z) f(y\exp Z)\,dZ$ is zero at the nearby
+periodic frame $y'$ by Fourier expansion, since $h\le w(P(F))$.
+Compact twists cause no change by right $K$-invariance. For
+$|Z|\le c_1 T$ the two translated frames are within
+$C e^{-\delta T+C_2|Z|}$ by the adjoint bound. Choose $c_1$ small.
+Since $n/\log T\to\infty$, the tail bound implies that
+$\|A_T f\|_\infty$ decays faster than any power of $T$.
+
+Integration first gives mean zero. If $f\ne0$, the correlation
+density $\widehat C$ on the full Cartan dual in the variance proof
+is nonnegative, nonzero and real analytic by exponential decay.
+Its first nonzero homogeneous Taylor term at zero has some finite
+degree $k$ and is nonnegative and positive on an open cone. Therefore
+\[
+ \|A_T f\|_2^2=(2\pi)^{-r}
+ \int|\widehat k_T(\xi)|^2\widehat C(\xi)\,d\xi
+ \ \ge c_f T^{-r-k}
+\]
+for large $R$ by rescaling a small ball in that cone. Contradiction.
+\end{proof}
+
+The proof needs a growing ratio between the shadowed radius and
+the averaging scale. It supplies neither a bound of order $1/P(F)$
+nor the zero-character assertion. Volume or diameter of a flat
+is not interchangeable with $P(F)$ here.
+
+\section{Numerical diagnostics}
+The numerical checks in \texttt{checks/higher-rank-potential.py} illustrate three steps.
+\begin{enumerate}
+\item \emph{Exact $\mathbb H^3\times\R$ Fermi recovery} (Proposition~\ref{prop:irred-simple}):
+for $|\beta|=1.3$, $|\beta(v_a)|=2.21$, compact twist $\theta=1.15$, and
+orthogonal flat shift $|v_a^\perp|=0.9$, the 4th-order central difference
+of $\frac12\frac{d^2}{ds^2}d_X(s)^2$ matches the exact formula to
+$1.23\times10^{-10}$, and Richardson extrapolation of $d_X(s)-2s$ recovers
+$|\beta(v_a)|=2.2100066$ (error $6.57\times10^{-6}$).
+\item \emph{Ribbon drift vs.\ irrational-ray ergodic averaging} (Lemma~\ref{lem:ergodic}):
+on $\mathbb H^2\times\mathbb H^2$ with $\ell_1=1.3$, $\ell_2=1.7$,
+$D_1=0.85$, $D_2=0.45$, a rational power $a^{30}$ gives average $3.2271$
+(distinct from both the single-axis average $3.4000$ and the torus average
+$2.5000$), whereas Fibonacci approximants $(p,q)=(5,3)\to(55,34)$ satisfy
+$\int_0^{L_n}r_n^2\,dt\le1.3814$ uniformly,
+$\int_0^{L_n}|\dot\sigma_n-\hat v_n|^2\,dt\le0.1444\le4D=3.8471$, and
+converge to the torus average $2.5000$ within $8.89\times10^{-4}$.
+\item \emph{Constructive $4$-fold sign-flip addition} (Theorem~\ref{thm:prod-pot}):
+at $(p,q)=(233,144)$ ($L=390.08$), simultaneous reversal preserves the
+integral. Equal and opposite signs give $2.503719$ and $2.500737$
+respectively. Equal weights follow analytically from factorwise
+density symmetry. Their mean is $2.502228$. In the preceding
+Fibonacci experiment the largest change between 20001 and 40001
+quadrature nodes was below $3.5\times10^{-8}$. This is a resolution
+comparison, not a certified error bound.
+\end{enumerate}
+
+The script \texttt{checks/matrix-gauge-cauchy.py} (\texttt{results/matrix-gauge-cauchy.txt})
+illustrates the matrix algebra with a prescribed intertwiner and
+imposed $T^{-2}$ perturbations. It also integrates a planar connection
+ODE and checks a flat monodromy identity. It does not test the
+existence of legs, convergence rate on a quotient or regularity.
+
+\begin{thebibliography}{99}
+\bibitem{liv} C. Liverani, \emph{On contact Anosov flows},
+Annals of Mathematics 159 (2004), 1275--1312.
+\bibitem{gui} C. Guillarmou, \emph{Invariant distributions and
+X-ray transform for Anosov flows}, arXiv:1408.4732.
+\bibitem{beg} M. Bj\"orklund, M. Einsiedler and A. Gorodnik,
+\emph{Quantitative multiple mixing}, arXiv:1701.00945, Theorem 1.1.
+\bibitem{gap} D. Kelmer and P. Sarnak, Strong spectral gaps for compact quotients of products of $\mathrm{PSL}(2,\R)$, JEMS (2009), introduction, arXiv:0808.2368.
+
+\bibitem{cs} C.~B.~Croke and V.~A.~Sharafutdinov,
+\emph{Spectral rigidity of a compact negatively curved manifold},
+Topology \textbf{37} (1998), 1265--1273.
+\bibitem{gpsu} C.~Guillarmou, G.~P.~Paternain, M.~Salo and G.~Uhlmann,
+\emph{The X-ray transform for connections in negative curvature},
+Comm.\ Math.\ Phys.\ \textbf{343} (2016), 83--127 (arXiv:1502.04720).
+\bibitem{sontag} E.~D. Sontag, \emph{For differential equations
+with $r$ parameters, $2r+1$ experiments are enough for identification},
+arXiv:math/0111135.
+\bibitem{kk} A. Katok and A. Kononenko, \emph{Cocycles' stability
+for partially hyperbolic systems}, Math. Res. Lett. 3 (1996), 191--210.
+\bibitem{cl} M. Ceki\'c and T. Lefeuvre, \emph{The holonomy inverse
+problem}, JEMS (2025), arXiv:2105.06376.
+\bibitem{bpw} K. Burns, C. Pugh and A. Wilkinson,
+\emph{Stable ergodicity and Anosov flows}, Topology 39 (2000), 149--159.
+\bibitem{wilkinson} A. Wilkinson, \emph{The cohomological equation
+for partially hyperbolic diffeomorphisms}, Ast\'erisque 358 (2013),
+Section 9, Theorem C, arXiv:0809.4862.
+\bibitem{mostow} G.~D.~Mostow,
+\emph{Strong Rigidity of Locally Symmetric Spaces},
+Ann.\ of Math.\ Studies \textbf{78}, Princeton Univ.\ Press, 1973.
+
+\bibitem{pr} G.~Prasad and M.~S.~Raghunathan,
+\emph{Cartan subgroups and lattices in semi-simple groups},
+Ann.\ of Math.\ \textbf{96} (1972), 296--317.
+\bibitem{dq} Dong and Qiao, Mixing local limit theorems and Edgeworth expansions for algebraic automorphisms and homogeneous flows, arXiv:2612.28054.
+\bibitem{bg} M. Bj\"orklund and A. Gorodnik, Central limit theorems for group actions which are exponentially mixing of all orders (2020).
+\bibitem{blyz} Bj\"orklund, Liu, Yu and Zhang, Fourier positivity for spherical functions I, arXiv:2606.07286.
+\bibitem{ber} P. B\'erard, On the wave equation on a compact Riemannian manifold without conjugate points (1977).
+\bibitem{jp} D. Jakobson and I. Polterovich, Estimates from below for the spectral function and for the remainder in local Weyl's law (2007).
+\end{thebibliography}
+
+\end{document}

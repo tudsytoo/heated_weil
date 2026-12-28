@@ -9,8 +9,9 @@
 \setlength{\emergencystretch}{2em}
 \pagestyle{myheadings}
 \markright{\small Heated Weil forms \quad / \quad IX \qquad Recovering motion from increments}
+\usepackage{graphicx}
 \begin{document}
-\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER IX \hfill 27 DECEMBER 2026}\par
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER IX \hfill 28 DECEMBER 2026}\par
 \vspace{8pt}\noindent{\color{ink}\LARGE\bfseries Recovering restricted motion from increments\\ without an absolute origin}\par\vspace{4pt}
 \noindent{\small Andrew R. Sinton \quad / \quad Preprint and synthetic feasibility study}\par\medskip\hrule\medskip
 
@@ -18,6 +19,13 @@
 The joint law of three successive displacements identifies a compact state space and a transition kernel up to translation, under full support and continuity assumptions. The argument conditions on displacements approaching a directional maximum. It needs neither equilibrium nor an infinite mixing interval. On finite sets and on any affine image of a compact down-closed domain in $\R_{\ge0}^d$ (including rectangular boxes, $d$-simplices, non-convex notched boxes and curved orthant bodies) with positive regular densities, two displacements already identify the entire Markov triple law up to translation. Six-site and connected reflecting simulations compare gradient waveforms for distinguishing two known candidates. The advantage depends strongly on orientation, phase information and the choice of baseline. This is not a scanner protocol or a clinical result.
 
 \noindent{\small\textbf{MSC 2020:} 60J05, 45D05, 62G05, 92C55.\quad \textbf{Keywords:} Markov increments, translation-invariant identifiability, Volterra operators, down-closed domains, diffusion magnetic resonance.}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.82\linewidth]{figures/increments.pdf}
+\caption{One realization gives three consecutive increments. Recovery uses their joint law. Translating all four positions leaves the observations unchanged.}
+\end{figure}
 
 \section{What ideal diffusion encoding observes}
 
@@ -138,6 +146,12 @@ No choice of lag or frequency distinguishes the pair in this ideal two-position 
 
 The full four-position inversion is checked in \texttt{checks/diffusion.py} at three equal 20 ms intervals and $\tau=20$ ms. With positions on the specified unit grid, all displacements are integers from $-17$ through 17. A $35^3$ Fourier grid therefore inverts exactly in arithmetic without rounding. The slice $U_1=17$ has probability about $.01756$ and fixes $X_1=17$. Read the occupied $U_2$ values, then normalize each row for $(U_2,U_2+U_3)$. Numerical maximum entry error was below $4\cdot10^{-16}$. This is an algebra check on noiseless simulated data. The 42,875 grid values and large frequencies are a serious obstacle to direct use.
 
+\clearpage
+\section*{Supplement. Finite waveform comparisons}
+The preceding identification statements use ideal laws.
+The following experiments compare specified candidates under a
+chosen waveform budget. Their numerical performance depends on
+the direction and baseline. Sections 5--7 retain their original numbers.
 \section{A smaller task with finite gradient lobes}
 Here the target is classification between the two fixed models, not inversion. Use a 60 ms encoding window, $\tau=20$ ms and a peak effective gradient of 80 mT/m. For a lobe of duration $w$ use a trapezoid with two 0.6 ms linear ramps. Place equal gaps between lobes. Propagate the row vector of complex weights by the time-ordered exponential with generator
 \[

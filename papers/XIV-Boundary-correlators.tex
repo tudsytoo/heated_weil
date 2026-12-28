@@ -21,10 +21,13 @@
 \newcommand{\PSL}{\mathrm{PSL}}
 \newcommand{\cL}{\mathcal L}
 \newcommand{\dist}{\operatorname{dist}}
-\title{XIV. Hearing a Euclidean $\mathrm{AdS}_3$ bulk\\from one generic boundary point}
-\author{Heated Weil research program --- working proof for review}
-\date{27 December 2026}
+\title{Hearing a Euclidean $\mathrm{AdS}_3$ bulk\\from one generic boundary point}
+\author{Andrew R. Sinton\\{\small Research draft for independent review}}
+\date{28 December 2026}
 \renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\cond}{\operatorname{cond}}
 \begin{document}
 \emergencystretch=3em
 \maketitle
@@ -53,6 +56,9 @@ chord integrals and closed-geodesic periods from one normalized Born curve. Dens
 Throughout we require torsion-free non-elementary groups in
 $\PSL_2(\C)$ with nonempty ordinary set.
 \end{abstract}
+\paragraph{Reading path.} The boundary geometry question occupies Sections 1--4. Section 5 treats a linearized transform. The last section isolates the conditioning of the boundary pencil.
+\setcounter{tocdepth}{1}\tableofcontents\medskip
+
 
 \section{Introduction and main results}
 Our data are a normalized image sum with the diagonal identity term
@@ -654,6 +660,62 @@ Theorem~\ref{thm:ads} to higher-dimensional $\mathrm{AdS}_{d+1}/\mathrm{CFT}_d$
 holomorphicity) and to full nonlinear bulk-potential perturbations are
 natural next targets.
 
+\section{Boundary data}
+For the conditioning of the pencil and its denominator see \cite{ss,beck}.
+
+\begin{theorem}\label{thm:ads3-stab}
+For a smooth finite observation map with full column rank at a
+parameter, the local inverse on its image is Lipschitz with constant
+at most twice the reciprocal smallest singular value there.
+Separately suppose $y_k=\sum_{i=1}^M a_i u_i^k+e_k$ for
+$0\le k<2l$, $l\ge M$, with distinct positive nodes, positive weights,
+and real errors bounded by $\epsilon$ including omitted terms.
+Let $H_b=(y_{i+j+b})_{0\le i,j<l}$ and let $\sigma$ be the smallest
+positive eigenvalue of the noiseless $H_0$. Compress both matrices to
+the top $M$ eigenvectors of observed $H_0$. For $2l\epsilon<\sigma$
+the ordered generalized eigenvalues approximate the ordered nodes
+within
+\[
+ \frac{l\epsilon(1+\max u_i)}{\sigma-l\epsilon}.
+\]
+\end{theorem}
+\begin{proof}
+For the first assertion integrate the derivative along segments
+in a ball where its variation from the center is below half the
+smallest singular value. Full rank is an assumption.
+For the second each perturbation has norm at most $l\epsilon$.
+The compressed observed denominator is bounded below by
+$\sigma-l\epsilon$, hence its true counterpart by $\sigma-2l\epsilon$.
+The noiseless pair factors through the Vandermonde columns
+$(u_i^k)_{0\le k<l}$ with weights $a_i$ and $a_i u_i$.
+These columns after compression are invertible by positivity,
+so the exact compressed spectrum is the node list. Subtract the
+Rayleigh quotients and apply min--max to obtain the bound.
+\end{proof}
+For $U=\max u_i$, Lagrange interpolation on the first $M$ rows
+bounds $\sigma$ below by
+\[
+ \frac{\min_i a_i}{M}
+ \left(\frac{\min_i\prod_{j\ne i}|u_i-u_j|}{(1+U)^{M-1}}\right)^2
+\]
+by bounding the coefficient norms of the cardinal polynomials.
+For $u_i=e^{-h\ell_i}$, node errors below half the minimum node
+give length errors at most $2/(h\min u_i)$ times the node bound.
+This concerns calibrated exponents. An unknown scale shifts all lengths.
+
+\paragraph{Use of the bound.}
+Writing $B$ for the observed compressed denominator, the error
+in the quotient at a unit vector is
+$x^\top(E_1'-\rho_0 E_0')x/(x^\top Bx)$, where primes denote
+compression and $\rho_0$ is the true quotient. Use
+$|\rho_0|\le\max u_i$ and $B\succeq(\sigma-l\epsilon)I$.
+The stronger condition $2l\epsilon<\sigma$ ensures that the
+noiseless compression is invertible. Equality in the error bound
+occurs for one node and $l=1$ with errors $-\epsilon,+\epsilon$.
+Model fits in the companion script do not certify the rank or noise
+hypotheses for geometric data.
+
+
 \begin{thebibliography}{9}
 \bibitem{gm}
 C.~Guillarmou and R.~Mazzeo, Resolvent of the Laplacian on
@@ -680,5 +742,7 @@ three dimensions, \emph{JHEP} \textbf{02} (2010), 029.
 \bibitem{bers} R. Canary, D. Epstein and P. Green, Notes on notes of Thurston, in Analytical and Geometrical Aspects of Hyperbolic Space (1987).
 \bibitem{pp} Parkkonen and Paulin, Counting common perpendicular arcs in negative curvature, arXiv:1305.1332.
 \bibitem{lq} N. Le Quellec, Orthospectrum and simple orthospectrum rigidity: finiteness and genericity, arXiv:2412.15034.
+\bibitem{ss} Stewart and Sun, Matrix Perturbation Theory (1990).
+\bibitem{beck} B. Beckermann, The condition number of real Vandermonde, Krylov and positive definite Hankel matrices (2000).
 \end{thebibliography}
 \end{document}

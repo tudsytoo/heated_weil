@@ -19,10 +19,14 @@
 \newcommand{\dist}{\operatorname{dist}}
 \newcommand{\Vol}{\operatorname{Vol}}
 \newcommand{\Hol}{\operatorname{Hol}}
-\title{XIII. Hearing a potential and magnetic field\\from one generic point}
-\author{Heated Weil research program --- working proof for review}
-\date{27 December 2026}
+\title{Hearing a potential and magnetic field\\from one generic point}
+\author{Andrew R. Sinton\\{\small Research draft for independent review}}
+\date{28 December 2026}
 \renewcommand{\labelitemi}{$\bullet$}
+\newtheorem*{consequence}{Consequence}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cond}{\operatorname{cond}}
+\usepackage{graphicx}
 \begin{document}
 \emergencystretch=3em
 \maketitle
@@ -48,6 +52,9 @@ $\int_R^{2R}|D(s)|\,ds\ge c R^{(d-1)/2}$ and
 $|\nu|([R,2R])\ge c R^{(d-1)/2}$, even when $\Delta+V_1$ and
 $\Delta+V_2$ are globally isospectral.
 \end{abstract}
+\paragraph{Reading path.} Start with the scalar return at a single point. Oriented transfer uses a pair of points and retains a complex phase. Section 4 separates these proofs. The final loop estimates quantify stability under additional restrictions.
+\setcounter{tocdepth}{1}\tableofcontents\medskip
+
 
 \section{Introduction and main results}
 The observation model connects pointwise echolocation
@@ -336,7 +343,7 @@ cancels identically:
 \end{equation}
 \end{remark}
 
-\section{Shadowing and averaging along powers $a^k$}
+\section{Shadowing and averaging along powers of a deck transformation}
 
 Fix a primitive element $a\in\Ga\setminus\{1\}$. Its axis $L_a\subset X$
 is the unique geodesic preserved by $a$, parametrized by unit speed
@@ -407,6 +414,13 @@ converges in the same way to the ray from $y$ to $a^-$. Hence $J_k$ converges.
 
 \section{Proofs of Theorems~\ref{thm:pot} and \ref{thm:mag}}
 
+\subsection{Scalar recovery from a return curve}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.92\linewidth]{figures/lifts.pdf}
+\caption{Two lifts of a based loop with opposite orientations, shown schematically. Reversal preserves the scalar integral and negates the integral of the one-form.}
+\end{figure}
+
 \begin{proof}[Proof of Theorem~\ref{thm:pot}]
 By Section~2, $W_{V_1}(s;x,x)=W_{V_2}(s;x,x)$ as distributions on
 $\R$. Fix any primitive $a\in\Ga\setminus\{1\}$ and a sequence
@@ -471,6 +485,7 @@ smooth implies $B'=df$ and $\psi=f\circ\pi+\mathrm{const}$''
 \cite{cs,gk}, $B'=df$. Hence
 $B=-iw^{-1}dw$ with $w=u_0e^{if}$.
 \end{proof}
+\subsection{Oriented transfer and the endpoint gauge}
 \begin{proof}[Proof of Theorem~\ref{thm:mag}]
 By Section~2, $W_{A_1,V_1}(s;x,y)=W_{A_2,V_2}(s;x,y)$ in
 $\mathcal D'(\R)$. Fix any primitive $a\in\Ga\setminus\{1\}$ and a
@@ -681,6 +696,142 @@ periodic averaging does not directly isolate a potential on individual
 parallel lines.
 \end{enumerate}
 
+\section{Loop estimates}
+For related stability results see \cite{gl,bourgeois}.
+
+Use a known closed smooth negatively curved $d$-manifold and a fixed
+point with asymptotically simple unoriented spectrum as above.
+Fix one isolated positive arrival $r$ with just the two reversed
+lifts. Work with potentials in a bounded subset of $C^\infty$,
+adding a known common constant so $H=\Delta+V\ge1$. Heat data are
+rescaled accordingly and wave data below refer to the shifted operator.
+Write $I(V)$ for the arclength integral along this loop,
+$W_V(s)$ for the diagonal cosine kernel and $D_V(t)$ for diagonal heat.
+Choose a Schwartz function $\psi$ with nonzero nonnegative Fourier
+transform supported inside $(1,2)$, with forward phase $e^{-is\xi}$.
+Define $E_R(V)=\langle W_V,R\psi(R(s-r))\rangle$ using bilinear pairing.
+Its window has zero integral. Use $a=(d-1)/2$.
+
+\begin{theorem}\label{thm:dichotomy}
+Fix an integer $m\ge1$. For $j=1,\ldots,m$ suppose
+$|E_{jR}(V)-E_{jR}(U)|\le\delta(jR)^{a+1}$. Then
+\[
+ |I(V-U)|\le C_m(R^{-m}+R\delta).
+\]
+With freely chosen bands this yields $O_m(\delta^{m/(m+1)})$.
+If instead $\sup_{[t_1,t_2]}|D_V-D_U|\le\varepsilon$ for
+$0<t_1<t_2$ and $L=\log(1/\varepsilon)$ large, then
+\[
+ |I(V-U)|\le C_m(\log L/L)^{m/2}.
+\]
+Constants depend on the arrival, separation, prior and windows.
+No uniform bound as $m$ or loop length tends to infinity is asserted.
+\end{theorem}
+\begin{proof}
+\emph{Uniform localization.}
+Choose the time cutoff radius below one third of both $r$ and the
+gap to every other positive arrival. Constants can depend on the
+inverse radius. To obtain a $C^{m+1}$ remainder take an integer
+$l>d/2+m+3$ and truncate the local sine parametrix so the error
+in the wave equation has $m+2$ time derivatives with spatial
+$H^{l+2}$ bounds. This is possible since each further Riesz term
+raises the cone exponent by one. On the finite propagation region
+only finitely many lifted paths enter. Transport along each is a
+smooth integral recursion with uniformly bounded derivatives up to
+each fixed order on the bounded smooth prior. The zero-initial-data
+Duhamel solution of the error equation gains one spatial derivative
+by the sine propagator. Differentiating in time (taking additional
+transport terms to make the required initial traces vanish) and
+Sobolev embedding give the claimed uniform remainder also after
+one time derivative for cosine. The spectral shift is common and known.
+
+By the preceding transport argument the first uncancelled singularity in the wave difference
+is a known nonzero multiple of
+$I(V-U)\partial_s\chi_+^{(3-d)/2}(s^2-r^2)$.
+Localize near $r$. Away from this neighborhood the Schwartz tails
+are negligible in every required tempered seminorm, using the uniform
+positive spectral mass bound $\mu_V([0,B])\le C(1+B)^d$ in square
+root frequency by heat domination. Taylor expansion of the smooth
+factors of the conormal terms gives
+\[
+ R^{-a}(E_R(V)-E_R(U))=b I(V-U)+
+ \sum_{k=1}^{m-1} b_k R^{-k}+O_m(R^{-m}).
+\]
+Indeed the leading homogeneous distribution in $s-r$ has degree $-a$,
+with Fourier transform on the sampled half-line a nonzero constant
+times $|\xi|^{a-1}$, so $b\ne0$. Higher terms raise the degree by
+integers. Smooth terms vanish to the required order by the window
+moments. Uniformity follows by taking sufficiently many transport
+terms on a fixed compact time interval, with bounded coefficient
+derivatives and a uniform finite Sobolev energy estimate for the
+remainder. Interpolate at $1/j$, $1\le j\le m$, evaluating at zero
+to cancel powers $1$ through $m-1$. The remaining noise is $O_m(R\delta)$.
+
+\emph{Slit-domain transfer.} For heat write $D=D_V-D_U$ and $\sigma=R^{-2}$. On
+$\Re z>\sigma/2$, $|D(z)|\le M=C\sigma^{-d/2}$ by spectral positivity
+for each kernel and real heat domination. In this half-plane slit
+along $[t_1,t_2]$ use the harmonic barrier
+\[
+ B(z)=c_0\int_{t_1}^{t_2}\log\left|\frac{z+t-\sigma}{z-t}\right|\,dt .
+\]
+It vanishes on the vertical boundary and at infinity, is positive
+inside, and is at most one on the slit for sufficiently small fixed
+$c_0$ by integrability of the logarithm. At $z=\sigma+iy$,
+$|y|\le1$, it is at least $c\sigma$ by subtracting the squared
+distances in the ratio. The maximum principle applied to
+$\log(|D|/M)+B\log(M/\varepsilon)$ yields
+$|D(\sigma+iy)|\le M e^{-c\sigma L}$ there.
+
+In the eigenvalue variable $\lambda$, the wave test at $S=jR$
+has multiplier $\frac12 e^{-ir\sqrt\lambda}\widehat\psi(\sqrt\lambda/S)$.
+Multiply by $e^{\sigma\lambda}$, extending by zero off the band.
+The resulting function has $k$th derivative of $L^1$ norm
+$O_{k,m}(R^{2-k})$ by scaling. Fourier inversion against $D(\sigma+iy)$
+therefore bounds the echo difference by
+$C_m R^{d+2}e^{-cL/R^2}+O_{N,m}(R^{-N})$ for arbitrary $N$,
+integrating by parts on $|y|>1$. Take $R^2=c_m L/\log L$ with
+$c_m>0$ sufficiently small and use the interpolation above.
+\end{proof}
+
+\begin{corollary}[Finite modes]\label{thm:finite-mode}
+On any fixed finite-dimensional real smooth potential space finitely
+many simple loop integrals give an injective matrix $A$. The previous
+bounds transfer to coefficient errors, with the Euclidean vector of
+loop errors divided by $\sigma_{\min}(A)$.
+\end{corollary}
+\begin{proof}
+The common kernel of all such integrals is zero by averaging along
+powers and closed-geodesic injectivity as above. Select a basis of
+the dual from this spanning list and apply the pseudoinverse.
+\end{proof}
+
+\begin{consequence}[Finite-dimensional potentials]
+Let $\mathcal V\subset C^\infty(M,\R)$ be finite-dimensional and $K\subset\mathcal V$ compact.
+Then there is $C_K$ such that for all $V,U\in K$,
+\[ \|V-U\|_{L^2}\le C_K\,\sup_{t\in[t_1,t_2]}|D_V(t)-D_U(t)| . \]
+\end{consequence}
+\begin{proof}
+The map $\mathcal F:K\to C([t_1,t_2])$, $V\mapsto D_V$, is $C^1$ and injective by the scalar recovery theorem,
+Theorem 1. Its differential is injective on $\mathcal V$: if $D\mathcal F(V)h=0$ then,
+by holomorphy in $t$ it vanishes for all $t>0$, and by the transmutation identity
+$\sqrt{\pi t}\,D(t)=\int_0^\infty e^{-s^2/4t}W(s)\,ds$ and injectivity of the Laplace transform the
+derivative at $\epsilon=0$ of $W_{V+\epsilon h}$ vanishes as a distribution on $s>0$;
+differentiating the Hadamard coefficient at each simple arrival (Lemma 6 and
+equation (4), with smooth dependence from the transport recursions and the differentiated remainder equation) gives $\int_{\eta_{k_j}}\tilde h=0$ for all $j$, and averaging along powers and closed-geodesic
+injectivity give $h=0$. If the estimate failed, there would be $V_n\ne U_n$ in $K$ with
+$\|\mathcal F(V_n)-\mathcal F(U_n)\|/\|V_n-U_n\|\to0$; passing to subsequences $V_n\to V$, $U_n\to U$,
+injectivity forces $V=U$, and then $(V_n-U_n)/\|V_n-U_n\|\to h\ne0$ with $D\mathcal F(V)h=0$,
+a contradiction. (Since $\mathcal F$ is defined and $C^1$ on all of $\mathcal V$, the mean-value
+formula along the segment $[U_n,V_n]\subset\mathcal V$ applies; no convexity of $K$ is needed.)
+\end{proof}
+
+For the transmutation argument use a common spectral shift on a
+neighborhood of $K$. The differentiated wave kernel is tempered
+by Duhamel's formula, after moving enough factors of $1-\partial_s^2$
+onto the test function to make point evaluation continuous.
+The compactness proof gives no explicit conditioning constant.
+Corollary~\ref{thm:finite-mode} retains the loop matrix dependence.
+
 \begin{thebibliography}{9}
 \bibitem{berard}
 P.~H. B\'erard, On the wave equation on a compact Riemannian manifold
@@ -719,5 +870,7 @@ cohomology equation, \emph{Ann. of Math.} \textbf{123} (1986),
 \bibitem{livsic72} A. Liv\v{s}ic, Cohomology of dynamical systems, 1972.
 \bibitem{journe} J.-L. Journ\'e, A regularity lemma for functions of several variables, 1988.
 \bibitem{lps} Lapointe, Polterovich and Safarov, Average growth of the spectral function on a Riemannian manifold, arXiv:0803.4171.
+\bibitem{gl} Gou\"ezel and Lefeuvre, Classical and microlocal analysis of the X-ray transform on Anosov manifolds, arXiv:1904.12290.
+\bibitem{bourgeois} L. Bourgeois, A remark on Lipschitz stability for inverse problems (2013).
 \end{thebibliography}
 \end{document}

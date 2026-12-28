@@ -16,19 +16,32 @@
 \raggedbottom
 \pagestyle{myheadings}
 \newcommand{\heading}[3]{\markright{\small Heated Weil forms \quad / \quad #1 \qquad #2}
-\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 27 DECEMBER 2026}\par
+\noindent{\color{ink}\sffamily\bfseries HEATED WEIL FORMS \quad / \quad PAPER #1 \hfill 28 DECEMBER 2026}\par
 \vspace{8pt}\noindent{\color{ink}\LARGE\bfseries #3\par}\vspace{4pt}
 \noindent{\small Andrew R. Sinton \quad / \quad Revised research draft for independent review}\par\medskip\hrule\medskip}
 \setlength{\emergencystretch}{2em}
 \newtheorem{proposition}[theorem]{Proposition}
 \renewcommand{\labelitemi}{$\bullet$}
 \renewcommand{\labelitemii}{$\circ$}
+\usepackage{graphicx}
 \begin{document}
 \heading{IV.H}{Maass ladders}{Edge density, companion zeros and\\ Schatten spectra at the Maass edge}
-\noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass form we derive asymptotic lower bounds $.348,.200,.111$ for $(1-\beta)\log|\gamma|$ at zeros of the standard, symmetric-square and symmetric-cube functions. At most one positive-ordinate standard zero of depth at most $.420$ occurs between $T$ and $T^2$ for sufficiently large $T$. We divide out a proposed zero from a paired entire limit and compare its compact Laplace support with a positive convolution. A weighted phase constraint treats two zeros at bounded scaled separation. A surviving zero requires local reflection asymmetry and a sine bias in a partial sum over primes up to $t^{1/5}$. A complex test below $t^{.13}$ also forces large partial sums for both the Hecke coefficients and their Dirichlet inverse. We quantify the asymmetry, couple the phases of three ranks on a common prime interval, and bound variation over prime intervals outside an exceptional set of heights. We also derive cross-rank companion conditions, growing-strip zero counts and the unconditional Schatten convergence threshold of the limiting zero expansion. The prime sum is given by at most one conjugate pair up to an error $O_f(X\exp(-2\sqrt{.420\log X}))$. A zero of depth at most $.420$ forces critical-line values of modulus at least $t^{1/5}$ on more than $.34$ of the unit interval centered at its ordinate $t$. On each side it also forces at least $.0028 U$ deeper companions at scaled vertical distances between $U/3$ and $U$ on every intermediate scale, with depth below half their distance. Two distinct companions are forced at scaled vertical distances in $(2.7,9)$ and $(9,27)$ with depths below $5.625$ and $18$, respectively. The results permit isolated bounded-depth sequences.
+\noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass cusp form we study scaled zeros of the standard, symmetric-square and symmetric-cube functions. We obtain lower limiting depths of $.348,.200,.111$, respectively, and isolate at most one positive standard zero of depth at most $.420$ between $T$ and $T^2$ for large $T$. The proof compares a compact Laplace support with a positive convolution, then controls the imaginary part of the prime density. We also study the Schatten threshold of the limiting expansion.
+\paragraph{Which bound answers which question?}
+For a standard zero $\beta+i\gamma$, write $x=(1-\beta)\log|\gamma|$.
+Section 20 gives $\liminf x>.348$. Section 19 restricts how often $x\le .420$ can occur. The companion \emph{Prime tests and companions near the Maass edge} asks what such a zero would force.
 
-\paragraph{Reading guide.}
-For the strongest individual results read Section 2, the phase inputs of Sections 7 and 13, then Sections 18--35. Earlier companion calculations are retained for their explicit radii and methods. In (1) below the first three rows are now vacuous, as are the shallow triggers of Sections 9 and 15 and the reverse-companion regimes of Sections 12--14 ($L_3\le.045$, $L_2\le.13$, excluded by Theorem~\ref{th:single}). Section 18 gives new, nonvacuous ranges in the sense that the individual bounds alone do not rule out their hypotheses. The existence of such zeros is unknown.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.92\linewidth]{figures/depth.pdf}
+\caption{The upper row marks the asymptotic exclusion. The lower row marks the hypothesis of the conditional tests. The interval between the endpoints is left open by the individual bound.}
+\end{figure}
+
+\paragraph{Shortest route.}
+Read Section 2, the phase inputs in Sections 7 and 13, then Sections 18--20. The local disk and channel estimates cited as IV.G are collected at the back with their original numbering. The first three triggers in (1) and the shallow regimes of Sections 9, 12--15 are superseded by Section 18. Their proofs explain the progression of tests. References to Sections 21--35 point to the companion.
+\setcounter{tocdepth}{1}\tableofcontents\medskip
+\clearpage
+\phantomsection\addcontentsline{toc}{part}{IV.H  Depth and isolation}
 
 \section{Main implications}
 Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter as in IV.F--G. Let $L=\log|t|$ and write $L_j$ for its finite symmetric power $L$-function of degree $j+1$, $j=1,2,3$. A channel $(j,k)$ uses $L_j$ at height $kt$, $k$ a fixed positive integer. A zero $\beta+i\gamma$ there has coordinate
@@ -929,781 +942,6 @@ Otherwise take a sequence with reflection symmetry on disks of radii tending to 
 \end{proof}
 
 This does not rule out a genuinely asymmetric profile. In particular the extra local zero need not itself meet the isolation threshold, and the prime tests are necessary conditions whose failure has not been established for the fixed form.
-\section{Simultaneous phase constraints on a common prime interval}
-
-We retain the hypotheses and the notation $b,c$ of Section 20. The next three sections concern an individual standard zero of depth at most $.420$. All interval checks for these sections are in \texttt{checks/short-phase.py}.
-
-\begin{theorem}[Coupling before and after rotation]
-Write $F,S,C$ for the complex standard, square and cube prime densities of Section 1 at heights $t,2t,t$, in the original coordinate $v$. For every limiting profile the set
-\[
- E=\{0<v<4/3:\ -\Re F(v)>.6534\}
-\]
-has positive measure. At almost every point of $E$, both without rotation and after choosing $\theta$ so that $F_\theta=e^{i\theta}F=-|F|$, put $S_\theta=e^{2i\theta}S$, $C_\theta=e^{i\theta}C$. Then
-\[
- \Re S_\theta>.233,\qquad \Re C_\theta>.0085,\qquad (\alpha,\delta)=(.260686,.471399),
-\]
-\[
- \alpha\Re S_\theta+\delta\Re C_\theta>
- .1542+\frac{(\Im(F_\theta+2\alpha S_\theta+\delta C_\theta))^2}{3.56}.
-\]
-The same conclusions, including the threshold on $-\Re F$, hold for averages over some common interval strictly inside $(0,4/3)$. Here the second angle is determined by the average of $F$.
-\end{theorem}
-\begin{proof}
-If $E$ were null, use the comparison of Section 18 with $a=1.3068$ and $x\le.420$. Only the density up to $4/3$ is controlled in this argument. At the endpoint $z=.56$ the Kummer factor exceeds $.00061$ and it is decreasing up to this point by the differentiated series. To justify the support contradiction even with this local bound, scale the support to one and the depth cap to $.56$. The kernel in (9) then has a positive lower bound on $(0,1+\epsilon)$ for small $\epsilon$. The remaining signed intensity above one gives, up to a positive constant, just one extra convolution term there. Its density before convolution is bounded, so its error at $1+h$ is $O(h^{2-a})$. Factor this term in first, then convolve with the positive measure from the interval up to one. The result is positive beyond one, a contradiction.
-
-Translate the phase in the $S$, $C$ and $S,C$ rows of Section 18. Taking a countable dense set of angles and using continuity gives the inequalities simultaneously. In particular
-\[
- f(\theta)=.4992+\Re(F_\theta+\alpha S_\theta+\delta C_\theta)\ge0.
-\]
-The modulus bounds $c,.708,.708$ give $|f''|<1.78$. Taylor's upper bound at displacement $-f'/1.78$ gives $f\ge(f')^2/3.56$. The separate rows give the first two bounds. They all apply to interval averages by integrating the original linear inequalities first. Take a Lebesgue point in $E$ and a small interval about it.
-\end{proof}
-
-In fact one finite list of intervals suffices at all sufficiently high target zeros. Use on $[a,d]$ the complex prime sums of Section 2 restricted to primes with $a<\log p/L\le d$, divided by $d-a$. Exhaust the rational intervals in $(0,4/3)$. A sequence defeating successively longer lists would have a common limit, contradicting the strict inequalities on a rational interval there. This forces the projections on the same primes. A larger uncanceled imaginary part requires a larger real projection. It does not by itself force a nonzero imaginary part in each lift.
-
-\section{Quantitative reflection asymmetry}
-
-\begin{theorem}[A displaced standard companion]
-For every sufficiently high positive target ordinate $t$ with depth at most $.420$, use the original coordinates $w=L(1-\beta+i(t-\gamma))$. Inside $|w|\le30000$, pair any disjoint copies of standard zeros satisfying $|w_i-\bar w_j|\le 1.5\cdot10^{-8}$. There remains an unpaired zero with
-\[
- .011<|\gamma-t|L\le30000,\qquad .420<(1-\beta)\log\gamma,
- \qquad (1-\beta)L\le30000 .
-\]
-\end{theorem}
-\begin{proof}
-Pass to a putative countersequence and use $z=bw=x+iy$, $R=20000$. Local convergence with multiplicities and a further subsequence retain the selected pairs in the closed disk, with tolerance $10^{-8}$. All remaining points satisfy $|y|\le g=.008$ or $|z|\ge R$, allowing either choice at the outer boundary. Indeed the finite lists in a slightly larger disk have uniformly bounded size and the depth clause for any distinct nearby zero follows from Section 19.
-
-By (13) there is a test at $A=1.46$ exceeding $.006$. Its frequency can be taken below 2000, since for $\tau\ge2000$ the absolute bound $2c(1+\log(\tau A/2))/\tau$ is smaller. Put $d=.0016$ and smooth $\mathbf1_{[d,A-d]}$ by convolution with ten probability boxes uniform on $[-d/10,d/10]$, giving $W$. This costs at most $2cd$ against $I F_\tau$. The smoothed pairing equals the sum over zeros of
-\[
- Q(z)=\int_0^A W(u) F_\tau(u)e^{-xu}\sin(yu)\,du.
-\]
-Indeed the differentiated Hadamard identity of Section 17 in the variable $u$ identifies $P(bu)$ with $-\sum_z e^{-zu}$ away from zero. The test vanishes to order ten at the endpoints. Cutting off at zero and smoothing gives convergence in two derivatives, enough by the inverse-square sum and integration by parts. The identity is complex linear after taking the imaginary part of the density.
-
-By IV.G (10), rescaled, $\sum_z\Re(s+z)^{-1}\le 1/2+c/s$. At $s=1.2$ remove the real target to give remaining budget $B=1/2+c/s-1/(s+.28)$. Every remaining point with $|y|\le g$ has $x>X=1.25$, since $(s+X)/((s+X)^2+g^2)>B$. Their total absolute contribution is at most
-\[
- g B(s+X+g^2/(s+X))\int_0^A u e^{-Xu}du <.002764 .
-\]
-Here $(s+x+g^2/(s+x))\int_0^A u e^{-xu}du$ is decreasing for $x\ge X$. Indeed the mean of $u$ under this weight is at least the mean under $e^{-xu}$, namely $1/x-A/(e^{Ax}-1)$, which exceeds $1/(s+x)$ by $e^{Ax}-1\ge Ax+(Ax)^2/2+(Ax)^3/6$ at these parameters.
-
-At $s=R$ the number inside the disk is at most $4R(1/2+c/R)$, and $\sum_{|z|\ge R}|z|^{-2}\le4(1/2+c/R)/R$. Since $Q(\bar z)=-Q(z)$ and its Lipschitz constant is at most $A^2/2$, the selected pairs cost less than $.000427$. For a far point, averaging over the frequencies in $F_\tau$ and using the box transforms gives
-\[
- |Q(z)|\le\frac{2}{|z|-2000}
- \left(\frac{10}{d(|z|-2000)}\right)^{10}.
-\]
-The endpoint growth of the centered boxes is canceled by the shift $d$ of the indicator. Multiplying by $|z|^2$ gives a decreasing bound, so the far contribution is below $.000114$. Including $2cd$, the total is below $.00554$, contradicting (13).
-\end{proof}
-
-\section{A sine test below the quarter power}
-
-\begin{theorem}
-For $L=\log t$ and $u_p=\log p/(bL)$, every sufficiently high standard zero at $t>0$ of depth at most $.420$ satisfies
-\[
- \max_{0\le\tau\le10^5}
- \left|\frac1L\sum_{10^{-9}\le u_p\le .345}
- \frac{\lambda_f(p)\log p}{p}\sin(t\log p) F_\tau(u_p)\right|
- >1.28\cdot10^{-8}.                                            \tag{17}
-\]
-In particular the largest prime used is at most $t^{.23}$.
-\end{theorem}
-
-\begin{proof}
-Use the variables of Section 20 with $U=.345$, $A=3U$, $q=1-c$, $z=.28$. We prove (13) in these new ranges with $\eta=2\cdot10^{-8}$ and frequency cap $10^5$. Splitting at $U$ now requires retaining two large jumps. Split the real density there too, keeping only the probability $\mu_0$ of jumps up to $U$ with intensity $R(u)du/u$. The large factor in (14) becomes the transform of
-\[
- \delta_0+J+J*J/2,\qquad J(du)=\mathbf1_{(U,A]}(u)(R(u)+iI(u))du/u ,
-\]
-up to a nonzero scalar. Three large jumps cannot reach the open test interval. The small imaginary factor is still $\exp(iD)$.
-
-First drop this small imaginary factor. Write $k_x(y)=y^{-c}e^{-xy}M(-c;q;xy)$ without the gamma divisor, so $k_z\le k_x\le y^{-c}$ on $(0,A]$. Set
-\[
- W_* =\frac{U^q}{2qU k_z(2U)}\left(1+\frac q{1+q}\right),
- \qquad \lambda=1/W_* .
-\]
-For $U<s\le2U$ we have $\int_U^s k_x(s-u)du/u\le W_* k_x(s)$. Indeed put $r=s-u$ and bound $1/(s-r)$ by its chord $(1+r/U)/s$. The resulting ratio is bounded by
-\[
- \frac{(1-U/s)^q}{q s^c k_z(s)}
- \left(1+\frac{s-U}{U}\frac q{1+q}\right),
-\]
-which increases with $s$. Consequently the real single-jump contribution at $y\le A$ pays for the addition of $\lambda(R_1+R_2)$ inside the double integral with its factor $1/2$. Here $R_j=R(u_j)$, $I_j=I(u_j)$. The disk bound gives
-\[
- R_1 R_2-I_1 I_2+\lambda(R_1+R_2)
- \ge 2p^2-2(c-\lambda)p\ge -(c-\lambda)^2/2,\qquad p=\sqrt{R_1R_2},
-\]
-since $|I_1I_2|\le p(2c-p)$. This joint estimate is essential to the constants.
-
-At fixed sum $v=u_1+u_2$ the two logarithmic weights give density $G(v)=2\log(v/U-1)/v$, increasing and concave on $[2U,3U]$ by differentiation. Thus for $2U<y\le A$,
-\[
- \int_{2U}^y k_x(y-v)G(v)dv\le
- \int_0^U r^{-c}G(A-r)dr
- \le C_*:=\frac{U^q}q G\left(A-\frac{Uq}{1+q}\right).
-\]
-The last step is Jensen's inequality. Before convolution with $\mu_0$, the real kernel therefore dominates $(k_z(A)-(c-\lambda)^2 C_*/4)/\Gamma(q)$ throughout $(0,A]$. Since $\mu_0[0,1]\ge1-2cU$ by the expected jump sum, the main pairing against the Section 20 test with $n=7$ is at least
-\[
- q(1-2cU)\big(k_z(A)-(c-\lambda)^2 C_*/4\big)>.000940 .
-\]
-For the error put $T_*=10^5$, $h=(A-1)/(2n)$, $B=2c\log 3$. If the proposed signal fails, $|D(it)|\le\eta t$ up to $T_*$. Beyond it, $|\exp(iD(it))-1|\le6t^{1.4}$ by Section 20. The large factor has total variation at most $1+B+B^2/2$. Bounding the sinc modulus by $\min(1,1/(ht))$ therefore gives error at most
-\[
- \frac{1+B+B^2/2}{\pi}\left[
- \eta e^{T_*\eta} h^{-1-c}\left(\frac1{1+c}+\frac1{n-1-c}\right)
- +\frac{6h^{-n}T_*^{c+1.4-n}}{n-c-1.4}\right]<.000477 .
-\]
-This contradicts vanishing. Finally cutting away $u<10^{-9}$ and rescaling costs as in Section 20, with $b(\eta-10^{-9}c)>1.28\cdot10^{-8}$. The fixed limiting witness frequency suffices on a countersequence.
-\end{proof}
-
-
-\begin{corollary}[Many dyadic prime sums of one sign]
-Let $L=\log t$. Under the same hypothesis, for one choice $\sigma\in\{-1,1\}$ at least $4\cdot10^{-17}L$ distinct powers $N$ of two with
-$t^{b\cdot10^{-9}}\le N<2N\le t^{.23}$ satisfy
-\[
- \sigma\sum_{N<p\le2N}\lambda_f(p)\frac{\log p}{p}\sin(t\log p)>5\cdot10^{-9}.
-\]
-For each such $N$ there is $N<X\le2N$ with
-$\sigma\sum_{N<p\le X}\lambda_f(p)\sin(t\log p)>5\cdot10^{-9}N/\log N$.
-\end{corollary}
-\begin{proof}
-Denote the signed sine sum before multiplication by $\sigma$ in the display by $D_N$. Freeze the extra weight of (17) at the left endpoint on each dyadic interval. Its derivative in $u$ is uniformly bounded for this fixed frequency cap, so Section 2 gives $o(1)$ total normalized error. The two partial boundary blocks also cost $o(1)$ by Cauchy--Schwarz and the absence of limiting atoms. Since $|F_\tau|\le1$, we obtain $\sum|D_N|>1.28\cdot10^{-8}L$ eventually (the proof of (17) has strict slack). There are fewer than $L$ blocks. By the prime number theorem $\sum_{N<p\le2N}\log p/p<1$ uniformly here for large $t$. Hence $\sum|D_N|^2\le L$ by Cauchy--Schwarz and the trace-square mass up to $.23$ in Section 2. In fact this last bound is at most $.25L$ eventually. Discard the blocks of size at most $5\cdot10^{-9}$ and choose the sign carrying at least half the remaining absolute sum. Cauchy--Schwarz gives at least $(3.9\cdot10^{-9})^2 L/.25$ such blocks. Partial summation with decreasing weight $\log p/p$ proves the last assertion.
-\end{proof}
-
-\section{Short-prime cancellation over separated heights}
-
-A variation estimate controls the exceptional set of (17) without fixing the frequency or the prime endpoints in advance. Write $L=\log T$, $v_p=\log p/L$, $d\nu_p=\log p/(Lp)$, and $H_L=(L/\log L)^{1/3}$. Here $d\nu_p$ denotes a weight. Fix $0<d<D$ and $r>2$. For complex coefficients $a_p$ on $d\le v_p\le D$ put
-\[
- V_r(t)=\sup_{\mathcal I}\left(\sum_{I\in\mathcal I}
- \left|\sum_{v_p\in I} a_p p^{-it}d\nu_p\right|^r\right)^{1/r},
-\]
-where each family consists of finitely many disjoint half-open subintervals of $[d,D]$, with either outer endpoint allowed. Different heights can choose different families.
-
-\begin{theorem}[Variation over prime intervals]
-For $J$ heights in $[-T,T]$ separated by $1/L$ there exists $c_0>0$ depending only on $d,D,r$ such that
-\[
- \sum_{j=1}^J V_r(t_j)^2
- \ll_{d,D,r} (1+Je^{-c_0H_L})\sum_{p}|a_p|^2d\nu_p.           \tag{18}
-\]
-\end{theorem}
-
-\begin{proof}
-We first record the uniform comparison for every interval $I\subset[d,D]$ and $|\Delta|\le2T$:
-\[
- \sum_{v_p\in I}p^{-i\Delta}d\nu_p
- =\int_I e^{-iL\Delta v}dv+O(e^{-c_1 H_L}).                 \tag{19}
-\]
-Here and below take $T$ sufficiently large. Smooth the indicator at width $\eta=e^{-\epsilon H_L}$ by a fixed smooth probability bump. Each boundary interval of length $O(\eta)$ has prime mass $O_{D}(L\eta+T^{-d/2})$ even on replacing primes by integers and using the harmonic sum. Prime powers of exponent at least two in the corresponding von Mangoldt sum cost $O(T^{-d/8})$ by absolute convergence of their logarithmic series at $3/4$. Use the Mellin shift of Section 16, equation (8), now for the smoothed indicator supported in $[d/2,2D]$. Its transform on the left line is bounded by
-\[
- O_{d,D}\left(\eta^{-4}(1+L|z|)^{-4}
-        \exp(-c_2 d H_L/2)\right)
-\]
-by four integrations by parts, with shift $-c_2 L^{-2/3}(\log L)^{-1/3}$ from [6]. The horizontal segments and right tails have polynomial savings in $T$ as in Section 16. Taking $4\epsilon<c_2 d/4$ absorbs all logarithmic losses and gives (19) after removing the smoothing.
-
-For each $j$ fix intervals $I_{jk}$ and scalars $b_{jk}$ with $\ell^{r'}$ norm at most one, $r'=r/(r-1)$. Form $g_j(v)=e^{it_jLv}\sum_k b_{jk}\mathbf1_{I_{jk}}(v)$. For Lebesgue measure their Gram matrix has bounded operator norm uniformly. Indeed for $f\in L^2[d,D]$ set
-\[
- G_j(y)=\int f(v)e^{-iyv}\sum_k\overline{b_{jk}}\mathbf1_{I_{jk}}(v)dv .
-\]
-Both $|G_j(y)|$ and $|G'_j(y)|$ are bounded by the respective Fourier integral variations for $f$ and $vf$, extended by zero. Disjoint intervals are allowed by inserting the gaps in the variation partition. Apply the local one-dimensional Sobolev inequality on the disjoint unit intervals centered at $t_jL$ to each $G_j$ and sum. The variation-norm Carleson theorem [8, Theorem 1.2] at $p=2$ and Plancherel bound the result by $O_{r,D}(\|f\|_2^2)$. This proves the Gram assertion by duality.
-
-For a fixed pair of heights, take the matrix of errors in (19) over intersections $I_{jk}\cap I_{i\ell}$. Its $\ell^1\to\ell^\infty$ norm is $O(e^{-c_1H_L})$. Crucially, absolute row and column sums are bounded independently of the numbers of intervals, by disjointness and the total masses of both measures. The $\ell^2$ operator norm is thus bounded. Interpolation gives an $\ell^{r'}\to\ell^r$ error $O(e^{-(1-2/r)c_1H_L})$. Contracting against the two coefficient vectors bounds each Gram entry error by this quantity. Summing rows of the resulting $J$ by $J$ error matrix and dualizing proves (18), since the maximizing choices may be made separately.
-\end{proof}
-
-\begin{corollary}
-Take $a_p=\lambda_f(p)$, or any fixed channel trace from Section 2. Outside $O_{f,d,D,r}(\epsilon^{-2})$ intervals of radius $1/L$ in $[-T,T]$, one has $V_r(t)\le\epsilon$ whenever $e^{-c_0 H_L/3}\le\epsilon\le1$, for sufficiently large $T$. In particular all the normalized sums on the left of (17) for $T/2\le t\le T$ are $O(\epsilon)$ outside this set, simultaneously in the indicated frequency range.
-\end{corollary}
-\begin{proof}
-The squared input norm is bounded by the unshifted second moment. Take a maximal separated set of heights exceeding the threshold, absorb the error term of (18), and cover by maximality. For (17) choose $d=b\cdot10^{-9}/2$ and $D=.23$. The endpoint changes with $t$ are allowed. The sine sum before inserting the weight is controlled by a single interval because the traces are real. The extra weights have uniformly bounded variation by the integral formula for $F_\tau$ and the fixed frequency cap. Apply partial summation and $L/\log t\sim1$.
-\end{proof}
-
-\paragraph{Why an exception can remain.}
-For arbitrary coefficients (18) must allow resonance at a prescribed height $t_0$ by taking $a_p=p^{it_0}$, or even real $a_p=\sin(t_0\log p)$ for the sine test at $t_0\asymp T$ and frequency zero, by (19). These examples are not Hecke traces. The exceptional intervals can depend on the coefficients, and we have no disjointness theorem between them and the zero ordinates. Also the compulsory extra zero of Section 22 need not meet the depth hypothesis of (17). Thus none of these deductions excludes the last exceptional height.
-\section{A fifth-power cutoff with no frequency parameter}
-
-We improve the range of Section 23 by charging the cost of a pair of jumps according to their sizes. A third jump now matters. The resulting amplitude is smaller, so the earlier test retains a quantitative advantage on its longer interval.
-
-\begin{theorem}\label{th:fifth}
-For every sufficiently high standard zero $\beta+it$ of depth at most $.420$, $L=\log t$, we have
-\[
- \max_{t^{10^{-11}}\le Y\le t^{1/5}}
- \left|\frac1L\sum_{t^{10^{-11}}<p\le Y}
- \frac{\lambda_f(p)\log p}{p}\sin(t\log p)\right|>4\cdot10^{-11}.
-\]
-\end{theorem}
-
-\begin{proof}
-Use Section 23 with $A=1.005$, $U=.30$, $z=.28$, $q=1-c$, $c=.696222$. We claim that (13) holds for this $U$ with $\eta=1.5\cdot10^{-9}$ and frequency cap $T_*=10^7$. In the local expansion the large-jump factor is now
-\[
- \delta_0+J+J^{*2}/2+J^{*3}/6,
-\]
-since $4U>A$. In the main kernel use depth $z$ throughout, retaining the correction $\delta_0+(z-x)e^{-xy}dy$ of (9). We may truncate that positive correction at $A$, leaving mass at most $1+zA$ and keeping the atom of mass one.
-
-\paragraph{Paying for pairs.}
-Write $k=k_z$ as in Section 23, still omitting $1/\Gamma(q)$. Use
-\[
- \lambda(s)=.211\exp(-1.95(s-.5)).
-\]
-For $U<s\le A-U$ we have $0<\lambda(s)<c$ and
-\[
- \lambda(s)\int_U^s k(s-u)\frac{du}{u}\le k(s).             \tag{20}
-\]
-Verification is given below. For a pair $u_1,u_2>U$ with $u_1+u_2<y\le A$, allocate $\lambda(y-u_1)R_1+\lambda(y-u_2)R_2$ inside the integral with factor $1/2$. By (20) the single term covers its total. Put $r=y-u_1-u_2$. The geometric mean of the weights equals $\lambda((y+r)/2)$. Thus by the disk inequality in Section 23 the corrected real integrand, before the factor $1/2$, is bounded below by
-\[
- -\tfrac12\big(c-\lambda((A+r)/2)\big)^2 .
-\]
-Since $G(v)=2\log(v/U-1)/v$ remains increasing up to $A$ (use $A/(A-U)>\log(A/U-1)$), the total pair loss is at most
-\[
- P_* =\int_0^{A-2U} k(r) G(A-r)\frac{(c-\lambda((A+r)/2))^2}4\,dr
- <.214779 .
-\]
-
-\paragraph{The third jump.}
-Every factor $R_j+iI_j$ lies in the disk centered at $c$ with radius $c$. The real part of a product of three such numbers is at least $-2c^3$. Indeed each modulus is at most $2c\cos\theta_j$ with $|\theta_j|\le\pi/2$. By concavity of $\log\cos$ their product is at most $8c^3\cos^3\theta$ at mean angle $\theta$. When $\cos(3\theta)<0$ use $-\cos^3\theta\cos(3\theta)=3w^2-4w^3\le1/4$ with $w=\cos^2\theta$. Zero factors need no estimate. Using $k(r)\le r^{q-1}$ and bounding each logarithmic denominator below by $U$, simplex integration gives total loss at most
-\[
- C_*=\frac{c^3(A-3U)^{q+2}}{3U^3q(q+1)(q+2)}<.025387.
-\]
-Thus the real kernel is positive throughout $(0,A]$ before applying either the correction or the small real jumps. Retain the correction atom and small jumps of total size at most one. The main pairing is at least
-\[
- q(1-2cU)\big(k(A)-P_*-C_*\big)>.001784 .
-\]
-If the claimed frequency test fails, the error estimate of Section 23 applies with $n=7$, $h=(A-1)/(2n)$, $B=2c\log(A/U)$, the new $\eta,T_*$, and total variation factor $(1+zA)(1+B+B^2/2+B^3/6)$. It gives less than $.001664$, a contradiction.
-
-\paragraph{Removing the frequency.}
-On $[0,U]$ the total variation of $F_\tau$ is at most $1/2+\log(3\cdot10^6)+2<18$ for $0\le\tau\le T_*$. Use $|F_\tau'|\le\tau/2$ up to $1/\tau$ and $1/u+2/(\tau u^2)$ thereafter, with the zero frequency understood separately. Hence partial summation and $|F_\tau|\le1$ give
-\[
- \sup_{0\le h'\le U}\left|\int_0^{h'}I(u)\,du\right|>\eta/19 .
-\]
-Return to $v=bu$ and remove $v\le10^{-11}$ at cost at most $10^{-11}c$. Since $b\eta/19-10^{-11}c>4\cdot10^{-11}$, a fixed limiting witness endpoint on any countersequence proves the assertion by Section 2.
-\end{proof}
-
-\paragraph{Verification of the scalar bounds.}
-In \texttt{checks/fifth.py} let $g_n$ be the degree $n$ truncation of $\sum_{j\ge0}(-zt)^j/(q)_j$. By (9), expanding $s^c/(s+z)$ at infinity, $g_5(t)\le t^c k(t)\le g_2(t)$ by alternating remainders. The quadratic is positive, decreasing and at most one on $[0,A]$. For (20) subdivide $[U,A-U]$ into 500 equal cells $[l,h']$. Bound the numerator by
-\[
- \lambda(l)\int_0^{h'-U}\frac{t^{q-1}g_2(t)}{l-t}\,dt
-\]
-and the denominator below by $(h')^{-c}g_5(h')$, using monotonicity of $k$. Expand the reciprocal through degree 17 and bound the remaining geometric tail using $g_2\le1$ and $t/l\le(h'-U)/l<1$. The maximum ratio is below $.977$. For $P_*$ use 500 equal cells, integrating $r^{q-1}$ exactly and bounding the quadratic and $G$ at left endpoints and the penalty at right endpoints. All comparisons use outward interval arithmetic.
-
-The variation estimate of Section 24 applies directly to the new prefix sums with $d=10^{-11}/2$ and $D=1/5$ on $[T/2,T]$. The cutoff improves the necessary prime range. It does not force cancellation at the particular height of a zero.
-\section{Four jumps and a shorter complex prime test}
-
-The sine test in Section 25 singles out the imaginary component. Allowing either component gives a shorter test and access to the coefficients of both the original and the reciprocal Dirichlet series. We keep $b=2/3$, $c=.696222$.
-
-\begin{theorem}\label{th:four}
-For every limiting standard profile centered at zeros of limiting depth at most $.420$, $P$ is nonzero on a set of positive measure in $(0,3/20)$. Consequently there are $0<d<D<3/20$ and $\epsilon>0$ such that at all sufficiently high positive ordinates $t$ of such zeros, with $L=\log t$,
-\[
- \max_{t^d\le Y\le t^D}
- \left|\frac1L\sum_{t^d<p\le Y}
-       \lambda_f(p) p^{-1-it}\log p\right|>\epsilon .
-\]
-Here and below the finite-height hypothesis is $(1-\beta)L\le .420$.
-\end{theorem}
-\begin{proof}
-Suppose $P(bu)=0$ almost everywhere up to $U=.225$. On scaling as in Section 20, $J(s)=H(s/b)/H(1/b)$ has a zero at $-x$, $0\le x\le z=.28$. Its inverse transform is supported on $[0,1]$. By (3) it is a nonzero constant times the convolution exponential of $P(bu)du/u$ on $u>U$. This follows by absolute convergence after any positive exponential damping. Except at zero it is locally a density, so there is no endpoint atom at one. Evaluating at $-x$ using compact support, the following quantity must vanish:
-\[
- 1+\sum_{j=1}^4\frac1{j!}
- \int_{u_i>U,\ \sum u_i\le1}
- \prod_{i=1}^j p(u_i) f(u_i)\,du_i,\quad
- f(u)=c e^{zu}/u,\quad p(u)=e^{(x-z)u}P(bu)/c .
-\]
-We have $|p|\le1$ and $5U>1$.
-
-Write $w(u)=\int_U^{1-u} f(v)dv$, taken as zero if $1-u\le U$. Use the baseline real first-order cost $-\int_U^1 f$. On the pair domain allocate the excess $1+\Re p(u)$ uniformly against $f(v)dv/w(u)$. This leaves an unused nonnegative excess when $w(u)=0$.
-
-The following two-variable inequality makes this allocation effective. For $|p|,|q|\le1$ and $a,b'>0$,
-\[
- \Re(pq)+\frac{1+\Re p}{a}+\frac{1+\Re q}{b'}
- \ge 1-\frac{(a+b'-1)_+^2}{2ab'} .                          \tag{21}
-\]
-Indeed with $h=1+\Re p$, minimize over $q$ and use $|p|\le1$. The lower bound becomes
-$h/a+1/b'-\sqrt{(1-1/b')^2+2h/b'}$.
-If $a+b'\le1$ this is minimized over $h\ge0$ at zero. Otherwise the tangent upper bound for the square root at squared argument $(a/b')^2$ gives (21).
-
-With $a=w(u), b'=w(v)$ the first two orders together with the atom therefore contribute real part at least
-\[
- 1-\int_U^1 f+
- \frac12\iint_{u,v>U,\ u+v\le1}
- f(u)f(v)\left(1-\frac{(a+b'-1)_+^2}{2ab'}\right)du\,dv .
-\]
-For order three, if $s=\sum u_i$ then $\prod u_i\ge U^2(s-2U)$ by expansion in $u_i-U$. Bound $U/(s-2U)$ by its chord on $[3U,1]$. Under uniform simplex volume the average chord value is $(1+3U/(1-2U))/4$. The absolute losses at orders three and four are at most
-\[
- \left(\frac cU\right)^3\frac{e^z(1-3U)^3}{36}
- \frac{1+3U/(1-2U)}4,\qquad
- \left(\frac cU\right)^4\frac{e^z(1-4U)^4}{576}.
-\]
-The resulting total lower bound exceeds $.0127$, a contradiction.
-
-For reproducibility, \texttt{checks/fourth.py} uses 600 equal cells, bounding the decreasing $f$ at both endpoints and rounding cell masses outwards to multiples of $10^{-10}$. Include cells entirely inside the triangle for the positive pair term and all intersecting cells for the loss. Use upper cell masses to bound $w$ at left endpoints. The loss function in (21) is nondecreasing in both arguments here because both are below one, as also checked in the script. This yields upper bounds $1.204980,.077684,.020815,.000022$ for the linear term, pair loss and last two losses, and a lower bound $.316247$ for the pair gain.
-
-Finally exhaust $(0,3/20)$ by nested closed interior intervals. A countersequence with prefix suprema tending to zero on these intervals would, by subtraction and Section 2, have a limit with zero mass on every interior subinterval. This proves the finite-height statement.
-\end{proof}
-
-\section{Simultaneous detection by Hecke coefficients and their inverse}
-
-Write $a_+(n)=\lambda_f(n)$ and let $a_-(n)$ be the Dirichlet coefficients of $1/L_1$. The local factors $1-\lambda_f(p)p^{-s}+p^{-2s}$ give
-\[
- a_-(n)=\sum_{d^2m=n,\ (d,m)=1}\mu(m)\lambda_f(m),
-\]
-with $\mu$ the ordinary M\"obius function. Put $Z_t=L_1(1+it+1/L)$, $L=\log t$.
-
-\begin{theorem}\label{th:coeff}
-There exist $0<d<D<3/20$ and $\delta>0$ such that for every sufficiently high positive standard zero ordinate of depth at most $.420$ both signs satisfy
-\[
- M_\pm(t):=\max_{t^d\le N\le t^D,\ N=2^k}\ 
- \max_{N\le X\le2N}
- \frac1N\left|\sum_{N<n\le X} a_\pm(n)n^{-it}\right|
- \ge\frac{\delta}{L}|Z_t|^{\pm1}.
-\]
-In particular $M_+M_-\ge\delta^2/L^2$ and $\max(M_+,M_-)\ge\delta/L$. The two witnessing blocks may differ.
-\end{theorem}
-
-\begin{proof}
-On a subsequence as in Section 2 let $B_\pm$ be the inverse transforms of $H^{\pm1}$ on the right half-plane. For $\psi\in C_c^\infty(\R)$,
-\[
- \langle B_\pm,\psi\rangle=
- \lim_{t\to\infty}\ Z_t^{\mp1}
- \sum_{n\ge1}a_\pm(n)n^{-1-it}\psi(\log n/L).                \tag{22}
-\]
-Indeed the series for both ratios converge absolutely on $\Re s=1$ in scaled coordinates. The absolute logarithm estimate of Section 2 gives uniform polynomial growth there for the ratios and their reciprocals. Fourier inversion with the rapidly decreasing transform of $e^v\psi(v)$ gives (22), in particular causality of both distributions.
-
-Neither $B_+$ nor $B_-$ can vanish on $(0,3/20)$. Otherwise write the corresponding distribution as a finite sum of delta derivatives at zero plus a remainder supported on $[3/20,\infty)$. Along the positive real axis its transform is a polynomial plus an exponentially small error. For the latter assertion, tilt the remainder by $e^{-v}$ to obtain a tempered distribution, then insert a smooth cutoff vanishing below $3/40$ and equal to one near its support. Formula (3) and $|P|\le c<1$ bound both transform moduli between $s^{-c}$ and $s^c$ for $s\ge1$. Hence the polynomial is a nonzero constant. Differentiating (3) gives
-\[
- vB_\pm=\pm B_\pm*(P(v)\,dv).
-\]
-On $(0,3/20)$ the right side is therefore a nonzero constant multiple of $P(v)dv$, contradicting Theorem~\ref{th:four}.
-
-If the asserted uniform constants failed, exhaust the open interval by nested closed intervals and take violating heights with $\delta\to0$. Pass to a fixed failing sign and a common limit. For any smooth test supported in the open interval, every intersecting dyadic block eventually has its left endpoint in the allowed range. Partial summation against $n^{-1}\psi(\log n/L)$ bounds the absolute normalized contribution of each block to (22) by $O_\psi(\delta/L)$. There are $O(L)$ blocks. This would make the corresponding distribution vanish throughout the interval.
-\end{proof}
-
-Thus it would suffice to prove $M_+(t)M_-(t)=o((\log t)^{-2})$ uniformly at the candidate heights for all fixed interior ranges. Neither a mean estimate allowing exceptional intervals nor the formal Dirichlet convolution identity gives this bound. The argument detects short sums over integers without requiring a separate estimate for primes, but does not prove cancellation at an isolated zero.
-\section{Five jumps via two simultaneous vanishing identities}
-
-\begin{theorem}\label{th:five}
-Sections 26 and 27 hold with $3/20$ replaced by $.13$.
-\end{theorem}
-\begin{proof}
-Suppose the limiting density vanishes up to $U=.195$ in the $u$ coordinate, so $bU=.13$. Keep $p,f,x,z$ from Section 26, put $R=1+\Re p$, and let $\mathcal E(g)=\delta_0+\sum_{j\ge1}g^{*j}/j!$. All jump densities below start at $U$. On shifting the argument by $-x$, $J(s-x)$ is a nonzero constant times the transform of $\mathcal E(fp)$ on a sufficiently far right line. This distribution is supported on $[0,1]$ and has total mass zero. Thus the real part of the mass formula in Section 26 vanishes, now including the fifth term.
-
-There is another identity with the same $p$. The primitive of $\mathcal E(fp)$ vanishing to the left of zero is a bounded function supported on $[0,1]$. Convolve it with its complex conjugate. The resulting continuous function vanishes at two. Factoring the convolution exponential gives
-\[
- 0=(K*\mathcal E(2fR))(2),\qquad
- K(y)=\big(y_+*\mathcal E(-2f)\big)(y),                       \tag{23}
-\]
-where $y_+$ denotes the positive-part function. All series here are locally finite. The numerical bounds justified below are
-\[
- K\ge0\quad(0\le y\le 2-U),\qquad
- K\ge 1/40\quad(2U\le y\le 2-2U).
-\]
-Put $E=\int_U^{1-U}fR$. Keeping the first two jump terms in (23), restricting their variables to $[U,1-U]$, gives
-\[
- \int_U^{1-U} f(u)R(u) K(2-u)du+E^2/40\le -K(2)/2.
-\]
-In particular, by the tangent at $E=.085$,
-\[
- \int_U^{1-U} fR\,(20 K(2-u)+.085)du\le -10K(2)+.085^2/2.     \tag{24}
-\]
-This allows more than the original single-term budget in (21), at a controlled cost. Add the left side of (24) to the first identity and subtract its upper bound to obtain a lower bound for the original real mass. In (21) use $a=w(u)/g(u)$ and $b'=w(v)/g(v)$ with $g(u)=1.085+20K(2-u)$. Define $T_j$ as the integral of $\prod f(u_i)$ over $\sum u_i\le1$ divided by $j!$. If $D$ is the integrated loss in (21), including the pair factor $1/2$, the lower bound is
-\[
- 1-T_1+T_2-T_3-T_4-T_5-D+10K(2)-.085^2/2.                  \tag{25}
-\]
-The integer calculation below gives a lower bound greater than $.0047$, contradicting vanishing. The compactness and coefficient arguments now apply unchanged.
-\end{proof}
-
-\paragraph{Verification of (25).}
-Here are details to reproduce \texttt{checks/fifth-jump.py}. Put $h=10^{-4}$ and $B=10^{14}$. For the paired calculation truncate $2f$ at two, and for the single calculation truncate $f$ at $1+5h$. Replace each density by linear interpolation on this closed grid interval, zero outside. The $L^1$ error is at most $40h^2/8$ since both densities are convex with derivative variation at most 40 (integrate the linear interpolation remainder against the second derivative). Move the interpolant to grid points by rounding each variable independently to its two adjacent nodes with probabilities preserving its mean. The endpoint samples are used at full weight before applying the stencil. The resulting nodal masses are the integrals against linear hats, hence the interior stencil $(1,4,1)/6$ on the values times $h$, with endpoint stencil $(2,1)/6$.
-
-The script uses integer floors at scale $B$, evaluating $e^{zu}$ through degree 16. On $0\le zu\le.56$ the omitted tail is below $10^{-17}$. Thus each final nodal mass is low by at most $10/B$. The convolution recurrence divides by the order $j$ and rounds down by less than $1/B$ per node. Packing integers into base $2^{128}$ is exact by the checked total mass bounds. Including interpolation and input rounding, the mass norm perturbation before barycentric rounding is below $6\cdot10^{-8}$, with total mass below 4.2. More precisely, compare the two densities before rounding, then their projections, then the floored masses. Projection contracts total variation. In the exponential the accumulated mass error is at most
-\[
- e^{4.2}\big(6\cdot10^{-8}+10(20001)/B\big)<5\cdot10^{-6}
-\]
-by telescoping the powers and propagating each recurrence error with subsequent factorial denominators. This estimate compares rounded variables with rounded variables.
-
-For the change from continuous to rounded variables in $K$, a ramp is affine except at its kink. At order $j$ conditional mean preservation is exact outside $|y-\sum u_i|\le jh$ and the pointwise error is at most $jh$ inside. The continuous sum density before division by $j!$ is bounded by $8(4.2)^{j-1}$ by the supremum bound on $2f$. Hence the error summed over orders is at most $16h^2(1+4.2)e^{4.2}$. Adding twice the mass error still costs less than $.0001$. The discrete ramp convolution is linear between nodes. Subtracting $.0001$ throughout gives a lower envelope on $[U,2]$, and below $U$ use $K(y)=y$. For the single identity shift the sum cutoff to $1-jh$ for the positive pair and $1+jh$ for the negative terms. This bounds the effect of rounding the variables without any regularity assumption on a step function. Allow another $.0001$ for mass error.
-
-Finally use cells of width $5h$ on $[U,1-U]$, upper rectangles for $f,w$ and the minimum lower envelope for $K$ on each reflected cell. Round the ratios up to multiples of $1/B$. They are below one, so the monotonicity from Section 26 applies. Include all cells meeting the open pair triangle. The single expression before its $.0001$ allowance exceeds $.082441$, $D<.028905$, and $K(2)>-.004513$. The script compares the combined bound by integer arithmetic.
-
-\section{Synchronizing the two coefficient ranges}
-
-\begin{theorem}
-For any $\epsilon>0$ and $r>(1+\sqrt5)/2$, the conclusion of Section 27 holds with $D<.13$ and witnessing blocks $N_+,N_-$ satisfying
-\[
- |\log N_+-\log N_-|<\epsilon L,\qquad
- r^{-1}<\frac{\log N_+}{\log N_-}<r .
-\]
-The constants and the starting height may depend on both parameters.
-\end{theorem}
-\begin{proof}
-Consider the positive parts $S_\pm$ of the supports of $B_\pm$ in $(0,.13)$. They are nonempty by Theorem~\ref{th:five}. They have the same infimum. Indeed if either has a gap at zero, Section 27 implies that its distribution starts with a nonzero atom and has no other terms in the gap. The convolution identity $B_+*B_-=\delta_0$ then forces the reciprocal atom and the same gap for the other distribution. A positive common infimum gives a common point by relative closedness.
-
-Suppose both accumulate at zero. We show that in every sufficiently small initial interval there are points of opposite supports within factor $r$. Otherwise work in an interval where every opposite pair has ratio of larger to smaller at least $r$. There are then consecutive points $a<b$ of opposite colors in the union, meaning no point lies strictly between them. To obtain these, start with two oppositely colored points, take the first occurrence of the upper color after the lower point and then the last lower color before that occurrence. Relative closedness and the separation give both extrema.
-
-Cut both distributions in the common gap $(a,b)$, retaining their initial parts. One truncated support ends at $a$, the other at most at $a/r$. Their convolution agrees with $\delta_0$ below $b$ by causality. But its support ends at most at $a+a/r<ra\le b$. Thus these compact distributions would be exact inverses. Their entire transforms have exponential type and no zeros, hence are exponentials of affine functions by Hadamard factorization. Polynomial growth on vertical lines makes the slopes real, so both distributions are point masses. This contradicts accumulation at zero.
-
-Choose such a pair in an interval of length less than $\epsilon$, or take the common positive first point. Small neighborhoods preserve both strict inequalities. Choose a smooth test in each neighborhood with nonzero pairing against its corresponding distribution. To obtain uniformity, if the conclusion failed, exhaust $(0,.13)$ as in Section 27, send the proposed lower constant to zero and pass to a limiting profile. The two tests for this limit give the two lower bounds simultaneously by (22) and dyadic partial summation, since all intersecting blocks lie in slightly enlarged neighborhoods for large heights. This contradicts failure.
-\end{proof}
-
-\paragraph{Reciprocal cancellation after weighting.}
-Unweighted convolution cancels identically away from one. With one logarithm on each factor there is instead the exact identity
-\[
- (v B_+)*(v B_-)=- (P\,dv)*(P\,dv).
-\]
-It follows by multiplying the differentiated transforms from Section 27. The right side cannot vanish on $(0,.26)$ by the Titchmarsh convolution theorem applied to $P$ cut off at $.26$: its support starts at twice the initial support point of $P$, which is strictly below $.13$ before doubling. There is no atom at zero. Consequently some smooth $\psi$ supported in $(0,.26)$ has a nonzero subsequential limit of
-\[
- \sum_{m,n\ge1}\frac{a_+(m)a_-(n)}{(mn)^{1+it}}
- \frac{\log m\log n}{L^2}\psi\left(\frac{\log(mn)}L\right).
-\]
-Indeed (22) passes to tensor products on a compact box containing the contributing triangle, by Fourier inversion in both variables, and the normalizations cancel. This gives a bilinear cancellation target. It does not identify the two blocks, give constants uniform as $\epsilon\downarrow0$, or rule out the exceptional ordinate.
-\section{A single oscillation in the prime number theorem}
-
-Here is an arithmetic consequence of the isolation and two-height estimates. We use the original standard function at a fixed form. Write
-\[
- \Theta_f(X)=\sum_{p\le X}\lambda_f(p)\log p,\quad
- s=\sqrt{\log X},\quad C=2\sqrt{.420},\quad C'=1.378.
-\]
-For $\rho=\beta+i\gamma$, $\gamma>1$, put $l=\log\gamma$, $d_\rho=(1-\beta)l$ and
-\[
- B_\rho(s)=(1-\beta)s+l/s.
-\]
-Call the zero active at $X$ if $B_\rho(s)<C$.
-
-\begin{theorem}\label{th:osc}
-At sufficiently large $X$ at most one positive-ordinate zero is active, with multiplicity. Uniformly,
-\[
- \Theta_f(X)=-2\Re\sum_{\rho\ {\rm active}}\frac{X^\rho}{\rho}
-                  +O_f(Xe^{-C s}).                            \tag{26}
-\]
-In particular $\Theta_f(X)\ll_f Xe^{-2\sqrt{.348}\,s}$. The set without an active zero has lower density at least $.229$ in the variable $\log\log X$, using Lebesgue measure on that axis.
-\end{theorem}
-
-\begin{proof}
-Activity implies $2\sqrt{d_\rho}\le B_\rho(s)<C$. Bounded ordinates eventually drop out by nonvanishing on the one-line. Even the enlarged windows $B_\rho(s)\le C'$ for zeros with $d_\rho\le.420$ are eventually pairwise disjoint. Otherwise along a sequence of intersections put $a_i=l_i/s$, $a_1\le a_2$. They are bounded above and away from zero by Section 20 and the window condition. Pass to limits of $a_i,d_i$. Section 19 gives $l_2>2l_1$ at large heights, so the ordinates separate and (10) applies with $q=\lim a_2/a_1$. But
-\[
- 3-\sqrt3\le\tfrac23(a_1+a_2)(d_1/a_1+d_2/a_2)
- \le\tfrac23(a_1+a_2)(2C'-a_1-a_2)
- \le\tfrac23(C')^2<3-\sqrt3
-\]
-in limiting notation.
-
-In $\log s$ the two windows have common center $\log(l/\sqrt{d_\rho})$ and half-lengths $\operatorname{arcosh}(C/(2\sqrt{d_\rho}))$ and $\operatorname{arcosh}(C'/(2\sqrt{d_\rho}))$. The ratio is at most its value at $.348$, which is less than $.771$. Indeed $u\mapsto\operatorname{arcosh}((C'/C)\cosh u)$ exceeds $u$ and has derivative at most one. The enlarged intervals have bounded lengths, so partial intervals at the ends of a long averaging range cost only $O(1)$. This proves the density claim since $\log\log X=2\log s$.
-
-For clarity we give details passing to the sharp prime sum. Write $b_f(p^k)=(\alpha_p^k+\beta_p^k)\log p$ for the coefficients of $-L_1'/L_1$, zero elsewhere. Section 2 with its unshifted square measure gives
-$\sum_{n\le Y}|b_f(n)|^2\ll_f Y\log^2(2Y)$
-by removing the factor $1/n$ and using $\log p\le\log Y$. Thus the higher powers contribute $O_f(X^{3/4}\log^2 X)$ by counting them and using Cauchy--Schwarz.
-
-Average the full sum through $Xe^{hu}$ against a fixed smooth probability density supported in $0<u<1$, with $h=e^{-4s}$. The cost is $O_f(X\log X\sqrt h)$ by the same square bound. Write $W(z)$ for the average of $e^{huz}$. Mellin inversion gives the integral of
-$(-L_1'/L_1)(z)X^z W(z)/z$ on the two-line with measure $dz/(2\pi i)$. Move to $\Re z=-1/4$. On the new line the functional equation and absolute convergence on the reflected line bound the logarithmic derivative by $O_f(\log(2+|\Im z|))$. For horizontal sides take heights tending to infinity at distance $\gg_f 1/\log(2+|\Im z|)$ from the zero ordinates by the unit-interval count. The local partial fraction formula then costs at most a squared logarithm. Throughout the strip $W(z)\ll_N(1+h|\Im z|)^{-N}$ by integration by parts. Hence the horizontal integrals vanish, the new integral is $O_f(X^{-1/4}(1+s)^2)$, and the origin and possible trivial zeros on the imaginary axis cost $O_f(1+\log X)$ including coincidences. The remaining residues are $-X^\rho W(\rho)/\rho$ at the nontrivial zeros.
-
-Set $T=e^{10s}$. Above $T$ in absolute height the unit-interval count and $N=2$ give $O_f(X(1+s)(hT)^{-2})$. Through $T$ the zeros with $1-\beta>3/s$ cost $O_f(Xe^{-3s}(1+s)^2)$ by summing reciprocal heights (the finitely many zeros with $|\gamma|\le1$, including any real zeros, eventually satisfy $1-\beta>3/s$ by nonvanishing at $1$ and contribute $O_f(X^{1-c})$ for fixed $c>0$). The rest number $O_f(1)$ by Section 16 at fixed $M=30$, or independently by [3, Theorem 1.2] with fixed conductor bound. Thus each inactive term and its conjugate cost $O_f(Xe^{-Cs})$, since $|W|\le e^h$. The bounded ordinates are absent from this last set eventually. For the active pair, activity implies $l/s<C$, hence $|\rho|\ll e^{Cs}=o(h^{-1})$ since $C<4$, so $W(\rho)=1+O(h|\rho|)$, giving (26). The uniform bound follows from $B_\rho(s)\ge 2\sqrt{d_\rho}$.
-\end{proof}
-
-\begin{corollary}[Recovery of the limiting depth below isolation]
-Let $D$ denote the liminf of standard zero depths at positive heights tending to infinity. If $D<.420$, then
-\[
- \limsup_{X\to\infty}
- \frac{\log(|\Theta_f(X)|/X)}{\sqrt{\log X}}=-2\sqrt D
-\]
-with $\log 0=-\infty$. The same holds on restricting to either sign of the prime sum.
-\end{corollary}
-\begin{proof}
-For the upper bound use $d_\rho\ge D-\epsilon$ eventually in (26). For the reverse choose $d_\rho\to D$ and start at $\log X=l^2/d_\rho$. There $B_\rho=2\sqrt{d_\rho}$ and the zero is active with fixed slack. Changing $\log X$ by at most $2\pi/\gamma$ makes $X^{i\gamma}/\rho$ real with either chosen sign while changing $B_\rho$ by $o(1)$. The error in (26) is exponentially smaller than the resulting main term. No existence of such a sequence is asserted.
-\end{proof}
-
-Thus for $0<d<.420$ the estimate $\Theta_f(X)\ll_f X\exp(-2\sqrt{d\log X})$ would imply $D\ge d$. The density conclusion alone cannot supply the uniform estimate.
-\section{Short Hecke sums in a common prime oscillation}
-
-Use the notation of Sections 27--30 and put
-\[
- A_\pm(X;N,Y)=\sum_{N<n\le Y}a_\pm(n)\Theta_f(X/n),\qquad N\le Y\le2N.
-\]
-The coefficients are real. The same phase can detect both sums, even though the blocks and their complex arguments can differ.
-
-\begin{theorem}
-Fix $\kappa>0$. For a sufficiently high standard zero $\rho=\beta+it$ with
-$d=(1-\beta)L\le.420-\kappa$, put $X_0=\exp(L^2/d)$ and $X=X_0e^{\theta/t}$, $0\le\theta\le2\pi$. For any fixed $B>0$, uniformly for $2N\le t^B$ and some $\nu=\nu(\kappa)>0$,
-\[
- A_\pm(X;N,Y)=-2\Re\left(\frac{X_0^\rho e^{i\theta}}{\rho}
-       \sum_{N<n\le Y}a_\pm(n)n^{-\rho}\right)
-       +O_{f,B,\kappa}\left(\frac{X_0^\beta}{t}t^{-\nu}\right).
-\]
-For any fixed parameters of Section 29 there are blocks as there and endpoints $Y_\pm$ such that on a common interval of angles of length $\pi/6$,
-\[
- |A_\pm(X;N_\pm,Y_\pm)|\gg
- \frac{X_0^\beta}{tL}|Z_t|^{\pm1}.
-\]
-Constants here may also depend on the parameters of Section 29.
-\end{theorem}
-\begin{proof}
-Write $s_0=L/\sqrt d$. Throughout the sum $\sqrt{\log(X/n)}=s_0+O_B(1)$, so $B_\rho$ there is $2\sqrt d+o(1)$ uniformly. The slack below $C$ is bounded away from zero. Apply (26) termwise. The absolute coefficient sums $\sum_{n\le t^B}|a_\pm(n)|/n$ are polynomially bounded in $L$. Indeed shift the exponent to $1+1/L$ at cost $e^B$, then majorize both Euler products by exponentiating the absolute logarithmic series of Section 2. Since
-\[
- X_0e^{-Cs_0}/(X_0^\beta/t)=e^{-(C-2\sqrt d)s_0},
-\]
-this absorbs all summation losses. Replacing $e^{\beta\theta/t}$ by one costs a further $O_B(t^{-1})$ times a polynomial in $L$ relative to $X_0^\beta/t$, using $n^{1-\beta}\le e^{.420B}$.
-
-Use the two blocks of Section 29. Partial summation with $n^\beta$ bounds the unweighted twisted maximum of Section 27 before division by $N$ by $2(2N)^\beta$ times the maximum modulus of the corresponding $\rho$-weighted sum. Thus the latter exceeds or equals $\delta|Z_t|^{\pm1}/(4L)$ for suitable endpoints. Bisect the two required rotations modulo $\pi$ along the shorter arc. At distance at most $\pi/12$ from this midpoint both projections have absolute cosine at least $1/2$. Choose a representative interval in $[0,2\pi]$. Both $Z_t$ and its reciprocal are polynomially bounded in $L$, so the errors are negligible.
-\end{proof}
-
-In particular the evaluations at $0,\pi/2$ recover the two components of each rotated sum up to the stated error. There is also a formulation with no zero ordinate in the statistic.
-
-\begin{corollary}
-Fix $\epsilon>0$, $r>(1+\sqrt5)/2$. Let $\mathcal M(X)$ be the maximum of
-\[\sqrt{|A_+(X;N_+,Y_+)A_-(X;N_-,Y_-)|}/X\]
-over dyadic blocks and endpoints as above with
-\[
- e^{\sqrt s}\le N_\pm\le e^{.085s},\quad
- |\log N_+-\log N_-|\le\epsilon s,\quad
- r^{-1}\le\log N_+/\log N_-\le r .
-\]
-For $D$ as in Section 30,
-\[
- \min\left\{C,-\limsup_{X\to\infty}\frac{\log\mathcal M(X)}s\right\}
- =2\sqrt{\min\{D,.420\}} .
-\]
-\end{corollary}
-\begin{proof}
-For any positive $\eta$, (26) bounds $|\Theta_f(V)|/V$ by a constant times
-$\exp(-(2\sqrt{\min\{D,.420\}}-\eta)\sqrt{\log V})$ for large $V$, by the eventual depth bound. Here $\sqrt{\log(X/n)}=s+O(1)$ and the absolute sums cost only powers of $s$ by the preceding argument with $t=e^s$. This proves the lower bound on the capped decay rate. If $D<.420$, take $d\to D$ in the theorem with fixed slack. The blocks qualify since $L/s=\sqrt d+o(1)$, $.13\sqrt{.420}<.085$, and the lower exponent of Section 29 is fixed positive. The normalizations cancel in the geometric mean, yielding $\mathcal M(X)\gg e^{-2\sqrt d\,s_0}/L$. This gives the other direction.
-\end{proof}
-
-\section{Large values near the ordinate on interior lines}
-
-Allow $0<h=h(t)\le1/2$ with $R=hL\to\infty$. Set
-\[
- K(u)=\frac\pi4\operatorname{sech}^2(\pi u/2),\quad
- V_t(u)=\frac{|L_1(1-h+i(t+hu))|}{|Z_t|},\quad
- G(t)=\int_\R K(u)\frac{\log^+V_t(u)}{R}\,du .
-\]
-Here $K$ is a probability density. This section uses the single-zero bound of Section 20 independently of the coefficient tests and the prime number theorem of Sections 27--31.
-
-\begin{theorem}
-Along any sequence of positive standard zero ordinates $t\to\infty$ with depths tending to a finite $d_*$,
-\[
-                 \liminf G(t)>\frac{.232}{d_*}.
-\]
-For sufficiently high zeros of depth at most $.420$,
-\[
- \left|\left\{v\in[-h,h]:
- |L_1(1-h+i(t+v))|\ge |Z_t|t^{2h/5}\right\}\right|>.34(2h).
-\]
-The outer bars denote Lebesgue measure. If $R/\log L\to\infty$, both assertions also hold with $|Z_t|$ replaced by one. In particular at $h=1/2$ the absolute threshold is $t^{1/5}$ on a unit interval.
-\end{theorem}
-\begin{proof}
-We have $V_t(u)=|H_t(-R+iRu)|$. Before taking the limit in the three-lines argument of Section 2, for each fixed $\eta>0$ one has
-\[
- \log^+ V_t(u)\le N\log(2+R(1+|u|))+O_{f,\eta}(1)
- +\frac{1+R}{1+L/2}\left((1/3+\eta)L+O_f(\log L)\right).
-\]
-Indeed divide by $(2-z)^N$ as there and interpolate the two boundary suprema. Thus after division by $R$ the bound is $2/3+2\eta+o(1)$ on compact sets with an integrable majorant against any exponentially decaying density. The same estimates after division hold for the absolute version when $\log L=o(R)$ since $|\log|Z_t||=O_f(\log L)$. In that case the averages differ by $o(1)$. Pass to a subsequence attaining the lower limit $g\in[0,2/3]$ and a profile $H$ of Section 2.
-
-We claim the support contracts to $[0,g]$. Apply the strip Poisson majorant to $\log^+|H_t|$ between $-hL$ and 1 in the scaled coordinate. Polynomial vertical growth for each fixed $t$ suffices, by truncation on rectangles whose horizontal sides have exponentially small harmonic measure. At a fixed point $\sigma+i\tau$, $a=1-\sigma>0$, $W=1+hL>a$, the left kernel at vertical offset $y$ is
-\[
- \frac{\sin(\pi a/W)}{2W(\cosh(\pi y/W)+\cos(\pi a/W))}.
-\]
-It has mass $a/W$ by linear interpolation. Divide by this mass and change variables to $u=(y+\tau)/R$. The resulting densities converge to $K(u)$ and are dominated by $O_{a,\tau}(e^{-c|u|})$ for large $R$ and some absolute $c>0$. By the preceding bound replacing the densities by $K$ costs $o(1)$ in the normalized average, even for these varying integrands. The left contribution is therefore $(aR/W)(G(t)+o(1))=ag+o(1)$.
-
-The right kernel has a minus in place of the plus and is $\ll a/(a^2+y^2)$ for $W\ge2a$, by the quadratic lower bounds for $\cosh x-1$ and $1-\cos(\pi a/W)$. Section 2 bounds the right contribution by $O_f(1+\log(2+|\tau|+a))$, by substituting $y=au$. Thus with constants independent of the fixed point after passage to the limit,
-\[
- |H(z)|\le C_f(2+|z|)^N\exp(g(1-\Re z)_+),
-\]
-using Section 2 directly on $\Re z\ge1$. Paley--Wiener gives the claim.
-
-If $g=0$, $H$ is a polynomial, constant by (3) and $|H(x)|\le x^{.696222}$ for real $x\ge1$, contradicting $H(1)=1$ and $H(-d_*)=0$. Otherwise put $b=g$. Then $H(z/b)/H(1/b)$ has unit support bound, density $P(bu)$ in (3) of modulus at most $.696222$, and a zero at $-bd_*$. The first comparison of Section 20, equation (16) and the first row following it, uses only these normalized data and excludes $bd_*\le.232$. This proves the strict inequality.
-
-For depths at most $.420$ let $E$ denote the large-value set without the interval restriction, and $m=\int_E K$ in the $u$ coordinate. The pointwise estimate above gives
-\[
- G(t)\le 2/5+(2/3-2/5)m+o(1)
-\]
-in the upper-limit sense, first keeping $\eta$ and then sending it to zero. By compactness of the depths and the first assertion, $\liminf m>4/7$. Returning to $v=hu$, outside $[-h,h]$ the available mass is $1-\tanh(\pi/2)$. Inside, a set of length $2hq$ has mass at most $\tanh(\pi q/2)$ by centering it. Consequently
-\[
- \liminf q\ge\frac2\pi\operatorname{artanh}
- \left(4/7-1+\tanh(\pi/2)\right)>.34 .
-\]
-\end{proof}
-
-A uniform bound $G(t)\le .232/.420+o(1)$ for even one admissible choice of $h$ would exclude all sufficiently high zeros in the indicated range. Interpolation gives only $2/3$. The proof needs $R\to\infty$ and does not give this measure estimate at a fixed multiple of $1/L$.
-
-\section{Companions on every intermediate scale}
-
-Write $x=(1-\beta)L$, $y=(\gamma-t)L$, $z=x+iy$ for all nontrivial standard zeros, with multiplicities, and take $t$ to be a positive standard zero ordinate of depth at most $.420$. The target itself has $y=0$. The word isolation in Section 19 concerns a fixed depth cap. The following companions are allowed to be deeper. Unlike the density asymptotic of IV.G, the lower bounds below have no exceptional scales.
-
-\begin{theorem}
-For $U\to\infty$, $U=o(L)$, on each side separately there are at least $.0028 U$ zeros satisfying
-\[
-             U/3<\pm y<U,\qquad 0<x<|y|/2 .
-\]
-For $A\to\infty$, $2B=o(L)$, $J=\log(B/A)\ge1$, on each side at least $.030 AJ$ zeros satisfy
-\[
-          A/2<\pm y<2B,\qquad 0<x<|y|/J .
-\]
-The bounds hold eventually along every such sequence. In particular the first holds simultaneously for $U_0\le U\le\delta L$ for some $U_0<\infty$ and $\delta>0$, by diagonal contradiction.
-\end{theorem}
-
-\begin{proof}
-Use the notation of IV.G and set
-\[
- d_t(V)=1-\sum_{|z|>V}\frac{x}{|z|^2},\qquad K_x(y)=\frac{x}{x^2+y^2}.
-\]
-First we show for every $V\to\infty$, $V=o(L)$ that
-\[
-      29/105-o(1)\le d_t(V)\le 1/3+o(1).                     \tag{27}
-\]
-We recall the needed estimates to specify the range of uniformity. The real-part formula and absolute Euler bound (IV.G (6)) give
-\[
- \sum K_{x+s}(y-w)=1+O_f(1/s+1/L)
- \quad(1\le s\le L/4,\ |w|\le L).
-\]
-The count in $|z|\le V$ is $O_f(V)$ for $1\le V\le L/4$, and $\sum_{|z|>V}|z|^{-2}\ll_f1/V$ there, by that formula and the unit-interval count. At $s=1,w=0$ replacing the outer kernels by $x/|z|^2$ costs $O_f(1/V)$. The disk inequality IV.G (3) retains all zeros in $|z|\le V$ for each fixed small disk parameter and large $t$. Subtraction and then letting the disk parameter decrease gives the upper bound.
-
-For the lower bound take a convergent subsequence of $d_t(V)$ and a limit $H$ of Section 2. Use a fixed continuity radius $M$ for its divisor. For any fixed $\sigma>0,\tau\in\R$, the completed real-part formula at $1+i t+(\sigma+i\tau)/L$ gives
-\[
- \sum_{|z|\le M} K_{x+\sigma}(y-\tau)
- =d_t(M)+\Re(H_t'/H_t)(\sigma+i\tau)+O_{f,\sigma,\tau}(1/M+1/L)
-\]
-for $M>2(1+\sigma+|\tau|)$, by the same tail estimate. In particular the limit divisor satisfies $\sum x/|z|^2<\infty$ by the formula at $\sigma=1$, the local count and the positive lower depth bound. Taking $t$ to infinity and then $M$ to infinity therefore yields, with the sum now over the limit divisor,
-\[
- \Re(H'/H)(\sigma+i\tau)=-d_0+\sum K_{x+\sigma}(y-\tau),
- \qquad d_0\le\lim d_t(V).
-\]
-Indeed the difference on the right defining $d_0$ converges, independently of the evaluation point by the displayed error, and $d_t(M)\le d_t(V)$ eventually.
-
-The support of $H$ is contained in $[0,2d_0]$. To see this, Hadamard factorization of the order at most one function with zeros $-x+iy$ gives
-\[
- \frac{|H(-\sigma+i\tau)|}{|H(\sigma+i\tau)|}
- =e^{2d_0\sigma}\prod_z
- \frac{|x-\sigma+i(\tau-y)|}{|x+\sigma+i(\tau-y)|}
- \le e^{2d_0\sigma}.
-\]
-The exponential coefficient follows by taking $\sigma\downarrow0$ at $\tau=0$ in the logarithmic derivative identity, since the real parts of the genus-one corrections sum absolutely. The polynomial bound on the right half-plane follows from Section 2 on $\Re s\ge1$ and the original support bound on the bounded strip. Apply Paley--Wiener. As in Section 32 the support cannot have length zero, and the unit support comparison gives $2d_0\cdot .420>.232$. This proves (27).
-
-We give a transfer estimate usable even when the test interval spans an increasing number of scales. Let $[a,b]$ be a positive interval with $a\to\infty$, $b=o(L)$ and let $m$ be any probability density there. Choose $s=\sqrt[3]a$, $r=s^2$ and $R=\sqrt{bL}$. Set $X=x+s$. The contribution to the averaged real-part formula from $|z|\le r$ is $O_f(r/a)$ by the count and distance, and that from $|z|>R$ is $1-d_t(R)+O_f((b+s)/R)$. Thus in the annulus $r<|z|\le R$,
-\[
- \sum\int K_X(y-w)m(w)\,dw=d_t(R)+o(1),\qquad
- \sum K_X(y)=d_t(R)-d_t(r)+o(1),
-\]
-where the second error is $O_f(s/r)$. Reflection treats the other side. If all points outside a desired box in the annulus satisfy
-\[
- \int K_X(y-w)m(w)\,dw\le C K_X(y)
-\]
-for a fixed $C\ge1$, each remaining point costs at most $\pi\|m\|_\infty$. Hence the number in the box is at least
-\[
- \frac{1/3-2C/35-o(1)}{\pi\|m\|_\infty},                     \tag{28}
-\]
-since $1/3-29/105=2/35$. We need the lower bound at the inner radius and the upper bound at the outer radius.
-
-First use uniform density on $[.425U,.61U]$. For $y$ outside $(U/3,U)$ the ratio of the two kernels is bounded by $\max(1,y^2/(y-w)^2)$. For $y\le0$ use one. For $0<y\le U/3$ the second expression increases in $y$ for every test point $w$, and for $y\ge U$ it decreases. At either corresponding band edge $Y$ it dominates one for every $w$ since $0<w<2Y$. Its average there is $Y^2/((Y-a)(Y-b))<5$. For $x\ge|y|/2$ the ratio is at most $1+y^2/X^2\le5$. Thus (28) gives the first assertion.
-
-Next take $m(w)=1/(Jw)$ on $[A,B]$. For $y\le A/2$ the ratio is at most one. For $y\ge2B$ it is at most four. Elsewhere when $x\ge y/J$ the average excess of the ratio over one is bounded by
-\[
- \frac1J\int_0^{2y}\frac{2y-w}{X^2+(y-w)^2}\,dw
- =\frac{2y}{JX}\arctan(y/X)\le\pi .
-\]
-Here we retained the positive part only. Take $C=1+\pi$ in (28). The errors there are uniform in $J$ since the averaged kernels use probability measures and $C$ is fixed. This proves the second assertion.
-\end{proof}
-
-For example take $A=L^{1/4}, B=L^{1/2}$. The relative depth cap is $4/\log L$, tending to zero. Neither count puts a second zero under the fixed depth cap $.420$, so neither contradicts Section 19. A single empty band as in the first assertion along a sequence would now suffice to rule out that sequence of targets.
-\section{Two companions at bounded depth and a limit of linear tests}
-
-The preceding result confines many companions on growing scales. Here we return to fixed scales and bound depth and ordinate separately. The companions need not have the reflection property of Section 22.
-
-\begin{theorem}
-At every sufficiently high positive standard zero ordinate $t$ of depth at most $.420$ there is a distinct standard companion in each of the following two open rectangles in $(x,|y|)$, where $x=(1-\beta)\log t$ and $y=(\gamma-t)\log t$:
-\[
-\begin{array}{c|c}
- x & |y|\\ \hline
- (0,5.625)&(2.7,9)\\
- (0,18)&(9,27)
-\end{array}
-\]
-Both have $(1-\beta)\log\gamma>.420$. They may be on the same side.
-\end{theorem}
-
-\begin{proof}
-Work in the unit support coordinates of Section 20. Thus $z=(2/3)(x-iy)$, the limiting target is $z_0\le a=.28$, and $p(u)=P(2u/3)$ has modulus at most $c=.696222$. Every other limiting point has $\Re z\ge a$ by Section 19 and local convergence with multiplicities. By the real-part identity of Section 33 after dilation, for $s>0$
-\[
- \sum_z\Re\frac1{s+z}=d-\int_0^\infty e^{-su}\Re p(u)\,du,
- \qquad d\le1/2 .
-\]
-For real coefficients $w_j$ define
-\[
- R(z)=\sum_{j=1}^n w_j\left(\frac{s}{s+z}\right)^j,\qquad
- f(u)=s e^{-su}\sum_{j=1}^n w_j\frac{(su)^{j-1}}{(j-1)!}.
-\]
-Here $R$ is the Laplace transform of $f$. Differentiation of the identity gives
-\[
- \sum_z\Re R(z)=d f(0)-\int_0^\infty f(u)\Re p(u)\,du.          \tag{29}
-\]
-All differentiated sums converge absolutely locally by the inverse-square bound. The first-order term is summed in real parts.
-
-For each row below the rational data in \texttt{checks/rectangles.py} certify $f\ge0$ and
-\[
- R(a)-cR(0)-f(0)/2>.0016,\quad
- \Re R(z)\ge0\quad\text{if }\Re z\ge a
- \text{ and }z\notin\{\Re z<X,\ g<|\Im z|<Y\}.
-\]
-\[
-\begin{array}{c|ccccc}
- &s&n&X&g&Y\\\hline
- 1&12&21&15/4&9/5&6\\
- 2&16&14&12&6&18
-\end{array}
-\]
-Indeed the script uses the coefficients as integers divided by a million. It checks the polynomial in $su$ on the positive ray by its sign at zero and exact real root counting. For the second sign it multiplies $\Re R$ by $|s+z|^{2n}$ on the boundary. In the upper half-plane test the vertical line at $a$ on $[0,g]$ and $[Y,\infty)$, the vertical line at $X$ on $[g,Y]$, and both horizontal segments from $a$ to $X$ at heights $g,Y$. Each polynomial has positive starting value and no roots there. Reflect and apply the harmonic minimum principle on the full exterior in $\Re z\ge a$, using $R\to0$ at infinity.
-
-The target contributes at least $R(a)$ by monotonicity, while the entire right side of (29) is at most $f(0)/2+cR(0)$. Thus some other point contributes negatively for each test. The open boxes are disjoint, and local convergence transfers their witnesses to finite heights by contradiction. Section 19 supplies the strict own-scale depth assertion.
-\end{proof}
-
-\subsection{Why the linear test alone cannot reach the isolation threshold}
-
-Consider only the real-part identity with $d=1/2$, the disk bound $|p|\le c$ and positivity of the remaining zero measure. Allow a continuous measure in place of the other zeros. Even the identity at every complex evaluation point in the open right half-plane permits a single atom at $a$ with all remaining mass on $\Re z=2.7$, corresponding to original depth $4.05$. This gives an obstruction to using (29) alone, including arbitrary combinations of these tests.
-
-Put $X=2.7$, and let $G(u)=e^{Xu}(e^{-au}-c)$ on $[0,1.3)$. Continue it as a step function with the following left endpoints and values, zero from $3.95$ onward:
-\[
-\begin{array}{c|rrrrrr}
- u&1.30&1.35&1.40&1.45&1.50&1.70\\
- 10^4G&-445&-4207&-8990&-15000&-19335&-15541\\ \hline
- u&1.75&2.75&2.80&3.45&3.90&3.95\\
- 10^4G&4026&-2002&-2669&1217&546&0
-\end{array}
-\]
-Define
-\[
- p(u)=e^{-Xu}G(u)-e^{-au},\qquad
- \lambda(y)=\frac1\pi\left(\frac12-\int_0^\infty G(u)\cos(yu)\,du\right).
-\]
-Then $|p|\le c$ and $\lambda\ge0$. For the first assertion the lower envelope $e^{Xu}(e^{-au}-c)$ decreases beyond $1.3$, so only left endpoints need checking. The upper envelope exceeds two there. For the second assertion \texttt{checks/relaxation.py} uses interval arithmetic. The initial segment has a single maximum at $\log((X-a)/(cX))/a$. Including the jumps the variation is below 12, so integration by parts bounds the absolute cosine integral by $12/|y|$ beyond 25. On $[0,25]$ evaluate the elementary integrals on the mesh $1/40$, with upper bound $.495$. The second derivative costs at most $2\int_0^4 u^2du=128/3$, so the linear interpolation error is below $.0034$.
-
-For $\sigma>0$ and real $\tau$ the Poisson integral of a cosine gives
-\[
- \Re\frac1{\sigma+i\tau+a}
- +\int_\R\Re\frac1{\sigma+i\tau+X+iy}\lambda(y)\,dy
- =\frac12-\int_0^\infty e^{-\sigma u}p(u)\cos(\tau u)\,du .
-\]
-Fubini applies since $G$ is integrable and the Poisson kernel has finite mass. This verifies the entire family of identities at once. The measure has infinite mass at a fixed depth. It fails the depth counts of Section 16 and is not the divisor of an entire function. The construction leaves open tests using discreteness, those counts, the full support condition or additional arithmetic relations.
-\section{A finite test beyond the linear comparison}
-
-In the unit support coordinates of Section 34 let $J(s)$ denote the normalized entire profile, $J(1)=1$. For a complex density $p$ as there define
-\[
- b_k=\int_0^\infty p(u)e^{-u}\frac{u^{k-1}}{(k-1)!}\,du,\quad
- A_0=1,\qquad n A_n=\sum_{k=1}^n (b_k-\tfrac12\mathbf1_{k=1})A_{n-k}.
-\]
-These integrals are absolutely convergent. For $k\ge2$, differentiation of the complex logarithmic derivative gives $b_k=-\sum_z(1+z)^{-k}$, with the convention $J(-z)=0$. Thus the recursion uses the trace powers of a Hilbert--Schmidt diagonal operator, with the first coefficient fixed separately. Normal convergence follows from the local count, or from the differentiated Hadamard product.
-
-\begin{proposition}
-For every genuine profile and every $n\ge1$,
-\[
- |A_n|\le16e^n(2n+4)^2/(2n)^n.
-\]
-For the continuous example of Section 34, $|A_{19}|>9.66\cdot10^{-17}$ while the bound is below $4.86\cdot10^{-18}$. In particular at least one of the first nineteen complex moments of any genuine profile differs from that example by more than $10^{-19}$ in modulus.
-\end{proposition}
-\begin{proof}
-Near zero, (3) gives
-\[
- e^{-w/2}J(1-w)=\exp\left(-w/2+\sum_{k\ge1}b_k w^k/k\right)
- =\sum_{n\ge0} A_n w^n.
-\]
-We give a uniform type estimate. For $\Re s\ge1$, put $D=|s-1|$. In (3) majorize the numerator by $e^{-u}\min(Du,2)$. Splitting at $1/(1+D)$ and one bounds the absolute logarithm by $c(1+2\log(1+D)+2/e)$, so $|J(s)|\le4(1+D)^2$. For $\sigma>0$, Section 33 gives $|J(-\sigma+it)|\le e^\sigma |J(\sigma+it)|$ after scaling. On $|\Re s|\le1$ apply the maximum principle to $e^{(s-1)/2}J(s)/(2+s)^2$, damping first by $e^{\epsilon s^2}$ and then letting $\epsilon$ decrease to zero. The boundary bound is eight, and the compact support gives polynomial growth in the strip. Together these estimates give
-$|e^{-w/2}J(1-w)|\le16(4+|w|)^2 e^{|w|/2}$.
-Use the circle $|w|=2n$.
-
-For the example, the script \texttt{checks/newton.py} integrates the steps and initial segment exactly up to interval evaluation of exponentials, using
-\[
- \int_v^\infty e^{-du}u^{k-1}\frac{du}{(k-1)!}
- =d^{-k}e^{-dv}\sum_{j=0}^{k-1}(dv)^j/j!.
-\]
-For stability interpolate linearly between the two moment lists. The power series along the segment is majorized coefficientwise in absolute value by $(1-w)^{-2}$ since $|b_k|\le c$. Differentiating with respect to the interpolation parameter bounds the change at degree 19 by $\sum_{k=1}^{19}(20-k)/k$ times the largest moment change. This sum is below 53, proving the asserted separation.
-\end{proof}
-
-The continuous comparison already failed the depth count. The point here is a finite obstruction using only prime integrals and the support bound. The test excludes a neighborhood of that particular example. It does not exclude all profiles with a zero at depth $.420$.
 \section*{Sources}
 \small
 [1] M. Jutila and Y. Motohashi, \href{https://arxiv.org/abs/math/0505399}{Uniform Bound for Hecke $L$-Functions}, (1.1).\\[3pt]
@@ -1715,4 +953,429 @@ The continuous comparison already failed the depth count. The point here is a fi
 {[7]} H. Kim and F. Shahidi, \href{https://arxiv.org/abs/math/0409607}{Functorial products for GL(2) times GL(3) and the symmetric cube for GL(2)}.\\[3pt]
 {[8]} R. Oberlin, A. Seeger, T. Tao, C. Thiele and J. Wright, \href{https://arxiv.org/abs/0910.1555}{A variation norm Carleson theorem}, Theorem 1.2.\\[3pt]
 IV.F and IV.G are the companion drafts \emph{Near-edge Maass zeros force companions on multiple scales} and \emph{Vertical density near a Maass edge zero and a limit of positivity arguments}. The latter supplies the disk estimate and the remote prime identity.
+
+\clearpage
+\phantomsection\addcontentsline{toc}{part}{IV.G  Local density and certificates}
+\renewcommand{\theHsection}{G.\arabic{section}}
+\renewcommand{\theHtheorem}{G.\arabic{theorem}}
+\renewcommand{\theHequation}{G.\arabic{equation}}
+\setcounter{section}{0}\setcounter{theorem}{0}\setcounter{equation}{0}
+\markright{\small Heated Weil forms \quad / \quad IV.G \qquad Local density and certificates}
+\noindent{\color{ink}\Large\bfseries IV.G\quad Local density and certificates}\par
+The numbering in this appendix is local. The main text strengthens some of these intermediate bounds. Consult Section 2 here for the disk bound and Section 9 for rational verification.\par
+\noindent\textbf{Abstract.} For a fixed level-one Hecke--Maass cusp form we obtain the asymptotic zero-free constant $0.192$ by feeding auxiliary depth bounds back into separate channel tests (Sections 9--10). An edge zero at bounded logarithmic distance would force a nearly constant vertical density on both sides at all but boundedly many intermediate dyadic scales, for each fixed accuracy. For two zeros of comparable positive ordinates at bounded height separation of at least $25/\log T$, the mean scaled depth exceeds $.281$. A limiting formula also forces simultaneous signed biases on several prime intervals. We construct a nonarithmetic entire function exhibiting this density and an edge zero while satisfying a continuum analogue of prime positivity. This identifies a limitation of the local tests. We do not exclude the dense case.
+
+\section{Statements}
+Fix a level-one Hecke--Maass cusp form $f$ with real spectral parameter, in the normalization centered at $1/2$. Put $L=\log|t|$, and for each nontrivial zero set $x=(1-\beta)L$, $y=(\gamma-t)L$, $z=x+iy$. Zeros are counted with multiplicity. For a radius $U$ put
+\[
+ d_t(U)=1-\sum_{|z|>U}\frac{x}{|z|^2}.
+\]
+The sum converges at fixed $t$. The following results concern sufficiently large heights depending on the form and fixed parameters.
+
+\begin{theorem}[Preliminary unrestricted height-aspect bound]
+Every zero at sufficiently large $|\gamma|$ satisfies
+\[
+                (1-\beta)\log|\gamma|>0.17285 .
+\]
+\end{theorem}
+
+\begin{theorem}[Density on both sides]
+Suppose $t$ is a zero ordinate with $x_0\le M$, for a fixed $M>0$. Uniformly for $L^{1/4}\le U\le L^{1/2}$,
+\[
+             \frac{.0393}{M}-o(1)\le d_t(U)\le\frac13+o(1).
+                                                               \tag{1}
+\]
+For every fixed bounded interval $I$, $\eta>0$ and $\epsilon>0$, all but $O_{f,I,\eta,\epsilon}(1)$ dyadic $U$ in that range satisfy
+\[
+ \left|\frac1U\#\{0<x\le\eta U,\ y/U\in I\}
+          -\frac{d_t(U)}{\pi}|I|\right|<\epsilon .               \tag{2}
+\]
+One can use any fixed finite list of intervals simultaneously.
+\end{theorem}
+For example, for $M=1$, each of $[U,2U]$ and $[-2U,-U]$ in scaled height must contain at least $.012\,U$ zeros of depth at most $\eta U$ on the good scales. The coefficient $d_t(U)$ can vary with the radius. No density prediction for an individual preassigned scale is intended.
+
+Theorem~\ref{th:tilt} below strengthens the first bound to $.191$ and gives the final pair constants. Section 10 gives the final constant $.192$. The weaker preliminary bound is retained to show the starting point of the argument.
+\section{The disk bound}
+Use $L_j$ for the symmetric powers $j=1,2,3$ and $L_0=\zeta$. Put $P_j(\sigma,v)=-\Re(L'_j/L_j)(\sigma+iv)$. We use the level-one lifting, pole and nonvanishing facts detailed in IV.F. At prime powers the symmetric traces are $X_0=1$, $X_1=X$, $X_{j+1}=XX_j-X_{j-1}$ with $X=\alpha_p^r+\beta_p^r$ real. The trace-square sum with weights $(\log p)p^{-r(1+u)}$ is $1/u+O_f(1)$ by Rankin--Selberg. Write
+\[
+  (\mu_1,\mu_2,\mu_3)=(1/3,3/5,1).
+\]
+The critical-line upper bounds $L_j(1/2+iv)\ll_{f,\epsilon}(2+|v|)^{\mu_j+\epsilon}$ follow respectively from Jutila--Motohashi [1], Lin--Nunes--Qi [2, Corollary 1.2] for the self-dual spherical symmetric square, and convexity. Interpolation gives exponent $2\mu_j(1-\sigma)+\epsilon$ on $[1/2,1]$, using absolute convergence just to the right of one. All bounds are for a fixed form.
+
+Let $v=kt+O(1)$ with fixed positive integer $k$, $0<u\le C/L$, and take zeros of $L_j$ with $|1-\beta|+|\gamma-v|\le\eta$ for small fixed $\eta$. Denote their sum of kernels by
+\[
+ N_j(u,v;\eta)=\sum_{\rm near}\frac{1+u-\beta}{(1+u-\beta)^2+(v-\gamma)^2}.
+\]
+The real logarithmic derivative obeys
+\[
+             P_j(1+u,v)+N_j(u,v;\eta)
+       \le(\mu_j+O_f(\eta^2)+o(1))L .                          \tag{3}
+\]
+Indeed, center a disk of radius $r\in[1/5,1/4]$ at $s=1+u+iv$, choosing a zero-free circumference. Differentiation of the Poisson--Jensen formula gives
+\[
+ P_j(1+u,v)=
+ -\frac1{\pi r}\int_0^{2\pi}\cos\theta\log|L_j(s+re^{i\theta})|\,d\theta
+ -\sum_{|\rho-s|<r}\Re\left(\frac1{s-\rho}-\frac{\overline{s-\rho}}{r^2}\right).
+\]
+Each summand with the outer minus removed is nonnegative. On the right semicircle the Euler lower bound for the logarithm is $-O_f(1+|\log(r\cos\theta)|)$ by Cauchy--Schwarz on the logarithmic series. On the left use the interpolated upper bound, with exponent $\epsilon$ if the point is right of one. The integral of $\cos^2$ on the left is $\pi/2$, giving the coefficient $\mu_j$ on sending $\epsilon$ to zero. The near set has $O_f(\eta L)$ members for fixed $\eta$ and large $L$, by the ordinary real-part formula at $1+\eta+iv$ and the Euler bound $O_f(1/\eta)$. Hence its reflection corrections cost $O_f(\eta^2 L)$.
+
+For two shifts $0<u,u'\le C/L$, the left side of (3) changes by $O_{f,\eta,C}(1)$. In the ordinary real-part formula all remaining kernels have derivatives bounded by $O_\eta((1+|v-\gamma|^2)^{-1})$. Sum by the unit-interval zero count. This observation is used before taking $\eta$ to zero.
+
+\section{Numerical exclusion}
+For clarity we reproduce the test from IV.F with the new disk constants. For zeta, $P_0(1+u,kt+O(1))=o(L)$ uniformly on the stated range by the Vinogradov--Korobov region [3]. Indeed compare the ordinary kernel sum with that at $u=L^{-4/5}$, where the Euler estimate suffices. The nearby kernels change by relative $O(L^{-4/5}L^{2/3}(\log L)^{1/3})$ and the distant ones in total by $O(L^{1/5})$. At $u=s/L$ for fixed $s>0$ the trace-square moment and the cosine-square moment then imply
+\[
+                 |P_j(1+s/L,v)|\le(.708+o(1)) L/s.             \tag{4}
+\]
+Here $\cos^2\theta=(1+\cos 2\theta)/2$ gives the factor $1/\sqrt2<.708$.
+
+Let $g(v)=(1-v^2)(1-dv^2+ev^4)$ on $[-1,1]$ and zero outside, $G(u)=\int g(v)g(v+u)dv$, $F=G/G(0)$. The probability $d\nu(y)=|\widehat g(y)|^2dy/(2\pi G(0))$ has transform $F$ in angular convention and density $O((1+|y|)^{-4})$. Average every harmonic at $1+L^{-2}+i(kt+y/(RL))$ against $\nu$. In the prime sum this inserts the same nonnegative multiplier $F(\log(p^r)/(RL))$ for each harmonic. The polynomial
+\[
+       (a+b\cos(2\theta)+X\cos\theta+c_0 X_2)^2
+\]
+therefore gives a nonnegative weighted sum of the averaged logarithmic derivatives with $\theta=t\log(p^r)$. The unshifted term has pole coefficient $A=a^2+b^2/2+c_0^2+1/2$ by the trace-square identities and regularity of $L_2$ at one. The shifted non-zeta coefficients are
+\[
+ (j,k,p)=(1,1,B),\ (1,3,b),\ (2,2,1/2+2bc_0),\ (3,1,2c_0),
+ \qquad B=2a+b+2c_0 .
+\]
+Use $XX_2=X_3+X$. Shifted zeta terms are $o(L)$. Tails $|y|>\epsilon_f RL$ contribute $o(L)$ by absolute series bounds $O_f(L^2)$ and decay of the density. For bounded physical shifts choose $\epsilon_f$ small enough for the unshifted Laurent expansions.
+
+If $x_0\le Z$, retain its kernel in the first entry of (3). It is enough to do so on $|y|\le\eta RL/2$ and then restore the omitted kernel tail at cost $o(L)$. The Laplace integral of the averaged kernel divided by $L$ is $R\int_0^2 F(u)e^{-R(x_0+1/L)u}du$. The pole uses $x_0=0$. Sending $\eta$ to zero after the height limit gives the necessary bound
+\[
+ R\int_0^2F(u)(B e^{-RZu}-A)du\le \sum p\mu_j+o(1).           \tag{5}
+\]
+With $(R,a,b,c_0,d,e)=(4.73,.610,.434,.275,.392,.050)$ at $Z=.17083$ the excess is greater than $.00010$. For $j=2,3$ apply the square $(X_j+\sqrt2\cos\theta)^2$ instead. After dividing by $2\sqrt2$ use $(A,B)=(1/\sqrt2,1)$ and right side $\mu_j$. At $R=9.10\mu_j$, $Z=.0393/\mu_j$, $(d,e)=(.307,.032)$, the left side exceeds $1.002\mu_j$. Thus we may use lower bounds $\delta_j/L$ for the depths of near zeros, with $(\delta_1,\delta_2,\delta_3)=(.1708,.065,.039)$.
+
+\paragraph{Additional mass.}
+Write $C_j=(P_j+N_j)/L$ at $u=L^{-2}$. It has the same value up to $o(1)$ at $s/L$ for fixed $\eta$. Exclude the target from $N_j$ in the first entry only, denoting the number excluded by $m=1$ or $0$. At $s/L$ the remaining sum divided by $L$ is at least $C_j-(.708+m)/s-o(1)$ by (4). At $L^{-2}$ it is at least $\delta_j/(\delta_j+s)$ times that amount by the ratio of positive kernels. Hence after subtracting the retained target separately we may replace each cost in (5) by
+\[
+ \mu_j-\frac{\delta_j}{\delta_j+s}\left(\mu_j-\frac{.708+m}{s}\right).
+\]
+Indeed the coefficient of $C_j$ is positive, so use (3) and let $\eta$ decrease to zero. Take $s=10,4,2.4,1.5$ respectively. At $Z=.17285$ the corrected excess exceeds $.00013$. This proves Theorem 1. The companion rational script integrates $G(u)=\int_{-1}^{1-u}g(v)g(v+u)dv$ exactly and replaces $e^{-x}$ by its degree-31 Taylor lower bound for $x\ge0$. No optimization is required to check the inequalities.
+
+\section{Density of a hypothetical cluster}
+Return to the original form and write $K_b(a)=b/(b^2+a^2)$. Uniformly for $1\le s\le L/4$ and $|w|\le L$ the real-part formula gives
+\[
+ \sum_\rho K_{x+s}(y-w)=1-P_1(1+s/L,t+w/L)/L+O_f(1/L)
+                         =1+O_f(1/s+1/L).                    \tag{6}
+\]
+The first equality also holds for smaller positive $s$. Consequently $\#\{|z|\le V\}\ll_f V$ for $1\le V\le L/4$ by taking $s=V,w=0$. Beyond this range the unit-interval count gives $O_f((1+V/L)(L+\log(2+V)))$. In particular $\sum_{|z|>V}|z|^{-2}\ll_f 1/V$ when $1\le V\le L/4$.
+
+For fixed $\eta$, compare the sum outside the near set of (3) at $v=t$ with $\sum_{|z|>U}x/|z|^2$. The latter contains every such far term for large $L$, up to a total shift error $O_f(1/(\eta L))$ by the preceding tail estimate at $s=1$. Thus (3) gives the upper bound in (1) on letting $\eta\downarrow0$. Conversely the contribution from $|z|>U$ in (6), with $s=1/L$ and $w$ bounded, is $1-d_t(U)+O_{f,w}(1/U)$ by the same estimate. Therefore in the single-lift square test with $j=1$, we can replace $\mu_1$ by $d_t(U)$ while retaining the target. To justify integration, first restrict to bounded smoothing variables. On the remainder use (3) without other near zeros, retaining the target kernel when inside the near set. The resulting cost of replacing the coefficient there is bounded by a constant times the tail probability since $d_t(U)$ is bounded by (6) at $s=1$. Now grow the truncation. Taking $R=4.55\cdot .0786/M$ gives the lower bound in (1) by the same auxiliary integral in Section 3.
+
+\paragraph{A summable measure of horizontal spread.}
+For dyadic $U$ in the specified range put
+\[
+ E_U=\sum_{|z|\le U}\frac{x}{U^2}
+       +\sum_{|z|>U}\frac{Ux}{|z|^3}.
+\]
+Summing the geometric series separately gives $\sum_U E_U=O_f(1)$, since the contribution per zero is $O(x/|z|^2)$ for $|z|\ge1$ and $O(1)$ otherwise, controlled by (6) at $s=1$. In particular along any sequence with $E_U\to0$, for every fixed $K\ge1$ we have
+\[
+                 U^{-2}\sum_{|z|\le KU}x=o(1).
+\]
+This uses the second part of $E_U$ with a loss of at most $K^3$.
+
+\paragraph{Identification of the vertical limit.}
+On such a sequence pass to a subsequence with $d_t(U)\to d$ and a vague limit of $U^{-1}\sum_\rho\delta_{(x/U,y/U)}$ on the closed right half-plane. Local compactness follows from the counting bound, and horizontal spread forces the limit to be supported on $x/U=0$. Write its vertical measure as $\lambda$. For fixed $a>0,b\in\R$, use (6) at $s=aU,w=bU$. For $K>2(1+a+|b|)$ the tail outside $KU$ differs from $\sum_{|z|>KU}x/|z|^2$ by $O_{a,b,f}(1/K)$ by differentiation of the kernel. The annulus $U<|z|\le KU$ contributes $o(1)$ to the latter unshifted kernel sum by horizontal spread. Inside $KU$ pass to the vague limit along continuity radii. Letting $K$ grow gives
+\[
+               \int_\R K_a(v-b)\,d\lambda(v)=d .
+\]
+The Poisson approximate identity implies $\lambda=(d/\pi)\,dv$ (integrate against a compactly supported continuous test and use the linear mass bound on tails). Every box in (2), including its left edge in the closed half-plane, is now a continuity set. Actual zeros have $x>0$. If (2) failed on unboundedly many scales at some heights, summability would select a failing sequence with $E_U\to0$, a contradiction. This proves Theorem 2.
+
+\paragraph{A gap criterion.}
+For each fixed $M$ even one fixed nonempty interval of scaled ordinates that is empty in the stated thin strip on an unbounded number of dyadic scales contradicts (1)--(2). A finite menu of intervals is allowed by pigeonholing. Thus at a putative sequence of edge ordinates, large relative gaps cannot persist on arbitrarily many scales. The assertion concerns fixed $\eta>0$, with no uniform rate as $\eta$ decreases.
+
+\section{A necessary simultaneous bias at prime scales}
+The density conclusion uses only a local count. A global log-free density theorem gives an additional constraint. For integer $k\ge1$ define the real prime sum
+\[
+ B_t(k)=\frac1L\sum_{|t|^k<p\le |t|^{k+1}}
+ \frac{\lambda_f(p)\log p}{p}\cos(t\log p)
+              (k+1-\log p/L).
+\]
+Its natural absolute scale is bounded. Here the order of limits is important.
+
+\begin{theorem}[Simultaneous bias]
+Suppose $|t|\to\infty$ through ordinates with $x_0\le M$ fixed. On a single subsequence all $B_t(k)$ have limits $B(k)$. There is $\xi\in[.17285,M]$ such that for every fixed positive integer $J$, some $c>0$ and a set of positive integers $k$ with bounded gaps satisfy
+\[
+                    B(jk)\le-c e^{-\xi jk}\qquad(1\le j\le J).       \tag{7}
+\]
+The constants and the gap bound may depend on the subsequence. No uniform assertion for $k$ growing with $t$ is made.
+\end{theorem}
+
+\begin{proof}
+By (6) extract a vague limit $\mathcal Z$ of the scaled point sets $x+iy$ on compact sets, retaining multiplicities. Theorem 1 gives $x\ge.17285$ there and the chosen zero gives a real point of depth at most $M$. Thorner--Zaman [4, Theorem 1.2] at height $2|t|$ and fixed conductor gives for some finite $C_f$
+\[
+             \#\{x+iy\in\mathcal Z:x\le X\}\ll_f e^{C_f X}.
+\]
+Indeed first restrict $|y|$ to any fixed bound and use displacement $(X+1)/L$, then exhaust the limit plane. Hence there is a nonempty finite set at the smallest depth $\xi$, separated in depth from all remaining points.
+
+Consider the complex measure on positive $v$
+\[
+ \mathcal P_t=\frac1L\sum_{p,r\ge1}
+    \frac{(\alpha_p^r+\beta_p^r)\log p}{p^r}e^{-itr\log p}
+         \delta_{r\log p/L}.
+\]
+On intervals $[a,b]\subset[0,\infty)$ its total variation is at most $b-a+o(1)$ for fixed endpoints. Apply Cauchy--Schwarz to the zeta and Rankin--Selberg prime-power measures. Both positive measures after scaling tend to Lebesgue measure, since their Laplace transforms tend to $1/s$ for each real $s>0$ by the simple poles. Exponential tilting by $e^{-v}$ justifies the finite-measure continuity theorem. The $r\ge2$ portion tends to zero by the same inequality since $\sum_{p,r\ge2}(\log p)/p^r$ converges. Pass further to a vague limit $P(v)dv$, $|P|\le1$ almost everywhere. The variation bound on fixed intervals ensures convergence also for bounded piecewise continuous tests with compact support, including the one-sided weights defining $B_t(k)$.
+
+For $\Re s>0$, differentiating the Laplace transform and the Hadamard expansion of the completed function gives
+\[
+ \int v e^{-sv}P(v)dv=-\sum_{x+iy\in\mathcal Z}(s+x-iy)^{-2}.       \tag{8}
+\]
+Indeed the undifferentiated transform before passage to the limit is $-(L'_1/L_1)(1+it+s/L)/L$. Its derivative is the positive sum of inverse squares plus a vanishing gamma derivative. The tails of the sum are uniformly $O_s(1/V)$ outside radius $V$ for $L>4V$ by the count after (6). The prime tails are uniformly small by exponential tilting. The signs of $y$ in (8) reflect our choice $\gamma-t$.
+
+On $v>C_f$ we therefore have almost everywhere
+\[
+                 P(v)=-\sum_{x+iy\in\mathcal Z}e^{-xv+iyv}.         \tag{9}
+\]
+For a rigorous inversion, fix $\Re s=1$ in (8) and pair both sides as Fourier transforms against a smooth test supported in $v>C_f$. The inverse-square sum of absolute values is polynomially bounded in $|\Im s|$ by the linear radial count of $\mathcal Z$ and a dyadic tail. Hence termwise distributional inversion is valid. On the test support the resulting exponentials converge absolutely by log-free density. Cancel $v e^{-v}$. This argument does not require absolute convergence of (9) near zero.
+
+Put $D_\xi(y)=\int_0^1(1-u)e^{-\xi u+iyu}du$. Its real part is strictly positive: on $[0,\infty)$ the function $(1-u)_+e^{-\xi u}$ is a positive mixture of tents by convexity, with strictly positive second derivative on $(0,1)$. The cosine integral of a tent of length $a$ is proportional to $(1-\cos(ay))/y^2$ with the continuous value at zero. From (9), for some $\tau>0$,
+\[
+ B(k)=-e^{-\xi k}\Re\sum_{x=\xi} e^{iky}D_\xi(y)
+                     +O(e^{-(\xi+\tau)k}) .
+\]
+The finite phase vector $(e^{iky})_{x=\xi}$ returns to any neighborhood of the identity with bounded gaps. Indeed translation by the generating vector on the compact closure of its cyclic subgroup has dense forward orbits, and finitely many inverse translates of the neighborhood cover the group. Choose the neighborhood sufficiently small for the first $J$ powers to retain half the strictly positive aligned sum. Dropping finitely many initial returns proves (7).
+\end{proof}
+
+\paragraph{A precise remaining target.}
+For example, to exclude all bounded-depth sequences it suffices to find a fixed $J$ such that for every sufficiently large fixed integer $k$,
+\[
+ \liminf_{|t|\to\infty}\max_{1\le j\le J} B_t(jk)\ge0 .
+\]
+This is a sufficient condition, potentially as hard as the original problem. The theorem gives a simultaneous signed obstruction even when the target zero is not the rightmost one in its limiting configuration.
+
+\section{An entire model admitting the dense alternative}
+We now test which parts of this argument use genuine arithmetic. Put $b=1/2$, $q=1/5$, $w=b^{-1}\mathbf 1_{[0,b]}$ and
+\[
+ H(s)=1-q\int_0^b w(v)e^{-sv}dv .
+\]
+The function is entire of exponential type. It has a unique rightmost zero at $-M_0$, where $q(e^{bM_0}-1)=bM_0$, $M_0>0$. This follows by strict monotonicity of the integral on the real axis and the triangle inequality, with equality only for constant phase. The zero is simple. All other zeros are further left.
+
+\paragraph{The zeros.}
+Putting $u=bs-q$ yields $ue^u=-qe^{-q}$. Thus the zeros are $s_k=(q+W_k(-qe^{-q}))/b$ with the principal branch omitted because $s=0$ is spurious. Here $W_k$ are the branches of the Lambert function. For large $|k|$, with $A_k=\log q-q+(2k+1)\pi i$,
+\[
+ u_k=A_k-\log A_k+O(\log |k|/|k|).
+\]
+Indeed $u=A_k-\log u$ is a contraction on a disk of radius $2\log |A_k|$ about $A_k$ for large $|k|$, and every large solution lies in such a disk by taking the principal logarithm. Thus $-\Re s_k=b^{-1}\log|k|+O(1)$ and $\Im s_k=2\pi k/b+O(1)$. The count to depth $X$ is $O(e^{bX})$, consistent with an exponential density bound. At large radii the normalized vertical density is $b/(2\pi)$ on both sides, even in any fixed relative thickness. Here the density parameter is $d=b/2=1/4$.
+
+\paragraph{Explicit formula and continuous prime weights.}
+For $\Re s>0$ the real logarithmic derivative has the identity
+\[
+ \Re\frac{H'}H(s)=\sum_k\Re\frac{1}{s-s_k}-\frac b2 .
+\]
+Hadamard factorization gives the equality up to a real constant since the real parts converge absolutely. At positive real $s\to\infty$, $H'/H\to0$ and the sum tends to $b/2$ by the preceding asymptotics and Riemann summation of $1/(1+v^2)$. For example the terms beyond $|k|>Ks$ cost $O(1/K)+o(1)$ by the logarithmic bound on depths. On the same half-plane,
+\[
+ -H'/H(s)=-\int_0^\infty A(v)e^{-sv}dv,\qquad
+ A(v)=\sum_{n\ge1}q^n(v/n)w^{*n}(v).
+\]
+This is the differentiated logarithmic series. On the support $v/n\le b$ and $\|w^{*n}\|_\infty\le1/b$, hence $0\le A(v)\le q/(1-q)=1/4$.
+
+Even simultaneous polynomial positivity can coexist with this example. At each frequency $v$ use the probability measure
+\[
+ (1-2A(v)X\cos\theta)\,
+ \frac{\sqrt{4-X^2}}{2\pi}\,dX\,\frac{d\theta}{2\pi},
+ \qquad -2\le X\le2,\quad 0\le\theta<2\pi .
+\]
+The density is nonnegative. The $X_j$ are orthonormal for the semicircle law by $X_j(2\cos u)=\sin((j+1)u)/\sin u$. Thus the mean of $X_j\cos(k\theta)$ for nonnegative indices is one at $(0,0)$, $-A(v)$ at $(1,1)$, and zero otherwise. This realizes the desired signed Laplace coefficient with every nonnegative polynomial test at each frequency still nonnegative. The unshifted trace-square moments are all one.
+
+The model even gives a negative integral against the descending tent in every block $[k,k+1]$: $A(v)>0$ for all $v>0$ by choosing $n>v/b$. This sign concerns a continuous analogue only. The script \texttt{check-model.py} finds $M_0\simeq5.320798$ and a one-sided density $.079578$ at radius $500000$, compared with $1/(4\pi)$. It also evaluates the first three blocks using 23 convolution orders and separately the rightmost zero and 5000 conjugate pairs. For the first block both give approximately $-.00066344006$. These checks are illustrative.
+
+\paragraph{What the example rules out.}
+The local Poisson identity with constant background $b/2$, the vertical density conclusion, exponential counts by depth and these one-frequency positivity conditions together cannot prohibit an edge zero of bounded scaled depth. This example has no discrete Euler product, automorphic functional equation or actual common prime phases. It does not give a counterexample for a Maass form. A possible next test is to exclude the persistent signed bias over many logarithmic prime intervals using the actual Hecke coefficients. The construction shows why merely adding more nonnegative polynomials at each independent frequency is insufficient for that goal.
+
+\section{Multiplicity and pairs of ordinates}
+\begin{theorem}
+At sufficiently large height, a zero with $x\le1.049$ is simple and one with $x\le2$ has multiplicity at most two. Let $t_i$ be ordinates of zeros of the same form with $|t_i|\asymp T$, $L=\log T$, $x_i=(1-\beta_i)L$, and $h=L\,||t_1|-|t_2||$. Then eventually
+\[
+ \frac{x_1+x_2}{2}>
+ \begin{cases}
+ .253 & h\ge25,\quad ||t_1|-|t_2||\le C,\\
+ .2283 & h\ge25
+ \end{cases}
+\]
+where the first conclusion holds for every fixed $C$. In particular, among zeros with $x\le .253$ in any bounded interval of positive ordinates, the diameter in height is at most $25/L$.
+\end{theorem}
+\begin{proof}
+For multiplicity retain exactly $m$ copies in the first channel of (5), counting any others in the remainder. Multiply only the positive exponential term by $m$ and use $m$ also in the first additional-mass cost. With $d=.392,e=.050$, use the following data.
+\[
+\begin{array}{c|c|rrrr|c}
+m& Z&R&a&b&c_0&\text{lower excess}\\\hline
+2&1.049&1.29&.820&.493&0&.00005\\
+3&2&1&1.173&.253&.119&.0013
+\end{array}
+\]
+Here $\delta_1=.1728$ by Theorem 1, the other depths are unchanged and the four shifts are $6m+4,4,2.4,1.5$.
+
+By conjugation take both heights positive. Use the square of
+\[
+ a+b(\cos2\theta_1+\cos2\theta_2)+X(\cos\theta_1+\cos\theta_2)+c_0X_2
+\]
+with phases $t_i\log(p^r)$. Average each expanded harmonic with the same smoothing measure as before. Equivalently, multiply the original square by $F(\log(p^r)/(RL))$ before summation. Set
+\[
+ A=a^2+b^2+c_0^2+1,\qquad B=2(2a+b+2c_0),\quad
+ I(x)=R\int_0^2 F(u)e^{-Rxu}\,du.
+\]
+Each target frequency has coefficient $B/2$. The extra standard frequencies $3t_i,2t_i\pm t_{3-i}$ cost at most $6b\mu_1$. The symmetric-square frequencies $2t_i$ have weight $1/2+2bc_0$ each and $t_1\pm t_2$ have weight one each. The two cubic frequencies cost $4c_0\mu_3$. Coincidences do not affect this termwise upper bound. For shifts of size $O(T)$, (3) holds as an upper bound with $\log T$ in the cost by the same disk proof, using boundedness of the logarithmic derivative near the one-line at bounded heights. In particular the square-lift difference frequency costs $o(L)$ for bounded separation. Write $n=1$ in this case and $n=0$ for the general estimate.
+
+The only possibly small shifted zeta frequencies are $t_1-t_2$ and twice this, of weights $1,b^2$. At unbounded heights the zeta estimate of Section 3 applies with the logarithm of that height. At bounded heights subtract the pole, leaving a bounded function on compact pieces of the one-line. The normalized pole contribution at scaled difference $v$ is
+\[
+ R\int_0^2 F(u)e^{-Ru/L}\cos(Rvu)\,du
+ =\frac{R|\widehat g(Rv)|^2}{2G(0)}+O_R(L^{-1}).
+\]
+Here $g$ decreases from one to zero on $[0,1]$, so $|\widehat g(\xi)|\le 2/|\xi|$ by integration by parts. In both rows below $G(0)>1/2$ by polynomial integration. Thus by convexity of $I$, for $Z=(x_1+x_2)/2$ a necessary inequality is
+\[
+ B I(Z)-A I(0)- (B+6b)/3-.6(3-n+4bc_0)-4c_0
+ \le \frac{4(1+b^2/4)}{Rh^2}+o(1).
+\]
+The left side decreases in $Z$. Its lower bounds at the indicated thresholds are
+\[
+\begin{array}{c|c|rrrrrr|r}
+n& Z&R&a&b&c_0&d&e&\text{lower bound}\\\hline
+0&.2283&4.80&1.076&.113&.515&.392&.050&.00215\\
+1&.253&4.21&1.064&.074&.435&.438&.062&.00184
+\end{array}
+\]
+Both exceed the corresponding pole allowance at $h=25$. All four rows use the rational Taylor calculation of Section 3 in \texttt{verify-density.py}.
+\end{proof}
+
+\paragraph{Repulsion within one channel.}
+For a retained zero at relative scaled height $y$ use $I(x,y)=R\int_0^2F(u)e^{-Rxu}\cos(Ryu)\,du$. In each channel with $m$ marked copies, subtract their summed $I(x,y)$ from its corrected cost before multiplying by the channel weight. This follows by the same positive-kernel comparison, since each removed copy costs at most $1/s$ at the comparison shift. In particular one more marked zero increases the available cost by $\delta_j/[s(\delta_j+s)]$ per unit weight. A vanishing one-zero slack alone cannot force the exclusion radius to diverge. The simultaneous companion bounds in IV.H use a separate argument.
+
+\section{Reflection and theta inversion}
+In the model section denote its function by $H$. For large $L$ put
+\[
+ \Phi_L(u)=e^uH(u-L/2)+e^{-u}H(-u-L/2).
+\]
+This is even and real entire of exponential type. On $\sigma=\Re u\ge L/2$ the first term after division by $e^u$ has modulus at least $1-q$ and the other has modulus at most $e^{-2\sigma}(1+q e^{b(\sigma+L/2)})=o(1)$ uniformly. Reflection confines all zeros to $|\Re u|<L/2$. Locally uniformly $e^{-L/2-z}\Phi_L(L/2+z)\to H(z)$. Thus a zero with $u=L/2-M_0+o(1)$ survives. This is a family of models with a reflection identity.
+
+A separate identity explains the role of theta inversion. Take $T>1$, $L=\log T$, $\varepsilon>0$, $\alpha>0$, $g_*(t)=(2\pi t)^\alpha e^{-2\pi t-\varepsilon/t}$ and
+\[
+ \theta(t)=g_*(t)-\frac q{bL}\int_1^{T^b}2\cos(T\log x)g_*(xt)\,dx,\quad
+ \Theta(t)=\theta(t)+t^{-1}\theta(1/t).
+\]
+Then $\Theta(1/t)=t\Theta(t)$, and Mellin transformation against $t^s dt/t$ gives $J(s)D(s)+J(1-s)D(1-s)$, where
+\[
+ J(s)=2(2\pi)^\alpha(\varepsilon/(2\pi))^{(s+\alpha)/2}
+ K_{s+\alpha}(2\sqrt{2\pi\varepsilon}),\quad
+ D(s)=1-\frac{2q}{bL}\int_1^{T^b}\cos(T\log x)x^{-s}\,dx .
+\]
+All interchanges follow from exponential decay at both ends for fixed parameters and the integral definition of $K$. This entire factor differs from the ordinary meromorphic gamma factor. For real $\sigma\to\infty$ at fixed $T$, substitution $x=e^v$ gives $D(\sigma)-1\sim-2q/(bL\sigma)$. An absolutely convergent discrete Dirichlet expansion of $D-1$ with first base strictly above one would decay exponentially. Thus inversion alone supplies no such expansion. We do not transfer the zero confinement of $\Phi_L$ to this Mellin transform.
+
+\section{Different weights for the four channels}\label{sec:tilt}
+The common weight used in Section 3 imposes more positivity than is needed. A lower bound on zero depth allows us to test the logarithmic derivative against a function whose Fourier transform can change sign. We also let the square at a prime depend on its scaled logarithm.
+
+\begin{theorem}[Tilted tests]\label{th:tilt}
+For the fixed form of Section 1,
+\[
+ \liminf_{|\gamma|\to\infty}(1-\beta)\log|\gamma|>.191 .
+\]
+In the pair theorem of Section 7 one may replace $.2283$ by $.254$ and $.253$ by $.281$, retaining the respective separation conditions.
+\end{theorem}
+
+\subsection{A limiting identity for signed tests}
+Let $L\to\infty$ and $|\tau|\to\infty$ with $\log|\tau|/L$ bounded above by $1+o(1)$. Use $w=x+iy=L(1-\beta+i(\tau-\gamma))$ for the zeros of $L_j$. Suppose all limiting depths are at least $d>0$. In particular a lower bound for the liminf using $\log|\gamma|$ also works on this scale. Take a common subsequence with locally convergent point sets, and let $P(v)\,dv$ be the limiting real prime measure
+\[
+ \frac1L\sum_{p,r}\frac{X_j(\alpha_p^r+\beta_p^r)\log p}{p^r}
+       \cos(r\tau\log p)\,\delta_{r\log p/L}.
+\]
+We have $|P|\le1$. Indeed the untwisted measures with coefficients $1$ and $X_j^2$ each tend to Lebesgue measure by their Laplace transforms and simple poles, and have mass $O(V)$ on $[0,V]$ by testing at $1/V$. Apply Cauchy--Schwarz on nonnegative tests. For bounded $\tau$ the prime limit for $j\ge1$ is zero by one-line regularity, by testing on the exponentials $e^{-sv}$, $s>0$, and using uniqueness. For zeta and unbounded $\tau$ the limit is zero by Section 3 (or by its comparison at the larger shift if $s/L$ is smaller). At bounded frequencies the zeta limit is $\cos(\ell v)$ if $L\tau\to\ell$ and zero if $|L\tau|\to\infty$, by subtracting the pole before taking Laplace transforms.
+
+For $s>0$ and $q\in\R$ let $\mathcal L(s,q)$ be the subsequential limit of $P_j(1+s/L,\tau+q/L)/L$. There is a real constant $C\le\mu_j$ such that
+\[
+ \mathcal L(s,q)=C-\sum_w\Re\frac1{s+iq+w},\qquad
+ |\mathcal L(s,q)|\le1/s .                                      \tag{10}
+\]
+To see this, take a subsequence also for the sine measure and for $\log|\tau|/L$. The Euler series gives convergence and the absolute bound by the same moment comparison. At fixed $s,q$ the full real-part formula bounds the positive kernel sum. As in (6), the number in radius $V$ is $O_f(V)$ for $1\le V\le L/4$ by testing at $s=V,q=0$. Beyond this range use the unit-interval bound. Thus the inverse-square tail outside radius $V$ is $O_f(1/V)$ for $V\le L/4$. On subtracting the formula at $(1,0)$ the distant terms change by $O_{s,q,f}(1/V)$ and the gamma terms change by $o(1)$. The limiting sum of positive real parts at $(1,0)$ is finite by Fatou. This proves the identity with a constant independent of $s,q$. Apply (3) at $(1,0)$ retaining any fixed disk of zeros, then exhaust the plane, to get $C\le\mu_j$. The disk proof uses only the upper bound on $\log|\tau|/L$.
+
+Let $K$ be an even compactly supported piecewise linear autocorrelation and $U(v)=e^{dv}K(v)$ for $v\ge0$. Then
+\[
+ \int_0^\infty U(v)P(v)\,dv
+ =C K(0)-\sum_w\int_0^\infty K(v)e^{-(x-d)v}\cos(yv)\,dv .          \tag{11}
+\]
+Indeed the even extension of $U$ has integrable Fourier transform by piecewise integration by parts. Integrate (10) against $\widehat U(q)dq/(2\pi)$ for $s>0$. The sine part vanishes. Absolute interchange holds because the positive sum is bounded by $\mu_j+1/s$ uniformly in $q$. Every integrated zero term is nonnegative since $K$ and $e^{-(x-d+s)|v|}$ are positive definite. For equality at $s=0$, each integrated term for $0<s\le1$ is $O_U((1+x)/|w|^2)$ for $|w|>1$ by two integrations by parts against $e^{-(s+w)v}$, taking the real part of $U(0)/(s+w)$. This majorant is summable by (10) and the inverse-square bound. This proves (11). In particular any subset of zeros may be retained for an upper bound. The positivity needed here is that of the transform \emph{after} damping by a zero's depth.
+
+\subsection{The certificate inequality}
+At grid nodes $v_i=ih$ use a sum of squares with real coefficients $(a,b,r,c)$, each square being
+\[
+       (a+b\cos(2\theta)+rX\cos\theta+cX_2)^2.
+\]
+Interpolate the \emph{squares} linearly to the next node and terminate with a zero node. This preserves nonnegativity. Sum the following nodal quantities over rows before interpolation:
+\[
+ A=a^2+b^2/2+r^2/2+c^2,\qquad
+ (W_F,W_T,W_S,W_C)=((2a+b+2c)r,br,r^2/2+2bc,2cr).
+\]
+The letters indicate the standard function at $t,3t$, the square lift at $2t$ and the cube lift at $t$. By the moments in Section 3 and the prime measure limits, $0\le\int A+\sum_j\int W_jP_j$, with the subscript now indexing channels. The $P_j$ in this inequality denote real limiting prime densities. For each channel choose $K_j$ as above, put $U_j=e^{d_j v}K_j$ and pay $\int|W_j-U_j|$ using $|P_j|\le1$. With a target at depth $x$ and relative ordinate zero, (11) implies
+\[
+ \int_0^\infty K_F(v)e^{-(x-d_F)v}\,dv
+ \le\int A+\sum_j\left(\mu_j K_j(0)+\int|W_j-U_j|\right).          \tag{12}
+\]
+For an omitted channel remove its cost on the right and add its actual $\int W_j P_j$ instead. All unmarked integrals here are over the positive half-line.
+
+\paragraph{Closing the depth argument.}
+Write $\xi$ for the liminf in the theorem. If $\xi\le .191$, then $.17285\le\xi\le .191$ by Section 3. Along a sequence realizing it set $L=(.191/\xi)\log|t|$. The target tends to $x=.191$. Every limiting standard zero at either $t$ or $3t$ has depth at least $.191$ because $\log|3t|/\log|t|\to1$. The other two lower bounds remain valid since we increased the scale. Thus we may take
+\[
+          (d_F,d_T,d_S,d_C)=(.191,.191,.065,.039).
+\]
+The first certificate below contradicts (12). This rescaling is essential. We did not assume the improved lower bound to prove itself. In the remaining tests we return to $L=\log T$.
+
+\paragraph{Two heights.}
+Use the square of Section 7 with coefficient $r$ on $X(\cos\theta_1+\cos\theta_2)$, interpolating as before. Set $A=a^2+b^2+r^2+c^2$. The five weights, aggregated over frequencies with identical coefficients, are
+\[
+ (2(2a+b+2c)r,\ 6br,\ r^2+4bc,\ 4cr,\ (2-n_0)r^2).
+\]
+The first, third and fourth are divided equally over their two respective frequencies. The second is divided equally over six standard frequencies and the last over the sum and difference in the square lift, with the bounded difference removed for $n_0=1$. Use $n_0=0$ for the general case. The fifth channel uses $d=.065,\ \mu=.6$. All unbounded frequencies are $O(T)$, while any bounded non-zeta frequency contributes zero. Thus (11) applies termwise, including for frequencies that coincide. The two retained target exponentials are averaged. At positive kernel values use convexity in the two depths, and at negative values use that both depths are nonnegative. For the two possible zeta pole terms, interpolate the sums $r^2,b^2$ to give $Z_1,Z_2$. As in Section 7 their scaled frequencies have absolute values at least $25,50$. Add to the right of (12)
+\[
+ \sum_{k=1}^2\frac{|Z_k'(0+)|+\operatorname{Var}_{(0,\infty)} Z_k'}{(25k)^2},
+\]
+by integration by parts twice, including the jump to zero slope at the right endpoint. This covers finite limiting scaled separations and the escaping case.
+
+\subsection{Rational verification}
+The file \texttt{checks/tilted.json} gives rows indexed by node and step-function factors, in units of $10^{-8}$. For a factor $(g_0,\ldots,g_{N-1})$ take $K(ih)=\sum_{k=0}^{N-i-1}g_kg_{k+i}$ and interpolate to zero at $Nh$. This is the autocorrelation of the function with value $g_i/\sqrt h$ on cell $i$. Hence no positivity inference from a sampled Fourier grid is needed.
+\[
+\begin{array}{l|rr|r}
+ \text{test}&h&\text{target bound}&\text{strict lower excess}\\\hline
+ \text{single}&.29&.191&.0004\\
+ T\ \text{omitted}&.35&.205&.007\\
+ S\ \text{omitted}&.29&.242&.016\\
+ C\ \text{omitted}&.28&.292&.014\\
+ \text{pair},\ n_0=0&.30&.254&.005\\
+ \text{pair},\ n_0=1&.265&.281&.004
+\end{array}
+\]
+Excess means the left side of (12) less the upper costs, including approximation and zeta errors, before adding back any omitted contribution. Thus the last two rows prove the pair assertions and the three middle rows force positive prime signals as used in IV.H.
+
+For reproducibility, here are the rounding rules of \texttt{verify-tilted.py}. Charge endpoint discrepancies by the trapezoidal rule on their absolute values, then on each cell $[l,u]$ add
+\[
+ \frac{h^3}{12}e^{du}\bigl(d^2\max(|K(l)|,|K(u)|)+2d|K'|\bigr)
+\]
+by the linear interpolation remainder for $U$. For the retained integral write $K$ on a cell as two endpoint values times linear hats. For a positive endpoint use mass $h/2$ and Jensen at the hat barycenter $l+h/3$ or $l+2h/3$ with exponent $-(Z-d_F)$ for the stated depth bound $Z$. For a negative endpoint bound the multiplying exponential above by $e^{d_F u}$. For $0\le z\le3$ bound $e^z$ between its degree-24 Taylor sum and that sum plus $2z^{25}/25!$ by the term ratio. The script uses rational arithmetic throughout the inequalities. The coefficients were found by numerical optimization. Their optimality is immaterial.
+
+\section{Feeding the auxiliary exclusions back into the standard test}
+\begin{theorem}\label{th:feed}
+The lower limits of $(1-\beta)\log|\gamma|$ for zeros of the standard, symmetric square and symmetric cube functions are strictly greater than $.192,.071,.042$, respectively.
+\end{theorem}
+\begin{proof}
+First consider either auxiliary function. If its lower limit is at most $d$ (respectively $.071,.042$), rescale along a realizing sequence as in Section 9 so that the target has depth $d$ and no limiting zero has smaller depth. The positive square $(X_j+\sqrt2\cos\theta)^2$ divided by $2\sqrt2$ gives $P(v)\ge-1/\sqrt2$ as measures. Here $X_j^2$ has leading moment one and the second zeta harmonic vanishes in the limit. Use the even normalized autocorrelation $F$ of $(1-u^2)_+$, namely
+\[
+ F(u)=1-5u^2/4+5u^3/8-u^5/32\quad(0\le u\le2)
+\]
+and zero beyond two. Put $r=.33$, $K(v)=F(dv/r)$. Formula (11) also holds for this piecewise polynomial by the same two integrations by parts. Since $U=e^{dv}K$ is nonnegative, retaining the target gives
+\[
+ d\mu_j\ge r\int_0^2 F(u)(1-e^{ru}/\sqrt2)\,du>.0428.
+\]
+But $.071\cdot .6=.0426$ and $.042\cdot1=.042$. The strict integral bound follows by the upper Taylor rule of Section 9 and $1/\sqrt2<.707107$.
+
+Now suppose the standard lower limit is at most $.192$. At the rescaled target depth $.192$ both standard channels have this lower bound. The auxiliary bounds just obtained survive rescaling, since the scale has increased. Apply (12) with
+\[
+       d=(.192,.192,.071,.042).
+\]
+The first entry of \texttt{checks/recursive.json} uses $h=.24$. The retained integral exceeds $1.44378$, the pole costs less than $1.00001$, the disk costs less than $.44047$ and the interpolation error is less than $.00283$. The unrounded rational excess exceeds $.00049$. This is a contradiction. The same script \texttt{verify-tilted.py} checks both stages. The argument provides one more iteration, with no assertion of unbounded growth of the constants.
+\end{proof}
+
+\section*{References}
+\small
+[1] M. Jutila and Y. Motohashi, \href{https://arxiv.org/abs/math/0505399}{Uniform Bound for Hecke $L$-Functions}, (1.1).\\[4pt]
+{[2]} Y. Lin, R. Nunes and Z. Qi, \href{https://arxiv.org/abs/2112.14396}{Strong subconvexity for self-dual GL(3) $L$-functions}, Corollary 1.2.\\[4pt]
+{[3]} M. J. Mossinghoff, T. S. Trudgian and A. Yang, \href{https://arxiv.org/abs/2212.06867}{Explicit zero-free regions for the Riemann zeta-function}.\\[4pt]
+{[4]} J. Thorner and A. Zaman, \href{https://arxiv.org/abs/1906.07717}{An unconditional GL(n) large sieve}, Theorem 1.2.\\[4pt]
+IV.F is the companion paper \emph{Near-edge Maass zeros force companions on multiple scales}. The lifting and Rankin--Selberg inputs there are used here as well.
 \end{document}

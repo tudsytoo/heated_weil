@@ -7,6 +7,8 @@
 \newtheorem*{observation}{Observation}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{blocklemma}{Lemma}
+\renewcommand{\theblocklemma}{7.\Alph{blocklemma}}
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
@@ -22,11 +24,12 @@
 \newcommand{\pp}{\mathfrak p}
 \newcommand{\Ad}{\operatorname{Ad}}
 \newcommand{\Min}{\operatorname{Min}}
-\title{XII. Return heat in higher rank\\
+\title{Return heat in higher rank\\
 \large Recovering the metric, the lattice and the information lost on products}
-\author{Heated Weil research program --- working proof for review}
-\date{27 December 2026}
+\author{Andrew R. Sinton\\{\small Research draft for independent review}}
+\date{28 December 2026}
 \renewcommand{\labelitemi}{$\bullet$}
+\usepackage{graphicx}
 \begin{document}
 \emergencystretch=3em
 \maketitle
@@ -53,6 +56,9 @@ and deduce every-octave $\Omega(R^{(d+1)/2})$ local spectral
 discrepancy on globally isospectral higher-rank pairs as well as
 unification with Paper~XI via Rank Rigidity.
 \end{abstract}
+\paragraph{Reading path.} Begin with the two gluings in Section~\ref{counter}. Their ambiguity explains the common cover in Section~\ref{common}. For products, follow Lemma~\ref{block} to Section~\ref{classification}. The local calculations used in the lemma are in the appendices.
+\setcounter{tocdepth}{1}\tableofcontents\medskip
+
 
 \section{Questions and results}
 The return data extend the location problem of \cite{wx,wwx}.
@@ -532,7 +538,7 @@ sum is a root. Opposite signs would give an error at least twice
 the smaller of their values on $B_j$ minus twice the maximum error.
 Connectivity gives one sign and the simple roots are a basis.
 This is the deep-chamber case of the uniform estimate in
-\cite[Theorem 1]{xvii}.
+Theorem~\ref{rootbound}.
 \end{observation}
 Because $p_j$ minimizes both $f_{g_j}$ and $f_{h_j}$ and $h_j$
 preserves the same maximal flat $F_j$, the orthogonal restricted-root
@@ -582,43 +588,36 @@ noncompact symmetric spaces (of any Lie type, split or non-split,
 reduced or nonreduced), one-point return heat determines the pointed
 quotient against arbitrary rivals in the full isometry group.
 
-\paragraph{Exact synchronization in a coset.}
-We supply the needed part of \cite[Theorem 2 and Lemma 3]{xvii}
-here, using only Sections 2--5 for alignment and existence of translations.
-Let $D=\Ga$ be as in the next theorem, and $P$ its common discrete
-overgroup. Fix a ball of points with trivial $P$-stabilizer, available
-by properness. For a regular translation $g$ with minimum flat $F$
-meeting the ball, any $h\in P$ of identical displacement translates
-the same flat, since a Euclidean isometry of constant displacement
-is a translation. Their commutator fixes that flat pointwise and is
-therefore trivial.
-
-Write $B,C$ for the two translation vectors. We need an exact
-equality on one restricted root, since an asymptotic estimate cannot
-force torsion. Take a nonmultipliable positive root $\alpha$ of
-the first factor, $\kappa=\|\alpha\|$, a unit tangent root vector $U$
-and $a=|\alpha(B)|$. At $p\in F$ set $q(s)=f_g(\exp_p sU)^2$
-and let $u$ be the inner product of $U$ with its image under the
-pointwise flat stabilizer left after removing the transvection.
-The root space and coroot line form a real hyperbolic triple system:
-the bracket of tangent root vectors has only the compact centralizer
-component since $2\alpha$ is absent, and the bracket with the
-compact root space has flat part on the coroot line by invariance.
-Rotating the coroot into each root vector gives curvature $-\kappa^2$.
-The orthogonal flat directions commute. Thus the hyperboloid formula gives
+\subsection{Synchronization over one irreducible lattice block}
+Use the common-cover and deep-translation results of Sections 2--5
+only. Write $G=\Isom(X)^0$ and let $D<G$ be an irreducible lattice
+(dense projections to proper subproducts), $P<\Isom(X)$ a discrete
+overgroup of $D$.
+\begin{blocklemma}\label{block}
+Fix an open ball on which every point has trivial $P$-stabilizer.
+Every coset in $D$ of a finite-index subgroup contains a subcoset
+$Nd$ with $N$ normal of finite index in $D$ such that for
+\emph{every} regular translation $g\in Nd$ whose minimum flat
+meets this ball,
 \[
- \kappa^2q(s)=\kappa^2|B_{\ker\alpha}|^2+
- \operatorname{arcosh}^2(\cosh a+(\cosh a-u)\sinh^2(\kappa s)).
+ h\in P,\quad f_h^2-f_g^2\ \text{constant}\quad\Longrightarrow\quad
+ h=g^{\pm1}.
 \]
-Expanding through degree four gives $q''(0)=4a(\cosh a-u)/\sinh a>0$
-and, by the partial fraction expansion of $\coth$,
-\[
- \frac{4\kappa^2q''(0)-q''''(0)}{3\kappa^2q''(0)^2}
- =\sum_{j\ge1}(\pi^2 j^2+a^2)^{-1}.
-\]
-Strict decrease in $a^2$ gives $\alpha(B)=\alpha(C)$ after possible inversion.
+There are such translations of arbitrarily large minimum length.
+\end{blocklemma}
+\begin{proof}
+Such balls exist by properness and Baire. One can pass to normal
+cores at any stage and keep the subcoset through the chosen element. In any smaller finite-index coset, the deep-translation
+lemma gives arbitrarily long regular elements with flat meeting that
+ball. Equality up to a constant gives the identical minimum flat
+$F$. On $F$ the displacement of $h$ is constant, so its Euclidean
+linear part is the identity. Thus it preserves each factor, since a
+permutation would move a pure factor tangent vector in $TF$. The
+commutator fixes $F$ pointwise, hence is trivial. On a single simple factor
+Theorem~\ref{rootbound} and Appendix~\ref{twist} give the same translation after inversion and the
+stabilizer argument finishes. We specify the smaller coset for a product.
 
-\paragraph{Why the selected translations exist.}
+\paragraph{The projected group.}
 Project $D$ to one simple adjoint real factor by $\pi$. This is
 injective since the kernel in the complement is discrete and normalized
 by a dense subgroup, hence central. Use the connected adjoint algebraic
@@ -646,7 +645,6 @@ in the adjoint representation. The residue field is finite, so
 the violation persists on a finite-index subcoset.
 
 \paragraph{Sampling inside a prescribed coset.}
-For the generic torus background see \cite{prg}.
 Use a finite symmetric generating set including the identity, so
 the walk is admissible. The connected adjoint group is semisimple
 with no central torus and its split Galois group of root data
@@ -682,7 +680,7 @@ the rational character module forces this closure to be the entire
 torus. Its full centralizer is therefore the torus itself. This
 argument uses the openness result \cite{pro} only after nonemptiness.
 
-As above, invert $h$ if needed so its flat vector $C$ agrees with $B$ on
+Invert $h$ if needed so its flat vector $C$ agrees with $B$ on
 one restricted root $\alpha$ of this factor. For $k=h^{-1}g$ choose
 $n>0$ with $k^n\in D$ by finite index. Then $t=\pi(k^n)\in T(K)$
 by commutation. The split transvection torus of the projected flat
@@ -693,9 +691,9 @@ $\chi+\bar\chi$ restricts to $2\alpha$ and kills $t$. Its powers
 cannot be Zariski dense in $T$, hence $t$ is torsion by the same
 subtorus argument. Injectivity makes $k$ torsion. A finite-order
 translation fixes the flat pointwise, so $k=1$.
-Now use Lemma~\ref{regular} on the final finite-index subcoset.
-The generic torus condition persists for every resulting long
-translation, so it can be imposed simultaneously with the ball condition.
+\end{proof}
+
+
 \begin{theorem}[Complete one-point rigidity for irreducible lattices on products]\label{linked}
 Assume the cover $X=X_1\times\cdots\times X_m$ ($m\ge2$) is a product
 of irreducible symmetric spaces of noncompact type. Suppose
@@ -709,7 +707,7 @@ settings. For tail lift distances alone we assume also $\La<\Isom(Y)^0$.
 \begin{proof}
 Align the lifts and use the discrete common overgroup $P$ from
 Section~\ref{common}. Choose a common normal core of finite index.
-In each of its cosets in $\Ga$, the preceding construction supplies
+In each of its cosets in $\Ga$, Lemma~\ref{block} supplies
 arbitrarily long regular $g$ whose only displacement matches in $P$
 are $g^{\pm1}$. Both belong to the rival once either one does.
 Since the core lies in both groups, $\Ga\subseteq\La$. For heat, both
@@ -720,10 +718,9 @@ alignment, since finite index preserves dense projections here.
 In either case the index is one.
 \end{proof}
 
-For reducible lattices in the connected group, Paper~XVII gives
-the exact finite inversion-orbit criterion after alignment. For heat,
-its Theorem~5 also excludes any rival outside the connected group.
-
+For reducible lattices in the connected group, Section~\ref{classification}
+gives the finite inversion-orbit criterion after alignment.
+Theorem~\ref{extra} excludes a heat rival outside the connected group.
 \section{Opposite cyclic gluings}\label{counter}
 
 Here is a reason the simple-root diagram must be connected in the
@@ -735,6 +732,13 @@ scales to prevent interchange. Put
  M_+=(S_1\times S_2)/\langle(s_1,s_2)\rangle,\qquad
  M_-=(S_1\times S_2)/\langle(s_1,s_2^{-1})\rangle .
 \]
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.92\linewidth]{figures/gluings.pdf}
+\caption{Exponents modulo three. Horizontal and vertical coordinates index powers of $s_1$ and $s_2$. Large dots mark each subgroup. Inverting the second coordinate exchanges them and preserves the summed return kernel.}
+\end{figure}
 
 \paragraph{Explicit choice of surfaces.}
 Use four pairs of pants arranged along the vertices of the complete
@@ -1228,6 +1232,227 @@ effective stability for separated compact families and probes in
 thick parts. The analytic matching argument does not give a
 reconstruction algorithm for noisy data.
 
+\section{A finite classification for products}\label{classification}
+Suppose both aligned groups $\Gamma,\Lambda$ lie in $G$. Decompose
+the common lattice $P\cap G$ of Section~5 virtually into irreducible blocks
+by the lattice product decomposition. Its projections $D_i$ to these
+blocks are discrete irreducible lattices, being finite extensions of
+the product subgroup's factors. Take a product $N=\prod N_i$ inside
+both groups with $N_i$ normal of finite index in $D_i$ (intersect
+with each factor then take cores). Put
+$Q=\prod D_i/N_i$, $A=\Gamma/N$, $B=\Lambda/N$.
+Use the orbits $O$ of independent coordinate inversions as permutations
+of the set $Q$.
+Here genericity excludes the alignment exceptions and all zero sets
+of differences of nonidentical squared displacement functions from the
+source commensurator. Countability is justified below. The finite group
+$I=\{\pm1\}^b$ acts on tuples as a set, with $b$ the number of blocks.
+Inversion need not be a group automorphism.
+\begin{theorem}
+At a generic aligned lift, return heat agrees precisely when
+$|A\cap O|=|B\cap O|$ for every orbit. Tail distance sets agree
+precisely when the two supports on orbits agree. Sufficiency in
+each case holds at every lift.
+\end{theorem}
+\begin{proof}
+On each actual inversion orbit in $\prod D_i$, projection to its
+finite orbit has constant fiber size by equivariance. The product
+heat kernel and displacement are invariant under these inversions
+by symmetry and isometry invariance. Regrouping proves sufficiency.
+
+For necessity choose any finite orbit meeting either subgroup.
+Represent a point in that intersection by a tuple of long elements
+from Lemma~\ref{block} applied separately with $P=D_i$.
+Any identical displacement function in the product has squared
+differences constant on each block by separation of variables.
+The lemma forces precisely the independent inversions.
+Choose the lift outside all accidental equalities of nonidentical
+analytic squared displacements. This is a simultaneous generic
+condition even after alignment. All finite extensions in question
+inside $G$ lie in the countable commensurator of the fixed source
+in $G$ (countably many finite-index isomorphisms by finite generation,
+each realized at most once by Borel density and trivial center).
+There are finitely many factor partitions. Thus the actual arrival
+detects orbit support. Its principal wave amplitudes are equal
+and positive up to a common phase on the whole orbit by reversal
+symmetry of the volume density on each factor. Heat determines
+their sum by Section~5, so it detects the actual counts. Divide by the
+common fiber size.
+More explicitly the long tuple has trivial $I$-stabilizer, since
+each component has infinite order. Every point of $O$ thus lifts to
+$2^b/|O|$ actual tuples on this orbit. The two measured multiplicities
+are this factor times $|A\cap O|$ and $|B\cap O|$ respectively.
+\end{proof}
+\paragraph{Examples.}
+In the opposite cyclic gluings the two lines generated by $(1,\pm1)$
+in $(\mathbb Z/3)^2$ meet the four orbits in counts $1,0,0,2$.
+For a distinction take $Q=(\mathbb Z/8)^4$ with all four coordinates
+of the same parity within each subgroup. Impose $x_1+x_4=x_2+x_3$
+for $A$ and $3x_1=x_2+x_3+x_4$ for $B$. These are realized by pulling
+back along four surface group quotients. On odd tuples every signed
+sum of the four entries can attain zero modulo eight by choosing
+signs (divide each sign increment by two modulo four, giving four
+units). This applies equally with coefficient three. On even tuples
+$3x_1=-x_1$, so the supports also coincide there. On the orbit of
+$(1,1,1,1)$ the counts are six and two respectively.
+\begin{theorem}[Exclusion of extra components by heat]\label{extra}
+For a source $\Gamma<G$ and arbitrary rival, a generic return heat
+match forces the aligned rival into $G$. Thus the finite heat
+criterion above applies without a connected-group assumption on the
+rival.
+\end{theorem}
+\begin{proof}
+Use $\Lambda_0=\Lambda\cap G$ in place of $\Lambda$ to form $N$
+and $B$. Let $P_*$ be the subgroup of the common discrete overgroup
+preserving each simple factor. Its projection $P_i$ to each block
+is a finite extension of $D_i$ and is discrete. Choose the same
+test tuples as above, now applying Lemma~\ref{block} to $D_i<P_i$.
+If an element of the full rival matches their displacement identically,
+it translates the product minimum flat. It cannot permute simple
+factors, since a translation preserves every tangent direction of
+that flat in product coordinates. Its block projections belong to
+$P_i$, so the lemma forces independent inversions. In particular all
+contributors on the rival side belong to $\Lambda_0$. Accidental
+equalities may still be discarded simultaneously. The full
+commensurator is countable by the same argument since the centralizer
+has zero Lie algebra and is closed in a second-countable Lie group.
+The count proof now gives $|A\cap O|=|B\cap O|$ on every finite orbit,
+so $\Gamma$ and $\Lambda_0$ have the same covolume by their equal
+indices over $N$. The heat limit gives that same covolume for
+$\Lambda$. Hence $\Lambda_0=\Lambda$.
+\end{proof}
+
+This distinguishes multiplicity data from support data without
+asserting that every finite orbit pattern is realizable by lattices.
+It leaves the classification for sources outside the connected group open.
+
+\appendix
+\paragraph{Local inputs to the block lemma.}
+The phase retrieval estimate \cite{bce,bcmn} controls signs within a factor.
+The fourth derivative removes compact holonomy. The generic torus
+argument of Section~\ref{split} then synchronizes the factors.
+\section{A uniform real phase retrieval estimate}
+Let $\Phi$ be an irreducible crystallographic root system, possibly
+nonreduced, and put $\|B\|_\Phi=\max_{\alpha\in\Phi}|\alpha(B)|$ on the dual of its span.
+\begin{theorem}\label{rootbound}
+For any $B,C$ and $e=\max_\alpha\big||\alpha(B)|-|\alpha(C)|\big|$,
+\[
+ \min_{\pm}\|B\pm C\|_\Phi\le 3e .
+\]
+The constant is sharp already in $A_3$. For a direct sum the signs are independent.
+\end{theorem}
+\begin{proof}
+Write $U=B-C,V=B+C$. Each root is red if $|\alpha(U)|\le e$
+and blue if $|\alpha(V)|\le e$, with at least one color.
+Suppose $|a(U)|,|b(V)|>3e$. Then $|a(V)|,|b(U)|\le e$.
+The roots cannot be proportional, and neither $a+b$ nor $a-b$
+can be a root, so they are orthogonal by the root string property.
+
+There is a root $c$ nonorthogonal to both. Indeed the graph of
+nonorthogonality is connected. On a shortest path of length at least
+three, reflect the second vertex in the third. It still pairs with
+the first and now pairs with the fourth, shortening the path.
+Orient $a,b$ to pair negatively with $c$. Then
+$c,c+a,c+b,c+a+b$ are roots by root strings (if $c+a=-tb$
+with $t>0$, then $t\ne1$ since $c\ne-a-b$, and the possible ratios
+$2,1/2$ also give $(1-t)b$ a root).
+Each $a$-edge has at most one red vertex and each $b$-edge at most
+one blue. Thus there are exactly two of each color, on opposite
+diagonals. The red diagonal has $U$-difference at least
+$|a(U)|-|b(U)|>2e$, impossible.
+For the differences of four coordinates modulo constants take
+$U=(0,3,2,1), V=(0,1,-1,2)$. Both oscillations are three and $e=1$.
+\end{proof}
+
+\paragraph{Distances on the line.}
+For type $A$ the root norm is the oscillation of the coordinates.
+Given labelled real data $x_i,y_i$ with corresponding distances within
+$e$, apply Theorem~\ref{rootbound} to the centered coordinate vectors. One of
+$y_i\pm x_i$ has oscillation at most $3e$. Subtract the midpoint
+of its range to obtain uniform error $3e/2$. For arbitrary index sets
+one sign works on every finite subset, since otherwise the union of
+two finite witnesses excludes both signs. Use the supremum and infimum
+for that sign. For the four-coordinate example, set $x=(U+V)/2$ and $y=(U-V)/2$. The two possible residual oscillations both equal three. This gives the same
+factor after optimizing over translations.
+\paragraph{Known chamber.} For a known chamber of $B$, write $b_i=\alpha_i(B)\ge0,c_i=\alpha_i(C)$
+in simple coordinates. The simple roots and highest root
+$\theta=\sum m_i\alpha_i$ suffice for exact recovery. Orient $C$
+by $\theta(C)\ge0$. Errors at most $e$ on this list imply
+$2\sum_{c_i<0}m_i|c_i|\le (1+\sum m_i)e$ by subtraction.
+With all simple-path sums in the Dynkin diagram the simple-coordinate
+error after one sign choice is at most $2e$. Such sums are roots by
+successive negative pairing. Two oppositely signed endpoints with
+$b_i+|c_i|>2e$ are impossible. Removing the endpoint opposing the
+total $C$-sum increases its magnitude by $|c_i|$ and decreases the
+$B$-sum by $b_i$, contradicting the two error bounds. Orient the
+large endpoints positively. In $A_2$, $(1/2,1/2)$ and $(3/2,-3/2)$
+give equality. Without a chamber promise in $A_r$, $r\ge2$, omitting
+even one unoriented edge $ij$ loses uniqueness. Set all other
+coordinates zero and change $(1,1)$ at $ij$ to $(1,-1)$.
+
+\section{Removing the twist}\label{twist}
+Let $g$ act by translation $B$ on a maximal flat $F$ in a symmetric
+space of noncompact type. At $p\in F$ write $g$ as transvection
+times a rotation $R$ fixing $F$ pointwise. For a positive root $\alpha$
+with $2\alpha$ absent, take a unit $U$ in its tangent root space,
+$\kappa=\|\alpha\|$, $a=|\alpha(B)|$, $u=\langle RU,U\rangle$.
+Write $f_g(x)=d(x,gx)$ and $q(s)=f_g(\exp_p sU)^2$.
+\begin{theorem}
+If $q''(0)>0$, with all derivatives evaluated at zero,
+\[
+ \frac{4\kappa^2 q''-q''''}{3\kappa^2(q'')^2}
+ =\frac{a\coth a-1}{2a^2}
+ =\sum_{n\ge1}\frac1{\pi^2 n^2+a^2}.
+\]
+Use $1/6$ at zero. If $q''=0$ then $a=0$.
+Thus equality of squared displacement up to a constant with a regular
+translation determines every absolute root and the translation vector
+up to one sign per simple factor.
+\end{theorem}
+\noindent The series is the trace of the Dirichlet resolvent
+$(-\partial_x^2+a^2)^{-1}$ on $[0,1]$, by the sine basis.
+Only nonmultipliable roots enter this calculation. A missing short
+root is obtained by halving the doubled measurement.
+\begin{proof}
+The root space together with the coroot line generates real hyperbolic
+space of curvature $-\kappa^2$, with $\ker\alpha$ a commuting Euclidean
+factor. Indeed the bracket of two tangent root vectors lies in the
+compact centralizer of the flat since $2\alpha$ is absent. Bracketing a
+compact root vector with a tangent root vector gives only the coroot
+direction by invariance. This gives a Lie triple system. The isotropy
+rotations from the compact root vectors rotate the coroot into each
+root vector, so every plane has the curvature of a coroot plane.
+The pointwise flat stabilizer preserves each tangent root space by
+the joint curvature operators. The hyperboloid distance formula gives
+\[
+ \kappa^2 q(s)=\kappa^2 |B_\perp|^2+
+ \operatorname{arcosh}^2(\cosh a+(\cosh a-u)\sinh^2(\kappa s)),
+\]
+where $B_\perp$ is the projection on $\ker\alpha$.
+As a function of $v=\sinh^2(\kappa s)$ the right side has first two
+derivatives $2da/\sinh a$ and $2d^2(1-a\coth a)/\sinh^2a$ at zero,
+$d=\cosh a-u$. Taking minus the second divided by the square of the
+first proves the formula by the chain rule and the partial fractions
+of $\coth$ (NIST DLMF 4.36.3).
+The sum decreases strictly in $a^2$. Recover a multipliable root by
+halving its double. A regular translation has minimum set exactly $F$
+by the parallel set theorem. A rival with the same minimum set preserves
+$F$ and has constant displacement there, hence translates it. Apply
+Theorem~\ref{rootbound} on each factor.
+\end{proof}
+This is the logarithmic derivative in $z=a^2$ of the relative Dirichlet
+determinant $\sinh\sqrt z/\sqrt z$ on the unit interval. Its successive
+derivatives give $(-1)^j j!$ times the Schatten $(j+1)$-power sum
+of the shifted inverse. On $[0,Z]$ the absolute slope of the trace
+lies between $(\pi^2+Z)^{-2}$ and $1/90$. This controls inversion
+of the ratio only. Small $q''$ amplifies jet noise.
+Alternatively $q''/4$ differs from $a$ by at most
+$\delta(a)=2a/(e^a-1)$ by the formula above. For two translations
+with measured roots at least $L$ and corresponding $q''/4$ differing
+by at most $\eta$, Theorem~\ref{rootbound} gives error $3(\eta+2\delta(L))$,
+halving doubled measurements where needed.
+
+
 \begin{thebibliography}{99}
 \bibitem{ballmann} W. Ballmann, Nonpositively curved manifolds of
 higher rank, Ann. of Math. 122 (1985), 597--609.
@@ -1279,7 +1504,9 @@ working paper.
 \bibitem{lr} Lubotzky and Rosenzweig, The Galois group of random elements of linear groups, arXiv:1205.5290.
 \bibitem{sun} Sunada, Riemannian coverings and isospectral manifolds (1985).
 \bibitem{wwx} Wang, Wyman and Xi, Surfaces in which every point sounds the same, arXiv:2307.06224.
-\bibitem{xvii} Companion XVII, Root synchronization and the information in return heat.
+\bibitem{bce} Balan, Casazza and Edidin, On signal reconstruction without phase (2006).
+\bibitem{bcmn} Bandeira, Cahill, Mixon and Nelson, Saving phase (2014).
+
 \bibitem{em} Eskin and McMullen, Mixing, counting, and equidistribution in Lie groups (1993).
 \bibitem{aj} Anker and Ji, Heat kernel and Green function estimates on noncompact symmetric spaces (1999).
 \bibitem{dk} F. Dal'Bo and I. Kim, Comment. Math. Helv. 77 (2002), 399--407.

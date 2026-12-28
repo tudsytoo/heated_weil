@@ -21,11 +21,13 @@
 \newcommand{\Vol}{\operatorname{Vol}}
 \newcommand{\cond}{\operatorname{cond}}
 
-\title{XVI.B. Spatial sampling and noise in inverse heat problems}
-\author{Heated Weil research program --- working proof for review}
+\title{How many sites are needed for stable recovery from heat measurements?}
+\author{Andrew R. Sinton\\{\small Research draft for independent review}}
 \date{28 December 2026}
 
 \renewcommand{\labelitemi}{$\bullet$}
+\newtheorem*{consequence}{Consequence}
+\usepackage{graphicx}
 \begin{document}
 \emergencystretch=3em
 \maketitle
@@ -58,6 +60,13 @@ Only the intervening range needs interpolation.
 comparison. Section 2 treats times down to zero. Section 3 gives
 statistical rates for predetermined designs and the number of sites
 needed to achieve them.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.92\linewidth]{figures/sampling.pdf}
+\caption{Fifty readings on the circle. The smallest singular value of the normalized response at zero potential is about $4.87\cdot10^{-12}$ at two sites and $2.28\cdot10^{-3}$ on the grid. The worst directions may differ. See the circle check in Section 1.}
+\end{figure}
+
 \paragraph{Design criterion.}
 The minimum singular value is the square root of the least eigenvalue
 of the information matrix in the homoscedastic model (E-optimality).
@@ -665,6 +674,41 @@ the measurements are diagonal kernels. Our focus is the lower bound
 on distinct locations across predetermined schedules, including
 arbitrarily small times, and how the two budgets change the risk.
 
+\section{A nonlinear obstruction}
+Compare the compression and nonlinear width arguments of \cite{krs,dhm}.
+
+\begin{theorem}
+This part holds on any closed smooth manifold, without a loop hypothesis. On a fixed positive-radius $H^s$ ball about zero, $s>d/2$, for
+every sufficiently large $n$ there are two smooth real potentials
+with $L^2$ distance at least $c n^{-s/d}$ and diagonal heat data
+within $C e^{-c'n}$ on the fixed time interval. In particular the
+worst-case inverse modulus into $L^2$ is at least
+$c''(\log(1/\varepsilon))^{-s/d}$ for small $\varepsilon$.
+\end{theorem}
+\begin{proof}
+On the span of the first $n+1$ real Laplace eigenfunctions take
+the $L^2$ sphere of radius $c n^{-s/d}$. Weyl growth puts it in the
+ball. Sobolev embedding gives uniformly bounded potentials, so the
+heat curves are holomorphic and uniformly bounded on a common
+Bernstein ellipse about the interval in the right half-plane by
+spectral expansion and real heat domination after a common shift.
+Their first $n$ real Chebyshev coefficients depend continuously on
+the potential by the heat perturbation formula. Borsuk--Ulam gives
+an antipodal pair with the same coefficients. The remaining series
+is uniformly exponentially small by the ellipse bound (Cauchy's
+estimate under the Joukowski map). Choose $n$ the next integer
+above $\log(C/\varepsilon)/c'$.
+\end{proof}
+This argument avoids treating a high-frequency perturbation as
+spectrally diagonal. The upper and lower statements concern different
+outputs and priors. They do not establish a sharp infinite-dimensional rate.
+\paragraph{Several sites.}
+With $p$ prescribed locations, match $k$ coefficients at each site
+on a sphere in the first $pk+1$ modes. The same proof gives
+separation $c(pk)^{-s/d}$ and error $Ce^{-c'k}$ simultaneously
+at every site. Constants are uniform by compactness of the manifold.
+
+
 \begin{thebibliography}{9}
 \bibitem{mp1} F. M\'ehats and O. Pinaud, \emph{An inverse problem
 in quantum statistical physics}, arXiv:1002.1453.
@@ -687,5 +731,7 @@ bandlimited function}, J. Geom. Anal. 31 (2021), 9241--9275.
 \bibitem{pzb} Pasqualetti, Zampieri and Bullo, Controllability metrics, limitations and algorithms for complex networks, arXiv:1308.1201.
 \bibitem{kek} H. Kekkonen, Inverse Problems 38 (2022), 035002, arXiv:2103.13213.
 \bibitem{jrw} Jiang, Raskutti and Willett, Minimax optimal rates for Poisson inverse problems with physical constraints, arXiv:1403.6532.
+\bibitem{krs} Koch, R\"uland and Salo, On instability mechanisms for inverse problems, arXiv:2012.01855.
+\bibitem{dhm} DeVore, Howard and Micchelli, Optimal nonlinear approximation (1989).
 \end{thebibliography}
 \end{document}
