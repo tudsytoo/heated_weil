@@ -4,6 +4,8 @@ Use the identifier in the first column in issues and commit messages. Keep ident
 
 | ID | Current home | Origin and scope | Evidence |
 |---|---|---|---|
+| LOOP VARIANCE | [XV §3, Theorems 3 and 6](../papers/XV-Higher-rank-potential.tex) | Generic one-point recovery of a potential, joint recovery on a common cover, averaged energy bound | [Review guide](XV-fluctuations.md) · [Diagnostics](../results/loop-variance.txt) |
+| FLAT BAND | [XV §8, Theorem 17](../papers/XV-Higher-rank-potential.tex) | Low-frequency Fourier data on periodic flats for irreducible lattices | Proof draft. Open Problem 16 concerns means alone |
 | PERIODIC FLATS AND POTENTIALS | [XV](../papers/XV-Higher-rank-potential.tex) | Regular rays recover periodic-flat averages on closed locally symmetric quotients. On products of negatively curved manifolds these averages determine the potential under the stated genericity conditions. | [Checks](../results/higher-rank-potential.txt) |
 | STABILITY AND TOMOGRAPHY | [XVI](../papers/XVI-Stability-tomography.tex) | Multi-band wave and fixed-window heat estimates for a fixed loop, a nonlinear instability lower bound for the whole potential, and finite pencil conditioning. | [Checks](../results/single-sensor-tomography.txt) |
 | ROOT SYNCHRONIZATION | [XVII](../papers/XVII-Root-synchronization.tex) | A sharp factor-three estimate, a fourth-derivative Dirichlet trace formula, and a finite inversion-orbit classification of generic return heat matches after alignment for sources in the identity component. | [Checks](../results/root-synchronization.txt) |
@@ -12,8 +14,9 @@ Use the identifier in the first column in issues and commit messages. Keep ident
 | POTENTIAL | [XIII](../papers/XIII-One-point-potential.tex) | Generic transfer on known smooth negatively curved metrics and return on analytic ones | [Origin and questions](../brainstorm/XI-one-point-directions.md) |
 | ECHO | [XI](../papers/XI-One-point.tex) | Generic pointed rigidity from unmarked loop sets, sharp hyperbolic samples and spectral discrepancy | [Working proof](../pdf/XI-One-point.pdf) |
 | PRIME | [Working proof](../correlation-ladders/research/prime-arity.md) | Primitive phase hierarchy and fixed-determinant even trace hierarchy | [Checks](../correlation-ladders/results/prime-arity.txt) |
-| PAIR | [Working proof](../correlation-ladders/research/flat-tori.md) | Generic single-pair reconstruction and local conditioning | [Checks](../correlation-ladders/results/flat-tori.txt) |
+| TORUS PAIR (formerly PAIR) | [Working proof](../correlation-ladders/research/flat-tori.md) | Generic single-pair reconstruction and local conditioning | [Checks](../correlation-ladders/results/flat-tori.txt) |
 | SIGNS | [Working proof](../correlation-ladders/research/three-sign.md) | Permutation-symmetric three-sign closure | [Checks](../correlation-ladders/results/symmetric.txt) |
+| THERMAL PENTAGON | [KMS model](../correlation-ladders/research/kms-pentagon.md) | Mixing, conditional testing and exact TV criterion | [Checks](../correlation-ladders/results/kms-pentagon.txt) |
 | PENTA | [Working proof](../correlation-ladders/research/pentagon.md) | Five outcomes, exact TV gap and minimax pilot | [Checks](../correlation-ladders/results/pentagon.txt) |
 | TRINE | [Continuous-time witness](../correlation-ladders/research/trine.md) | Six outcomes, single-lag threshold and joint two-lag obstruction | [Exact and numerical checks](../correlation-ladders/results/trine.txt) |
 | X.A.1–3 | [X.A commuting probes](../correlation-ladders/research/commuting.md) | General-$p$ $\mathcal{CP}/\mathcal{CPSD}/\mathcal{DNN}$ cones, exact $p=3$ transport and frustrated-triangle ($\le 15/4$) bounds, 28× tighter exact rational PSD $p=2$ two-lag certificate ($\epsilon<0.0104$), and non-extensive local-rate chain locality bound | [Rational & 64×64 check](../correlation-ladders/checks/xa-extensions.py), [output](../correlation-ladders/results/xa-extensions.txt) |

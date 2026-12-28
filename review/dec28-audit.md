@@ -1,5 +1,7 @@
 # Return heat and the pentagon model · 28 December 2026
 
+> Later revision on 28 December. The [new proof in XV](XV-fluctuations.md) bypasses the open flat-mean question. This audit records the state before that revision.
+
 Review range [25704ad through 892f846](https://github.com/tudsytoo/heated_weil/compare/25704ad...892f846). I reviewed the twelve intervening commits by following their results through the cumulative source, including the successive replacements of XII §7. The conclusions below are a mathematical self-audit. Independent review of the new proofs remains warranted.
 
 ## Main conclusion
